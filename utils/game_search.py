@@ -1,69 +1,38 @@
-"""桌面端游戏路径识别。导入本模块不会访问系统或加载配置。"""
+"""桌面端游戏路径识别（Honkai: Nexus Anima）。导入本模块不会访问系统或加载配置。"""
 import ntpath
 import os
 import sys
 from dataclasses import dataclass
 
-from utils.epic_install import find_epic_install, installation_records, inside
+GAME_EXE = "NexusAnima.exe"
 
 
-def _from_ini(path):
-    if path and os.path.exists(path):
-        with open(path, encoding="utf-8") as stream:
-            for line in stream:
-                if line.startswith("game_install_path="):
-                    directory = line.split("=")[1].strip()
-                    if os.path.exists(directory):
-                        return os.path.abspath(os.path.join(directory, "StarRail.exe"))
+def _installed():
+    from module.hna.discovery import installed_clients
 
-
-def _default_path():
-    return _from_ini(os.path.join(os.getenv("ProgramFiles"), "Star Rail", "config.ini"))
-
-
-def _start_menu_path():
-    from pylnk3 import Lnk
-
-    shortcut = os.path.join(os.environ["ProgramData"], "Microsoft", "Windows", "Start Menu", "Programs",
-                            "崩坏：星穹铁道", "崩坏：星穹铁道.lnk")
-    try:
-        with open(shortcut, "rb") as stream:
-            ini = os.path.join(Lnk(stream).work_dir, "config.ini")
-    except Exception:
-        return None
-    return _from_ini(ini)
-
-
-def _hoyoplay_path():
-    from utils.registry.star_rail_setting import get_game_path
-
-    try:
-        return get_game_path()
-    except OSError:
-        return None
+    return installed_clients()
 
 
 def detect_game_path(config):
-    """启动时沿用旧版判断：ini 中目录存在就保存，不额外探测其它来源。"""
+    """配置的路径不存在时，保存找到的第一个已安装客户端。"""
     if not os.path.exists(config.game_path):
-        for detect in (_hoyoplay_path, _default_path, _start_menu_path):
-            path = detect()
-            if path:
+        for path in _installed():
+            if os.path.isfile(path):
                 config.set_value("game_path", os.path.abspath(path))
                 break
 
 
 def detect_launcher_path(config):
-    from utils.registry.star_rail_setting import get_launcher_path
-
+    """配置的启动器路径不存在时，使用游戏目录上两级的 launcher.exe。"""
     if os.path.exists(config.launcher_path):
-        return
-    try:
-        path = get_launcher_path()
-    except OSError:
+        return None
+    game_path = config.game_path
+    if not game_path or not os.path.isfile(game_path):
         return False
-    if path:
-        config.set_value("launcher_path", os.path.abspath(path))
+    # <launcher dir>\games\NexusAnima Game\NexusAnima.exe
+    launcher = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(game_path))), "launcher.exe")
+    if os.path.isfile(launcher):
+        config.set_value("launcher_path", os.path.abspath(launcher))
         return True
     return False
 
@@ -78,14 +47,8 @@ def _running_paths():
     import psutil
 
     for process in psutil.process_iter(["name", "exe"]):
-        if (process.info.get("name") or "").lower() == "starrail.exe":
+        if (process.info.get("name") or "").lower() == GAME_EXE.lower():
             yield process.info.get("exe")
-
-
-def _hoyoplay_paths():
-    from utils.registry.star_rail_setting import game_paths
-
-    return game_paths(skip_errors=True)
 
 
 def path_key(path):
@@ -93,45 +56,23 @@ def path_key(path):
 
 
 def epic_managed(path, records=None):
-    if sys.platform != "win32" or not path:
-        return False
-    try:
-        return find_epic_install(path, records) is not None
-    except Exception:
-        return False
-
-
-def _epic_paths(records):
-    for root, _, launch in records:
-        if isinstance(launch, str) and ntpath.basename(launch).lower() == "starrail.exe":
-            candidate = os.path.join(root, launch)
-            if inside(candidate, root):
-                yield candidate
-        for subdir in ("", "Game", "Star Rail Games", "Games/Star Rail Games", "Games/Star Rail", "Games/StarRail"):
-            yield os.path.join(root, subdir, "StarRail.exe")
+    """Nexus Anima has no Epic release; kept for callers shared with the setup wizard."""
+    return False
 
 
 def search_games(configured) -> list[Found]:
     if sys.platform != "win32":
         return []
     found = {}
-    try:
-        records = list(installation_records())
-    except Exception:
-        records = []
-    sources = (("configured", lambda: (configured,)), ("running", _running_paths),
-               ("hoyoplay", _hoyoplay_paths), ("default", lambda: (_default_path(),)),
-               ("start_menu", lambda: (_start_menu_path(),)), ("epic", lambda: _epic_paths(records)))
+    sources = (("configured", lambda: (configured,)), ("running", _running_paths), ("installed", _installed))
     for source, paths in sources:
         try:
             for path in paths():
-                if not path or not os.path.isfile(path):
+                if not path or not os.path.isfile(path) or ntpath.basename(path).lower() != GAME_EXE.lower():
                     continue
                 key = path_key(os.path.abspath(path))
                 if key not in found:
-                    managed = epic_managed(path, records)
-                    if source != "epic" or managed:
-                        found[key] = Found(os.path.abspath(path), "epic" if managed else source)
+                    found[key] = Found(os.path.abspath(path), source)
         except Exception:
             continue
     return list(found.values())

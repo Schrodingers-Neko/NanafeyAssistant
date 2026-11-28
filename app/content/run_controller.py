@@ -64,7 +64,6 @@ class RunController(QObject):
     # 信号：请求切换任务暂停/继续（用于从全局热键线程安全调用）
     pauseTaskRequested = Signal()
     # 信号：请求切换自动对话状态（用于从全局热键线程安全调用）
-    autoplotToggleRequested = Signal()
     # 线程安全的日志信号（用于从后台线程发送日志）
     logMessage = Signal(str)
 
@@ -91,12 +90,6 @@ class RunController(QObject):
         self._hotkey_trigger_key = None
         self._last_hotkey_trigger_ts = 0.0
         # 自动对话热键状态
-        self._autoplot_hotkey_registered = False
-        self._autoplot_current_hotkey = None
-        self._autoplot_hotkey_handler = None
-        self._autoplot_parsed_hotkey_groups = []
-        self._autoplot_hotkey_trigger_key = None
-        self._autoplot_last_hotkey_trigger_ts = 0.0
         # 当前运行的定时任务元数据（如果是由定时触发），在进程结束时用于发送通知与执行后续操作
         self._pending_task_meta = None
         # 当前链式定时任务中排队等待执行的后续任务
@@ -170,7 +163,6 @@ class RunController(QObject):
     def __initShortcut(self):
         """初始化快捷键（全局热键，支持后台）"""
         self._registerGlobalHotkey()
-        self._registerAutoplotHotkey()
         self._registerPauseHotkey()
 
     def _initOverlayMonitor(self):
@@ -474,79 +466,9 @@ class RunController(QObject):
     def updateHotkey(self):
         """更新热键（当配置改变时调用）"""
         self._registerGlobalHotkey()
-        self._registerAutoplotHotkey()
         self._registerPauseHotkey()
         self.changed.emit()
         self._updateOverlayHotkeyHint()
-
-    def _registerAutoplotHotkey(self):
-        """注册自动对话全局热键"""
-        if sys.platform == 'win32':
-            self._unregisterAutoplotHotkey()
-
-            if not cfg.get_value("hotkey_toggle_autoplot_enable", False):
-                return
-
-            try:
-                hotkey = cfg.get_value("hotkey_toggle_autoplot", "f9")
-                parsed_groups, trigger_key = self._parseHotkeyForHook(hotkey)
-                if not parsed_groups or not trigger_key:
-                    raise ValueError(f"无法解析热键: {hotkey}")
-
-                self._autoplot_parsed_hotkey_groups = parsed_groups
-                self._autoplot_hotkey_trigger_key = trigger_key
-                self._autoplot_hotkey_handler = keyboard.on_press_key(trigger_key, self._onAutoplotHotkeyEvent, suppress=False)
-                self._autoplot_hotkey_registered = True
-                self._autoplot_current_hotkey = hotkey
-            except Exception as e:
-                print(f"注册自动对话全局热键失败: {e}")
-                self._autoplot_hotkey_registered = False
-                self._autoplot_hotkey_handler = None
-                self._autoplot_parsed_hotkey_groups = []
-                self._autoplot_hotkey_trigger_key = None
-
-    def _unregisterAutoplotHotkey(self):
-        """取消注册自动对话全局热键"""
-        if sys.platform == 'win32':
-            if self._autoplot_hotkey_registered and self._autoplot_hotkey_handler is not None:
-                try:
-                    keyboard.unhook(self._autoplot_hotkey_handler)
-                except Exception as e:
-                    print(f"取消注册自动对话全局热键失败: {e}")
-                self._autoplot_hotkey_registered = False
-                self._autoplot_current_hotkey = None
-                self._autoplot_hotkey_handler = None
-                self._autoplot_parsed_hotkey_groups = []
-                self._autoplot_hotkey_trigger_key = None
-
-    def _onAutoplotHotkeyEvent(self, _event):
-        """自动对话热键事件回调"""
-        try:
-            if not self._autoplot_parsed_hotkey_groups:
-                return
-
-            now = time.monotonic()
-            if now - self._autoplot_last_hotkey_trigger_ts < 0.12:
-                return
-
-            for group in self._autoplot_parsed_hotkey_groups:
-                if self._isGroupPressed(group):
-                    self._autoplot_last_hotkey_trigger_ts = now
-                    self._onAutoplotHotkeyPressed()
-                    return
-        except Exception:
-            self._onAutoplotHotkeyPressed()
-
-    @Slot()
-    def _emitAutoplotToggleRequestedMainThread(self):
-        self.autoplotToggleRequested.emit()
-
-    def _onAutoplotHotkeyPressed(self):
-        """自动对话全局热键被按下"""
-        try:
-            QMetaObject.invokeMethod(self, "_emitAutoplotToggleRequestedMainThread", Qt.ConnectionType.QueuedConnection)
-        except Exception:
-            self.autoplotToggleRequested.emit()
 
     def _getScheduledTaskTriggerMode(self, task) -> str:
         return task_trigger_mode(task)
@@ -1106,7 +1028,7 @@ class RunController(QObject):
         # 内置任务：注入暂停控制文件路径并清理陈旧状态，使 CLI 侧支持暂停/继续
         if self._pause_supported:
             self._injectPauseControlEnv(env)
-        # 主窗口最小化到托盘时启动的任务（如定时“更新三月七小助手”），
+        # 主窗口最小化到托盘时启动的任务（如定时“更新 Nanafey 小助手”），
         # 通过环境变量告知子进程，更新完成后保持最小化到托盘
         try:
             main_window = self.parent()
@@ -1126,9 +1048,9 @@ class RunController(QObject):
 
         # 构建命令
         if getattr(sys, 'frozen', False):
-            executable_path = os.path.abspath("./March7th Assistant.exe")
+            executable_path = os.path.abspath("./Nanafey Assistant.exe")
             if not os.path.exists(executable_path):
-                self.appendLog("错误: 未找到可执行文件 March7th Assistant.exe" + "\n")
+                self.appendLog("错误: 未找到可执行文件 Nanafey Assistant.exe" + "\n")
                 self.appendLog("请将`小助手文件夹`加入杀毒软件排除项/白名单/信任区，然后重新解压覆盖一次" + "\n")
                 self.appendLog("具体操作方法可以参考“常见问题”（FAQ）" + "\n")
                 self._onProcessFinished(-1, QProcess.CrashExit, proc)
@@ -1406,7 +1328,7 @@ class RunController(QObject):
         if step_path not in (None, ''):
             command.extend(['--workflow-step-path', str(step_path)])
         if getattr(sys, 'frozen', False):
-            program = os.path.abspath('./March7th Assistant.exe')
+            program = os.path.abspath('./Nanafey Assistant.exe')
             return program, shlex.join(command)
         program = sys.executable
         return program, shlex.join([os.path.abspath('main.py'), *command])
@@ -2036,7 +1958,6 @@ class RunController(QObject):
     def cleanup(self):
         """清理资源（在应用退出时调用）"""
         self._unregisterGlobalHotkey()
-        self._unregisterAutoplotHotkey()
         self._unregisterPauseHotkey()
         if self._pause_supported and not self._remote:
             self._resetPauseRuntime()

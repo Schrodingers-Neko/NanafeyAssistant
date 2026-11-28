@@ -1,6 +1,6 @@
 from PySide6.QtCore import Qt, Signal, QTimer
 from PySide6.QtWidgets import QPushButton
-from qfluentwidgets import ExpandSettingCard, SettingCard, ComboBox, CaptionLabel, FluentIcon as FIF
+from qfluentwidgets import ExpandSettingCard, SettingCard, ComboBox, FluentIcon as FIF
 
 from module.localization import tr
 
@@ -22,20 +22,13 @@ class GamePathSettingCard(ExpandSettingCard):
 
         self.launchMethodCard = SettingCard(FIF.GAME, tr("游戏启动方式"), parent=self.view)
         self.comboBox = ComboBox(self.launchMethodCard)
+        # Nexus Anima has no Epic release; only direct launch is offered.
         self.comboBox.addItem(tr("直接启动"), userData="direct")
-        self.comboBox.addItem(tr("通过 Epic 启动"), userData="epic")
-        self.comboBox.setCurrentIndex(1 if cfg.get_value("game_launch_method", "direct") == "epic" else 0)
+        self.comboBox.setCurrentIndex(0)
         self.launchMethodCard.hBoxLayout.addWidget(self.comboBox, 0, Qt.AlignmentFlag.AlignRight)
         self.launchMethodCard.hBoxLayout.addSpacing(16)
         self.viewLayout.addWidget(self.launchMethodCard)
 
-        self.epicDescription = CaptionLabel(tr(
-            "请选择 Epic 渠道版的 StarRail.exe，并提前登录 Epic。助手会打开 HoYoPlay 并点击「开始游戏」。"
-            "无人值守运行前，请以管理员身份启动 Epic Games 启动器，避免 HoYoPlay 弹出 UAC 确认。"
-        ), self.view)
-        self.epicDescription.setWordWrap(True)
-        self.epicDescription.setContentsMargins(48, 0, 24, 12)
-        self.viewLayout.addWidget(self.epicDescription)
         self.comboBox.currentIndexChanged.connect(self._onLaunchMethodChanged)
         self.expandAni.finished.connect(self._onExpandFinished)
         self._updateDescription()
@@ -48,7 +41,6 @@ class GamePathSettingCard(ExpandSettingCard):
         self._updateDescription()
 
     def _updateDescription(self):
-        self.epicDescription.setVisible(self.comboBox.currentData() == "epic")
         self.viewLayout.activate()
         self._adjustViewSize()
         if self.isExpand:
@@ -70,5 +62,5 @@ class GamePathSettingCard(ExpandSettingCard):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        if hasattr(self, "epicDescription"):
+        if hasattr(self, "comboBox"):
             QTimer.singleShot(0, self, self._updateDescription)

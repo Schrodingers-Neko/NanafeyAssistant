@@ -10,7 +10,9 @@ from module.config.config import _get_env_override
 from module.localization import tr
 
 
-ControlBackend = Literal["local", "cloud", "adb"]
+# Nanafey Assistant drives the Windows PC client only. M7A's cloud and ADB backends were removed, but the
+# backend/profile names stay so run records and connection pinning keep one shape.
+ControlBackend = Literal["local"]
 
 
 class ProfileAssetNotFoundError(FileNotFoundError):
@@ -50,7 +52,6 @@ class UIProfile:
 
 _UI_PROFILES = {
     "pc_1080": UIProfile("pc_1080", (1920, 1080), Path("assets/config/screens.json"), Path("assets/images")),
-    "touch_720": UIProfile("touch_720", (1280, 720), Path("assets/touch_720/screens.json"), Path("assets/touch_720/images")),
 }
 _pinned_connection = None
 
@@ -61,7 +62,7 @@ def read_game_connection_config(config):
     if status != "ok":
         raise InvalidGameConnection(tr("配置加载失败"))
     connection = {}
-    for key in ("control_backend", "cloud_game_enable", "ui_profile"):
+    for key in ("control_backend", "ui_profile"):
         overridden, value = _get_env_override(key)
         connection[key] = value if overridden else values.get(key)
     return SimpleNamespace(**connection)
@@ -90,9 +91,9 @@ def get_control_backend(config=None) -> ControlBackend:
     if _pinned_connection is not None and _pinned_connection[0] is config:
         return _pinned_connection[1]
     backend = configured_backend(config)
-    if backend in ("local", "cloud", "adb"):
+    if backend == "local":
         return backend
-    raise InvalidGameConnection(tr("无效的 control_backend：{value}，可选值为 local、cloud、adb").format(value=backend))
+    raise InvalidGameConnection(tr("无效的 control_backend：{value}，可选值为 local").format(value=backend))
 
 
 def get_ui_profile(config=None) -> UIProfile:
@@ -102,4 +103,4 @@ def get_ui_profile(config=None) -> UIProfile:
     name = configured_profile(config)
     if isinstance(name, str) and name in _UI_PROFILES:
         return _UI_PROFILES[name]
-    raise InvalidGameConnection(tr("无效的 ui_profile：{value}，可选值为 pc_1080、touch_720").format(value=name))
+    raise InvalidGameConnection(tr("无效的 ui_profile：{value}，可选值为 pc_1080").format(value=name))

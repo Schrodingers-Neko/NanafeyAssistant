@@ -128,7 +128,7 @@ def test_releases_page_uses_official_raw_changelog(network):
     network.return_value = raw
 
     assert changelog.fetch_changelog('v2026.10.16', preferred_base=None) == NETWORK_DOCUMENT
-    url = 'https://raw.githubusercontent.com/moesnow/March7thAssistant/v2026.10.16/assets/docs/Changelog.md'
+    url = 'https://raw.githubusercontent.com/example/NanafeyAssistant/v2026.10.16/assets/docs/Changelog.md'
     assert network.call_args.args == (url,)
     assert network.call_args.kwargs['headers'] == {}
     assert network.call_args.kwargs['allow_redirects'] is False

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from qfluentwidgets import InfoBar, InfoBarPosition
 
-from app.tools.adb_service import backend_changes, display_connection
+from app.tools.connection import backend_changes, display_connection
 from module.config import cfg
 from module.localization import tr
 from utils.desktop_twin import in_desktop_twin
@@ -22,8 +22,6 @@ class BackendOption:
 def options():
     return (
         BackendOption("local", tr("本地客户端"), tr("在这台电脑上运行 PC 版游戏。"), "FIF.APPLICATION", sys.platform == "win32"),
-        BackendOption("cloud", tr("云·星穹铁道"), tr("通过浏览器运行云游戏。"), "FIF.CLOUD", True),
-        BackendOption("adb", tr("安卓设备"), tr("通过 ADB 连接手机或模拟器。"), "FIF.PHONE", True),
     )
 
 

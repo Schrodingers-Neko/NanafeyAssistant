@@ -6,11 +6,7 @@ from app.card.pushsettingcard1 import get_key_from_value, PushSettingCardKey
 
 
 @pytest.mark.parametrize(("card_type", "key"), [
-    (cards.PushSettingCardInstance, "instance_names"),
-    (cards.PushSettingCardInstanceChallengeCount, "instance_names_challenge_count"),
     (cards.PushSettingCardNotifyTemplate, "notify_template"),
-    (cards.PushSettingCardTeam, "daily_memory_one_team"),
-    (cards.PushSettingCardFriends, "borrow_friends"),
     (cards.PushSettingCardPowerPlan, "power_plan"),
 ])
 def test_settings_dialog_follows_window_resize(qtbot, monkeypatch, page_config, card_type, key):

@@ -17,11 +17,11 @@ def execute_command_in_new_environment(command, use_windows_terminal=False):
     在新的环境中执行给定的命令。
     """
     if getattr(sys, 'frozen', False):
-        if not os.path.exists("./March7th Assistant.exe"):
-            exception = Exception("未找到可执行文件：March7th Assistant.exe，\n请将`小助手文件夹`加入杀毒软件排除项/白名单/信任区后，\n然后重新解压覆盖一次")
+        if not os.path.exists("./Nanafey Assistant.exe"):
+            exception = Exception("未找到可执行文件：Nanafey Assistant.exe，\n请将`小助手文件夹`加入杀毒软件排除项/白名单/信任区后，\n然后重新解压覆盖一次")
             raise exception
 
-    executable_path = os.path.abspath("./March7th Assistant.exe") if getattr(sys, 'frozen', False) else sys.executable
+    executable_path = os.path.abspath("./Nanafey Assistant.exe") if getattr(sys, 'frozen', False) else sys.executable
     main_script = [] if getattr(sys, 'frozen', False) else ["main.py"]
 
     command_args = [command, *paths.child_arguments()]

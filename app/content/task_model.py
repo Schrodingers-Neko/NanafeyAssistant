@@ -1,14 +1,18 @@
 from PySide6.QtCore import QObject, Signal
 from qfluentwidgets import InfoBar
 
-from app.tools.adb_service import display_connection
+from app.tools.connection import display_connection
 from module.localization import tr
 from module.overview.shortcuts import available_actions
 from module.task_catalog import BY_ID, PAGE_ACTIONS, TASKS, estimate, status
 from module.settings_registry import SETTINGS
-from tasks.weekly.currency_wars_strategy import DEFAULT_STRATEGY, HIGH_ANAXA, PROMOTION_CAP_DIFFICULTY, STRATEGY_NAMES
 from .settings_state import config_events
 from .visibility import setting_visible
+
+
+# Progress values a task page lets the user edit or clear. Filled in with Nexus Anima tasks (milestone M7).
+EDITABLE_PROGRESS: frozenset[str] = frozenset()
+RESETTABLE_PROGRESS: frozenset[str] = frozenset()
 
 
 class TaskModel(QObject):
@@ -40,13 +44,9 @@ class TaskModel(QObject):
         return any(self.config.get_value(key) for key in BY_ID[task_id].switches)
 
     def available(self, task_id):
-        from module.overview.plan import desktop_extra_supported
         connection = display_connection(self.config)
         touch = connection.ui_profile == "touch_720"
-        if connection.error or touch and (not BY_ID[task_id].touch or connection.control_backend == "cloud"):
-            return False
-        return task_id != "fight" or desktop_extra_supported(lambda: connection.control_backend,
-                                                             lambda: self.config.browser_headless_enable)
+        return not (connection.error or touch and (not BY_ID[task_id].touch or connection.control_backend == "cloud"))
 
     def status(self, task_id):
         return status(BY_ID[task_id], self.overview.snapshot.plan, self.config, supported=self.available(task_id))
@@ -61,20 +61,11 @@ class TaskModel(QObject):
         self.config.set_values(dict.fromkeys(keys, bool(enabled)))
         return True
 
-    def set_external_universe(self, enabled):
-        from .tasks.universe import confirm_external_enable
-        if not self.available("universe"):
-            return False
-        if enabled and not self.config.universe_enable and not confirm_external_enable(self.window):
-            return False
-        self.config.set_value("universe_enable", bool(enabled))
-        return True
-
     def edit_progress(self, key):
         from datetime import datetime
         from app.card.pushsettingcard1 import choose_timestamp
         from module.settings_registry import find_setting
-        if key not in ("echo_of_war_timestamp", "universe_timestamp"):
+        if key not in EDITABLE_PROGRESS:
             return False
         try:
             current = datetime.fromtimestamp(self.config.get_value(key) or 0)
@@ -87,14 +78,7 @@ class TaskModel(QObject):
         return True
 
     def reset_progress(self, key):
-        # The former progress controls allowed clearing these timestamps/counters.
-        allowed = {"last_run_timestamp", "currencywars_timestamp", "weekly_divergent_timestamp",
-                   "fight_timestamp", "echo_of_war_timestamp", "universe_timestamp"}
-        if key == "divergent_universe_daily_completed_count":
-            from module.overview.plan import count_keys
-            self.config.set_values({k: 0 for cycle in ("daily", "weekly") for k in count_keys(cycle)})
-            return True
-        if key not in allowed:
+        if key not in RESETTABLE_PROGRESS:
             return False
         self.config.set_value(key, 0)
         return True
@@ -119,14 +103,7 @@ class TaskModel(QObject):
             return False
         if action in (*PAGE_ACTIONS, "daily"):
             return self.available(task_id)
-        if action not in available_actions(self.config):
-            return False
-        # The original standalone external tools can open a visible cloud window;
-        # their full-run steps are skipped in headless mode.
-        import sys
-        if action in ("fight", "fight_gui", "universe", "universe_gui"):
-            return sys.platform == "win32"
-        return True
+        return action in available_actions(self.config)
 
     def run(self, task_id, action=None):
         if not self.can_run(task_id, action):
@@ -142,33 +119,15 @@ class TaskModel(QObject):
         return tuple((key, tr(label)) for key, label in BY_ID[task_id].presets)
 
     def apply_preset(self, task_id, preset):
+        """Apply a task's quick preset. No Nexus Anima task defines presets yet."""
         label = dict(self.presets(task_id)).get(preset)
         if not label or not self.available(task_id):
             return False
-        if task_id == "currencywars":
-            mode, difficulty, strategy, fast = {
-                "weekly": ("overclock", "lowest", DEFAULT_STRATEGY, True),
-                "promotion": ("overclock", PROMOTION_CAP_DIFFICULTY, HIGH_ANAXA, False),
-                "rank": ("normal", "highest", HIGH_ANAXA, False),
-            }[preset]
-            values = dict(currencywars_type=mode, currencywars_rank_difficulty=difficulty,
-                          currencywars_strategy=strategy, currencywars_fast_mode=fast)
-        else:
-            values = dict(fight_map_version={"ranged": "default", "acheron": "HuangQuan", "reward_only": "reward"}[preset],
-                          fight_reward_enable=True, fight_allow_snack_buy=True, fight_allow_map_buy=True,
-                          fight_allow_memory_token=True)
-            label = tr("当前为“{name}”模式").format(name=label)
-        self.config.set_values(values)
         InfoBar.success(tr("已应用快捷配置"), label, duration=2000, parent=self.window)
         return True
 
     def notice(self, task_id):
-        if task_id == "currencywars" and self.config.get_value("currencywars_strategy") not in tuple(STRATEGY_NAMES):
-            return tr("请更新货币战争策略")
         return ""
 
     def update_strategy(self):
-        if not self.notice("currencywars"):
-            return False
-        self.config.set_value("currencywars_strategy", HIGH_ANAXA)
-        return True
+        return False

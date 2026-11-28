@@ -4,7 +4,6 @@ from module.accounts.errors import AccountError
 
 from module.automation.background_input import GameWindowLost, InputInterrupted
 from module.config.platform import ProfileAssetNotFoundError, TouchProfileInputError
-from module.game.adb_transport import AdbError
 from module.logger import log
 from module.screen import screen
 
@@ -17,7 +16,7 @@ class GameRecoveryError(RuntimeError):
     preserve_game = True
 
 
-FATAL_GAME_ERRORS = (AccountError, AdbError, GameWindowLost, InputInterrupted, ProfileAssetNotFoundError,
+FATAL_GAME_ERRORS = (AccountError, GameWindowLost, InputInterrupted, ProfileAssetNotFoundError,
                      TouchProfileInputError, GameRecoveryError)
 
 
@@ -27,10 +26,7 @@ def optional_reward(name):
     try:
         yield
     except Exception as error:
-        if isinstance(error, FATAL_GAME_ERRORS) and not (
-            getattr(error, "frame_only", False)
-            or (isinstance(error, AdbError) and error.code in ("frame_timeout", "frame_clock_unavailable"))
-        ):
+        if isinstance(error, FATAL_GAME_ERRORS) and not getattr(error, "frame_only", False):
             raise
         try:
             log.warning(f"{name}待核对：{error}")

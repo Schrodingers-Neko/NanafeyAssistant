@@ -25,9 +25,8 @@ def hide_console():
 def parse_args():
     """解析命令行参数"""
     parser = argparse.ArgumentParser(
-        prog='March7th Launcher',
-        description='三月七小助手 - 崩坏：星穹铁道自动化工具',
-        epilog='更多信息请访问: https://m7a.top',
+        prog='Nanafey Launcher',
+        description='Nanafey 小助手 - 崩坏：因缘精灵启动器与助手',
         add_help=False
     )
 
@@ -101,9 +100,9 @@ def parse_args():
             print(f"  {task_id:<20} {task_name}")
         print("-" * 40)
         print("\n使用示例:")
-        print("  启动图形界面:           March7th Launcher.exe")
-        print("  启动并执行完整运行:     March7th Launcher.exe main")
-        print("  启动并执行每日实训:     March7th Launcher.exe daily")
+        print("  启动图形界面:           Nanafey Launcher.exe")
+        print("  启动并执行完整运行:     Nanafey Launcher.exe main")
+        print("  启动并执行每日实训:     Nanafey Launcher.exe daily")
         sys.exit(0)
 
     return args

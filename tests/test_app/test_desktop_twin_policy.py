@@ -152,7 +152,7 @@ def test_native_registry_change_and_restore_in_isolated_hkcu_key(monkeypatch, tm
     from uuid import uuid4
     from app.tools import desktop_twin_policy as module
 
-    key_path = rf"Software\March7thAssistant-ForceGuest-Test-{uuid4().hex}"
+    key_path = rf"Software\NanafeyAssistant-ForceGuest-Test-{uuid4().hex}"
     with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_SET_VALUE) as key:
         winreg.SetValueEx(key, "ForceGuest", 0, winreg.REG_DWORD, 1)
     open_key = winreg.OpenKey

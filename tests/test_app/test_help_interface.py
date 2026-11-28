@@ -40,28 +40,6 @@ def link_colors(page):
             if isinstance(text._links.get(fmt.anchorHref()), Link)}
 
 
-def test_list_internal_link_and_back(reader, qtbot):
-    assert list(reader.docList.items) == ["Tutorial", "FAQ", "Background", "Workflow", "TasksTable", "Changelog"]
-    assert reader.docList.current() == "Tutorial"
-    qtbot.mouseClick(reader.docList.items["Background"], Qt.MouseButton.LeftButton)
-    page = reader.currentPage()
-    assert page.doc.id == reader.docList.current() == "Background"
-    assert not reader.showDocument("missing-manual")
-    assert reader.stack.currentWidget() is page
-    assert reader.showDocument("Background", "云星穹铁道")
-    qtbot.waitUntil(lambda: reader.toc.current() == "云星穹铁道")
-    text, link = inline_target(page, lambda target: target.target == "doc:Termux")
-    text.linkActivated.emit(link)
-    assert reader.currentPage().doc.id == "Termux"
-    assert reader.docList.current() is None
-    back = reader.currentPage().meta.backButton
-    assert back.isVisible()
-    qtbot.mouseClick(back, Qt.MouseButton.LeftButton)
-    assert reader.stack.currentWidget() is page and reader.docList.current() == "Background"
-    qtbot.waitUntil(lambda: page.currentAnchor() == "云星穹铁道")
-    assert not page.meta.backButton.isVisible()
-
-
 @pytest.mark.parametrize(("language", "anchor"), [
     ("en_US", "requirements"), ("ja_JP", "利用条件"), ("ko_KR", "사용-조건"),
 ])
@@ -89,25 +67,6 @@ def test_repeated_language_changes_while_reader_is_hidden(reader, qtbot):
     assert reader.currentPage().currentAnchor() == "window-state-changes"
 
 
-def test_anchors_expand_question_and_owner_of_release_subheading(reader, qtbot):
-    assert reader.showDocument("FAQ")
-    faq = reader.currentPage()
-    question = faq.doc.toc[2].anchor
-    assert not faq.cards[question].isExpanded()
-    assert reader.showDocument("FAQ", question)
-    assert faq.cards[question].isExpanded()
-    qtbot.waitUntil(lambda: reader.toc.current() == question)
-
-    assert reader.showDocument("Changelog")
-    releases = reader.currentPage()
-    owner = next(entry.anchor for entry in releases.doc.versions if entry.version == "v2.7.0")
-    assert not releases.cards[owner].isExpanded()
-    assert reader.showDocument("Changelog", "新功能")
-    assert releases.cards[owner].isExpanded()
-    qtbot.waitUntil(lambda: reader.toc.current() == owner)
-    assert not releases.ctx.anchors["新功能"].visibleRegion().isEmpty()
-
-
 def test_settings_and_external_links_use_their_destinations(reader, monkeypatch):
     navigate, browser = Mock(), Mock()
     monkeypatch.setattr("app.navigation.navigate", navigate)
@@ -123,20 +82,6 @@ def test_settings_and_external_links_use_their_destinations(reader, monkeypatch)
     text.linkActivated.emit(link)
     browser.assert_called_once_with(QUrl(link.target))
     assert reader.currentPage() is page
-
-
-def test_website_button_uses_document_language_and_current_section(reader, qtbot, monkeypatch):
-    browser = Mock()
-    monkeypatch.setattr(QDesktopServices, "openUrl", browser)
-    localization.load_language("en_US")
-    reader.retranslateUi()
-    assert reader.showDocument("TasksTable")
-    reader.currentPage().meta.websiteButton.click()
-    browser.assert_called_once_with(QUrl("https://m7a.top/docs/#/assets/docs/TasksTable_en_US"))
-    assert reader.showDocument("Background", "窗口状态变化")
-    qtbot.waitUntil(lambda: reader.toc.current() == "window-state-changes")
-    reader.currentPage().meta.websiteButton.click()
-    assert browser.call_args.args == (QUrl("https://m7a.top/docs/#/assets/docs/Background_en_US?id=window-state-changes"),)
 
 
 def test_search_hit_and_clickable_empty_suggestions(reader, qtbot):

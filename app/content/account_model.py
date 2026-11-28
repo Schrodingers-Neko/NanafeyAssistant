@@ -270,8 +270,6 @@ class AccountModel(QObject):
                 return a.color, a.name, tr("登录过期"), "error"
             if a.status.kind in ("failed", "partial"):
                 return a.color, a.name, a.status.text, "error" if a.status.kind == "failed" else "warning"
-        elif backend != "local":
-            return 0, tr("开拓者"), tr("云·星穹铁道") if backend == "cloud" else tr("安卓设备"), ""
         else:
             a = self._logged
         if not a:

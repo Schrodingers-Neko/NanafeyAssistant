@@ -24,21 +24,6 @@ def launcher(monkeypatch):
     return interface, controller, run_controller, task
 
 
-@pytest.mark.parametrize('selected_path', [None, (0, 1)])
-def test_cloud_launch_does_not_require_desktop_window(launcher, selected_path):
-    interface, controller, run_controller, task = launcher
-    controller.is_game_running.return_value = False
-    controller.switch_to_game.return_value = False
-
-    module.WorkflowInterface._start_workflow_execution(interface, selected_path)
-
-    controller.is_game_running.assert_not_called()
-    controller.switch_to_game.assert_not_called()
-    interface._build_workflow_task.assert_called_once_with(selected_path)
-    run_controller.startTask.assert_called_once_with(task)
-    module.InfoBar.warning.assert_not_called()
-
-
 def test_cloud_launch_respects_running_task(launcher):
     interface, controller, run_controller, _ = launcher
     run_controller.isTaskRunning.return_value = True

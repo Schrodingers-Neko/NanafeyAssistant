@@ -11,16 +11,10 @@ from .layers import supported
 from .store import AccountStore, masked_uid
 
 IGNORED = HOST_TASKS | {
-    "adb_check",
     "game_update",
     "game_pre_download",
-    "universe_update",
-    "fight_update",
-    "mobileui_update",
-    "universe_gui",
-    "fight_gui",
 }
-TAKEOVER = {"currencywarstemp", "divergenttemp", "workflow"}
+TAKEOVER = {"workflow"}
 _worker = None
 
 
@@ -37,24 +31,7 @@ def defer_path_detection(config):
         return True
 
 
-ROTATABLE = frozenset(
-    (
-        "main",
-        "routine",
-        "daily",
-        "power",
-        "currencywars",
-        "divergent",
-        "fight",
-        "universe",
-        "forgottenhall",
-        "purefiction",
-        "apocalyptic",
-        "redemption",
-        "character_export",
-        "screen_test",
-    )
-)
+ROTATABLE = frozenset(("main", "routine"))
 
 
 def require_supported(config, index):

@@ -59,7 +59,7 @@ root, entry, frozen, startup_args = sys.argv[1:]
 sys.path.insert(0, root)
 if frozen == "True":
     sys.frozen = True
-    sys.executable = str(Path(entry).with_name("March7th Launcher.exe"))
+    sys.executable = str(Path(entry).with_name("Nanafey Launcher.exe"))
 original_import = builtins.__import__
 
 def unexpected_elevation():

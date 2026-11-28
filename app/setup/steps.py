@@ -22,12 +22,6 @@ def mode_notes(value):
         "local": (("check", tr("支持全部任务，可以在前台运行，也可以设成后台运行，边挂机边用电脑")),
                   ("check", tr("分辨率会自动调成 1920×1080，不用自己改")),
                   ("alert", tr("默认在前台运行，任务期间会操作鼠标和键盘，先别用电脑"))),
-        "cloud": (("check", tr("在浏览器里运行，不占显卡，也可以无窗口运行")),
-                  ("check", tr("Windows、macOS、Linux 都能用")),
-                  ("alert", tr("需要云游戏时长；锄大地和模拟宇宙要有窗口才能运行"))),
-        "adb": (("check", tr("用数据线或网络连接手机、模拟器，手机屏幕可以照常使用")),
-                ("alert", tr("只支持清体力、每日实训、领取奖励和历战余响")),
-                ("alert", tr("需要安卓 10 以上、国服客户端，并打开 USB 调试"))),
     }.get(value, ())
 
 
@@ -175,7 +169,7 @@ class RunModeStep(Step):
         self.poseChanged.emit()
 
     def pose(self):
-        return Mascot.CLOUD if self._value == "cloud" else Mascot.OK
+        return Mascot.OK
 
     def leave(self):
         return outcome(self.model.set_backend(self._value))
@@ -278,7 +272,7 @@ class LocalGame(QWidget):
         self.ring.setVisible(searching)
         self.retryButton.setEnabled(not searching)
         self.missing.setKind("warning", is_evernight())
-        self.missing.setText(tr("没有自动找到游戏，请选择安装目录里的 StarRail.exe。也可以先跳过，以后在「设置 › 运行方式」设置。"))
+        self.missing.setText(tr("没有自动找到游戏，请选择安装目录里的 NexusAnima.exe。也可以先跳过，以后在「设置 › 运行方式」设置。"))
         self.missing.setVisible(not searching and not items)
         for row in self.rows:
             self.group.removeButton(row)
@@ -315,7 +309,7 @@ class LocalGame(QWidget):
         self._epic = on
 
     def _browse(self):
-        path, _ = QFileDialog.getOpenFileName(self.window(), tr("选择 StarRail.exe"), self._path,
+        path, _ = QFileDialog.getOpenFileName(self.window(), tr("选择 NexusAnima.exe"), self._path,
                                               tr("可执行文件 (*.exe)"))
         if not path:
             return
@@ -342,86 +336,8 @@ class LocalGame(QWidget):
         return outcome(self.model.set_game(self._path, self._epic))
 
 
-class CloudGame(QWidget):
-    def __init__(self, step):
-        super().__init__(step.view)
-        self.model = step.model
-        self._touched = False
-        self.group = Group(self)
-        self.browserCombo = ComboBox(self.group)
-        self.browserCombo.setMinimumWidth(240)
-        self.headlessSwitch = bare_switch(self.group)
-        self.group.addRow(FieldRow(tr("浏览器"), tr("集成浏览器会在第一次运行时自动下载，效果最好"), self.browserCombo, self.group))
-        self.group.addRow(FieldRow(tr("无窗口运行"), tr("在后台运行，看不到画面；锄大地和模拟宇宙不支持"), self.headlessSwitch, self.group))
-        self.noteTitle = StrongBodyLabel(tr("第一次运行"), self)
-        self.notes = Notes(self)
-        self.notes.setNotes((("dot", tr("小助手会打开浏览器，请在里面登录米哈游账号，之后会记住登录")),
-                             ("dot", tr("无窗口运行时如果没有登录，会自动换成有窗口让你登录")),
-                             ("dot", tr("需要有云游戏时长，高峰期可能要排队"))))
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(12)
-        layout.addWidget(self.group)
-        layout.addSpacing(4)
-        layout.addWidget(self.noteTitle)
-        layout.addWidget(self.notes)
-        layout.addStretch(1)
-        self.browserCombo.currentIndexChanged.connect(self._mark)
-        self.headlessSwitch.checkedChanged.connect(self._mark)
-
-    def _mark(self, *_):
-        self._touched = True
-
-    def enter(self):
-        if self._touched:
-            return
-        view = self.model.cloud()
-        for widget in (self.browserCombo, self.headlessSwitch):
-            widget.blockSignals(True)
-        self.browserCombo.clear()
-        for value, text in view.browsers:
-            self.browserCombo.addItem(text, userData=value)
-        self.browserCombo.setCurrentIndex(max(0, self.browserCombo.findData(view.browser)))
-        self.headlessSwitch.setChecked(view.headless)
-        for widget in (self.browserCombo, self.headlessSwitch):
-            widget.blockSignals(False)
-
-    def leave(self):
-        return outcome(self.model.set_cloud(self.browserCombo.currentData(), self.headlessSwitch.isChecked()))
-
-
-class AndroidGame(QWidget):
-    """设备列表和环境检查沿用设置页的卡片。"""
-
-    def __init__(self, step):
-        super().__init__(step.view)
-        from app.card.adb_setting_cards import AdbDeviceCard, AdbEnvironmentCard
-        from app.content.backend import block_while_running
-        self.deviceCard = AdbDeviceCard(parent=self)
-        self.environmentCard = AdbEnvironmentCard(
-            blocker=lambda: block_while_running(step.dialog, tr("环境检查会占用设备，请等任务结束后再检查")), parent=self)
-        self.notes = Notes(self)
-        self.notes.setNotes((("dot", tr("手机：在开发者选项打开 USB 调试，用数据线连接后允许调试")),
-                             ("dot", tr("模拟器：填地址后点「连接」，MuMu 默认是 127.0.0.1:16384")),
-                             ("dot", tr("请先在设备上安装国服客户端并登录一次"))))
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(8)
-        layout.addWidget(self.deviceCard)
-        layout.addWidget(self.environmentCard)
-        layout.addSpacing(6)
-        layout.addWidget(self.notes)
-        layout.addStretch(1)
-
-    def enter(self):
-        self.deviceCard.refreshIfNeeded()
-
-    def leave(self):
-        return True, ""
-
-
 class GameStep(Step):
-    PAGES = {"local": LocalGame, "cloud": CloudGame, "adb": AndroidGame}
+    PAGES = {"local": LocalGame}
 
     def __init__(self, dialog):
         super().__init__(dialog)
@@ -429,16 +345,11 @@ class GameStep(Step):
         self._backend = None
 
     def title(self):
-        return {"cloud": tr("准备云游戏"), "adb": tr("连接设备")}.get(self.model.backend(), tr("找到游戏"))
+        return tr("找到游戏")
 
     def enter(self):
         self._backend = backend = self.model.backend()
-        if backend == "cloud":
-            self.setHeading(tr("准备云游戏"), tr("云·星穹铁道在浏览器里运行，登录一次就能一直用。"))
-        elif backend == "adb":
-            self.setHeading(tr("连接设备"), tr("连接要运行游戏的手机或模拟器。"))
-        else:
-            self.setHeading(tr("游戏安装在哪里？"), tr("小助手需要知道 StarRail.exe 的位置，才能替你启动游戏。"))
+        self.setHeading(tr("游戏安装在哪里？"), tr("小助手需要知道 NexusAnima.exe 的位置，才能替你启动游戏。"))
         if backend not in self.pages:
             page = self.PAGES[backend](self)
             self.pages[backend] = page
@@ -459,7 +370,7 @@ class GameStep(Step):
         self.nextChanged.emit()
 
     def pose(self):
-        return {"local": Mascot.VIEWFINDER, "cloud": Mascot.CLOUD}.get(self._backend, Mascot.SEARCH)
+        return Mascot.VIEWFINDER
 
     def nextText(self):
         page = self.page()
@@ -792,8 +703,7 @@ class DonePage(Step):
         more.setSpacing(18)
         more.addWidget(self.moreLabel)
         self.links = []
-        for text, link in ((tr("细调每个任务"), "task:power"), (tr("边挂机边用电脑"), "doc:Background"),
-                           (tr("使用教程"), "doc:Tutorial")):
+        for text, link in ((tr("边挂机边用电脑"), "doc:Background"), (tr("使用教程"), "doc:Tutorial")):
             button = LinkButton(text, self.view, size=13)
             button.clicked.connect(lambda _=False, target=link: self.linkClicked.emit(target))
             more.addWidget(button)

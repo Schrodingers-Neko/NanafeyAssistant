@@ -170,8 +170,6 @@ def test_relic_bag_navigation_keeps_menu_entry_untouched(monkeypatch):
     assert game.esc_transitions == [("guide3", "menu")]
 
 
-
-
 @pytest.mark.parametrize("initial_screen", ["unknown", "guide3"])
 def test_navigation_disables_autotry_on_initial_recognition_and_retry(monkeypatch, initial_screen):
     screen, game = _build_screen(monkeypatch, ["main", initial_screen])
@@ -217,110 +215,6 @@ INSTANCE_PAGES = [
     ("echo", "铁骸的锈冢·历战余响", "挑战"),
     ("ornament", "浴火钢心", "开始挑战"),
 ]
-
-
-@pytest.mark.parametrize(("page", "header", "button"), INSTANCE_PAGES)
-@pytest.mark.parametrize("failure", [None, "wrong-instance", "category-only", "missing-title", "wrong-button"])
-def test_touch_instance_checks_title_and_challenge_on_one_frame(monkeypatch, page, header, button, failure):
-    from PIL import Image, ImageDraw
-    from module.ocr import ocr
-
-    auto = MagicMock()
-    module = _load_screen_module(auto)
-    monkeypatch.setattr(module, "cfg", SimpleNamespace(ui_profile="touch_720", control_backend="adb"))
-    screen = module.Screen.__new__(module.Screen)
-    screen.__init__(ROOT / "assets/touch_720/screens.json", MagicMock())
-
-    frame = Image.new("RGB", (1280, 720))
-    draw = ImageDraw.Draw(frame)
-    header_rect = (503, 74, 888, 114) if page == "ornament" else (802, 70, 1233, 116)
-    draw.rectangle(header_rect, fill="gold")
-    draw.rectangle((920, 630, 1240, 685), fill="white")
-    if failure == "wrong-instance":
-        header = "弦歌之径·侵蚀隧洞" if page == "echo" else "铁骸的锈冢·历战余响"
-    elif failure == "category-only":
-        header = screen.get_name(page)
-    elif failure == "missing-title":
-        header = ""
-    elif failure == "wrong-button":
-        button = "退出关卡"
-
-    def capture():
-        auto.screenshot = frame
-        return frame, (0, 0, 1280, 720), 1
-
-    def find_element(*args, take_screenshot=True, **kwargs):
-        if take_screenshot:
-            auto.take_screenshot()
-        return None
-
-    def read_text(pixels):
-        color = tuple(pixels[len(pixels) // 2, len(pixels[0]) // 2])
-        assert color in ((255, 215, 0), (255, 255, 255))
-        text = header if color == (255, 215, 0) else button
-        return [(None, (text, 1.0))]
-
-    auto.take_screenshot.side_effect = capture
-    auto.find_element.side_effect = find_element
-    monkeypatch.setattr(ocr, "recognize_multi_lines", read_text)
-
-    assert screen.check_screen(page) is (failure is None)
-    assert screen.current_screen == (page if failure is None else None)
-    auto.take_screenshot.assert_called_once()
-
-
-@pytest.mark.parametrize(("page", "header", "button"), INSTANCE_PAGES)
-def test_touch_instance_recovers_from_missing_icon_after_failed_task(monkeypatch, page, header, button):
-    from PIL import Image, ImageDraw
-    from module.ocr import ocr
-    from tasks.base import task_steps
-
-    auto = MagicMock()
-    module = _load_screen_module(auto)
-    monkeypatch.setattr(module, "cfg", SimpleNamespace(ui_profile="touch_720", control_backend="adb"))
-    screen = module.Screen.__new__(module.Screen)
-    screen.__init__(ROOT / "assets/touch_720/screens.json", MagicMock())
-    monkeypatch.setattr(task_steps, "screen", screen)
-    monkeypatch.setattr(time, "sleep", lambda *_: None)
-
-    frame = Image.new("RGB", (1280, 720))
-    draw = ImageDraw.Draw(frame)
-    header_rect = (503, 74, 888, 114) if page == "ornament" else (802, 70, 1233, 116)
-    draw.rectangle(header_rect, fill="gold")
-    draw.rectangle((920, 630, 1240, 685), fill="white")
-
-    def read_text(pixels):
-        gold = tuple(pixels[len(pixels) // 2, len(pixels[0]) // 2]) == (255, 215, 0)
-        return [(None, (header if gold else button, 1.0))]
-
-    state = page
-    closes = []
-
-    def find_element(path, kind, *args, **kwargs):
-        if state == "main" and path.endswith("/main.png"):
-            return 1.0 if kind == "image_threshold" else True
-        if state == "guide3" and path.endswith("/guide3.png"):
-            return 1.0 if kind == "image_threshold" else True
-        return None
-
-    def click_close(target, kind):
-        nonlocal state
-        assert kind == "crop"
-        assert target == (1848 / 1920, 55 / 1080, 0, 0)
-        closes.append(state)
-        state = {page: "guide3", "guide3": "main"}[state]
-        return True
-
-    auto.screenshot = frame
-    auto.find_element.side_effect = find_element
-    auto.click_element.side_effect = click_close
-    monkeypatch.setattr(ocr, "recognize_multi_lines", read_text)
-    next_task = MagicMock(return_value=True)
-
-    assert not task_steps.run_steps([(header, lambda: False), ("下一项", next_task)])
-    next_task.assert_called_once_with()
-    assert screen.current_screen == state == "main"
-    assert closes == [page, "guide3"]
 
 
 @pytest.mark.parametrize("values, expected", [

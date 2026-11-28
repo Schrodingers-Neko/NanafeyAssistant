@@ -65,27 +65,6 @@ def test_backup_restore_exact_and_auto_backup(current, tmp_path):
     assert (current.root / "browser/Chrome/session").read_bytes() == b"private"
 
 
-@pytest.mark.parametrize("layout", ["legacy", "userdata", "direct"])
-def test_import_keeps_unrelated_files(current, tmp_path, layout):
-    install = tmp_path / "source"
-    root = install / "userdata" if layout != "legacy" else install
-    for name, content in NEW.items():
-        relative = name
-        if layout == "legacy":
-            relative = name.replace("accounts/", "settings/accounts/").replace("workflows/", "config/workflows/")
-        write(root, relative, content)
-    write(current.root, "accounts/existing.name", b"keep me")
-    if layout == "legacy":
-        write(root, "3rdparty/Fhoe-Rail/config.json", b"external")
-    auto = data.import_folder(root if layout == "direct" else install)
-    assert auto.is_file()
-    assert all((current.root / n).read_bytes() == v for n, v in NEW.items())
-    assert (current.root / "accounts/existing.name").read_bytes() == b"keep me"
-    if layout == "legacy":
-        assert (current.root / "external/fight/config.json").read_bytes() == b"external"
-    assert root.is_dir() and (root / paths.CONFIG).is_file()
-
-
 @pytest.mark.parametrize("operation", ["restore", "import"])
 @pytest.mark.parametrize("failure", ["write_zip", "stage", "journal", "first", "middle", "last", "verify"])
 def test_failure_at_restore_steps(current, tmp_path, monkeypatch, operation, failure):
@@ -229,23 +208,6 @@ def test_empty_snapshot_can_undo_first_import_and_diagnostics_cannot_restore(cur
     with pytest.raises(ValueError):
         data.restore(tmp_path / "report.zip")
     assert current.path(paths.CONFIG).read_bytes() == OLD[paths.CONFIG]
-
-
-def test_legacy_restore_uses_active_custom_tool_folder(current, tmp_path, monkeypatch):
-    install = current.install
-    install.mkdir()
-    layout = paths.Layout(install, install, "legacy")
-    monkeypatch.setattr(paths, "_layout", layout)
-    tool = tmp_path / "existing external tool"
-    write(install, paths.CONFIG, ("fight_path: '" + tool.as_posix() + "'\n").encode())
-    write(tool, "config.json", b"original tool settings")
-    backup = tmp_path / "legacy.zip"
-    data.backup(backup)
-    with zipfile.ZipFile(backup) as archive:
-        assert archive.read("external/fight/config.json") == b"original tool settings"
-    write(tool, "config.json", b"edited")
-    data.restore(backup)
-    assert (tool / "config.json").read_bytes() == b"original tool settings"
 
 
 @pytest.mark.skipif(os.name != "nt", reason="case-insensitive Windows paths")

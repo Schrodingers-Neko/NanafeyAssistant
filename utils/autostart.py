@@ -3,7 +3,7 @@
 
 设计说明：
 - 开机自启由计划任务承载（登录时触发、以最高权限运行）：任务直接拉起带
-  requireAdministrator 清单的 March7th Launcher.exe，由任务计划服务提权，
+  requireAdministrator 清单的 Nanafey Launcher.exe，由任务计划服务提权，
   因此登录时不会弹出 UAC 提示（与旧版开机启动同一机制）。
 - 启动参数固定为 ``--autostart``，行为（是否打开图形界面、是否最小化、
   自动执行的任务）由 config.yaml 的 autostart_* 配置决定，见 app.py。
@@ -20,9 +20,10 @@ from utils.admin import describe_com_error
 IS_WINDOWS = sys.platform == "win32"
 
 # 旧版开机启动（登录时触发，固定执行完整运行）的任务名
-LEGACY_TASK_NAME = "StartMarch7thAssistant"
+# A name no Nanafey release has used, so cleanup never touches another app's task.
+LEGACY_TASK_NAME = "StartNanafeyAssistantLegacy"
 # 新版开机启动任务名（登录时触发，按配置执行）
-TASK_NAME = "March7thAssistantAutostart"
+TASK_NAME = "NanafeyAssistantAutostart"
 
 
 def is_supported() -> bool:
@@ -33,20 +34,20 @@ def is_supported() -> bool:
 def launcher_command() -> tuple:
     """开机自启的启动命令（程序路径, 启动参数）。
 
-    打包后为 ``March7th Launcher.exe --autostart``；源码运行时为 ``python app.py --autostart``。
+    打包后为 ``Nanafey Launcher.exe --autostart``；源码运行时为 ``python app.py --autostart``。
     """
     if getattr(sys, "frozen", False):
-        return os.path.abspath("./March7th Launcher.exe"), "--autostart"
+        return os.path.abspath("./Nanafey Launcher.exe"), "--autostart"
     return sys.executable, f'"{os.path.abspath("./app.py")}" --autostart'
 
 
 def cli_command(task_id: str) -> list:
     """无界面模式命令行。
 
-    打包后为 ``March7th Assistant.exe <task>``；源码运行时为 ``python main.py <task>``。
+    打包后为 ``Nanafey Assistant.exe <task>``；源码运行时为 ``python main.py <task>``。
     """
     if getattr(sys, "frozen", False):
-        return [os.path.abspath("./March7th Assistant.exe"), task_id]
+        return [os.path.abspath("./Nanafey Assistant.exe"), task_id]
     return [sys.executable, os.path.abspath("./main.py"), task_id]
 
 
@@ -136,7 +137,7 @@ def launch_headless_task(task_id: str) -> bool:
     """无界面模式：交给命令行版执行所选任务（独立命令行窗口，与手动运行行为一致）。
 
     不隐藏窗口：命令行窗口实时显示日志，结束行为（是否等待回车等）与手动运行
-    March7th Assistant.exe 完全一致，避免“游戏莫名自己启动了”的观感。
+    Nanafey Assistant.exe 完全一致，避免“游戏莫名自己启动了”的观感。
     """
     try:
         subprocess.Popen(

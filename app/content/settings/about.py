@@ -41,7 +41,7 @@ def build(host):
         tr('复制提示词'),
         FIF.ROBOT,
         tr('AI 助手'),
-        tr('复制一段提示词发给 DeepSeek Harness、Codex、Claude Code 等 AI 助手，让它学会操作三月七小助手'),
+        tr('复制一段提示词发给 DeepSeek Harness、Codex、Claude Code 等 AI 助手，让它学会操作Nanafey 小助手'),
         parent=host.card_parent,
     )
     host.bilibiliCard = PushSettingCard(
@@ -58,7 +58,8 @@ def build(host):
         "",
         parent=host.card_parent,
     )
-    host.aboutCard.homeClicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://github.com/moesnow/March7thAssistant")))
+    from utils import brand
+    host.aboutCard.homeClicked.connect(lambda: brand.HOMEPAGE_URL and QDesktopServices.openUrl(QUrl(brand.HOMEPAGE_URL)))
     host.aboutCard.changelogClicked.connect(lambda: host.window.navigate("doc:Changelog"))
     host.agentPromptCard.clicked.connect(copy_prompt)
     host.qqGroupCard.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(QQ_GROUP_URL)))

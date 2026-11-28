@@ -97,7 +97,7 @@ class TestPickAsset:
     def test_mixed_android_and_desktop_release(self, full, expected):
         names = [
             "March7thAssistant_full_android.apk",
-            "March7thAssistant-android.apk",
+            "NanafeyAssistant-android.apk",
             "March7thAssistant_full.7z",
             "March7thAssistant_full.zip",
             "update.7z",
@@ -114,7 +114,7 @@ def github_release():
     return {
         "tag_name": "v2026.10.23-beta1",
         "body": "- 公测更新说明",
-        "html_url": "https://github.com/moesnow/March7thAssistant/releases/tag/v2026.10.23-beta1",
+        "html_url": "https://github.com/example/NanafeyAssistant/releases/tag/v2026.10.23-beta1",
         "assets": [
             {"name": "update.7z", "browser_download_url": "https://example.com/update.7z"},
             {"name": "app_full.zip", "browser_download_url": "https://example.com/app_full.zip",
@@ -271,7 +271,7 @@ class TestCheckGithub:
 @pytest.mark.parametrize("prerelease, full", [(False, True), (True, False)])
 def test_403_uses_official_release_page_and_tag_assets(github_api, monkeypatch, prerelease, full):
     fastest, get = github_api
-    releases = "https://github.com/moesnow/March7thAssistant/releases"
+    releases = "https://github.com/example/NanafeyAssistant/releases"
     tag = "v2026.12.1-beta" if prerelease else "v2026.12.1"
     if prerelease:
         api_url = version_check._GITHUB_API_PRERELEASE_URLS[1]
@@ -287,13 +287,13 @@ def test_403_uses_official_release_page_and_tag_assets(github_api, monkeypatch, 
         expected_api_call = call(api_url, timeout=10, proxies=None, allow_redirects=False,
                                  headers={"Authorization": "Bearer env-token"})
         page_url = releases + "/latest"
-        page = Mock(status_code=302, headers={"Location": f"/moesnow/March7thAssistant/releases/tag/{tag}"})
+        page = Mock(status_code=302, headers={"Location": f"/example/NanafeyAssistant/releases/tag/{tag}"})
 
     assets = Mock(status_code=200, text=f'''
-        <li><a href="https://example.com/moesnow/March7thAssistant/releases/download/{tag}/fake_full.7z">镜像</a></li>
+        <li><a href="https://example.com/example/NanafeyAssistant/releases/download/{tag}/fake_full.7z">镜像</a></li>
         <li><a href="{releases}/download/v2026.11.17/old_full.7z">旧版</a></li>
         <li><a href="{releases}/download/{tag}/March7thAssistant_full_android.apk">APK</a></li>
-        <li><a href="/moesnow/March7thAssistant/releases/download/{tag}/March7thAssistant_full.7z">完整包</a>
+        <li><a href="/example/NanafeyAssistant/releases/download/{tag}/March7thAssistant_full.7z">完整包</a>
             <clipboard-copy value="sha256:{'a' * 64}"></clipboard-copy></li>
         <li><a href="{releases}/download/{tag}/update.7z">更新包</a>
             <clipboard-copy value="sha256:{'b' * 64}"></clipboard-copy></li>
@@ -320,7 +320,7 @@ def test_403_uses_official_release_page_and_tag_assets(github_api, monkeypatch, 
 def test_403_does_not_fetch_assets_when_up_to_date(github_api):
     _, get = github_api
     get.side_effect = [Mock(status_code=403), Mock(status_code=302, headers={
-        "Location": "https://github.com/moesnow/March7thAssistant/releases/tag/v2026.11.17",
+        "Location": "https://github.com/example/NanafeyAssistant/releases/tag/v2026.11.17",
     })]
 
     assert version_check._check_github(False, "v2026.11.17") is None
@@ -330,7 +330,7 @@ def test_403_does_not_fetch_assets_when_up_to_date(github_api):
 def test_403_rejects_unofficial_latest_redirect(github_api):
     _, get = github_api
     get.side_effect = [Mock(status_code=403), Mock(status_code=302, headers={
-        "Location": "https://example.com/moesnow/March7thAssistant/releases/tag/v2026.11.17",
+        "Location": "https://example.com/example/NanafeyAssistant/releases/tag/v2026.11.17",
     })]
 
     with pytest.raises(version_check.VersionCheckError, match="GitHub API 返回 HTTP 403"):

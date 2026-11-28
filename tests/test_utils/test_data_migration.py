@@ -223,7 +223,7 @@ def test_observer_respects_layout_and_leaves_pending_restore_alone(install, monk
 def test_cli_observer_reads_legacy_install_without_writing(install, args):
     shutil.copy2(ROOT / "main.py", install / "main.py")
     shutil.copytree(ROOT / "assets/config", install / "assets/config")
-    sponsor = Path("assets/app/images/sponsor.jpg")
+    sponsor = Path("assets/app/images/nanafey.jpg")
     (install / sponsor).parent.mkdir(parents=True)
     shutil.copy2(ROOT / sponsor, install / sponsor)
     (install / paths.CONFIG).write_text("auto_set_game_path_enable: false\nui_language: zh_CN\n", encoding="utf-8")
@@ -254,7 +254,7 @@ def test_status_entry_concurrent_and_second_launch(install, monkeypatch):
     populate(install, ALL)
     shutil.copy2(ROOT / "main.py", install / "main.py")
     shutil.copytree(ROOT / "assets/config", install / "assets/config")
-    sponsor = Path("assets/app/images/sponsor.jpg")
+    sponsor = Path("assets/app/images/nanafey.jpg")
     (install / sponsor).parent.mkdir(parents=True)
     shutil.copy2(ROOT / sponsor, install / sponsor)
     env = dict(os.environ, PYTHONPATH=str(ROOT))

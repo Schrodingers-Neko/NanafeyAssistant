@@ -14,7 +14,6 @@ from module.config.config import _get_env_override, _ENV_OVERRIDE_MAP, _CONFIG_K
     ("win32", {}, {}, "n", True),
     ("win32", {"auto_detect_game_hotkeys_enable": False}, {"hotkey_map": "space"}, "n", False),
     ("win32", {"control_backend": "cloud"}, {"hotkey_map": "space"}, "n", False),
-    ("win32", {"cloud_game_enable": True}, {"hotkey_map": "space"}, "n", False),
     ("win32", {"control_backend": "adb"}, {"hotkey_map": "space"}, "n", False),
     ("win32", {"ui_profile": "touch_720"}, {"hotkey_map": "space"}, "n", False),
     ("linux", {}, {"hotkey_map": "space"}, "n", False),
@@ -27,7 +26,7 @@ def test_effective_game_hotkey_keeps_manual_config(
 
     config = Config.__new__(Config)
     config.config = {"game_path": "StarRail.exe", "hotkey_map": "n", **settings}
-    monkeypatch.delenv("MARCH7TH_CLOUD_GAME_ENABLE", raising=False)
+    monkeypatch.delenv("MARCH7TH_NO_RUN_IMMEDIATELY", raising=False)
     monkeypatch.setattr(game_hotkeys, "sys", SimpleNamespace(platform=system))
     reader = MagicMock(return_value=detected)
     monkeypatch.setitem(sys.modules, "utils.registry.star_rail_setting", SimpleNamespace(read_game_hotkeys=reader))
@@ -47,26 +46,26 @@ class TestGetEnvOverride:
         assert value is None
 
     def test_env_not_set(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_CLOUD_GAME_ENABLE", raising=False)
-        has_override, value = _get_env_override("cloud_game_enable")
+        monkeypatch.delenv("MARCH7TH_NO_RUN_IMMEDIATELY", raising=False)
+        has_override, value = _get_env_override("no_run_immediately")
         assert has_override is False
         assert value is None
 
     def test_bool_true(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_CLOUD_GAME_ENABLE", "true")
-        has_override, value = _get_env_override("cloud_game_enable")
+        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", "true")
+        has_override, value = _get_env_override("no_run_immediately")
         assert has_override is True
         assert value is True
 
     def test_bool_false(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_CLOUD_GAME_ENABLE", "false")
-        has_override, value = _get_env_override("cloud_game_enable")
+        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", "false")
+        has_override, value = _get_env_override("no_run_immediately")
         assert has_override is True
         assert value is False
 
     def test_bool_1(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_CLOUD_GAME_ENABLE", "1")
-        has_override, value = _get_env_override("cloud_game_enable")
+        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", "1")
+        has_override, value = _get_env_override("no_run_immediately")
         assert has_override is True
         assert value is True
 
@@ -625,8 +624,8 @@ class TestPowerLoopMigration:
         monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
         root = Path(__file__).resolve().parents[2]
         path = tmp_path / "config.yaml"
-        text = f"loop_mode: {mode}\npower_limit: 160\npower_enable: false\nrefresh_hour: 5\nafter_finish: Loop\n"
-        text += "power_plan: []\nscheduled_tasks: []\n"
+        text = f"loop_mode: {mode}\npower_limit: 160\nrefresh_hour: 5\nafter_finish: Loop\n"
+        text += "scheduled_tasks: []\n"
         if scheduled_time is not None:
             text += f"scheduled_time: '{scheduled_time}'\n"
         path.write_text(text, encoding="utf-8")
@@ -637,8 +636,6 @@ class TestPowerLoopMigration:
         assert config.loop_mode == "scheduled"
         assert config.scheduled_time == (scheduled_time or "4:00")
         assert config.after_finish == "Loop"
-        assert config.power_enable is False
-        assert config.power_plan == []
         assert config.scheduled_tasks == []
         assert config.refresh_hour == 5
         saved = config.yaml.load(path.read_text(encoding="utf-8"))
@@ -679,7 +676,7 @@ class TestMessageHotkeyConfig:
 
         root = Path(__file__).resolve().parents[2]
         path = tmp_path / "config.yaml"
-        text = "hotkey_map: n\nreward_message_enable: true\n"
+        text = "hotkey_map: n\n"
         if saved_key is not None:
             text += f"hotkey_message: {saved_key}\n"
         path.write_text(text, encoding="utf-8")
@@ -691,9 +688,27 @@ class TestMessageHotkeyConfig:
 
         assert config.get_value("hotkey_message") == expected
         assert config.get_value("hotkey_map") == "n"
-        assert config.get_value("auto_detect_game_hotkeys_enable") is True
-        assert config.get_value("reward_message_enable") is True
+        assert config.get_value("auto_detect_game_hotkeys_enable") is False
         saved = config.yaml.load(path.read_text(encoding="utf-8"))
         assert saved["hotkey_message"] == expected
         config._load_config()
         assert config.get_value("hotkey_message") == expected
+
+
+def test_star_rail_game_settings_switch_to_nexus_anima(tmp_path, monkeypatch):
+    from pathlib import Path
+    from module.config.config import Config
+
+    monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
+    monkeypatch.setattr(Config, "_readonly", False)
+    root = Path(__file__).resolve().parents[2]
+    path = tmp_path / "config.yaml"
+    path.write_text("game_path: D:\Games\Star Rail Game\StarRail.exe\ngame_process_name: StarRail\n"
+                    "game_optimization_enable: true\nlog_level: DEBUG\n", encoding="utf-8")
+    config = Config.__new__(Config)
+    config.__init__(str(root / "assets/config/version.txt"), str(root / "assets/config/config.example.yaml"), str(path))
+    assert config.game_path.endswith("NexusAnima.exe")
+    assert config.game_process_name == "NexusAnima"
+    assert config.game_optimization_enable is False
+    assert config.log_level == "DEBUG"
+    assert "StarRail" not in path.read_text(encoding="utf-8")

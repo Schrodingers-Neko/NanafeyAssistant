@@ -3,7 +3,7 @@
 
 供 main.py（源码运行）与 m7a.exe（打包后的非提权命令行入口）共用。
 
-March7th Assistant.exe 在清单里要求管理员权限，未提权的终端、脚本或 AI Agent 无法直接运行它；
+Nanafey Assistant.exe 在清单里要求管理员权限，未提权的终端、脚本或 AI Agent 无法直接运行它；
 即使通过 UAC 启动，任务也在新开的控制台窗口里执行，调用方既看不到输出，也拿不到退出码。
 这里把任务交给管理员进程执行，同时跟随 logs/runs/<运行编号>.log 把输出转发到当前终端，
 结束后返回任务的真实退出码。用户开启「免 UAC 运行」后，管理员进程改由计划任务启动，不再弹出 UAC
@@ -41,12 +41,12 @@ STATUS_LABELS = {
 }
 
 REASON_LABELS = {
-    "first_run_required": "首次使用需要先打开图形界面 March7th Launcher，由用户本人阅读并确认免责声明",
+    "first_run_required": "首次使用需要先打开图形界面 Nanafey Launcher，由用户本人阅读并确认免责声明",
     "busy": "已有任务正在运行",
     "unsupported_backend": UNSUPPORTED_TASK,
 }
 
-_SKILL_PATH = os.path.join("assets", "agent", "skills", "march7th-assistant", "SKILL.md")
+_SKILL_PATH = os.path.join("assets", "agent", "skills", "nanafey-assistant", "SKILL.md")
 
 
 def _say(out, message):
@@ -129,7 +129,7 @@ def _dir_writable(path: str, *, probe: bool = True) -> bool:
 
 def _entrypoints(install_dir: str) -> dict:
     if getattr(sys, "frozen", False):
-        names = {"gui": "March7th Launcher.exe", "cli": "March7th Assistant.exe", "agent_cli": "m7a.exe"}
+        names = {"gui": "Nanafey Launcher.exe", "cli": "Nanafey Assistant.exe", "agent_cli": "m7a.exe"}
         return {key: os.path.join(install_dir, name) for key, name in names.items()
                 if os.path.exists(os.path.join(install_dir, name))}
     return {
@@ -150,7 +150,6 @@ def _elevation(is_admin: bool, uac_free_state: str) -> str:
 
 def collect_status() -> dict:
     """汇总安装、配置与运行状态。只读：以只读方式加载配置，不写 config.yaml。"""
-    import base64
 
     observer = paths.readonly_role()
     os.environ["MARCH7TH_CONFIG_READONLY"] = "1"
@@ -185,8 +184,7 @@ def collect_status() -> dict:
         "config_exists": os.path.exists(config_path),
         "config_writable": _dir_writable(paths.data_dir(), probe=not observer),
         "config_reference": os.path.abspath(os.path.join("assets", "config", "config.example.yaml")),
-        "first_run_completed": bool(cfg.get_value(base64.b64decode("YXV0b191cGRhdGU=").decode("utf-8"))),
-        "cloud_game_enable": bool(cfg.get_value("cloud_game_enable", False)),
+        "first_run_completed": bool(cfg.get_value("auto_update")),
         "game_path": game_path,
         "game_path_exists": bool(game_path) and os.path.exists(game_path),
         "after_finish": cfg.get_value("after_finish"),
@@ -307,7 +305,7 @@ def worker_command(argv, run_id: str) -> list:
     """管理员进程的完整命令行。"""
     args = worker_args(argv, run_id)
     if getattr(sys, "frozen", False):
-        worker = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "March7th Assistant.exe")
+        worker = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "Nanafey Assistant.exe")
         if not os.path.exists(worker):
             worker = os.path.abspath(sys.executable)
         return [worker, *args]

@@ -122,14 +122,8 @@ def _is_retryable_io_error(e):
 # 环境变量覆盖映射：环境变量名 -> (配置键, 转换函数)
 # 环境变量值为 "true"/"1" 时为 True，"false"/"0" 时为 False
 _ENV_OVERRIDE_MAP = {
-    "MARCH7TH_CLOUD_GAME_ENABLE": ("cloud_game_enable", lambda v: v.lower() in ("true", "1")),
-    "MARCH7TH_CLOUD_GAME_USE_PAID_TIME": ("cloud_game_use_paid_time", lambda v: v.lower() in ("true", "1")),
-    "MARCH7TH_BROWSER_HEADLESS_ENABLE": ("browser_headless_enable", lambda v: v.lower() in ("true", "1")),
-    "MARCH7TH_BROWSER_HEADLESS_RESTART_ON_NOT_LOGGED_IN": ("browser_headless_restart_on_not_logged_in", lambda v: v.lower() in ("true", "1")),
-    "MARCH7TH_BROWSER_DOWNLOAD_USE_MIRROR": ("browser_download_use_mirror", lambda v: v.lower() in ("true", "1")),
     "MARCH7TH_LOG_LEVEL": ("log_level", lambda v: v.upper()),  # 日志等级：INFO, DEBUG, WARNING, ERROR
     "MARCH7TH_AFTER_FINISH": ("after_finish", lambda v: v),  # 任务完成后操作：None, Exit, Loop, Shutdown, Sleep, Hibernate, Restart, Logoff, TurnOffDisplay, RunScript
-    "MARCH7TH_BROWSER_TYPE": ("browser_type", lambda v: v),  # 浏览器类型：integrated, edge, chrome
     "MARCH7TH_NO_RUN_IMMEDIATELY": ("no_run_immediately", lambda v: v.lower() in ("true", "1")),
 }
 
@@ -141,7 +135,6 @@ _CONFIG_KEY_TO_ENV = {v[0]: k for k, v in _ENV_OVERRIDE_MAP.items()}
 # 战斗界面按钮操作，不改动共用设置，因此保留用户自己的配置，见 tasks/game。
 _DESKTOP_TWIN_OVERRIDES = {
     "control_backend": "local",
-    "cloud_game_enable": False,
     "local_control_mode": "foreground",
     "update_via_launcher": False,
     "auto_lower_graphics_enable": False,
@@ -314,6 +307,17 @@ class Config(metaclass=SingletonMeta):
         if loaded_config.get("loop_mode") == "power":
             loaded_config["loop_mode"] = "scheduled"
             _diag("info", "体力循环模式已移除，自动切换为定时模式")
+        # Configs saved by March7thAssistant (or early Nanafey builds) point at Star Rail: switch the game
+        # and launcher settings to the Nexus Anima defaults from the template.
+        game_path = loaded_config.get("game_path")
+        if isinstance(game_path, str) and os.path.basename(game_path.replace("\\", "/")).lower() == "starrail.exe":
+            for key in ("game_path", "game_process_name", "game_title_name", "game_launch_method",
+                        "launcher_path", "launcher_process_name", "launcher_title_name", "update_via_launcher",
+                        "game_optimization_enable", "auto_battle_detect_enable", "auto_set_resolution_enable",
+                        "auto_detect_game_hotkeys_enable"):
+                if key in self.config:
+                    loaded_config[key] = self.config[key]
+            _diag("info", "检测到星穹铁道的游戏设置，已切换为《崩坏：因缘精灵》的默认设置")
         changes = (key for key in loaded_config if key in self.config and self.config[key] != loaded_config[key])
         before = self._previous_values(changes) if self._listeners else {}
         self._update_config(self.config, loaded_config)
@@ -380,7 +384,7 @@ class Config(metaclass=SingletonMeta):
             try:
                 import ctypes
                 # MB_OK | MB_ICONERROR | MB_TOPMOST
-                ctypes.windll.user32.MessageBoxW(None, message, "March7th Assistant - 配置文件错误", 0x00040010)
+                ctypes.windll.user32.MessageBoxW(None, message, "Nanafey Assistant - 配置文件错误", 0x00040010)
             except Exception:
                 pass
 
@@ -564,11 +568,6 @@ class Config(metaclass=SingletonMeta):
         """获取配置项的值，环境变量优先，如果值是可变对象，则返回其拷贝"""
         if key in self._task_switches.get():
             return True
-        if key == "cloud_game_enable":
-            # 兼容仍读取旧开关的任务和 GUI，保留 YAML 中的原值。
-            backend = self.get_value("control_backend")
-            if backend is not None:
-                return backend == "cloud"
         # 先检查环境变量覆盖
         has_override, override_value = _get_env_override(key)
         if has_override:
@@ -604,7 +603,7 @@ class Config(metaclass=SingletonMeta):
 
     def _previous_values(self, keys):
         keys = set(keys)
-        if (self._account_layer or self._suspended_view) and keys.intersection(("control_backend", "cloud_game_enable")):
+        if (self._account_layer or self._suspended_view) and keys.intersection(("control_backend",)):
             keys.update(self.config)
         return {k: self.get_value(k) for k in keys}
 

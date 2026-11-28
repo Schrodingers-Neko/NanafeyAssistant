@@ -6,7 +6,7 @@ from module.config import cfg
 from module.localization import tr
 
 # 随包发布的 AI Agent 使用说明（Skill），相对程序目录
-SKILL_DIR = os.path.join("assets", "agent", "skills", "march7th-assistant")
+SKILL_DIR = os.path.join("assets", "agent", "skills", "nanafey-assistant")
 
 
 def build_agent_prompt(install_dir=None) -> str:
@@ -14,7 +14,7 @@ def build_agent_prompt(install_dir=None) -> str:
     install_dir = os.path.abspath(install_dir or ".")
     skill_dir = os.path.join(install_dir, SKILL_DIR)
     return tr(
-        "我在这台电脑上安装了「三月七小助手」（崩坏：星穹铁道自动化工具），版本 {version}，安装目录：{install_dir}\n"
+        "我在这台电脑上安装了「Nanafey 小助手」（崩坏：因缘精灵启动器与助手），版本 {version}，安装目录：{install_dir}\n"
         "请先阅读 {skill_file} ，按其中的说明帮我操作它。\n"
         "如果你支持 Skill（技能），请把文件夹 {skill_dir} 复制到你的用户级技能目录"
         "（例如 ~/.agents/skills/ 或 ~/.claude/skills/），以后就不需要我再提供这段说明。"

@@ -38,7 +38,7 @@ from utils.windows_session import child_sessions_enabled, enable_child_sessions,
 
 _DESKTOP_ASPECT = DESKTOP_SIZE[0] / DESKTOP_SIZE[1]
 _INTRO_WIDTH = 580
-_DOCS_URL = "https://m7a.top/docs/#/assets/docs/{doc}"
+
 # 内容区底色，与 assets/app/qss/*/desktop_twin.qss 一致；系统标题栏用同一颜色
 _SURFACE_COLOR = {False: QColor(255, 255, 255), True: QColor(43, 43, 43)}
 # WinUI 状态色 (浅色, 深色)
@@ -62,8 +62,11 @@ def docs_url(section=None):
     """按界面语言打开对应译本，没有译本时回退到简体中文文档。"""
     from module.localization.languages import localized_doc_path
 
+    from utils import brand
+    if not brand.DOCS_URL:
+        return ""
     doc = os.path.splitext(os.path.basename(localized_doc_path("DesktopTwin")))[0]
-    url = _DOCS_URL.format(doc=doc)
+    url = brand.DOCS_URL + doc
     return f"{url}?id={section}" if section else url
 
 
@@ -765,10 +768,11 @@ class DesktopTwinDialog(QDialog):
             label.setText(text)
         self._docs_button.setText(tr("常见问题") if self._error else tr("使用文档"))
         self._docs_button.setUrl(docs_url(self._error_doc_section if self._error else None))
+        self._docs_button.setVisible(bool(self._docs_button.getUrl().toString()))
         self._docs_button.setToolTip(tr("在浏览器中打开桌面分身的使用文档"))
         self._error_docs_button.setText(tr("查看排查方法"))
         self._error_docs_button.setUrl(self._docs_button.getUrl())
-        self._error_docs_button.setVisible(not self._force_guest_available)
+        self._error_docs_button.setVisible(not self._force_guest_available and bool(self._docs_button.getUrl().toString()))
         self._fix_auth_button.setText(tr("调整并重试"))
         self._fix_auth_button.setVisible(self._force_guest_available)
         self._restore_policy_button.setText(tr("恢复原验证设置"))

@@ -32,35 +32,30 @@ def sample_snapshot(state: str, *, now=None):
     start = max(end - timedelta(minutes=41), start_day)
     config = _Config(**YAML(typ="safe").load(Path("assets/config/config.example.yaml")))
     config.control_backend = "local"
-    config.overview_power = {"value": 186, "timestamp": (now - timedelta(minutes=17)).timestamp()}
     config.scheduled_tasks = [{"name": tr("完整运行"), "time": "04:10", "post_action": "Shutdown"}]
-    config.currencywars_enable = config.weekly_divergent_enable = config.echo_of_war_enable = True
-    config.daily_enable = config.power_enable = True
     if state in ("setup", "stopped"):
         config.scheduled_tasks = []
-    if state == "setup":
-        config.overview_power = None
     config.last_run_timestamp = end.timestamp() if state in ("completed", "ready") else 0
     run_id = start.strftime("%Y%m%d-%H%M%S") + "-ac0e"
     result = "partial" if state == "failed" else "stopped" if state == "stopped" else "success"
-    keys = ("activity", "power", "reward", "daily")
+    # Sample steps come from the current plan; Nexus Anima has none until milestone M7.
+    keys = tuple(STEPS)
     if state == "completed":
         for key in vars(config):
             if key.endswith("_timestamp"):
                 setattr(config, key, end.timestamp())
         keys = [row.id for row in preview(config, now) if row.status not in ("disabled", "unsupported", "not_due")
                 and all(getattr(config, key) for key in STEPS[row.id].switches)]
-    if state == "stopped":
-        keys = ("activity", "power")
     items = []
-    for key in keys:
+    for index, key in enumerate(keys):
         status = "success"
-        if key == "power" and state in ("stopped", "failed"):
+        if index == len(keys) - 1 and state in ("stopped", "failed"):
             status = "interrupted" if state == "stopped" else "failed"
-        items.append(StepResult(key, tr(STEP_NAMES[key]), status, 713 if key == "power" else 67))
+        items.append(StepResult(key, tr(STEP_NAMES[key]), status, 67))
     last = RunInfo(run_id, "main", tr("完整运行"), start, end, (end - start).total_seconds(), "scheduled", result,
-                   tuple(items), tr("连续几次未能识别副本结算画面，已保存日志供检查。") if state == "failed" else None, f"run:{run_id}")
-    live = LiveRun("main", tr("完整运行"), "execute", "power", True, True, started_at=now - timedelta(minutes=22)) if state == "running" else None
+                   tuple(items), tr("查看运行日志了解原因。") if state == "failed" else None, f"run:{run_id}")
+    live = LiveRun("main", tr("完整运行"), "execute", next(iter(STEPS), None), True, True,
+                   started_at=now - timedelta(minutes=22)) if state == "running" else None
     if state == "running":
         config.scheduled_tasks[0]["name"] = tr("完整运行后检查每周积分奖励与日常领取情况")
     return build_snapshot(config, now=now, live=live, connection=("local", False, None),

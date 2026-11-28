@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SKILL_DIR = REPO / "assets" / "agent" / "skills" / "march7th-assistant"
+SKILL_DIR = REPO / "assets" / "agent" / "skills" / "nanafey-assistant"
 
 
 def test_prompt_points_to_bundled_skill(monkeypatch):
@@ -44,7 +44,8 @@ def test_documented_cli_flags_exist():
     docs = [SKILL_DIR / "SKILL.md", *SKILL_DIR.glob("references/*.md"), REPO / "assets" / "agent" / "AGENTS.md"]
     flags = set()
     for doc in docs:
-        flags.update(re.findall(r"m7a\.exe[^`\n]*?(--[a-z][a-z-]+)", doc.read_text(encoding="utf-8")))
+        flags.update(re.findall(r"(?:Nanafey Assistant\.exe'?|m7a\.exe)[^`\n]*?(--[a-z][a-z-]+)",
+                                doc.read_text(encoding="utf-8")))
     assert flags, "未从文档中解析到任何参数"
     for flag in flags:
         assert f"'{flag}'" in main_source, f"文档中的 {flag} 在 main.py 中不存在"

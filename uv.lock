@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12, <3.15"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -865,151 +865,6 @@ wheels = [
 ]
 
 [[package]]
-name = "march7thassistant"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "charset-normalizer" },
-    { name = "keyboard" },
-    { name = "markdown" },
-    { name = "matrix-nio" },
-    { name = "mss" },
-    { name = "numpy" },
-    { name = "onnxruntime", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "onnxruntime-directml", marker = "sys_platform == 'win32'" },
-    { name = "opencc" },
-    { name = "opencv-python" },
-    { name = "openpyxl" },
-    { name = "openvino" },
-    { name = "pillow" },
-    { name = "playsound3" },
-    { name = "psutil" },
-    { name = "py7zr" },
-    { name = "pyautogui" },
-    { name = "pygetwindow", marker = "sys_platform == 'win32'" },
-    { name = "pylnk3" },
-    { name = "pypac" },
-    { name = "pyside6" },
-    { name = "pyside6-fluent-widgets" },
-    { name = "pysidesix-frameless-window" },
-    { name = "pysocks" },
-    { name = "python-socks" },
-    { name = "pywin32", marker = "sys_platform == 'win32'" },
-    { name = "qrcode" },
-    { name = "rapidocr" },
-    { name = "requests", extra = ["socks"] },
-    { name = "ruamel-yaml" },
-    { name = "selenium" },
-    { name = "websocket-client" },
-    { name = "winotify", marker = "sys_platform == 'win32'" },
-]
-
-[package.dev-dependencies]
-build = [
-    { name = "polib" },
-    { name = "pyinstaller" },
-]
-dev = [
-    { name = "polib" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "pytest-qt" },
-]
-docker = [
-    { name = "charset-normalizer" },
-    { name = "matrix-nio" },
-    { name = "numpy" },
-    { name = "onnxruntime" },
-    { name = "opencv-python" },
-    { name = "openvino" },
-    { name = "pillow" },
-    { name = "playsound3" },
-    { name = "polib" },
-    { name = "psutil" },
-    { name = "pypac" },
-    { name = "pysocks" },
-    { name = "python-socks" },
-    { name = "rapidocr" },
-    { name = "requests", extra = ["socks"] },
-    { name = "ruamel-yaml" },
-    { name = "selenium" },
-    { name = "websocket-client" },
-]
-i18n = [
-    { name = "polib" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "charset-normalizer", specifier = "==3.4.7" },
-    { name = "keyboard", specifier = "==0.13.5" },
-    { name = "markdown", specifier = "==3.10.2" },
-    { name = "matrix-nio", specifier = "==0.25.2" },
-    { name = "mss", specifier = "==10.2.0" },
-    { name = "numpy", specifier = "==2.4.6" },
-    { name = "onnxruntime", marker = "sys_platform == 'darwin' or sys_platform == 'linux'", specifier = "==1.26.0" },
-    { name = "onnxruntime-directml", marker = "sys_platform == 'win32'", specifier = "==1.24.4" },
-    { name = "opencc", specifier = "==1.3.1" },
-    { name = "opencv-python", specifier = "==4.13.0.92" },
-    { name = "openpyxl", specifier = "==3.1.5" },
-    { name = "openvino", specifier = "==2026.2.0" },
-    { name = "pillow", specifier = "==13.0.0" },
-    { name = "playsound3", specifier = "==3.3.1" },
-    { name = "psutil", specifier = "==7.2.2" },
-    { name = "py7zr", specifier = "==1.1.3" },
-    { name = "pyautogui", specifier = "==0.9.54" },
-    { name = "pygetwindow", marker = "sys_platform == 'win32'", specifier = "==0.0.9" },
-    { name = "pylnk3", specifier = "==0.4.3" },
-    { name = "pypac", specifier = "==0.18.3" },
-    { name = "pyside6", specifier = "==6.11.2" },
-    { name = "pyside6-fluent-widgets", specifier = "==1.11.3" },
-    { name = "pysidesix-frameless-window", specifier = "==0.8.1" },
-    { name = "pysocks", specifier = "==1.7.1" },
-    { name = "python-socks", extras = ["asyncio"], specifier = "==2.8.1" },
-    { name = "pywin32", marker = "sys_platform == 'win32'", specifier = "==311" },
-    { name = "qrcode", specifier = "==8.2" },
-    { name = "rapidocr", specifier = "==3.8.1" },
-    { name = "requests", extras = ["socks"], specifier = "==2.34.2" },
-    { name = "ruamel-yaml", specifier = "==0.19.1" },
-    { name = "selenium", specifier = "==4.44.0" },
-    { name = "websocket-client", specifier = "==1.9.0" },
-    { name = "winotify", marker = "sys_platform == 'win32'", specifier = "==1.1.0" },
-]
-
-[package.metadata.requires-dev]
-build = [
-    { name = "polib", specifier = "==1.2.0" },
-    { name = "pyinstaller", specifier = "==6.22.3" },
-]
-dev = [
-    { name = "polib", specifier = "==1.2.0" },
-    { name = "pytest", specifier = ">=8.0" },
-    { name = "pytest-cov", specifier = ">=6.0" },
-    { name = "pytest-qt", specifier = ">=4.4" },
-]
-docker = [
-    { name = "charset-normalizer", specifier = "==3.4.7" },
-    { name = "matrix-nio", specifier = "==0.25.2" },
-    { name = "numpy", specifier = "==2.4.6" },
-    { name = "onnxruntime", specifier = "==1.26.0" },
-    { name = "opencv-python", specifier = "==4.13.0.92" },
-    { name = "openvino", specifier = "==2026.2.0" },
-    { name = "pillow", specifier = "==13.0.0" },
-    { name = "playsound3", specifier = "==3.3.1" },
-    { name = "polib", specifier = "==1.2.0" },
-    { name = "psutil", specifier = "==7.2.2" },
-    { name = "pypac", specifier = "==0.18.3" },
-    { name = "pysocks", specifier = "==1.7.1" },
-    { name = "python-socks", extras = ["asyncio"], specifier = "==2.8.1" },
-    { name = "rapidocr", specifier = "==3.8.1" },
-    { name = "requests", extras = ["socks"], specifier = "==2.34.2" },
-    { name = "ruamel-yaml", specifier = "==0.19.1" },
-    { name = "selenium", specifier = "==4.44.0" },
-    { name = "websocket-client", specifier = "==1.9.0" },
-]
-i18n = [{ name = "polib", specifier = "==1.2.0" }]
-
-[[package]]
 name = "markdown"
 version = "3.10.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1171,6 +1026,109 @@ wheels = [
 ]
 
 [[package]]
+name = "nanafeyassistant"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "charset-normalizer" },
+    { name = "keyboard" },
+    { name = "markdown" },
+    { name = "matrix-nio" },
+    { name = "mss" },
+    { name = "numpy" },
+    { name = "onnxruntime", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "onnxruntime-directml", marker = "sys_platform == 'win32'" },
+    { name = "opencc" },
+    { name = "opencv-python" },
+    { name = "openpyxl" },
+    { name = "openvino" },
+    { name = "pillow" },
+    { name = "playsound3" },
+    { name = "psutil" },
+    { name = "py7zr" },
+    { name = "pyautogui" },
+    { name = "pygetwindow", marker = "sys_platform == 'win32'" },
+    { name = "pylnk3" },
+    { name = "pypac" },
+    { name = "pyside6" },
+    { name = "pyside6-fluent-widgets" },
+    { name = "pysidesix-frameless-window" },
+    { name = "pysocks" },
+    { name = "python-socks" },
+    { name = "pywin32", marker = "sys_platform == 'win32'" },
+    { name = "qrcode" },
+    { name = "rapidocr" },
+    { name = "requests", extra = ["socks"] },
+    { name = "ruamel-yaml" },
+    { name = "websocket-client" },
+    { name = "winotify", marker = "sys_platform == 'win32'" },
+]
+
+[package.dev-dependencies]
+build = [
+    { name = "polib" },
+    { name = "pyinstaller" },
+]
+dev = [
+    { name = "polib" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "pytest-qt" },
+]
+i18n = [
+    { name = "polib" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "charset-normalizer", specifier = "==3.4.7" },
+    { name = "keyboard", specifier = "==0.13.5" },
+    { name = "markdown", specifier = "==3.10.2" },
+    { name = "matrix-nio", specifier = "==0.25.2" },
+    { name = "mss", specifier = "==10.2.0" },
+    { name = "numpy", specifier = "==2.4.6" },
+    { name = "onnxruntime", marker = "sys_platform == 'darwin' or sys_platform == 'linux'", specifier = "==1.26.0" },
+    { name = "onnxruntime-directml", marker = "sys_platform == 'win32'", specifier = "==1.24.4" },
+    { name = "opencc", specifier = "==1.3.1" },
+    { name = "opencv-python", specifier = "==4.13.0.92" },
+    { name = "openpyxl", specifier = "==3.1.5" },
+    { name = "openvino", specifier = "==2026.2.0" },
+    { name = "pillow", specifier = "==13.0.0" },
+    { name = "playsound3", specifier = "==3.3.1" },
+    { name = "psutil", specifier = "==7.2.2" },
+    { name = "py7zr", specifier = "==1.1.3" },
+    { name = "pyautogui", specifier = "==0.9.54" },
+    { name = "pygetwindow", marker = "sys_platform == 'win32'", specifier = "==0.0.9" },
+    { name = "pylnk3", specifier = "==0.4.3" },
+    { name = "pypac", specifier = "==0.18.3" },
+    { name = "pyside6", specifier = "==6.11.2" },
+    { name = "pyside6-fluent-widgets", specifier = "==1.11.3" },
+    { name = "pysidesix-frameless-window", specifier = "==0.8.1" },
+    { name = "pysocks", specifier = "==1.7.1" },
+    { name = "python-socks", extras = ["asyncio"], specifier = "==2.8.1" },
+    { name = "pywin32", marker = "sys_platform == 'win32'", specifier = "==311" },
+    { name = "qrcode", specifier = "==8.2" },
+    { name = "rapidocr", specifier = "==3.8.1" },
+    { name = "requests", extras = ["socks"], specifier = "==2.34.2" },
+    { name = "ruamel-yaml", specifier = "==0.19.1" },
+    { name = "websocket-client", specifier = "==1.9.0" },
+    { name = "winotify", marker = "sys_platform == 'win32'", specifier = "==1.1.0" },
+]
+
+[package.metadata.requires-dev]
+build = [
+    { name = "polib", specifier = "==1.2.0" },
+    { name = "pyinstaller", specifier = "==6.22.3" },
+]
+dev = [
+    { name = "polib", specifier = "==1.2.0" },
+    { name = "pytest", specifier = ">=8.0" },
+    { name = "pytest-cov", specifier = ">=6.0" },
+    { name = "pytest-qt", specifier = ">=4.4" },
+]
+i18n = [{ name = "polib", specifier = "==1.2.0" }]
+
+[[package]]
 name = "numpy"
 version = "2.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1258,20 +1216,14 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/81/b1/d111b1df656761f980d9e298a60039a9cb66036b1d039e777537743d0ac3/onnxruntime-1.26.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:05b028781b322ad74b57ce5b50aa5280bb1fe96ceec334628ade681e0b24c1ac", size = 18016624, upload-time = "2026-05-12T00:41:01.735Z" },
     { url = "https://files.pythonhosted.org/packages/f6/a0/3f9d896a0385a36bd04345d6d0b802821a5782adde562e7e135f6bb71c73/onnxruntime-1.26.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:91f2bb870a4b9224eba0a6728c1fa7a9e552b8e59e1083c51fbbc3d013f2b5c0", size = 16052692, upload-time = "2026-05-08T19:07:13.829Z" },
     { url = "https://files.pythonhosted.org/packages/7c/43/2a4e04f8dbeffad19bbcced4bcd4289bf478921518437404d6b92bdf213b/onnxruntime-1.26.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9b6dd70599005bd1bf29779f04a91978b92b5e719c11a20068a8f8e535f725b6", size = 18185439, upload-time = "2026-05-08T19:07:36.299Z" },
-    { url = "https://files.pythonhosted.org/packages/44/fc/026d0a7162b9c2153dac292baea9e027c42304dc1d9dc6f8ff5b4cfbaedd/onnxruntime-1.26.0-cp312-cp312-win_amd64.whl", hash = "sha256:a26374dc7fbcaae593601086b242120e13f2310558df0991da6dd8b8fac00414", size = 13026427, upload-time = "2026-05-08T19:08:03.503Z" },
-    { url = "https://files.pythonhosted.org/packages/3e/27/1dcf88e45e4c69db5f7b106f2dacc3801ba98994e082ca03e1dfdf7bfe57/onnxruntime-1.26.0-cp312-cp312-win_arm64.whl", hash = "sha256:54a8053410fd31fd66469bd754fcfe8a4df9f7eb44756b4b5479bf50c842d948", size = 12796647, upload-time = "2026-05-08T19:07:52.108Z" },
     { url = "https://files.pythonhosted.org/packages/cf/a2/c801242685e0ce48a4ca51dfafbb588765e0446397e123be53ba5598f3f5/onnxruntime-1.26.0-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:ccce19c5f771b8268902f77d9fed9e88f9499465d6780808faa6611a789d33f0", size = 18016563, upload-time = "2026-05-08T19:07:28.081Z" },
     { url = "https://files.pythonhosted.org/packages/e2/64/0492c0b1db04e29b2630c87cfa36f9d6872b1ca8614b90c5cad58fac7d76/onnxruntime-1.26.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bdbed8cf3b672b66acb032f33a253bc27f42bce6ece48ae3fab4fa483a5e96e0", size = 16052634, upload-time = "2026-05-08T19:07:16.885Z" },
     { url = "https://files.pythonhosted.org/packages/3d/26/4d09ddc755a84fc8d5e192991626b0e0680e8f6c5d58f4f1d05c42bc48cf/onnxruntime-1.26.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c07af6fc6d5557835f2b6ee7a96d8b3235d0c57a8e230efdedaee106a8a3cbc6", size = 18185632, upload-time = "2026-05-08T19:07:38.756Z" },
-    { url = "https://files.pythonhosted.org/packages/77/89/3e52249aa08fa301e217ecba07b5246a8338fa2b401e109326e3fc5be0f9/onnxruntime-1.26.0-cp313-cp313-win_amd64.whl", hash = "sha256:61bec80655efa460591c2bc655392d57d2650ce85533a6b9b3b7a790d7ea7916", size = 13026751, upload-time = "2026-05-08T19:08:06.2Z" },
-    { url = "https://files.pythonhosted.org/packages/06/b3/c1c8782b14af6797c303de132d6eef26a9fb80dfacd3750ce57911d11c6b/onnxruntime-1.26.0-cp313-cp313-win_arm64.whl", hash = "sha256:a6677545ff451e3539a02746d2f207d8c5baa4a0a818886bb9d6a6eb9511ee89", size = 12796807, upload-time = "2026-05-08T19:07:54.879Z" },
     { url = "https://files.pythonhosted.org/packages/c3/f5/47b0676408abec652c14b84d7173e389837832d850c24f87184277313e8d/onnxruntime-1.26.0-cp313-cp313t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5e016edc15d3c19f36807e1c6b10be5b27807688c32720f91b5ae480a95215d0", size = 16057265, upload-time = "2026-05-08T19:07:19.603Z" },
     { url = "https://files.pythonhosted.org/packages/3b/45/33ab6deeef010ca844c877dd618cebc079590bbe52d2a3678e7223b1b908/onnxruntime-1.26.0-cp313-cp313t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f5fc48a91a046a6a5c9b147f83fb41d65d24d24923373b222cdd248f0f4f4aac", size = 18197590, upload-time = "2026-05-08T19:07:41.422Z" },
     { url = "https://files.pythonhosted.org/packages/40/89/17546c1c20f6bfc3ae41c22152378a26edfea918af3129e2139dcd7c99f3/onnxruntime-1.26.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:33a791f31432a3af1a96db5e54818b37aba5e5eefc2e6af5794c10a9118a9993", size = 18019724, upload-time = "2026-05-08T19:07:30.723Z" },
     { url = "https://files.pythonhosted.org/packages/bb/24/89457a35f6af29538a76647f2c18c3a28277e6c19234c847e7b4b7c19860/onnxruntime-1.26.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e90c00732c4553618103149d93f688e8c3063017938f8983e21a71d9f3b6d22e", size = 16054821, upload-time = "2026-05-08T19:07:22.348Z" },
     { url = "https://files.pythonhosted.org/packages/12/f9/15b2e1815cf570d238e0135529f80d2dce64e8e8818a1489cae83823c5c6/onnxruntime-1.26.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:01498e80ba8988428d08c2d51b1338f89e3de2a93e6ffe555f79c68f26a5c06b", size = 18185815, upload-time = "2026-05-08T19:07:44.179Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/65/2e11055faf015e4b07f45b513fa49b391baf2e19d92d77d73ebee13c1004/onnxruntime-1.26.0-cp314-cp314-win_amd64.whl", hash = "sha256:7ead61450d8405167c87dd3a31d8da1d576b490a57dab1aa8b82a7da6825f5aa", size = 13349887, upload-time = "2026-05-08T19:08:08.671Z" },
-    { url = "https://files.pythonhosted.org/packages/19/e4/0f9d1a5718b1781c610c1e354765a3820597081754277a6a9a2b50705702/onnxruntime-1.26.0-cp314-cp314-win_arm64.whl", hash = "sha256:31d71a53490e46910877d0902b5ad99c69a5955e5c7ea6c82863519410e1ba7c", size = 13140121, upload-time = "2026-05-08T19:07:57.804Z" },
     { url = "https://files.pythonhosted.org/packages/1c/42/3b8e635f067d06d9f45bede470b8d539d101a4166c272213158dfd08b6ce/onnxruntime-1.26.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d7b6d258fb78fdfcf049795bcfaa74dcb90ae7baa277afd21e6fd28b83f2c496", size = 16057240, upload-time = "2026-05-08T19:07:25.163Z" },
     { url = "https://files.pythonhosted.org/packages/93/99/f2be40a31b908d96b861ae0ce98582fa376c18a7f816b9d5eb4cd6aa0a4c/onnxruntime-1.26.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4eefd386a45202aefb7a5132b94f32df9d506c9edcc7faf2fc60d65183f4b183", size = 18197382, upload-time = "2026-05-08T19:07:46.965Z" },
 ]
@@ -1380,18 +1332,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/71/8a/89d82f1a9d913fb266c2e6dc2f6030935db24b7152963a8db6c4f039787f/openvino_telemetry-2025.2.0.tar.gz", hash = "sha256:8bf8127218e51e99547bf38b8fb85a8b31c9bf96e6f3a82eb0b3b6a34155977c", size = 18894, upload-time = "2025-07-07T10:29:51.159Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3b/ac/5ab0ca0aa269ad3c73f7bfc3801b10e5f56f75a31bf68c1ae8bd51cf70a4/openvino_telemetry-2025.2.0-py3-none-any.whl", hash = "sha256:bcb667e83a44f202ecf4cfa49281715c6d7e21499daec04ff853b7f964833599", size = 25227, upload-time = "2025-07-07T10:29:50.189Z" },
-]
-
-[[package]]
-name = "outcome"
-version = "1.3.0.post0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "attrs" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/98/df/77698abfac98571e65ffeb0c1fba8ffd692ab8458d617a0eed7d9a8d38f2/outcome-1.3.0.post0.tar.gz", hash = "sha256:9dcf02e65f2971b80047b377468e72a268e15c0af3cf1238e6ff14f7f91143b8", size = 21060, upload-time = "2023-10-26T04:26:04.361Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/55/8b/5ab7257531a5d830fc8000c476e63c935488d74609b50f9384a643ec0a62/outcome-1.3.0.post0-py2.py3-none-any.whl", hash = "sha256:e771c5ce06d1415e356078d3bdd68523f284b4ce5419828922b6871e65eda82b", size = 10692, upload-time = "2023-10-26T04:26:02.532Z" },
 ]
 
 [[package]]
@@ -1895,166 +1835,165 @@ version = "12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyobjc-core" },
-    { name = "pyobjc-framework-accessibility", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-accounts", marker = "platform_release >= '12'" },
+    { name = "pyobjc-framework-accessibility", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-accounts", marker = "platform_release >= '12.0'" },
     { name = "pyobjc-framework-addressbook" },
-    { name = "pyobjc-framework-adservices", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-adsupport", marker = "platform_release >= '18'" },
+    { name = "pyobjc-framework-adservices", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-adsupport", marker = "platform_release >= '18.0'" },
     { name = "pyobjc-framework-applescriptkit" },
-    { name = "pyobjc-framework-applescriptobjc", marker = "platform_release >= '10'" },
+    { name = "pyobjc-framework-applescriptobjc", marker = "platform_release >= '10.0'" },
     { name = "pyobjc-framework-applicationservices" },
-    { name = "pyobjc-framework-apptrackingtransparency", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-arkit", marker = "platform_release >= '25'" },
-    { name = "pyobjc-framework-audiovideobridging", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-authenticationservices", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-automaticassessmentconfiguration", marker = "platform_release >= '19'" },
+    { name = "pyobjc-framework-apptrackingtransparency", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-arkit", marker = "platform_release >= '25.0'" },
+    { name = "pyobjc-framework-audiovideobridging", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-authenticationservices", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-automaticassessmentconfiguration", marker = "platform_release >= '19.0'" },
     { name = "pyobjc-framework-automator" },
-    { name = "pyobjc-framework-avfoundation", marker = "platform_release >= '11'" },
-    { name = "pyobjc-framework-avkit", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-avrouting", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-backgroundassets", marker = "platform_release >= '22'" },
+    { name = "pyobjc-framework-avfoundation", marker = "platform_release >= '11.0'" },
+    { name = "pyobjc-framework-avkit", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-avrouting", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-backgroundassets", marker = "platform_release >= '22.0'" },
     { name = "pyobjc-framework-browserenginekit", marker = "platform_release >= '23.4'" },
-    { name = "pyobjc-framework-businesschat", marker = "platform_release >= '18'" },
-    { name = "pyobjc-framework-calendarstore", marker = "platform_release >= '9'" },
-    { name = "pyobjc-framework-callkit", marker = "platform_release >= '20'" },
+    { name = "pyobjc-framework-businesschat", marker = "platform_release >= '18.0'" },
+    { name = "pyobjc-framework-calendarstore", marker = "platform_release >= '9.0'" },
+    { name = "pyobjc-framework-callkit", marker = "platform_release >= '20.0'" },
     { name = "pyobjc-framework-carbon" },
     { name = "pyobjc-framework-cfnetwork" },
-    { name = "pyobjc-framework-cinematic", marker = "platform_release >= '23'" },
-    { name = "pyobjc-framework-classkit", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-cloudkit", marker = "platform_release >= '14'" },
+    { name = "pyobjc-framework-cinematic", marker = "platform_release >= '23.0'" },
+    { name = "pyobjc-framework-classkit", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-cloudkit", marker = "platform_release >= '14.0'" },
     { name = "pyobjc-framework-cocoa" },
-    { name = "pyobjc-framework-collaboration", marker = "platform_release >= '9'" },
-    { name = "pyobjc-framework-colorsync", marker = "platform_release >= '17'" },
-    { name = "pyobjc-framework-compositorservices", marker = "platform_release >= '25'" },
-    { name = "pyobjc-framework-contacts", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-contactsui", marker = "platform_release >= '15'" },
+    { name = "pyobjc-framework-collaboration", marker = "platform_release >= '9.0'" },
+    { name = "pyobjc-framework-colorsync", marker = "platform_release >= '17.0'" },
+    { name = "pyobjc-framework-compositorservices", marker = "platform_release >= '25.0'" },
+    { name = "pyobjc-framework-contacts", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-contactsui", marker = "platform_release >= '15.0'" },
     { name = "pyobjc-framework-coreaudio" },
     { name = "pyobjc-framework-coreaudiokit" },
-    { name = "pyobjc-framework-corebluetooth", marker = "platform_release >= '14'" },
+    { name = "pyobjc-framework-corebluetooth", marker = "platform_release >= '14.0'" },
     { name = "pyobjc-framework-coredata" },
-    { name = "pyobjc-framework-corehaptics", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-corelocation", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-coremedia", marker = "platform_release >= '11'" },
-    { name = "pyobjc-framework-coremediaio", marker = "platform_release >= '11'" },
+    { name = "pyobjc-framework-corehaptics", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-corelocation", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-coremedia", marker = "platform_release >= '11.0'" },
+    { name = "pyobjc-framework-coremediaio", marker = "platform_release >= '11.0'" },
     { name = "pyobjc-framework-coremidi" },
-    { name = "pyobjc-framework-coreml", marker = "platform_release >= '17'" },
-    { name = "pyobjc-framework-coremotion", marker = "platform_release >= '19'" },
+    { name = "pyobjc-framework-coreml", marker = "platform_release >= '17.0'" },
+    { name = "pyobjc-framework-coremotion", marker = "platform_release >= '19.0'" },
     { name = "pyobjc-framework-coreservices" },
-    { name = "pyobjc-framework-corespotlight", marker = "platform_release >= '17'" },
+    { name = "pyobjc-framework-corespotlight", marker = "platform_release >= '17.0'" },
     { name = "pyobjc-framework-coretext" },
-    { name = "pyobjc-framework-corewlan", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-cryptotokenkit", marker = "platform_release >= '14'" },
-    { name = "pyobjc-framework-datadetection", marker = "platform_release >= '21'" },
-    { name = "pyobjc-framework-devicecheck", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-devicediscoveryextension", marker = "platform_release >= '24'" },
-    { name = "pyobjc-framework-dictionaryservices", marker = "platform_release >= '9'" },
+    { name = "pyobjc-framework-corewlan", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-cryptotokenkit", marker = "platform_release >= '14.0'" },
+    { name = "pyobjc-framework-datadetection", marker = "platform_release >= '21.0'" },
+    { name = "pyobjc-framework-devicecheck", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-devicediscoveryextension", marker = "platform_release >= '24.0'" },
+    { name = "pyobjc-framework-dictionaryservices", marker = "platform_release >= '9.0'" },
     { name = "pyobjc-framework-discrecording" },
     { name = "pyobjc-framework-discrecordingui" },
     { name = "pyobjc-framework-diskarbitration" },
     { name = "pyobjc-framework-dvdplayback" },
-    { name = "pyobjc-framework-eventkit", marker = "platform_release >= '12'" },
+    { name = "pyobjc-framework-eventkit", marker = "platform_release >= '12.0'" },
     { name = "pyobjc-framework-exceptionhandling" },
-    { name = "pyobjc-framework-executionpolicy", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-extensionkit", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-externalaccessory", marker = "platform_release >= '17'" },
-    { name = "pyobjc-framework-fileprovider", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-fileproviderui", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-findersync", marker = "platform_release >= '14'" },
-    { name = "pyobjc-framework-fsevents", marker = "platform_release >= '9'" },
+    { name = "pyobjc-framework-executionpolicy", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-extensionkit", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-externalaccessory", marker = "platform_release >= '17.0'" },
+    { name = "pyobjc-framework-fileprovider", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-fileproviderui", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-findersync", marker = "platform_release >= '14.0'" },
+    { name = "pyobjc-framework-fsevents", marker = "platform_release >= '9.0'" },
     { name = "pyobjc-framework-fskit", marker = "platform_release >= '24.4'" },
-    { name = "pyobjc-framework-gamecenter", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-gamecontroller", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-gamekit", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-gameplaykit", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-gamesave", marker = "platform_release >= '25'" },
-    { name = "pyobjc-framework-healthkit", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-imagecapturecore", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-inputmethodkit", marker = "platform_release >= '9'" },
+    { name = "pyobjc-framework-gamecenter", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-gamecontroller", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-gamekit", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-gameplaykit", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-gamesave", marker = "platform_release >= '25.0'" },
+    { name = "pyobjc-framework-healthkit", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-imagecapturecore", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-inputmethodkit", marker = "platform_release >= '9.0'" },
     { name = "pyobjc-framework-installerplugins" },
-    { name = "pyobjc-framework-instantmessage", marker = "platform_release >= '9'" },
-    { name = "pyobjc-framework-intents", marker = "platform_release >= '16'" },
-    { name = "pyobjc-framework-intentsui", marker = "platform_release >= '21'" },
+    { name = "pyobjc-framework-instantmessage", marker = "platform_release >= '9.0'" },
+    { name = "pyobjc-framework-intents", marker = "platform_release >= '16.0'" },
+    { name = "pyobjc-framework-intentsui", marker = "platform_release >= '21.0'" },
     { name = "pyobjc-framework-iobluetooth" },
     { name = "pyobjc-framework-iobluetoothui" },
-    { name = "pyobjc-framework-iosurface", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-ituneslibrary", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-kernelmanagement", marker = "platform_release >= '20'" },
+    { name = "pyobjc-framework-iosurface", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-ituneslibrary", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-kernelmanagement", marker = "platform_release >= '20.0'" },
     { name = "pyobjc-framework-latentsemanticmapping" },
     { name = "pyobjc-framework-launchservices" },
-    { name = "pyobjc-framework-libdispatch", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-libxpc", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-linkpresentation", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-localauthentication", marker = "platform_release >= '14'" },
-    { name = "pyobjc-framework-localauthenticationembeddedui", marker = "platform_release >= '21'" },
-    { name = "pyobjc-framework-mailkit", marker = "platform_release >= '21'" },
-    { name = "pyobjc-framework-mapkit", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-mediaaccessibility", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-mediaextension", marker = "platform_release >= '24'" },
-    { name = "pyobjc-framework-medialibrary", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-mediaplayer", marker = "platform_release >= '16'" },
-    { name = "pyobjc-framework-mediatoolbox", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-metal", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-metalfx", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-metalkit", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-metalperformanceshaders", marker = "platform_release >= '17'" },
-    { name = "pyobjc-framework-metalperformanceshadersgraph", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-metrickit", marker = "platform_release >= '21'" },
-    { name = "pyobjc-framework-mlcompute", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-modelio", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-multipeerconnectivity", marker = "platform_release >= '14'" },
-    { name = "pyobjc-framework-naturallanguage", marker = "platform_release >= '18'" },
-    { name = "pyobjc-framework-netfs", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-network", marker = "platform_release >= '18'" },
-    { name = "pyobjc-framework-networkextension", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-notificationcenter", marker = "platform_release >= '14'" },
-    { name = "pyobjc-framework-opendirectory", marker = "platform_release >= '10'" },
+    { name = "pyobjc-framework-libdispatch", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-libxpc", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-linkpresentation", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-localauthentication", marker = "platform_release >= '14.0'" },
+    { name = "pyobjc-framework-localauthenticationembeddedui", marker = "platform_release >= '21.0'" },
+    { name = "pyobjc-framework-mailkit", marker = "platform_release >= '21.0'" },
+    { name = "pyobjc-framework-mapkit", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-mediaaccessibility", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-mediaextension", marker = "platform_release >= '24.0'" },
+    { name = "pyobjc-framework-medialibrary", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-mediaplayer", marker = "platform_release >= '16.0'" },
+    { name = "pyobjc-framework-mediatoolbox", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-metal", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-metalfx", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-metalkit", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-metalperformanceshaders", marker = "platform_release >= '17.0'" },
+    { name = "pyobjc-framework-metalperformanceshadersgraph", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-metrickit", marker = "platform_release >= '21.0'" },
+    { name = "pyobjc-framework-mlcompute", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-modelio", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-multipeerconnectivity", marker = "platform_release >= '14.0'" },
+    { name = "pyobjc-framework-naturallanguage", marker = "platform_release >= '18.0'" },
+    { name = "pyobjc-framework-netfs", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-network", marker = "platform_release >= '18.0'" },
+    { name = "pyobjc-framework-networkextension", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-notificationcenter", marker = "platform_release >= '14.0'" },
+    { name = "pyobjc-framework-opendirectory", marker = "platform_release >= '10.0'" },
     { name = "pyobjc-framework-osakit" },
-    { name = "pyobjc-framework-oslog", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-passkit", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-pencilkit", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-phase", marker = "platform_release >= '21'" },
-    { name = "pyobjc-framework-photos", marker = "platform_release >= '15'" },
-    { name = "pyobjc-framework-photosui", marker = "platform_release >= '15'" },
+    { name = "pyobjc-framework-oslog", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-passkit", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-pencilkit", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-phase", marker = "platform_release >= '21.0'" },
+    { name = "pyobjc-framework-photos", marker = "platform_release >= '15.0'" },
+    { name = "pyobjc-framework-photosui", marker = "platform_release >= '15.0'" },
     { name = "pyobjc-framework-preferencepanes" },
-    { name = "pyobjc-framework-pubsub", marker = "platform_release >= '9' and platform_release < '18'" },
-    { name = "pyobjc-framework-pushkit", marker = "platform_release >= '19'" },
+    { name = "pyobjc-framework-pushkit", marker = "platform_release >= '19.0'" },
     { name = "pyobjc-framework-quartz" },
-    { name = "pyobjc-framework-quicklookthumbnailing", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-replaykit", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-safariservices", marker = "platform_release >= '16'" },
-    { name = "pyobjc-framework-safetykit", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-scenekit", marker = "platform_release >= '11'" },
+    { name = "pyobjc-framework-quicklookthumbnailing", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-replaykit", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-safariservices", marker = "platform_release >= '16.0'" },
+    { name = "pyobjc-framework-safetykit", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-scenekit", marker = "platform_release >= '11.0'" },
     { name = "pyobjc-framework-screencapturekit", marker = "platform_release >= '21.4'" },
     { name = "pyobjc-framework-screensaver" },
-    { name = "pyobjc-framework-screentime", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-scriptingbridge", marker = "platform_release >= '9'" },
+    { name = "pyobjc-framework-screentime", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-scriptingbridge", marker = "platform_release >= '9.0'" },
     { name = "pyobjc-framework-searchkit" },
     { name = "pyobjc-framework-security" },
     { name = "pyobjc-framework-securityfoundation" },
     { name = "pyobjc-framework-securityinterface" },
     { name = "pyobjc-framework-securityui", marker = "platform_release >= '24.4'" },
-    { name = "pyobjc-framework-sensitivecontentanalysis", marker = "platform_release >= '23'" },
-    { name = "pyobjc-framework-servicemanagement", marker = "platform_release >= '10'" },
-    { name = "pyobjc-framework-sharedwithyou", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-sharedwithyoucore", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-shazamkit", marker = "platform_release >= '21'" },
-    { name = "pyobjc-framework-social", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-soundanalysis", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-speech", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-spritekit", marker = "platform_release >= '13'" },
-    { name = "pyobjc-framework-storekit", marker = "platform_release >= '11'" },
-    { name = "pyobjc-framework-symbols", marker = "platform_release >= '23'" },
+    { name = "pyobjc-framework-sensitivecontentanalysis", marker = "platform_release >= '23.0'" },
+    { name = "pyobjc-framework-servicemanagement", marker = "platform_release >= '10.0'" },
+    { name = "pyobjc-framework-sharedwithyou", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-sharedwithyoucore", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-shazamkit", marker = "platform_release >= '21.0'" },
+    { name = "pyobjc-framework-social", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-soundanalysis", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-speech", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-spritekit", marker = "platform_release >= '13.0'" },
+    { name = "pyobjc-framework-storekit", marker = "platform_release >= '11.0'" },
+    { name = "pyobjc-framework-symbols", marker = "platform_release >= '23.0'" },
     { name = "pyobjc-framework-syncservices" },
     { name = "pyobjc-framework-systemconfiguration" },
-    { name = "pyobjc-framework-systemextensions", marker = "platform_release >= '19'" },
-    { name = "pyobjc-framework-threadnetwork", marker = "platform_release >= '22'" },
-    { name = "pyobjc-framework-uniformtypeidentifiers", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-usernotifications", marker = "platform_release >= '18'" },
-    { name = "pyobjc-framework-usernotificationsui", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-videosubscriberaccount", marker = "platform_release >= '18'" },
-    { name = "pyobjc-framework-videotoolbox", marker = "platform_release >= '12'" },
-    { name = "pyobjc-framework-virtualization", marker = "platform_release >= '20'" },
-    { name = "pyobjc-framework-vision", marker = "platform_release >= '17'" },
+    { name = "pyobjc-framework-systemextensions", marker = "platform_release >= '19.0'" },
+    { name = "pyobjc-framework-threadnetwork", marker = "platform_release >= '22.0'" },
+    { name = "pyobjc-framework-uniformtypeidentifiers", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-usernotifications", marker = "platform_release >= '18.0'" },
+    { name = "pyobjc-framework-usernotificationsui", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-videosubscriberaccount", marker = "platform_release >= '18.0'" },
+    { name = "pyobjc-framework-videotoolbox", marker = "platform_release >= '12.0'" },
+    { name = "pyobjc-framework-virtualization", marker = "platform_release >= '20.0'" },
+    { name = "pyobjc-framework-vision", marker = "platform_release >= '17.0'" },
     { name = "pyobjc-framework-webkit" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/17/06/d77639ba166cc09aed2d32ae204811b47bc5d40e035cdc9bff7fff72ec5f/pyobjc-12.1.tar.gz", hash = "sha256:686d6db3eb3182fac9846b8ce3eedf4c7d2680b21b8b8d6e6df054a17e92a12d", size = 11345, upload-time = "2025-11-14T10:07:28.155Z" }
@@ -3961,19 +3900,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyobjc-framework-pubsub"
-version = "12.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pyobjc-core" },
-    { name = "pyobjc-framework-cocoa" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/85/b6/199b873535d523cda4cbd107859055c7b926950d67fd24e435f524d9c467/pyobjc_framework_pubsub-12.1.tar.gz", hash = "sha256:dc9dea4b2e82eb8e3370b399587b6b3bb1a8b9f9361178a83d608ec82cac0d89", size = 15450, upload-time = "2025-11-14T10:18:55.588Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/f1/27bd9c8219857286a50ef53bdd252c0ba8c5908e955dff860c0fca639075/pyobjc_framework_pubsub-12.1-py2.py3-none-any.whl", hash = "sha256:6bf254217645a493edd82090dbe9ab3e4ec97b9d1416a6f126ce3c2f7d7389af", size = 5225, upload-time = "2025-11-14T09:59:05.699Z" },
-]
-
-[[package]]
 name = "pyobjc-framework-pushkit"
 version = "12.1"
 source = { registry = "https://pypi.org/simple" }
@@ -5078,23 +5004,6 @@ wheels = [
 ]
 
 [[package]]
-name = "selenium"
-version = "4.44.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "certifi" },
-    { name = "trio" },
-    { name = "trio-websocket" },
-    { name = "typing-extensions" },
-    { name = "urllib3", extra = ["socks"] },
-    { name = "websocket-client" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/4a/6d0a4f4a07e2a91511a51398203ee82bf6ce644a448aaa35c59b44aa9531/selenium-4.44.0.tar.gz", hash = "sha256:b03a831fcfcab9d912b4682f60718c48a04560d6c62f7496c16b7498c9a4427e", size = 993133, upload-time = "2026-05-12T22:48:19.246Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/bc/885047e975e996cb317db31c4551caa915aafc6befea990f082c7233adc2/selenium-4.44.0-py3-none-any.whl", hash = "sha256:d01ea3e5ecad8149460a765f7cf5177194c21dcc0173093fc05427c289b1bf24", size = 9654291, upload-time = "2026-05-12T22:48:16.836Z" },
-]
-
-[[package]]
 name = "setuptools"
 version = "84.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -5176,24 +5085,6 @@ wheels = [
 ]
 
 [[package]]
-name = "sniffio"
-version = "1.3.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a2/87/a6771e1546d97e7e041b6ae58d80074f81b7d5121207425c964ddf5cfdbd/sniffio-1.3.1.tar.gz", hash = "sha256:f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc", size = 20372, upload-time = "2024-02-25T23:20:04.057Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e9/44/75a9c9421471a6c4805dbf2356f7c181a29c1879239abab1ea2cc8f38b40/sniffio-1.3.1-py3-none-any.whl", hash = "sha256:2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2", size = 10235, upload-time = "2024-02-25T23:20:01.196Z" },
-]
-
-[[package]]
-name = "sortedcontainers"
-version = "2.4.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/sortedcontainers-2.4.0.tar.gz", hash = "sha256:25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88", size = 30594, upload-time = "2021-05-16T22:03:42.897Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl", hash = "sha256:a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0", size = 29575, upload-time = "2021-05-16T22:03:41.177Z" },
-]
-
-[[package]]
 name = "sympy"
 version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -5242,37 +5133,6 @@ wheels = [
 ]
 
 [[package]]
-name = "trio"
-version = "0.33.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "attrs" },
-    { name = "cffi", marker = "implementation_name != 'pypy' and os_name == 'nt'" },
-    { name = "idna" },
-    { name = "outcome" },
-    { name = "sniffio" },
-    { name = "sortedcontainers" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/52/b6/c744031c6f89b18b3f5f4f7338603ab381d740a7f45938c4607b2302481f/trio-0.33.0.tar.gz", hash = "sha256:a29b92b73f09d4b48ed249acd91073281a7f1063f09caba5dc70465b5c7aa970", size = 605109, upload-time = "2026-02-14T18:40:55.386Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1c/93/dab25dc87ac48da0fe0f6419e07d0bfd98799bed4e05e7b9e0f85a1a4b4b/trio-0.33.0-py3-none-any.whl", hash = "sha256:3bd5d87f781d9b0192d592aef28691f8951d6c2e41b7e1da4c25cde6c180ae9b", size = 510294, upload-time = "2026-02-14T18:40:53.313Z" },
-]
-
-[[package]]
-name = "trio-websocket"
-version = "0.12.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "outcome" },
-    { name = "trio" },
-    { name = "wsproto" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/3c/8b4358e81f2f2cfe71b66a267f023a91db20a817b9425dd964873796980a/trio_websocket-0.12.2.tar.gz", hash = "sha256:22c72c436f3d1e264d0910a3951934798dcc5b00ae56fc4ee079d46c7cf20fae", size = 33549, upload-time = "2025-02-25T05:16:58.947Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c7/19/eb640a397bba49ba49ef9dbe2e7e5c04202ba045b6ce2ec36e9cadc51e04/trio_websocket-0.12.2-py3-none-any.whl", hash = "sha256:df605665f1db533f4a386c94525870851096a223adcb97f72a07e8b4beba45b6", size = 21221, upload-time = "2025-02-25T05:16:57.545Z" },
-]
-
-[[package]]
 name = "typing-extensions"
 version = "4.15.0"
 source = { registry = "https://pypi.org/simple" }
@@ -5299,11 +5159,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl", hash = "sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3", size = 135717, upload-time = "2026-09-15T19:29:34.577Z" },
 ]
 
-[package.optional-dependencies]
-socks = [
-    { name = "pysocks" },
-]
-
 [[package]]
 name = "websocket-client"
 version = "1.9.0"
@@ -5320,18 +5175,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a1/b0/1b304fdd8fd810f1f8e81a2708f8bf72e0987de1a763f0ee81f6d08bcae7/winotify-1.1.0.tar.gz", hash = "sha256:f8a0d6ff00cb2c1b3dcdfe825431f46f6aa5dc8ce84ffc59e8fda8c7e36687fe", size = 10101, upload-time = "2022-02-07T12:34:46.236Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/72/85/6cc4c738080d60b62cad59d0f32386b8277d40e2bf8c06fd1e4101a17238/winotify-1.1.0-py3-none-any.whl", hash = "sha256:13aa9b1196b02ab3e699645b4407371ca73348421f8662565100d70c7cf552d9", size = 15034, upload-time = "2022-02-07T12:34:44.341Z" },
-]
-
-[[package]]
-name = "wsproto"
-version = "1.3.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "h11" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c7/79/12135bdf8b9c9367b8701c2c19a14c913c120b882d50b014ca0d38083c2c/wsproto-1.3.2.tar.gz", hash = "sha256:b86885dcf294e15204919950f666e06ffc6c7c114ca900b060d6e16293528294", size = 50116, upload-time = "2025-11-20T18:18:01.871Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/f5/10b68b7b1544245097b2a1b8238f66f2fc6dcaeb24ba5d917f52bd2eed4f/wsproto-1.3.2-py3-none-any.whl", hash = "sha256:61eea322cdf56e8cc904bd3ad7573359a242ba65688716b0710a5eb12beab584", size = 24405, upload-time = "2025-11-20T18:18:00.454Z" },
 ]
 
 [[package]]

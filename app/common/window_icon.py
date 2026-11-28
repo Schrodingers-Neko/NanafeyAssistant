@@ -15,7 +15,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 # Separate source checkouts/installations must not inherit a taskbar group from
 # the shared Python runtime. Windows 11 caches a group's artwork at creation,
 # so each icon below gets a stable visual identity within this installation.
-_APP_ID = 'March7thAssistant.' + hashlib.sha256(str(_ROOT).casefold().encode()).hexdigest()[:16]
+_APP_ID = 'NanafeyAssistant.' + hashlib.sha256(str(_ROOT).casefold().encode()).hexdigest()[:16]
 
 
 class _TaskbarProperties(QObject):

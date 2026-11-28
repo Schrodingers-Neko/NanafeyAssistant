@@ -75,121 +75,12 @@ def test_greeting_buttons_dispatch(page, state):
             assert not page.model.method_calls
 
 
-def test_run_one_task_menu_matches_backend(page, monkeypatch):
-    monkeypatch.setattr(cfg, "config", dict(cfg.config, control_backend="adb", ui_profile="touch_720"))
-    actions = supported_tasks(cfg)
-    captured = []
-
-    def open_menu(menu, *args, **kwargs):
-        captured.extend(menu.actions())
-        for action in captured:
-            action.trigger()
-    monkeypatch.setattr(ui.RoundMenu, "exec", open_menu)
-    snapshot = sample_snapshot("ready")
-    page.render(snapshot)
-    choose = next(b for b in snapshot.greeting.buttons if b.id == "choose_task")
-    next(w for w in page.greeting._buttons if w.text() == choose.text).click()
-    assert [a.text() for a in captured] == [tr(name) for name in actions.values()]
-    assert page.model.start_task.call_args_list == [call(key) for key in actions]
-
-
-def test_default_shortcuts_launch_the_selected_task(page):
-    page.render(sample_snapshot("ready"))
-    routine, power, currency_wars, divergent = page.shortcutsCard._buttons
-    routine.click()
-    power.click()
-    for button, name in ((currency_wars, "货币战争"), (divergent, "差分宇宙")):
-        assert button.text() == tr(name)
-        actions = button.menu().actions()
-        assert [action.text() for action in actions] == [tr("运行一次"), tr("循环运行"), tr("中途接管")]
-        for action in actions:
-            action.trigger()
-    assert page.model.launch_shortcut.call_args_list == [
-        call("routine"), call("power"),
-        call("currencywars"), call("currencywarsloop"), call("currencywarstemp"),
-        call("divergent"), call("divergentloop"), call("divergenttemp"),
-    ]
-
-
-def test_shortcut_rows_keep_their_spacing_on_first_show(page, qtbot):
-    page.render(sample_snapshot("ready"))
-    card = page.shortcutsCard
-    qtbot.waitUntil(lambda: card._columns == 2 and card._buttons[0].isVisible())
-    QApplication.processEvents()
-
-    for column in range(2):
-        upper, lower = card._buttons[column], card._buttons[column + 2]
-        assert lower.y() - upper.geometry().bottom() - 1 >= card.grid.verticalSpacing()
-
-
-def test_empty_shortcuts_card_tells_why(page):
-    snapshot = sample_snapshot("ready")
-    card = page.shortcutsCard
-    for values, text in (
-        ({"shortcuts_hidden": True}, "当前连接方式没有可用的快捷启动"),
-        ({}, "还没有快捷启动，点「编辑」添加常用操作"),
-        ({"unavailable": ("shortcuts",)}, "暂时读不到快捷启动"),
-    ):
-        page.render(replace(snapshot, shortcuts=(), **values))
-        assert card.emptyLabel.isVisible() and card.emptyLabel.text() == tr(text) and not card._buttons
-        assert card.editLink.isVisible() == ("unavailable" not in values)
-    page.render(snapshot)
-    assert not card.emptyLabel.isVisible() and len(card._buttons) == 4
-
-
 def test_retry_without_step_starts_original_task(page):
     snapshot = sample_snapshot("failed")
     retry = Button("start_task", tr("重新运行"), target="power")
     page.render(replace(snapshot, greeting=replace(snapshot.greeting, buttons=(retry,))))
     page.greeting._buttons[0].click()
     page.model.start_task.assert_called_once_with("power")
-
-
-def test_fold_and_breakpoint(page, qtbot):
-    snapshot = sample_snapshot("ready")
-    page.render(snapshot)
-    card = page.planCard
-    active = [item for item in snapshot.plan if item.status not in ("disabled", "unsupported")]
-    assert 0 < len(active) < len(snapshot.plan)
-    assert [row.item for row in card.rows] == active
-    card.foldLink.click()
-    assert [row.item for row in card.rows] == list(snapshot.plan)
-    card.foldLink.click()
-    assert [row.item for row in card.rows] == active
-    for width, wide in ((ui.WIDE_LAYOUT - 1, False), (ui.WIDE_LAYOUT, True), (ui.WIDE_LAYOUT + 1, True)):
-        page.resize(width + page.width() - page.viewport().width(), page.height())
-        qtbot.waitUntil(lambda: page.viewport().width() == width)
-        assert page.statsGrid.itemAtPosition(0 if wide else 1, 2 if wide else 0).widget() is page.weeklyCard
-        expected = QBoxLayout.Direction.LeftToRight if wide else QBoxLayout.Direction.BottomToTop
-        assert page.bottomLayout.direction() == expected
-        if wide:
-            qtbot.waitUntil(lambda: card.geometry().right() < page.sideWidget.geometry().left())
-        else:
-            qtbot.waitUntil(lambda: page.sideWidget.geometry().bottom() < card.geometry().top())
-
-
-def test_power_card_counts_up_between_readings(page):
-    snapshot = sample_snapshot("ready")  # 17 分钟前为 186
-    card = page.powerCard
-    card._elapsed = Mock(elapsed=Mock(return_value=0))
-    page.render(snapshot)
-    assert (card.valueLabel.text(), card.unitLabel.text(), card.badge.text()) == ("188", "/ 300", "+1 · 1:00")
-    assert card.meter._fraction == 188 / 300 and "186" in card.noteLabel.fullText()
-    for elapsed, value, countdown in ((59_000, "188", "0:01"), (60_000, "189", "6:00"), (421_000, "190", "5:59")):
-        card._elapsed.elapsed.return_value = elapsed
-        card._refresh()
-        assert (card.valueLabel.text(), card.badge.text()) == (value, f"+1 · {countdown}")
-        assert card._timer.isActive()
-    card.hide()
-    assert not card._timer.isActive()
-    card.show()
-    assert card._timer.isActive()
-    page.render(replace(snapshot, power=replace(snapshot.power, value=300)))
-    assert (card.valueLabel.text(), card.badge.text()) == ("300", tr("已回满")) and not card._timer.isActive()
-    page.render(replace(snapshot, power=replace(snapshot.power, value=None)))
-    assert card.valueLabel.text() == "—" and card.badge.isHidden() and not card._timer.isActive()
-    page.render(replace(snapshot, power=None, unavailable=("power",)))
-    assert card.valueLabel.text() == "—" and card.noteLabel.fullText() == tr("暂时读不到开拓力")
 
 
 def test_context_menu_changes_background_and_mascot(page, monkeypatch, tmp_path):

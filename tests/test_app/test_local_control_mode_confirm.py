@@ -117,7 +117,7 @@ def test_switching_to_background_explains_limits_and_follows_choice(confirm_mode
     from tests.test_app.mascot_assertions import assert_pose
     assert box.parentWidget() is confirm_mode.parent
     assert_pose(box.mascotLabel.pixmap(), Mascot.SERIOUS)
-    for limit in ('借用鼠标', '不能最小化', '保持系统解锁', '独立程序'):
+    for limit in ('借用鼠标', '不能最小化', '保持系统解锁'):
         assert limit in box.content
     assert '需要滚轮时会临时把游戏切到前台' not in box.content
     assert box.yesButton.text() == '我已了解，启用后台模式'

@@ -65,25 +65,12 @@ def test_plain_card_and_expiring_outline(host, qtbot, tmp_path):
     assert card.card.styleSheet().rstrip() == original_style.rstrip()
 
 
-def test_nested_card_opens_section_and_parent_and_scrolls(host, qtbot):
-    page = host.taskInterface.pages["assets"]
-    section = page.views["relics"]
-    cards = page.host
-    assert not section.isExpanded() and not cards.weeklyRelicCleanupEnableCard.isExpand
-    assert navigate(host, "setting:weekly_relic_smart_discard_enable")
-    assert section.isExpanded() and cards.weeklyRelicCleanupEnableCard.isExpand
-    target = cards.smartRelicDiscardEnableCard
-    qtbot.waitUntil(lambda: target.findChild(_CardHighlight) is not None)
-    assert target.visibleRegion().contains(target.rect().center())
-    assert page.viewport().rect().contains(target.mapTo(page.viewport(), target.rect().center()))
-
-
 def test_doc_links_dispatch_by_document_id():
     from unittest.mock import Mock
     window = SimpleNamespace(helpInterface=Mock(), switchTo=Mock())
     for route, doc_id, anchor in (
         ("doc:Background#windows-后台模式", "Background", "windows-后台模式"),
-        ("doc:FAQ", "FAQ", ""), ("doc:android", "Android", ""),
+        ("doc:FAQ", "FAQ", ""), ("doc:workflow", "Workflow", ""),
         ("doc:Changelog#修复~2", "Changelog", "修复~2"),
     ):
         window.helpInterface.showDocument.return_value = True
@@ -107,13 +94,6 @@ def test_missing_and_reserved_links_do_not_switch_pages(host, monkeypatch):
     hidden_key = 'local_control_mode' if backend == 'cloud' else 'browser_type'
     assert not navigate(host, f'setting:{hidden_key}')
     assert current().control_backend == backend
-
-
-def test_task_anchor_opens_task_page(host):
-    assert navigate(host, "task:power#instance_names")
-    assert host.stackedWidget.currentWidget() is host.taskInterface
-    assert host.taskInterface.currentTask() == "power"
-
 
 
 def test_new_window_protocol_for_all_targets(monkeypatch):
@@ -169,7 +149,7 @@ def test_search_document_anchors_reach_the_reader_protocol():
 
 
 @pytest.mark.parametrize("backend, profile, strategy", [
-    ("local", "pc_1080", "retired"), ("cloud", "pc_1080", "default"), ("adb", "touch_720", "default"),
+    ("local", "pc_1080", "default"),
 ])
 def test_every_settings_link_respects_visibility_and_highlights(host, qtbot, monkeypatch, backend, profile, strategy):
     from app.content.visibility import setting_visible

@@ -30,7 +30,7 @@ def ui():
 
 
 def marker_dir(root):
-    return root / ("March7thAssistant" if sys.platform == "win32" else ".march7thassistant")
+    return root / ("NanafeyAssistant" if sys.platform == "win32" else ".nanafeyassistant")
 
 
 def test_confirm_saves_config_and_marker(marker_root, ui):

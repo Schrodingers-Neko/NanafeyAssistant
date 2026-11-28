@@ -28,7 +28,7 @@ def test_header_actions_and_theme_assets(qtbot, monkeypatch):
     header.homeButton.click()
     header.changelogButton.click()
     check.assert_called_once_with(window)
-    assert open_url.call_args.args[0].toString() == "https://github.com/moesnow/March7thAssistant"
+    assert open_url.call_args.args[0].toString() == "https://github.com/example/NanafeyAssistant"
     window.navigate.assert_called_once_with("doc:Changelog")
     bounce = Mock()
     monkeypatch.setattr(header.mascot, "bounce", bounce)

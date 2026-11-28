@@ -34,8 +34,10 @@ CRITICAL = {
 LOGS = "logs"
 SCREENSHOTS = "screenshots"
 OPTIONAL = {LOGS: LOGS, SCREENSHOTS: SCREENSHOTS, "browser": PROFILE}
-TOOL_DIRS = {"universe": "3rdparty/Auto_Simulated_Universe", "fight": "3rdparty/Fhoe-Rail"}
-EXTERNAL = {"universe": ("info.yml", "info_old.yml"), "fight": ("config.json",)}
+# External tools whose settings files are kept across their updates: {kind: default directory} and
+# {kind: setting file names}. M7A's HSR tools were removed; Nanafey has none yet.
+TOOL_DIRS: dict[str, str] = {}
+EXTERNAL: dict[str, tuple[str, ...]] = {}
 SESSION_ENV = "M7A_SESSION_LAYOUT"
 
 
@@ -230,12 +232,3 @@ def browser_profile_dir(install_dir=None):
     if install_dir and (current.mode == "legacy" or "browser" in current.pending):
         return os.path.join(install_dir, "UserProfile")
     return str(current.path("browser"))
-
-
-def universe_config_path(tool_dir=None, *, legacy=False):
-    return os.path.join(tool_dir or layout().install / TOOL_DIRS["universe"],
-                        EXTERNAL["universe"][int(legacy)])
-
-
-def fight_config_path(tool_dir=None):
-    return os.path.join(tool_dir or layout().install / TOOL_DIRS["fight"], EXTERNAL["fight"][0])

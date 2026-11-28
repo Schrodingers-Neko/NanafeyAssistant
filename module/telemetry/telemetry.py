@@ -22,8 +22,11 @@ from module.telemetry.events import (
 )
 from utils.singleton import SingletonMeta
 
-_ENDPOINT = "https://api.m7a.top/telemetry"
-_REGISTER_ENDPOINT = "https://api.m7a.top/telemetry/register"
+from utils import brand
+
+# Empty until Nanafey Assistant runs its own endpoint; telemetry stays off while either is empty.
+_ENDPOINT = brand.TELEMETRY_ENDPOINT
+_REGISTER_ENDPOINT = brand.TELEMETRY_REGISTER_ENDPOINT
 _BATCH_SIZE = 50
 _FLUSH_INTERVAL = 30
 _QUEUE_MAX = 200
@@ -227,7 +230,7 @@ class Telemetry(metaclass=SingletonMeta):
         self._save_secret = False
 
     def init(self, enabled: bool, telemetry_id: str, telemetry_secret: str, version: str):
-        self._enabled = enabled
+        self._enabled = bool(enabled and _ENDPOINT and _REGISTER_ENDPOINT)
         self._version = version
         self._system_context = get_system_context()
 

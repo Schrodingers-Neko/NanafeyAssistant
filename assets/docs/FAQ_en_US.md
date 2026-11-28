@@ -48,22 +48,6 @@ If the log shows something like `detected suspected monitoring overlay text`, th
 
 You can also open `Toolbox → Game Screenshot` and inspect whether the image captured by the assistant is clean or blocked by overlays.
 
-### Q: Why does Divergent Universe / Simulated Universe / planar extraction fail to choose a team, or automatically choose a certain character? How do I change it?
-
-A: These features use the team remembered by the game itself. If a required character is missing, the assistant will automatically try `Team 1`.
-
-To change the team, manually set the desired team in game, enter the corresponding interface once, then leave and check whether the game’s remembered team has updated.
-
-### Q: Why doesn’t auto-battle work, why doesn’t it interact with the portal, or why is the character running around randomly?
-
-A: In most cases, this is caused by your key bindings not matching the assistant’s default assumptions. Check in this order:
-
-1. Check your in-game bindings under `Settings → Miscellaneous → Modify Keys`. The assistant reads the local Windows client's bindings from the registry by default. You can also set them manually. Interact (default `F`) and in-battle character details (default `C`) support letters, number-row keys, Space, and F1–F12. Keep movement on `WASD`.
-
-2. Then check whether `Settings → Miscellaneous → Enable auto battle and 2x speed detection` is turned on in the assistant.
-
-3. If the issue only affects auto-battle, also check in game whether `Settings → Battle Features → Retain auto-battle setting` is set to `Yes`. If necessary, enable auto-battle manually once and try again.
-
 ### Q: After starting a task, can I no longer use the keyboard or mouse or switch to the background?
 
 A: The local game uses foreground mode by default, so please leave the keyboard and mouse alone while it runs. If you want to keep using your computer while tasks run, you can choose:
@@ -87,18 +71,6 @@ Completed tasks or tasks that have not refreshed yet are skipped automatically. 
 ### Q: What should I do if the prompt window cannot be found?
 
 A: Check whether the in-game language is set to Simplified Chinese.
-
-### Q: Newly added instances are missing? Treasures Lightward is missing new characters?
-
-A: First make sure you are on the latest version. If instances are still missing, edit `assets\config\instance_names.json` and add them manually.
-
-If new characters are missing from `Memory of Chaos / Pure Fiction / Apocalyptic Shadow / Support`,
-
-go to the corresponding interface, use `Capture Screenshot` from the toolbox, select the character avatar, click `Save Selected Screenshot`,
-
-put the image into `assets\images\share\character`, and update `assets\config\character_names.json`.
-
-You are also welcome to upload the files in an `uncompressed` form to [Issues](https://github.com/moesnow/March7thAssistant/issues), for example as a zip archive, or submit a [PR](https://github.com/moesnow/March7thAssistant/pulls).
 
 ### Q: What should I do if memory usage keeps rising during runtime, the game suddenly freezes or crashes, or the whole system restarts?
 

@@ -23,8 +23,6 @@ PAGES = (
     Page("run_mode", "运行方式", "setting", "FIF.CONNECT", "", (
         Group("header", "运行方式"),
         Group("local", "本地客户端"),
-        Group("cloud", "云·星穹铁道"),
-        Group("adb", "安卓设备"),
     )),
     Page("game", "游戏与启动", "setting", "FIF.GAME", "", (
         Group("launch", "启动游戏"),
@@ -62,55 +60,6 @@ PAGES = (
     Page("about", "关于", "setting", "FIF.INFO", "", (
         Group("header", "关于"),
         Group("project", "社区与工具"),
-    )),
-    Page("power", "清体力", "task", "UiIcon.BATTERY_CHARGE", "每天", (
-        Group("header", "加入完整运行"),
-        Group("instances", "刷什么"),
-        Group("refill", "开拓力不够时"),
-        Group("battle", "战斗与高级", True),
-    )),
-    Page("daily", "每日实训", "task", "UiIcon.CLIPBOARD_TASK", "每天", (
-        Group("header", "加入完整运行"),
-        Group("training", "实训项目"),
-    )),
-    Page("activity", "活动", "task", "UiIcon.SPARKLE", "每天", (
-        Group("header", "加入完整运行"),
-        Group("events", "活动项目"),
-    )),
-    Page("reward", "领取奖励", "task", "UiIcon.GIFT", "每天", (
-        Group("header", "加入完整运行"),
-        Group("items", "领取项目"),
-    )),
-    Page("fight", "锄大地", "task", "UiIcon.MAP", "每天", (
-        Group("header", "加入完整运行"),
-        Group("maps", "地图与队伍"),
-        Group("rewards", "特殊物品领取"),
-        Group("advanced", "战斗与高级", True),
-    )),
-    Page("echo", "历战余响", "task", "UiIcon.CROWN", "每周", (
-        Group("header", "加入完整运行"),
-        Group("schedule", "执行时间"),
-    )),
-    Page("currencywars", "货币战争", "task", "UiIcon.COIN_STACK", "每周", (
-        Group("header", "加入完整运行"),
-        Group("strategy", "博弈策略"),
-        Group("advanced", "战斗与高级", True),
-    )),
-    Page("universe", "差分宇宙", "task", "UiIcon.PLANET", "每周", (
-        Group("header", "加入完整运行"),
-        Group("points", "积分奖励"),
-        Group("external", "模拟宇宙（外部工具，停止维护）", True),
-    )),
-    Page("challenge", "逐光捡金", "task", "UiIcon.TROPHY", "每周", (
-        Group("forgottenhall", "混沌回忆"),
-        Group("purefiction", "虚构叙事"),
-        Group("apocalyptic", "末日幻影"),
-    )),
-    Page("assets", "资产管理", "task", "UiIcon.BOX", "按月和其他", (
-        Group("header", "加入完整运行"),
-        Group("monthly", "每月兑换"),
-        Group("materials", "资产处理"),
-        Group("relics", "遗器清理", True),
     )),
     Page("run", "运行", "page", "FIF.PLAY", "", (
         Group("schedule", "定时计划"),

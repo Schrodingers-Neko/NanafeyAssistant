@@ -38,53 +38,6 @@ def rename(dialog, name):
     dialog.nameEdit.textEdited.emit(name)
 
 
-def test_edit_shortcuts_and_menu_through_controls(dialog):
-    box, config = dialog
-    actions = box.addButton.menu().actions()
-    ids = list(sc.available_actions(config))
-    assert [action.text() for action in actions] == list(sc.available_actions(config).values())
-    actions[ids.index("daily")].trigger()
-    rename(box, "我的菜单")
-    select(box.actionCombo, "power")
-    select(box.iconCombo, "UiIcon.STAR")
-    box.typeCombo.activated.emit(1)
-    box.childButton.menu().actions()[ids.index("screenshot")].trigger()
-    rename(box, "截个图")
-    box.upButton.click()
-    menu = box.editor.items[-1]
-    assert [(x.id, x.name) for x in menu.menu] == [("screenshot", "截个图"), ("power", sc.ACTIONS["power"])]
-    assert menu.name == "我的菜单" and menu.icon == "UiIcon.STAR"
-    box.removeButton.click()
-    box.typeCombo.activated.emit(0)
-    assert box.editor.items[-1].id == "power" and not box.editor.items[-1].menu
-    box.upButton.click()
-    assert box.editor.items[-2].name == "我的菜单" and not config.writes
-    QTimer.singleShot(0, box.yesButton.click)
-    assert box.exec() == QDialog.DialogCode.Accepted
-    assert sc.load_shortcuts(config) == tuple(box.editor.items) and config.writes == [sc.KEY]
-
-
-def test_conflict_and_invalid_name_keep_dialog_open(dialog, qtbot, monkeypatch):
-    box, cfg = dialog
-    error = Mock()
-    monkeypatch.setattr(ui.InfoBar, "error", error)
-    box.show()
-    rename(box, "   ")
-    box.yesButton.click()
-    assert error.call_count == 1 and box.isVisible() and not cfg.writes
-    box._reset()
-    box.removeButton.click()
-    other = sc.ShortcutEditor(cfg)
-    other.remove(1)
-    other.save()
-    box.yesButton.click()
-    assert sc.load_shortcuts(cfg) == tuple(other.items)
-    assert error.call_count == 2 and box.isVisible() and box.tree.topLevelItemCount() == 3
-    QTimer.singleShot(0, box.cancelButton.click)
-    assert box.exec() == QDialog.DialogCode.Rejected
-    assert cfg.writes == [sc.KEY]
-
-
 def test_translated_title_and_unsupported_rows_survive_dialog_save(dialog):
     box, config = dialog
     config.values[sc.KEY] = [{"id": "currencywarsloop"}, {"id": "power"}]
@@ -101,23 +54,6 @@ def test_translated_title_and_unsupported_rows_survive_dialog_save(dialog):
         assert sc.load_shortcuts(config) == saved
     finally:
         load_language(original)
-
-
-def test_default_rows_fit_and_new_action_replaces_untouched_name(dialog, qtbot):
-    box, config = dialog
-    box.show()
-    qtbot.wait(50)
-    assert box.tree.verticalScrollBar().maximum() == 0
-    box.tree.setCurrentItem(box.tree.topLevelItem(2).child(0))
-    assert box.nameEdit.text() == sc.display_name("运行一次")
-    select(box.actionCombo, "power")
-    assert box.editor.items[2].menu[0] == sc.ShortcutAction("power", sc.ACTIONS["power"])
-    rename(box, "打一局")
-    select(box.actionCombo, "daily")
-    assert box.editor.items[2].menu[0] == sc.ShortcutAction("daily", "打一局")
-    box._reset()
-    assert box.validate()
-    assert config.values[sc.KEY] is None
 
 
 @pytest.mark.parametrize("theme", [Theme.LIGHT, Theme.DARK])

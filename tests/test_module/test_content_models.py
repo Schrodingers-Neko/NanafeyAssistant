@@ -13,7 +13,7 @@ from module.overview.cards import preview
 from module.search import SearchIndex, current_value
 from module.search.documents import heading_pairs
 from module.settings_registry import SETTINGS, Scope, find_setting
-from module.task_catalog import BY_ID, estimate, power_order, status
+from module.task_catalog import BY_ID, estimate, status
 
 
 def test_notification_forms_match_template_and_registry():
@@ -24,24 +24,6 @@ def test_notification_forms_match_template_and_registry():
     for channel in CHANNELS:
         assert {f.key for f in channel.fields} <= channels.form(config, channel.id).keys()
         assert all(find_setting(f.key).page == "notify" for f in channel.fields)
-
-
-@pytest.mark.parametrize("query, links", [
-    ("后台", {"setting:local_control_mode"}), ("体力", {"task:power"}),
-    ("刷本", {"task:power", "task:power#instance_type"}), ("抽卡", {"page:warp"}),
-    ("关机", {"setting:after_finish"}), ("通知", {"category:notify"}),
-    ("模拟器", {"setting:control_backend"}),
-    ("代理", {"setting:update_download_proxy"}),
-])
-def test_common_search_top_three(query, links):
-    if query == "后台" and sys.platform != "win32":
-        pytest.skip("本地操作模式仅在 Windows 显示")
-    config = SampleConfig()
-    config.set_value("control_backend", "local")
-    results = SearchIndex(config).query(query, limit=3)
-    assert links.intersection(r.link for r in results), results
-    if query == "模拟器":
-        assert any(r.name == "安卓设备" and r.link == "setting:control_backend" for r in results)
 
 
 def test_channel_lifecycle_and_secret_values(tmp_path):
@@ -116,85 +98,7 @@ def test_provider_rejection_is_not_logged_as_success(monkeypatch):
     assert not result.success and "SENTINEL" not in result.reason
 
 
-@pytest.mark.parametrize("scenario", ["desktop", "touch", "empty"])
-def test_samples_and_plan_agree(scenario):
-    sample = sample_state(scenario)
-    cfg = sample.config
-    now = datetime(2026, 11, 23, 13, 20)
-    rows = preview(cfg, now, touch=scenario == "touch", backend=cfg.control_backend)
-    for key, task in BY_ID.items():
-        assert sample.tasks[key] == status(task, rows, cfg, supported=scenario != "touch" or task.touch)
-        assert len(sample.tasks[key].text) <= 16
-    assert sample.empty_results == () and sample.results and sample.suggestions
-    assert bool(sample.channels) == (scenario != "empty")
-    if scenario == "empty":
-        assert sample.estimates["power"] is None
-    else:
-        assert "3 次" in sample.estimates["power"].text and sample.estimates["power"].ratio == 186 / 300
-        assert {r.last.success for r in sample.channels} == {True, False}
-        later = estimate("power", cfg, now + timedelta(hours=1))
-        assert "196" in later.text and later.ratio == 196 / 300
-        cfg.set_value("overview_power", {"value": 50, "timestamp": now.timestamp()})
-        assert "5 轮" in estimate("power", cfg, now).text and "0 次" not in estimate("power", cfg, now).text
-    cfg.set_value("overview_power", {"value": "invalid", "timestamp": None})
-    assert estimate("power", cfg) is None
-
-
 PLAN = [["凝滞虚影", "空海之形", 2]]
-
-
-@pytest.mark.parametrize("values,expected", [
-    ({}, ("skip", "skip", "first")),
-    ({"build_target_enable": True}, ("skip", "first", "then")),
-    ({"power_plan": PLAN}, ("first", "skip", "then")),
-    ({"power_plan": PLAN, "build_target_enable": True}, ("first", "then", "then")),
-    ({"power_plan": PLAN, "build_target_enable": True, "power_plan_continue": False}, ("first", "skip", "skip")),
-    ({"instance_names": {"侵蚀隧洞": "无"}}, ("skip", "skip", "warning")),
-    ({"instance_names": {"侵蚀隧洞": "无"}, "power_plan": PLAN}, ("first", "skip", "skip")),
-    ({"build_target_enable": True, "control_backend": "adb", "ui_profile": "touch_720"}, ("skip", "skip", "first")),
-])
-def test_power_order_says_what_the_next_run_will_use(values, expected):
-    cfg = SampleConfig()
-    cfg.set_values({"control_backend": "local", "ui_profile": "pc_1080", "instance_type": "侵蚀隧洞", "power_plan": [],
-                    "instance_names": {"侵蚀隧洞": "睿治之径"}, "power_plan_continue": True,
-                    "build_target_enable": False, **values})
-    states = power_order(cfg)
-    assert [state.id for state in states] == ["plan", "target", "default"]
-    assert tuple(state.kind for state in states) == expected
-    assert states[2].detail == ("侵蚀隧洞" if "instance_names" in values else "侵蚀隧洞 · 睿治之径")
-
-
-def test_power_order_uses_the_rest_of_an_account_plan():
-    class Progress(SampleConfig):
-        def remaining_power_plan(self):
-            return []
-
-    cfg = Progress()
-    cfg.set_values({"power_plan": PLAN, "power_plan_continue": False})
-    plan, _, default = power_order(cfg)
-    assert (plan.kind, plan.text, default.kind) == ("skip", "计划已刷完，跳过", "first")
-
-
-def test_search_ranking_secrets_and_every_link():
-    cfg = SampleConfig()
-    cfg.set_values({"control_backend": "local", "github_token": "SENTINEL"})
-    index = SearchIndex(cfg)
-    assert index.query("ＳＭＴＰ")[0].link.endswith("notify_smtp_enable") or index.query("ＳＭＴＰ")[0].name.startswith("SMTP")
-    assert index.query("清体力")[0].link == "task:power"
-    local_mode_results = index.query("不占鼠标", limit=100)
-    assert any(row.link == "setting:local_control_mode" for row in local_mode_results) == (sys.platform == "win32")
-    assert any(row.link == "task:power" for row in index.query("刷本"))
-    assert all(row.kind == "setting" and row.location.startswith("设置") for row in index.query("后台", settings_only=True))
-    assert index.query("GitHub Token")[0].value == "已设置"
-    assert not index.query("SENTINEL")
-    assert index.query("后台 鼠标")
-    for entry in index._entries:
-        assert entry.result.description, entry.result.link
-        target = resolve_link(entry.result.link)
-        assert target, entry.result
-        if target.kind == "doc" and target.anchor:
-            assert target.anchor in {h.anchor for h, _ in heading_pairs(target.page)}
-    assert index.query("xz97239048") == []
 
 
 def test_search_rebuilds_on_language_change(monkeypatch, compiled_locales):
@@ -205,7 +109,7 @@ def test_search_rebuilds_on_language_change(monkeypatch, compiled_locales):
     old = localization.get_current_language()
     try:
         localization.load_language("zh_CN")
-        assert index.query("使用燃料")
+        assert index.query("本地操作模式")
         entries = index._entries
         localization.load_language("en_US")
         rows = index.query("后台模式", kinds={"doc"}, limit=100)
@@ -263,41 +167,6 @@ def test_samples_do_not_load_user_configuration(tmp_path):
                     "assert 'module.config' not in sys.modules and 'PySide6' not in sys.modules"],
                    check=True, env=env)
     assert not (tmp_path / "unused").exists()
-
-
-def test_manual_page_reuses_selected_actions(monkeypatch):
-    from contextlib import contextmanager
-    from tasks.page_actions import run_page
-    from tasks.daily.daily import Daily
-    from tasks.reward import quest
-    from tasks import reward
-    from tasks.daily import redemption
-    from tasks.touch import rewards
-    cfg = SampleConfig()
-    cfg.set_values({"reward_enable": False, "reward_redemption_code_enable": False, "reward_quest_enable": True})
-    @contextmanager
-    def switches(keys):
-        before = {k: cfg.get_value(k) for k in keys}
-        cfg.set_values(dict.fromkeys(keys, True))
-        try:
-            yield
-        finally:
-            cfg.set_values(before)
-    cfg.standalone_switches = switches
-    seen = []
-    monkeypatch.setattr(reward, "start", lambda: seen.append(("reward", cfg.reward_enable)))
-    monkeypatch.setattr(redemption.Redemption, "get", lambda: pytest.fail("unchecked redemption ran"))
-    monkeypatch.setattr(quest.Quest, "settle", lambda: seen.append(("quest", cfg.reward_enable)))
-    assert run_page("reward", cfg) and seen == [("reward", True), ("quest", True)]
-    assert not cfg.reward_enable
-    prepare = Mock(return_value=True)
-    monkeypatch.setattr(Daily, "prepare_daily", prepare)
-    assert run_page("activity", cfg)
-    prepare.assert_called_once_with(ignore_refresh=True, only="activity")
-    touch = Mock(return_value=True)
-    monkeypatch.setattr(rewards, "routine", touch)
-    assert run_page("echo", cfg, touch=True)
-    touch.assert_called_once_with(only="echo")
 
 
 @pytest.mark.parametrize("status, code", [(None, "timeout"), (403, "http_403")])

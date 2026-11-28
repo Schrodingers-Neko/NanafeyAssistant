@@ -57,9 +57,9 @@ class TestTaskAction:
 
     def test_frozen_mode_runs_assistant_exe(self, tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "frozen", True, raising=False)
-        monkeypatch.setattr(sys, "executable", str(tmp_path / "March7th Launcher.exe"))
+        monkeypatch.setattr(sys, "executable", str(tmp_path / "Nanafey Launcher.exe"))
         # 图形界面（Launcher）与 m7a.exe 在同一目录，得到同一个管理员进程
-        assert uac_free.task_action() == (str(tmp_path / "March7th Assistant.exe"), uac_free.ARGS_PLACEHOLDER)
+        assert uac_free.task_action() == (str(tmp_path / "Nanafey Assistant.exe"), uac_free.ARGS_PLACEHOLDER)
 
 
 class TestState:
@@ -78,9 +78,9 @@ class TestState:
         assert uac_free.state()[0] == uac_free.STATE_ON
 
     def test_other_install(self, workdir, fake_task):
-        fake_task["info"] = _info_for_this_install(path="D:\\Other\\March7th Assistant.exe")
+        fake_task["info"] = _info_for_this_install(path="D:\\Other\\Nanafey Assistant.exe")
         state, info = uac_free.state()
-        assert state == uac_free.STATE_OTHER and info["path"] == "D:\\Other\\March7th Assistant.exe"
+        assert state == uac_free.STATE_OTHER and info["path"] == "D:\\Other\\Nanafey Assistant.exe"
 
     def test_disabled(self, workdir, fake_task):
         fake_task["info"] = _info_for_this_install(enabled=False)
@@ -121,7 +121,7 @@ class TestEnableDisable:
 
     def test_enable_requires_worker_program(self, tmp_path, fake_task, monkeypatch):
         monkeypatch.setattr(sys, "frozen", True, raising=False)
-        monkeypatch.setattr(sys, "executable", str(tmp_path / "March7th Launcher.exe"))
+        monkeypatch.setattr(sys, "executable", str(tmp_path / "Nanafey Launcher.exe"))
         monkeypatch.setattr(schedule, "create_on_demand_task", lambda **kwargs: pytest.fail("不应注册"))
         assert uac_free.enable() is False
 

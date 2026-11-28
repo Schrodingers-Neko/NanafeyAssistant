@@ -126,8 +126,8 @@ class UpdateEngine:
 
         # 需要终止的进程名
         self.process_names = [
-            "March7th Assistant.exe",
-            "March7th Launcher.exe",
+            "Nanafey Assistant.exe",
+            "Nanafey Launcher.exe",
             "m7a.exe",
             "flet.exe",
             "gui.exe",
@@ -439,11 +439,11 @@ class UpdateEngine:
     # ── 启动应用 ─────────────────────────────────────────────────────
 
     def launch_application(self, start_minimized_to_tray: bool = False):
-        """启动新版本的 March7th Launcher。"""
+        """启动新版本的 Nanafey Launcher。"""
         self._check_cancelled()
         self._emit_progress(UpdateStage.LAUNCH, tr("正在启动新版本..."), indeterminate=True)
 
-        launcher = os.path.abspath("./March7th Launcher.exe")
+        launcher = os.path.abspath("./Nanafey Launcher.exe")
         env = build_independent_process_env()
         # 主程序需要写配置，不能继承更新器的只读角色；仅修改子进程环境。
         env.pop("MARCH7TH_CONFIG_READONLY", None)

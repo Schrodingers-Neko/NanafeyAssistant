@@ -15,37 +15,14 @@
 AVAILABLE_TASKS = {
     "main": "完整运行",
     "routine": "日常",
-    "daily": "每日实训",
-    "power": "清体力",
-    "game_update": "更新游戏",
-    "game_pre_download": "预下载游戏",
-    "app_update": "更新三月七小助手",
-    "currencywars": "货币战争",
-    "divergent": "差分宇宙",
-    "fight": "锄大地",
-    "universe": "模拟宇宙",
-    "forgottenhall": "混沌回忆",
-    "purefiction": "虚构叙事",
-    "apocalyptic": "末日幻影",
-    "currencywarsloop": "货币战争循环",
-    "currencywarstemp": "货币战争中途接管",
-    "divergentloop": "差分宇宙循环",
-    "divergenttemp": "差分宇宙中途接管",
-    "universe_gui": "模拟宇宙原生界面",
-    "fight_gui": "锄大地原生界面",
-    "universe_update": "模拟宇宙更新",
-    "fight_update": "锄大地更新",
-    "mobileui_update": "触屏模式更新",
+    # 更新游戏 / 预下载游戏 return with Nexus Anima download support (PLAN.md, milestone M4).
+    "app_update": "更新 Nanafey 小助手",
     "game": "启动游戏",
     "notify": "测试消息推送",
-    "redemption": "兑换码",
-    "screen_test": "界面可切换性测试",
-    "character_export": "角色面板导出",
 }
 
-CLI_ONLY_TASKS = {"adb_check": "ADB 自检"}
+CLI_ONLY_TASKS: dict[str, str] = {}
 
-TOUCH_ROUTINE_TASKS = frozenset({"main", "routine", "daily", "power", "screen_test", "game"})
 HOST_TASKS = frozenset({"app_update", "notify"})
 UNSUPPORTED_TASK = "当前后端不支持，未执行"
 
@@ -53,21 +30,15 @@ UNSUPPORTED_TASK = "当前后端不支持，未执行"
 def task_is_supported(task_id, config=None):
     from module.config.platform import get_control_backend, get_ui_profile
 
-    backend = get_control_backend(config)
-    if task_id == "adb_check":
-        return backend == "adb"
+    # 读取连接设置：无效配置在这里报出 InvalidGameConnection。
+    get_control_backend(config)
+    get_ui_profile(config)
     if task_id == "app_update":
         from utils.desktop_twin import in_desktop_twin
 
         return not in_desktop_twin()
     if task_id in HOST_TASKS:
         return True
-    if backend == "adb":
-        return task_id in TOUCH_ROUTINE_TASKS
-    if get_ui_profile(config).name == "touch_720":
-        if backend == "cloud":
-            return task_id == "mobileui_update"
-        return task_id in TOUCH_ROUTINE_TASKS or task_id == "mobileui_update"
     return task_id in AVAILABLE_TASKS or task_id == "workflow"
 
 
@@ -99,22 +70,6 @@ TASK_NAMES = AVAILABLE_TASKS
 PAUSABLE_TASKS = frozenset({
     "main",
     "routine",
-    "daily",
-    "power",
-    "currencywars",
-    "currencywarsloop",
-    "currencywarstemp",
-    "divergent",
-    "divergentloop",
-    "divergenttemp",
-    "fight",
-    "universe",
-    "forgottenhall",
-    "purefiction",
-    "apocalyptic",
-    "redemption",
-    "screen_test",
-    "character_export",
 })
 
 

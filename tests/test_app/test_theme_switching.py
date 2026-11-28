@@ -146,18 +146,6 @@ def test_overview_refresh_allows_window_to_apply_external_settings(qtbot, tmp_pa
     qtbot.waitUntil(lambda: window.homeInterface.greeting.mascot.isHidden(), timeout=2500)
 
 
-@pytest.mark.parametrize('theme,image', [(Theme.LIGHT, 'sponsor.jpg'), (Theme.DARK, 'sponsor_dark.jpg')])
-def test_sponsor_code_follows_theme(window, monkeypatch, theme, image):
-    from app import main_window as module
-    box = Mock()
-    monkeypatch.setattr(module, 'MessageBoxSupport', box)
-    setTheme(theme)
-    window.navigationInterface.widget('avatar').clicked.emit(True)
-    path = Path(box.call_args.args[2])
-    assert path.name == image and path.is_file()
-    box.return_value.exec.assert_called_once_with()
-
-
 def test_unrelated_config_reload_in_tray_does_not_reapply_theme(window, monkeypatch):
     from app.tools import check_theme_change
     from module import notification
@@ -205,7 +193,7 @@ def test_theme_setting_preserves_custom_assets_and_does_not_start_tasks(window, 
         assert page.greeting._background.pixelColor(0, 0).red() == 255
         button, = page.shortcutsCard._buttons
         assert button.icon().pixmap(16, 16).toImage() == FluentIcon.PLAY.icon().pixmap(16, 16).toImage()
-        assert window.windowTitle() == 'March7th Assistant'
+        assert window.windowTitle() == 'Nanafey Assistant'
     switch_language(qtbot, window, 'en_US')
     combo = window.settingInterface.themeCard.comboBox
     assert [combo.itemText(i) for i in range(combo.count())] == ['Follow system', 'Light', 'Dark']
@@ -239,7 +227,7 @@ def test_default_size_memory_and_navigation(window_size_case, window):
     assert window.minimumHeight() == 640
     navigation = window.navigationInterface
     routes = ('accountsInterface', 'searchBox', 'homeInterface', 'taskInterface', 'logInterface', 'warpInterface',
-              'toolsInterface', 'workflowInterface', 'helpInterface', 'startGameButton', 'avatar',
+              'toolsInterface', 'workflowInterface', 'helpInterface', 'startGameButton',
               'settingInterface')
     assert tuple(navigation.panel.items) == routes
     rectangles = []

@@ -68,24 +68,6 @@ class TestEnsureGameReady:
         assert log_stub.errors == []
 
 
-@pytest.mark.parametrize('ready', [False, True])
-def test_cloud_workflow_connects_without_checking_desktop_window(monkeypatch, ready):
-    game = _load_game_module()
-    controller = Mock()
-    controller.connect_to_running_game.return_value = ready
-    monkeypatch.setattr(game, 'cfg', SimpleNamespace(cloud_game_enable=True))
-    monkeypatch.setattr(game, 'get_game_controller', lambda: controller)
-    log = _LogStub()
-    monkeypatch.setattr(game, 'log', log)
-
-    assert game.ensure_game_ready() is ready
-
-    controller.connect_to_running_game.assert_called_once_with()
-    controller.is_game_running.assert_not_called()
-    controller.switch_to_game.assert_not_called()
-    assert bool(log.errors) is not ready
-
-
 class TestRunWorkflowActionGuardsGame:
     """main.py 无法安全导入（模块级 parse_args/提权），用源码结构断言守卫存在且在最前。"""
 

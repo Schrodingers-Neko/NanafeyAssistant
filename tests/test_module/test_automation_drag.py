@@ -4,7 +4,6 @@ import sys
 import pytest
 
 from module.automation.automation import Automation
-from module.automation.cdp_input import CdpInput
 from unittest.mock import Mock
 
 
@@ -127,34 +126,6 @@ def test_local_drag_group_releases_each_stroke_and_holds_only_last(monkeypatch, 
         assert clock.now == pytest.approx(3 * 0.4 + 0.25)
 
 
-@pytest.mark.parametrize("interrupted", [False, True])
-def test_cdp_drag_group_releases_each_stroke_and_stops_after_failure(monkeypatch, interrupted):
-    from module.automation import cdp_input as module
-
-    events = []
-
-    def dispatch(_, event):
-        events.append(event)
-        if interrupted and event["type"] == "mousePressed" and sum(e["type"] == "mousePressed" for e in events) == 2:
-            raise RuntimeError("interrupted")
-
-    def hold(seconds):
-        assert seconds == 0.25
-        assert sum(e["type"] == "mousePressed" for e in events) == 3
-        assert sum(e["type"] == "mouseReleased" for e in events) == 2
-
-    monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=lambda: 0, sleep=hold))
-    backend = module.CdpInput(SimpleNamespace(execute_cdp_cmd=dispatch), SimpleNamespace(error=lambda *_: None))
-    if interrupted:
-        with pytest.raises(RuntimeError):
-            backend.mouse_drag(1, 2, 3, 4, 0, 0.25, 3)
-    else:
-        assert backend.mouse_drag(1, 2, 3, 4, 0, 0.25, 3)
-    expected = 2 if interrupted else 3
-    assert sum(e["type"] == "mousePressed" for e in events) == expected
-    assert sum(e["type"] == "mouseReleased" for e in events) == expected
-
-
 @pytest.mark.parametrize("end_pause", [float("nan"), float("inf"), -1, 1.01])
 def test_drag_mouse_rejects_invalid_end_pause_before_input(end_pause):
     automation = create_automation([])
@@ -245,29 +216,6 @@ def test_local_drag_stops_at_the_current_position(monkeypatch, stop_at):
     assert sum(event[0] == "move" for event in events) == {"down": 1, "move": 2, "hold": 25}[stop_at]
 
 
-@pytest.mark.parametrize("interrupted", [False, True])
-def test_cdp_drag_holds_with_button_down_and_releases_on_interruption(monkeypatch, interrupted):
-    from module.automation import cdp_input as module
-
-    events = []
-
-    def hold(seconds):
-        assert seconds == 0.25
-        assert events[-1]["type"] == "mouseMoved" and events[-1]["buttons"] == 1
-        if interrupted:
-            raise RuntimeError("interrupted")
-
-    monkeypatch.setattr(module, "time", SimpleNamespace(monotonic=lambda: 0, sleep=hold))
-    backend = module.CdpInput(SimpleNamespace(execute_cdp_cmd=lambda _, event: events.append(event)),
-                              SimpleNamespace(error=lambda *_: None))
-    if interrupted:
-        with pytest.raises(RuntimeError):
-            backend.mouse_drag(1, 2, 3, 4, 0, 0.25)
-    else:
-        assert backend.mouse_drag(1, 2, 3, 4, 0, 0.25)
-    assert events[-1]["type"] == "mouseReleased" and events[-1]["buttons"] == 0
-
-
 @pytest.mark.parametrize('action', ['click', 'down', 'up', 'move'])
 def test_interrupted_background_pointer_result_reaches_existing_callers(action):
     automation = object.__new__(Automation)
@@ -292,25 +240,6 @@ def test_interrupted_mouse_down_does_not_sleep_or_claim_a_complete_long_press(mo
     assert automation.click_element_with_pos(((1,2),(3,4)), press_duration=1) is False
     sleep.assert_not_called()
     automation.mouse_up.assert_not_called()
-
-
-@pytest.mark.parametrize("failure", (None, "mousePressed", "mouseReleased"))
-def test_cdp_timed_click_reports_dispatch_result(failure):
-    events = []
-
-    def dispatch(_, payload):
-        event = payload["type"]
-        events.append(event)
-        if event == failure:
-            raise RuntimeError("浏览器连接中断")
-
-    backend = CdpInput(SimpleNamespace(execute_cdp_cmd=dispatch), Mock())
-    automation = object.__new__(Automation)
-    automation.input_handler = backend
-    automation.mouse_down = backend.mouse_down
-
-    assert automation.click_element_with_pos(((1, 2), (3, 4)), press_duration=0.001) is (failure is None)
-    assert events == ["mousePressed", "mouseReleased"]
 
 
 def test_timed_click_releases_even_if_interrupted_before_the_pause_checkpoint(monkeypatch):
@@ -357,32 +286,6 @@ def test_local_drag_releases_button_when_input_fails(monkeypatch, failure):
     assert events[-1] == ("up",)
 
 
-def test_cdp_drag_marks_move_event_as_left_button_held():
-    events = []
-    cloud_game = SimpleNamespace(
-        execute_cdp_cmd=lambda command, payload: events.append((command, payload)),
-    )
-    logger = SimpleNamespace(debug=lambda *_: None, error=lambda *_: None)
-    cdp_input = CdpInput(cloud_game, logger)
-
-    result = cdp_input.mouse_drag(10, 20, 30, 40, duration=0)
-
-    assert result is True
-    drag_moves = [payload for _, payload in events if payload["type"] == "mouseMoved" and payload.get("buttons") == 1]
-    assert drag_moves == [{
-        "type": "mouseMoved",
-        "button": "left",
-        "buttons": 1,
-        "x": 30,
-        "y": 40,
-        "modifiers": 0,
-        "clickCount": 0,
-        "pointerType": "mouse",
-    }]
-    assert events[-1][1]["type"] == "mouseReleased"
-    assert events[-1][1]["buttons"] == 0
-
-
 def test_drag_mouse_uses_window_dimensions_and_keeps_endpoints_inside():
     events = []
     automation = create_automation(events)
@@ -399,41 +302,3 @@ def test_drag_mouse_rejects_invalid_duration_before_input(duration):
     with pytest.raises(ValueError):
         automation.drag_mouse((0, 0), (1, 1), duration)
     assert events == []
-
-
-@pytest.mark.parametrize("failure", ["mousePressed", "dragMove", "mouseReleased"])
-def test_cdp_drag_propagates_failures_and_attempts_release(failure):
-    events = []
-
-    def dispatch(command, payload):
-        events.append(payload)
-        stage = "dragMove" if payload["type"] == "mouseMoved" and payload["buttons"] else payload["type"]
-        if stage == failure:
-            raise RuntimeError("dispatch failed")
-
-    cdp = CdpInput(SimpleNamespace(execute_cdp_cmd=dispatch), SimpleNamespace(error=lambda *_: None))
-    with pytest.raises(RuntimeError, match="dispatch failed"):
-        cdp.mouse_drag(10, 20, 30, 40, 0)
-    assert events[-1]["type"] == "mouseReleased"
-    assert events[-1]["buttons"] == 0
-
-
-def test_cdp_drag_duration_accounts_for_transport_latency(monkeypatch):
-    clock = [0.0]
-    events = []
-
-    def advance(seconds):
-        clock[0] += seconds
-
-    def dispatch(command, payload):
-        events.append(payload)
-        advance(0.05)
-
-    monkeypatch.setattr("module.automation.cdp_input.time.monotonic", lambda: clock[0])
-    monkeypatch.setattr("module.automation.cdp_input.time.sleep", advance)
-    cdp = CdpInput(SimpleNamespace(execute_cdp_cmd=dispatch), SimpleNamespace(error=lambda *_: None))
-    cdp.active_modifiers = 8
-    assert cdp.mouse_drag(0, 0, 100, 200, 1) is True
-    assert 1.1 <= clock[0] <= 1.25
-    assert events[-2]["x"] == 100 and events[-2]["y"] == 200
-    assert all(event["modifiers"] == 8 for event in events)

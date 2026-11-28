@@ -17,7 +17,7 @@ class TwinAuthPolicy:
     def __init__(self, record_path=None):
         self.record_path = Path(record_path) if record_path is not None else (
             Path(QStandardPaths.writableLocation(QStandardPaths.GenericDataLocation))
-            / "March7thAssistant" / "desktop-twin-auth-policy.json"
+            / "NanafeyAssistant" / "desktop-twin-auth-policy.json"
         )
 
     @property

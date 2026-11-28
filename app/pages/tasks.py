@@ -15,18 +15,10 @@ from module.search import normalize
 from .common import STATUS_TONES, bare_switch, icon_of, is_evernight, secondary, style_primary
 
 GROUPS = ("每天", "每周", "按月和其他")
-EDITABLE = {"echo_of_war_timestamp", "universe_timestamp"}
-RESETTABLE = {"last_run_timestamp", "currencywars_timestamp", "weekly_divergent_timestamp", "fight_timestamp",
-              "echo_of_war_timestamp", "universe_timestamp", "divergent_universe_daily_completed_count"}
-PROGRESS_LABELS = {
-    "last_run_timestamp": "上次完成每日实训",
-    "currencywars_timestamp": "上次拿满本周积分",
-    "weekly_divergent_timestamp": "上次拿满本周积分",
-    "fight_timestamp": "上次完成锄大地",
-    "echo_of_war_timestamp": "上次完成历战余响",
-    "universe_timestamp": "上次运行模拟宇宙",
-    "divergent_universe_daily_completed_count": "差分宇宙今日已完成",
-}
+# Task progress values the header can edit or reset, and their labels. Filled in with Nexus Anima tasks (M7).
+EDITABLE: set[str] = set()
+RESETTABLE: set[str] = set()
+PROGRESS_LABELS: dict[str, str] = {}
 
 
 def _progress_text(key, value):

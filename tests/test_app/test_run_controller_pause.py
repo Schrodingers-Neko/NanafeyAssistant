@@ -105,15 +105,12 @@ class TestPausableTasksWhitelist:
 
     def test_builtin_tasks_in_whitelist(self):
         from utils.tasks import PAUSABLE_TASKS
-        for task_id in ("main", "daily", "power", "currencywars", "divergent", "fight",
-                        "universe", "screen_test", "character_export"):
+        for task_id in ("main", "routine"):
             assert task_id in PAUSABLE_TASKS
 
     def test_non_automation_tasks_not_in_whitelist(self):
         from utils.tasks import PAUSABLE_TASKS
-        for task_id in ("universe_gui", "fight_gui", "app_update", "game_update",
-                        "universe_update", "fight_update", "mobileui_update",
-                        "notify", "game"):
+        for task_id in ("app_update", "game_update", "game_pre_download", "notify", "game"):
             assert task_id not in PAUSABLE_TASKS
 
 
@@ -122,12 +119,12 @@ class TestResolvePauseSupport:
 
     def test_builtin_pausable_tasks(self):
         from app.content.run_controller import RunController
-        for task_id in ("main", "daily", "currencywars", "divergentloop", "screen_test"):
+        for task_id in ("main", "routine"):
             assert RunController._resolvePauseSupport(task_id) is True
 
     def test_builtin_non_pausable_tasks(self):
         from app.content.run_controller import RunController
-        for task_id in ("universe_gui", "app_update", "game_update"):
+        for task_id in ("game", "app_update", "game_update"):
             assert RunController._resolvePauseSupport(task_id) is False
 
     def test_workflow_task_is_pausable(self):
@@ -150,7 +147,7 @@ class TestResolvePauseSupport:
         # 运行选中步骤：--workflow-name + --workflow-step-path
         from app.content.run_controller import RunController
         task = {
-            "program": "C:\\repo\\March7th Assistant.exe",
+            "program": "C:\\repo\\Nanafey Assistant.exe",
             "args": "--workflow-name 示例流程 --workflow-step-path 0/1",
         }
         assert RunController._resolvePauseSupport(task) is True
@@ -190,7 +187,7 @@ class TestWorkflowLaunchResolution:
         monkeypatch.setattr(sys, 'frozen', True, raising=False)
         task = {"program": "workflow", "workflow_name": "示例流程", "args": "示例流程"}
         program, tokens = self._resolve(task)
-        assert program.lower().endswith("march7th assistant.exe")
+        assert program.lower().endswith("nanafey assistant.exe")
         assert not any(token.endswith("main.py") for token in tokens)
         assert tokens[tokens.index("--workflow-name") + 1] == "示例流程"
 

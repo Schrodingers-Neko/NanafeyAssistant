@@ -8,8 +8,8 @@ from qfluentwidgets import InfoBar
 from module.localization import tr
 from utils import external_config
 
-_HOMEPAGES = {"universe": "https://github.com/CHNZYX/Auto_Simulated_Universe",
-              "fight": "https://github.com/linruowuyin/Fhoe-Rail"}
+# Homepages of external tools that have home actions. M7A's HSR tools were removed.
+_HOMEPAGES: dict[str, str] = {}
 
 
 def run_home_extra(window, config, action_id):

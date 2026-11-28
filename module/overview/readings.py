@@ -49,7 +49,7 @@ def power_reading(config):
 
 
 def daily_training(config, now):
-    stamp = config.last_run_timestamp
+    stamp = config.get_value("last_run_timestamp", 0)
     completed = bool(stamp) and not Date.is_next_x_am(stamp, config.refresh_hour, now=now)
     activity = 500 if completed else None
     reading = config.get_value("overview_daily_activity")

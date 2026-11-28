@@ -50,7 +50,10 @@ class AnnouncementThread(QThread):
 
     def run(self):
         try:
-            url = "https://api.kotori.top/moesnow/March7thAssistant/announcement.json"
+            from utils import brand
+            url = brand.ANNOUNCEMENT_URL
+            if not url:
+                return
             response = requests.get(url, headers=cfg.useragent)
             response.raise_for_status()
 

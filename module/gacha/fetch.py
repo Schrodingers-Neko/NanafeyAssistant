@@ -250,7 +250,7 @@ class WarpClient:
                     self.gacha_data[gtype] += gacha_list
 
         self.info['export_timestamp'] = int(time.time())
-        self.info['export_app'] = "March7thAssistant"
+        self.info['export_app'] = "NanafeyAssistant"
         try:
             with open("./assets/config/version.txt", 'r', encoding='utf-8') as file:
                 version = file.read()

@@ -34,7 +34,7 @@ class TestTaskConstants:
         for lang in LOCALES:
             switch_lang(lang)
             assert AVAILABLE_TASKS["main"] == "完整运行", f"{lang} 下常量被翻译了"
-            assert AVAILABLE_TASKS["power"] == "清体力"
+            assert AVAILABLE_TASKS["game"] == "启动游戏"
         assert TASK_NAMES is AVAILABLE_TASKS
 
     def test_all_values_are_registered_msgids(self):

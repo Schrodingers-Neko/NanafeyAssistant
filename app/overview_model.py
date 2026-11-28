@@ -123,9 +123,7 @@ class OverviewModel(QObject):
         from module.overview.shortcuts import HOME_EXTRA_TASKS, available_actions
         if action_id not in available_actions(self.config) or getattr(self.window, "_desktop_twin_hosting", False):
             return False
-        if action_id == "autoplot":
-            self.window.toolsInterface.toggleAutoPlot()
-        elif action_id == "screenshot":
+        if action_id == "screenshot":
             self.window.toolsInterface.gameScreenshotCard.clicked.emit()
         elif action_id in HOME_EXTRA_TASKS:
             from app.common.home_actions import run_home_extra

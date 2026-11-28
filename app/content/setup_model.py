@@ -8,7 +8,7 @@ from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal, Slot
 from app.common.signal_bus import signalBus
 from app.content import backend
 from app.content.settings_state import config_events
-from app.tools.adb_service import backend_changes
+from app.tools.connection import backend_changes
 from module.config import cfg
 from module.localization import tr
 from module.overview.labels import post_action_label
@@ -33,13 +33,6 @@ class GameCandidate:
 
 
 @dataclass(frozen=True)
-class CloudView:
-    browser: str
-    browsers: tuple[tuple[str, str], ...]
-    headless: bool
-
-
-@dataclass(frozen=True)
 class SummaryRow:
     step: str
     title: str
@@ -48,7 +41,8 @@ class SummaryRow:
 
 
 def _candidate(path, source, epic):
-    sources = {"configured": tr("当前设置"), "running": tr("正在运行的游戏"), "hoyoplay": tr("官方启动器"),
+    sources = {"configured": tr("当前设置"), "running": tr("正在运行的游戏"), "installed": tr("官方启动器"),
+               "hoyoplay": tr("官方启动器"),
                "default": tr("默认安装位置"), "start_menu": tr("开始菜单"), "epic": tr("Epic 游戏商城"),
                "manual": tr("手动选择")}
     server = server_for_path(path) or ""
@@ -87,10 +81,8 @@ class SetupModel(QObject):
         self.config = config
         self._job = None
         self._candidates = ()
-        self._devices = ()
         self.begin(self.pending(config))
         config_events(config).changed.connect(self._config_changed)
-        signalBus.adbDevicesChanged.connect(self._devices_changed)
         signalBus.autostartChanged.connect(self._autostart_changed)
         window.accountModel.bindingChanged.connect(self._account_changed)
         window.notifyModel.changed.connect(self.changed)
@@ -103,7 +95,7 @@ class SetupModel(QObject):
         self._first = bool(automatic)
         self._recommend = self._first and state.untouched(self.config)
         self._before_tasks = self._before_instance = None
-        self._game_before = self._cloud_before = None
+        self._game_before = None
         self._backend_before = self.backend()
         self._planner = RunPlanner(self.config, self.window.runController._saveScheduledTasks, autostart)
         self.close_result = Outcome(True)
@@ -156,10 +148,6 @@ class SetupModel(QObject):
 
     def _account_changed(self):
         self._before_tasks = self._before_instance = None
-        self.changed.emit()
-
-    def _devices_changed(self, devices):
-        self._devices = devices
         self.changed.emit()
 
     def _autostart_changed(self, source):
@@ -222,8 +210,8 @@ class SetupModel(QObject):
             return tr("请先选择游戏文件。")
         if not os.path.isfile(path):
             return tr("游戏文件不存在，请重新选择。")
-        if ntpath.basename(path).lower() != "starrail.exe":
-            return tr("请选择游戏目录里的 StarRail.exe。")
+        if ntpath.basename(path).lower() != "nexusanima.exe":
+            return tr("请选择游戏目录里的 NexusAnima.exe。")
         return ""
 
     def _game_values(self):
@@ -255,34 +243,6 @@ class SetupModel(QObject):
         if result.ok:
             self._game_before = self._game_values()
         return result
-
-    def cloud(self) -> CloudView:
-        browsers = (("integrated", tr("集成浏览器")), ("chrome", tr("Chrome")), ("edge", tr("Edge")))
-        view = CloudView(self.config.get_value("browser_type"), browsers, bool(self.config.get_value("browser_headless_enable")))
-        if self._cloud_before is None:
-            self._cloud_before = view
-        return view
-
-    def set_cloud(self, browser, headless):
-        current = self.cloud()
-        if browser not in dict(current.browsers):
-            return Outcome(False, tr("请选择可用的浏览器。"))
-        values = {}
-        if browser not in (self._cloud_before.browser, current.browser):
-            values["browser_type"] = browser
-        if headless not in (self._cloud_before.headless, current.headless):
-            values["browser_headless_enable"] = bool(headless)
-        result = self._save(values)
-        if result.ok:
-            self._cloud_before = self.cloud()
-        return result
-
-    def device_text(self):
-        serial = self.config.get_value("adb_serial")
-        for device in self._devices:
-            if (serial and device.serial == serial or not serial and len(self._devices) == 1) and device.ready:
-                return device.model or device.serial
-        return serial or tr("自动选择")
 
     def tasks(self) -> tuple[SetupTask, ...]:
         return task_setup.tasks(self.window.taskModel.available)
@@ -385,12 +345,6 @@ class SetupModel(QObject):
         if step == "run_mode":
             return {option.value: option.name for option in self.backends()}[self.backend()], "success"
         if step == "game":
-            if self.backend() == "adb":
-                return self.device_text(), "neutral"
-            if self.backend() == "cloud":
-                cloud = self.cloud()
-                mode = tr("无窗口") if cloud.headless else tr("有窗口")
-                return " · ".join((dict(cloud.browsers).get(cloud.browser, cloud.browser), mode)), "success"
             game = self.game()
             if game:
                 return " · ".join(filter(None, (game.server_text, game.source_text))), "success"
@@ -419,9 +373,6 @@ class SetupModel(QObject):
             elif step == "tasks":
                 enabled = self.enabled_tasks()
                 names = [task.name for task in self.tasks() if task.id in enabled]
-                if "power" in enabled and not self.instance_note():
-                    category, name = task_setup.instance(self.config)
-                    names[0] = tr("{task}（{category} · {name}）").format(task=names[0], category=tr(category), name=tr(name))
                 if names:
                     text = tr("、").join(names[:3])
                     if len(names) > 3:

@@ -230,7 +230,7 @@ GLOBAL_WND_PROC = WNDPROCTYPE(_global_wnd_proc)
 
 
 class NativeUpdaterWindow:
-    CLASS_NAME = "March7thAssistantUpdaterWindow"
+    CLASS_NAME = "NanafeyAssistantUpdaterWindow"
 
     def __init__(self, options: HelperOptions):
         self.options = options
@@ -258,7 +258,7 @@ class NativeUpdaterWindow:
         self._retry_context: RetryContext | None = None
 
         if self.options.mode == "finalize":
-            self._title_text = tr("正在更新 March7th Assistant")
+            self._title_text = tr("正在更新 Nanafey Assistant")
             self._status_text = tr("正在等待主程序退出...")
 
     def run(self) -> int:
@@ -297,7 +297,7 @@ class NativeUpdaterWindow:
         self.hwnd = user32.CreateWindowExW(
             0,
             self.CLASS_NAME,
-            "March7th Updater",
+            "Nanafey Updater",
             WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN,
             0x80000000,
             0x80000000,
@@ -528,7 +528,7 @@ class NativeUpdaterWindow:
 
         with self._lock:
             self._current_stage = progress.stage
-            self._title_text = tr("正在更新 March7th Assistant")
+            self._title_text = tr("正在更新 Nanafey Assistant")
             self._status_text = progress.message
             self._detail_text = detail
             self._progress_value = progress_value
@@ -543,7 +543,7 @@ class NativeUpdaterWindow:
             if self._cancel_requested:
                 return
             self._cancel_requested = True
-            self._title_text = tr("正在更新 March7th Assistant")
+            self._title_text = tr("正在更新 Nanafey Assistant")
             self._status_text = tr("已请求取消更新，正在等待当前步骤结束")
             self._detail_text = ""
             self._indeterminate = True
@@ -685,8 +685,8 @@ def parse_args(argv=None) -> HelperOptions:
     normalized_argv = ["--auto" if arg == "/auto" else arg for arg in normalized_argv]
 
     parser = argparse.ArgumentParser(
-        prog="March7th Updater",
-        description="March7th Assistant 轻量更新器",
+        prog="Nanafey Updater",
+        description="Nanafey Assistant 轻量更新器",
     )
     parser.add_argument("download_url", nargs="?")
     parser.add_argument("file_name", nargs="?")
@@ -756,7 +756,7 @@ def run_cleanup_backup(options: HelperOptions) -> int:
 
 
 def main(argv=None) -> int:
-    log.info(f"March7th Updater 进程入口 PID={os.getpid()} cwd={os.getcwd()} argv={argv}")
+    log.info(f"Nanafey Updater 进程入口 PID={os.getpid()} cwd={os.getcwd()} argv={argv}")
     load_language()
     options = parse_args(argv)
     if options.mode == "cleanup-backup":

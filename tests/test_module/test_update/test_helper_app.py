@@ -112,7 +112,7 @@ class TestVersionCheckRetry:
         window._process_result_state()
         window._thread.join(timeout=5)
 
-        assert seen[1] == (helper_app.tr("正在更新 March7th Assistant"), helper_app.tr("正在检测更新"), True)
+        assert seen[1] == (helper_app.tr("正在更新 Nanafey Assistant"), helper_app.tr("正在检测更新"), True)
 
 
 class TestVersionCheckCancel:

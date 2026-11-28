@@ -138,7 +138,7 @@ def test_real_button_changes_all_branding_and_restores_without_starting_tasks(wi
     for moment in (0, animation.DURATION_MS // 2 - 1):
         animation.timeline.setCurrentTime(moment)
         assert page.greeting._mode() == 'dark'
-        assert window.windowTitle() == 'March7th Assistant'
+        assert window.windowTitle() == 'Nanafey Assistant'
         assert mascot.pose() == original_pose
         assert window.windowIcon().pixmap(32, 32).toImage() == dark_march_icon
         assert window.titleBar.iconLabel.pixmap().toImage() == dark_march_titlebar
@@ -200,7 +200,7 @@ def test_real_button_changes_all_branding_and_restores_without_starting_tasks(wi
     assert accounts.runAllButton.property("lightCustomQss") == normal_style
     assert overlay.panel.styleSheet() == original_overlay_style
     assert page.greeting._mode() == 'light'
-    assert window.windowTitle() == 'March7th Assistant'
+    assert window.windowTitle() == 'Nanafey Assistant'
     assert mascot.pose() == original_pose and not mascot._evernight
     for label, height in empty_mascots:
         assert label.pixmap().cacheKey() == load_mascot(Mascot.OK, height, label.devicePixelRatioF()).cacheKey()
@@ -208,7 +208,7 @@ def test_real_button_changes_all_branding_and_restores_without_starting_tasks(wi
     assert window.titleBar.iconLabel.pixmap().toImage() == QIcon(
         application_icon_path(False)).pixmap(window.titleBar.iconLabel.size()).toImage()
     combo.setCurrentIndex(combo.findData('dark'))
-    assert window.windowTitle() == 'March7th Assistant'
+    assert window.windowTitle() == 'Nanafey Assistant'
     combo.setCurrentIndex(combo.findData('evernight'))
     assert window.windowTitle() == 'Evernight Assistant'
     assert window._evey_animation is None  # the intro only plays on first unlock
@@ -262,7 +262,7 @@ def test_tenth_logo_click_saves_unlock_and_theme(
     check_theme_change.applyTheme(window, Theme.LIGHT)  # System events cannot override Evernight.
     assert isDarkTheme()
     assert window.homeInterface.greeting._mode() == "dark"
-    assert window.windowTitle() == 'March7th Assistant'
+    assert window.windowTitle() == 'Nanafey Assistant'
     if cancel_after_midpoint:
         animation = window._evey_animation
         animation.timeline.setCurrentTime(animation.DURATION_MS // 2)
@@ -271,14 +271,14 @@ def test_tenth_logo_click_saves_unlock_and_theme(
     assert window._evey_animation is None
     assert window.homeInterface.greeting.crossfade.isHidden()
     assert window.homeInterface.greeting.crossfade._previous is None
-    assert window.windowTitle() == 'March7th Assistant'
+    assert window.windowTitle() == 'Nanafey Assistant'
     assert isDarkTheme() is (system_dark if cancel_theme == 'auto' else cancel_theme == 'dark')
     writes_before = cfg.set_value.call_count
     click_logo(window, qtbot, 10)
     assert combo.currentData() == cancel_theme  # Later logo clicks do not override the user's choice.
     assert cfg.set_value.call_count == writes_before
     combo.setCurrentIndex(combo.findData('dark'))
-    assert window.windowTitle() == 'March7th Assistant'
+    assert window.windowTitle() == 'Nanafey Assistant'
     combo.setCurrentIndex(combo.findData('evernight'))
     assert window._evey_animation is None
     assert window.windowTitle() == 'Evernight Assistant'
@@ -335,7 +335,7 @@ def test_unlocked_theme_survives_settings_reload_and_restart(window, qtbot, monk
     assert isDarkTheme() is (system_dark if last_theme == 'auto' else last_theme in ('dark', 'evernight'))
     assert restarted._evernight.unlocked
     if last_theme != 'evernight':
-        assert restarted.windowTitle() == 'March7th Assistant'
+        assert restarted.windowTitle() == 'Nanafey Assistant'
         assert qconfig.get(qconfig.themeColor).name() == MARCH7TH_PINK
         assert evernight_artwork.cache_info().currsize == 0
         combo.setCurrentIndex(combo.findData('evernight'))
@@ -383,7 +383,7 @@ def unavailable_evernight_artwork(monkeypatch):
 def test_unavailable_saved_theme_keeps_the_unlocked_option(unavailable_evernight_artwork, window):
     combo = window.settingInterface.themeCard.comboBox
     assert combo.findData('evernight') >= 0 and combo.currentData() == 'auto'
-    assert window.windowTitle() == 'March7th Assistant' and not isDarkTheme()
+    assert window.windowTitle() == 'Nanafey Assistant' and not isDarkTheme()
     unavailable_evernight_artwork.assert_called_once_with()
     combo.setCurrentIndex(combo.findData('evernight'))
     assert unavailable_evernight_artwork.call_count == 2
@@ -482,7 +482,7 @@ def test_evey_artwork_positions_preserve_controls(window, qtbot, monkeypatch, tm
 
     combo.setCurrentIndex(combo.findData('dark'))
     assert window._evey_animation is None
-    assert window.windowTitle() == 'March7th Assistant'
+    assert window.windowTitle() == 'Nanafey Assistant'
     window.resize(original_size)
     qtbot.wait(20)
     assert all(art.isHidden() for art in (title_art, card_art, nav_art))
@@ -743,7 +743,7 @@ def test_shell_group_rebuilds_for_each_icon_and_restores_original_identity(qtbot
     native_id = int(owner.winId())
     for active in (False, True, False):
         path = application_icon_path(active)
-        name = 'Evernight Assistant' if active else 'March7th Assistant'
+        name = 'Evernight Assistant' if active else 'Nanafey Assistant'
         set_application_icon(owner, path, name)
         expected = QIcon(path).pixmap(32, 32).toImage()
         assert owner.windowIcon().pixmap(32, 32).toImage() == expected
@@ -754,7 +754,7 @@ def test_shell_group_rebuilds_for_each_icon_and_restores_original_identity(qtbot
         assert store.GetValue(pscon.PKEY_AppUserModel_RelaunchDisplayNameResource).GetValue() == name
         assert str(Path('app.py').resolve()) in store.GetValue(pscon.PKEY_AppUserModel_RelaunchCommand).GetValue()
         current_id = store.GetValue(pscon.PKEY_AppUserModel_ID).GetValue()
-        assert current_id.startswith('March7thAssistant.')
+        assert current_id.startswith('NanafeyAssistant.')
         assert int(owner.winId()) == native_id  # no window recreation/focus loss
         if path in identities:
             assert current_id == identities[path]  # switching back restores it
@@ -768,7 +768,7 @@ def test_shell_group_rebuilds_for_each_icon_and_restores_original_identity(qtbot
                 pscon.PKEY_AppUserModel_RelaunchIconResource,
                 pscon.PKEY_AppUserModel_ID):
         assert store.GetValue(key).GetValue() is None
-    set_application_icon(owner, application_icon_path(False), 'March7th Assistant')
+    set_application_icon(owner, application_icon_path(False), 'Nanafey Assistant')
     owner.destroy()  # Surface teardown must release shell properties first.
     assert owner._taskbar_properties.store is None
 

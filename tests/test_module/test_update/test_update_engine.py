@@ -100,7 +100,7 @@ class TestLaunchApplicationEnvironment:
             assert env.get("MARCH7TH_CONFIG_READONLY") is None
             assert env == expected_env
             assert call.kwargs["close_fds"] is True
-            expected_command = [os.path.abspath("./March7th Launcher.exe")]
+            expected_command = [os.path.abspath("./Nanafey Launcher.exe")]
             if minimized:
                 expected_command.append("--start-minimized-to-tray")
             assert call.args[0] == expected_command
@@ -108,7 +108,7 @@ class TestLaunchApplicationEnvironment:
 
     def test_cleanup_keeps_readonly_after_launch(self, tmp_path, monkeypatch):
         monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", "1")
-        backup = tmp_path / "March7th Updater.old.exe"
+        backup = tmp_path / "Nanafey Updater.old.exe"
         backup.touch()
         engine = self._engine()
         engine.self_backup_path = str(backup)

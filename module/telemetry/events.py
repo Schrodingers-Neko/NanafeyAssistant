@@ -18,8 +18,6 @@ _MAX_STRING_LEN = 80
 _MAX_ERROR_TEXT_LEN = 200
 GAME_RUNTIME_BY_BACKEND = {
     "local": "local_game",
-    "cloud": "cloud_game",
-    "adb": "adb_game",
 }
 _VALID_GAME_RUNTIMES = set(GAME_RUNTIME_BY_BACKEND.values())
 STARTUP_FEATURE_CODES = (

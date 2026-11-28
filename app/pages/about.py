@@ -28,9 +28,9 @@ class AboutHeader(QWidget):
         self.setFixedHeight(196)
         self._version = version
         self.logo = QLabel(self)
-        self.titleLabel = TitleLabel(tr("三月七小助手"), self)
+        self.titleLabel = TitleLabel(tr("Nanafey 小助手"), self)
         self.versionPill = Pill(self, height=24, strong=True)
-        self.textLabel = BodyLabel(tr("崩坏：星穹铁道自动化助手，免费开源"), self)
+        self.textLabel = BodyLabel(tr("崩坏：因缘精灵启动器与助手，免费开源"), self)
         self.textLabel.setWordWrap(True)
         self.environmentLabel = secondary(CaptionLabel(
             f"Python {sys.version.split()[0]} · {platform.system()} {platform.machine()}", self))

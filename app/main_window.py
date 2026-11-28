@@ -32,21 +32,18 @@ from .common.theme_assets import application_icon_path
 from .common.window_icon import set_application_icon
 from .components.evey_animation import EveyAnimation
 
-from .card.messagebox_custom import MessageBoxSupport
 from .tools.check_update import checkUpdate
 from .tools.check_theme_change import checkThemeChange, applyTheme
 from .tools.announcement import checkAnnouncement
 from .tools.disclaimer import disclaimer
 
 from module.config import cfg
-from app.tools.adb_service import display_connection
+from app.tools.connection import display_connection
 from module.automation import auto
 from module.logger import log
 from module.game import get_game_controller
 from module.localization import tr
 from module.screen import screen
-from tasks.tool import stop_plot
-import base64
 import os
 import sys
 
@@ -353,8 +350,8 @@ class MainWindow(FluentWindow):
         self.titleBar.hBoxLayout.setContentsMargins(14, 0, 0, 0)
         easter_egg_click = EasterEggClickFilter(self.titleBar.iconLabel)
         easter_egg_click.clicked.connect(self._on_logo_clicked)
-        set_application_icon(self, application_icon_path(), 'March7th Assistant')
-        self.setWindowTitle("March7th Assistant")
+        set_application_icon(self, application_icon_path(), 'Nanafey Assistant')
+        self.setWindowTitle("Nanafey Assistant")
         # 分离系统窗口标题与应用内标题栏文本
         self._refreshWindowTitleBar()
 
@@ -407,7 +404,7 @@ class MainWindow(FluentWindow):
         return f"{self._assistant_name()} {cfg.version}"
 
     def _assistant_name(self):
-        return 'Evernight Assistant' if self._evernight_active else 'March7th Assistant'
+        return 'Evernight Assistant' if self._evernight_active else 'Nanafey Assistant'
 
     def _refreshDesktopTwinBadge(self):
         """分身内的小助手在标题栏标出身份，透过分身画面也能和主桌面的小助手区分开。"""
@@ -622,7 +619,6 @@ class MainWindow(FluentWindow):
         self.runController.taskSequenceFinished.connect(self._onTaskFinished)
         self.runController.taskStarted.connect(self._cancelTaskExit)
         # 连接自动对话切换信号
-        self.runController.autoplotToggleRequested.connect(self._onAutoplotToggleRequested)
 
     def initNavigation(self):
         navigation = self.navigationInterface
@@ -657,16 +653,6 @@ class MainWindow(FluentWindow):
         #     self._on_config_file_changed,
         #     NavigationItemPosition.BOTTOM)
 
-        navigation.addItem(
-            'avatar', FIF.HEART, tr('赞赏'),
-            lambda: MessageBoxSupport(
-                tr('支持作者🥰'),
-                tr('此程序为免费开源项目，如果你付了钱请立刻退款\n如果喜欢本项目，可以微信赞赏送作者一杯咖啡☕\n您的支持就是作者开发和维护项目的动力🚀'),
-                './assets/app/images/sponsor_dark.jpg' if isDarkTheme() else './assets/app/images/sponsor.jpg',
-                self
-            ).exec(),
-            selectable=False, position=NavigationItemPosition.BOTTOM
-        )
         self.stackedWidget.addWidget(self.accountsInterface)
         self._refreshAccountNavigation()
 
@@ -687,7 +673,7 @@ class MainWindow(FluentWindow):
         self.splashScreen.finish()
 
         # 免责声明可能退出进程，要先于后台线程：线程运行时退出会触发 Qt Fatal 中止
-        if not cfg.get_value(base64.b64decode("YXV0b191cGRhdGU=").decode("utf-8")):
+        if not cfg.get_value("auto_update"):
             disclaimer(self)
 
         self.themeListener = checkThemeChange(self)
@@ -699,7 +685,7 @@ class MainWindow(FluentWindow):
         patch_macos_tray()
         self.tray_icon = QSystemTrayIcon(self)
         self.tray_icon.setIcon(self.windowIcon())
-        self.tray_icon.setToolTip('March7th Assistant')
+        self.tray_icon.setToolTip('Nanafey Assistant')
 
         # 创建托盘菜单
         tray_menu = SystemTrayMenu(parent=self)
@@ -946,7 +932,6 @@ class MainWindow(FluentWindow):
         connection = display_connection(cfg)
         changed = connection != self._backend_connection
         if changed:
-            stop_plot()
             if connection.error is None:
                 auto.reload_connection()
                 screen.reload_profile()
@@ -959,13 +944,6 @@ class MainWindow(FluentWindow):
         """处理热键配置改变信号"""
         if hasattr(self, 'runController'):
             self.runController.updateHotkey()
-        if hasattr(self, 'toolsInterface'):
-            self.toolsInterface.automaticPlotCard.updateHotkeyHint()
-
-    def _onAutoplotToggleRequested(self):
-        """处理自动对话切换请求（全局热键触发）"""
-        if not self._desktop_twin_hosting and hasattr(self, 'toolsInterface'):
-            self.toolsInterface.toggleAutoPlot()
 
     def checkDesktopTwinReady(self):
         from utils.runs import read_active_run
@@ -1102,7 +1080,7 @@ class MainWindow(FluentWindow):
             'homeInterface': tr('总览'), 'taskInterface': tr('任务'), 'helpInterface': tr('帮助'),
             'warpInterface': tr('抽卡记录'), 'toolsInterface': tr('工具箱'),
             'workflowInterface': tr('流程编排'), 'logInterface': tr('运行'), 'accountsInterface': tr('账号'),
-            'settingInterface': tr('设置'), 'startGameButton': tr('启动游戏'), 'avatar': tr('赞赏'),
+            'settingInterface': tr('设置'), 'startGameButton': tr('启动游戏'),
         }
         for route, text in labels.items():
             self.navigationInterface.widget(route).setText(text)
@@ -1396,7 +1374,7 @@ class MainWindow(FluentWindow):
                 e.ignore()
                 self.hide()
                 self.tray_icon.showMessage(
-                    'March7th Assistant',
+                    'Nanafey Assistant',
                     tr('程序已最小化到托盘'),
                     QSystemTrayIcon.Information,
                     2000
@@ -1418,7 +1396,7 @@ class MainWindow(FluentWindow):
             e.ignore()
             self.hide()
             # self.tray_icon.showMessage(
-            #     'March7th Assistant',
+            #     'Nanafey Assistant',
             #     '程序已最小化到托盘',
             #     QSystemTrayIcon.Information,
             #     2000
@@ -1431,7 +1409,7 @@ class MainWindow(FluentWindow):
             e.ignore()
             self.hide()
             self.tray_icon.showMessage(
-                'March7th Assistant',
+                'Nanafey Assistant',
                 tr('程序已最小化到托盘'),
                 QSystemTrayIcon.Information,
                 2000
@@ -1444,18 +1422,6 @@ class MainWindow(FluentWindow):
         if connection.error:
             InfoBar.warning(title=tr('启动失败'), content=connection.error, orient=Qt.Horizontal,
                             position=InfoBarPosition.TOP, duration=5000, parent=self)
-            return
-        if connection.control_backend == "adb":
-            # 设备会话属于任务进程，在界面进程里启动游戏会一直占着设备端服务。
-            InfoBar.info(
-                title=tr('Android 设备不需要单独启动游戏'),
-                content=tr('运行任务时会自动在设备上启动游戏'),
-                orient=Qt.Horizontal,
-                isClosable=True,
-                position=InfoBarPosition.TOP,
-                duration=5000,
-                parent=self
-            )
             return
         start_game_button = self.navigationInterface.widget('startGameButton')
         if start_game_button:
@@ -1493,32 +1459,11 @@ class MainWindow(FluentWindow):
                 if not outcome.ok:
                     InfoBar.warning(tr("启动失败"), outcome.text, parent=self)
                 return
-        if cfg.cloud_game_enable and cfg.browser_type == "integrated" and not game.is_integrated_browser_downloaded():
-            InfoBar.warning(
-                title=tr('正在下载内置浏览器(ง •̀_•́)ง'),
-                content=tr("下载成功后，将自动启动云·星穹铁道"),
-                orient=Qt.Horizontal,
-                isClosable=True,
-                position=InfoBarPosition.TOP,
-                duration=10000,
-                parent=self
-            )
-        elif cfg.cloud_game_enable:
-            InfoBar.warning(
-                title=tr('正在启动游戏(❁´◡`❁)'),
-                content="",
-                orient=Qt.Horizontal,
-                isClosable=True,
-                position=InfoBarPosition.TOP,
-                duration=5000,
-                parent=self
-            )
-        else:
-            from tasks.game.starrailcontroller import StarRailController
-            starrail = StarRailController(cfg=cfg, logger=log)
-            # 桌面分身与主桌面共用游戏设置，手动启动游戏也不改写自动战斗和二倍速。
-            if not in_desktop_twin() and game_option_enabled(cfg, "auto_battle_detect_enable"):
-                starrail.change_auto_battle(True)
+        from tasks.game.starrailcontroller import StarRailController
+        starrail = StarRailController(cfg=cfg, logger=log)
+        # 桌面分身与主桌面共用游戏设置，手动启动游戏也不改写自动战斗和二倍速。
+        if not in_desktop_twin() and game_option_enabled(cfg, "auto_battle_detect_enable"):
+            starrail.change_auto_battle(True)
 
         self.game_launch_thread = GameLaunchThread(game, cfg)
         self.game_launch_thread.finished_signal.connect(self.on_game_launched)
@@ -1533,26 +1478,6 @@ class MainWindow(FluentWindow):
                 isClosable=True,
                 position=InfoBarPosition.TOP,
                 duration=2000,
-                parent=self
-            )
-        elif result == GameStartStatus.BROWSER_DOWNLOAD_FAIL:
-            InfoBar.warning(
-                title=tr('浏览器或驱动下载失败 (╥╯﹏╰╥)'),
-                content=tr("请检查网络连接是否正常"),
-                orient=Qt.Horizontal,
-                isClosable=True,
-                position=InfoBarPosition.TOP,
-                duration=5000,
-                parent=self
-            )
-        elif result == GameStartStatus.BROWSER_LAUNCH_FAIL:
-            InfoBar.warning(
-                title=tr('云游戏启动失败(╥╯﹏╰╥)'),
-                content=tr("请检查所选浏览器是否存在，网络连接是否正常"),
-                orient=Qt.Horizontal,
-                isClosable=True,
-                position=InfoBarPosition.TOP,
-                duration=5000,
                 parent=self
             )
         elif result == GameStartStatus.LOCAL_LAUNCH_FAIL:

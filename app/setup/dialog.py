@@ -116,7 +116,7 @@ class SetupDialog(QWidget):
         self.animation.setEasingCurve(QEasingCurve.Type.OutCubic)
         self.animation.valueChanged.connect(self._advance)
         if model.first_time():
-            self.rail.setHeading(tr("欢迎使用三月七小助手"), tr("花 1 分钟，设好每天要做的事"))
+            self.rail.setHeading(tr("欢迎使用 Nanafey 小助手"), tr("花 1 分钟，设好每天要做的事"))
         else:
             self.rail.setHeading(tr("首次配置向导"), tr("每一步点「下一步」时保存"))
         model.changed.connect(self._refreshRail)

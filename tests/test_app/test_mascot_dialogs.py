@@ -27,59 +27,6 @@ def assert_fits(box):
     box.hide()
 
 
-def test_confirmations_fit_in_five_languages(qtbot, monkeypatch, content_window, page_config):
-    from app.card.messagebox_custom import MessageBoxCloseWindow, MessageBoxSupport
-    from app.card.uac_free_setting_card import UacFreeSettingCard
-    from app.content import PageHost, build_page
-    from app.content.tasks.universe import confirm_external_enable
-
-    config = page_config()
-    monkeypatch.setattr(config, "set_value", Mock())
-    monkeypatch.setattr("app.tools.adb_service.list_devices", lambda *_: [])
-    parent = content_window
-    parent.resize(1280, 640)
-    parent.show()
-    hosts = {}
-    for page in ("run_mode", "game", "update"):
-        hosts[page] = PageHost(parent, QWidget(parent))
-        build_page(page, hosts[page])
-    seen = []
-    def inspect(box):
-        assert_pose(box.mascotLabel.pixmap(), Mascot.SERIOUS)
-        assert_fits(box)
-        seen.append(box.titleLabel.text())
-        return True
-    monkeypatch.setattr(MessageBox, "exec", inspect)
-    old_lang = localization.get_current_language()
-    color = qconfig.get(qconfig.themeColor)
-    try:
-        setThemeColor(EVERNIGHT_RED, save=False)
-        assert "/evernight/" in mascot_path(Mascot.WAVE, evernight=True)
-        for pose in (Mascot.SERIOUS, Mascot.LATER, Mascot.STARTLED, Mascot.BOX, Mascot.STAMP, Mascot.GIFT):
-            assert mascot_path(pose, evernight=True) == mascot_path(pose)
-        for lang in LOCALES:
-            localization.load_language(lang)
-            seen.clear()
-            assert UacFreeSettingCard.confirmEnable(parent)
-            assert hosts["run_mode"].localControlModeCard._confirm("background")
-            assert hosts["game"].autoLowerGraphicsCard._confirm(True)
-            hosts["update"].checkUpdateCard.switchButton.checkedChanged.emit(False)
-            assert confirm_external_enable(parent)
-            assert len(set(seen)) == 5
-            close = MessageBoxCloseWindow(parent)
-            tr = localization.tr
-            support = MessageBoxSupport(tr("支持作者🥰"), tr("此程序为免费开源项目，如果你付了钱请立刻退款\n"
-                "如果喜欢本项目，可以微信赞赏送作者一杯咖啡☕\n您的支持就是作者开发和维护项目的动力🚀"),
-                "./assets/app/images/sponsor.jpg", parent)
-            for box, pose in ((close, Mascot.WAVE), (support, Mascot.LATER)):
-                assert_pose(box.mascotLabel.pixmap(), pose)
-                assert_fits(box)
-            assert support.cancelButton.isHidden()
-    finally:
-        localization.load_language(old_lang)
-        setThemeColor(color, save=False)
-
-
 @pytest.mark.parametrize("button,action,result", [("yesButton", "minimize", QDialog.Accepted),
                                                   ("cancelButton", "close", QDialog.Rejected)])
 def test_close_confirmation_keeps_action_and_result(qtbot, monkeypatch, button, action, result):

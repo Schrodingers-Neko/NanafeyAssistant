@@ -14,22 +14,10 @@ STATUS_TEXT = {
     "done_month": "本月已完成", "disabled": "未开启", "not_due": "未到执行日",
     "unsupported": "当前环境不支持", "claim_only": "仅检查奖励", "zero_count": "计划次数为零",
 }
-SUMMARY_TEXT = {
-    "redemption": "检查新兑换码", "build_target": "读取培养目标", "support": "检查支援角色需求",
-    "activity": "检查已开启的活动", "resin": "每月合成", "ember": "每月购买所选物品",
-    "fight": "按配置路线运行", "lc3": "叠加三星光锥", "reward": "领取已开启的奖励",
-    "daily": "检查实训活跃度",
-}
-
-
-OPTIONS = {
-    "activity": {"activity_dailycheckin_enable": "每日签到", "activity_gardenofplenty_enable": "花藏繁生",
-                 "activity_realmofthestrange_enable": "异器盈界", "activity_planarfissure_enable": "位面分裂",
-                 "activity_journey_highlights_notification_enable": "活动热点通知"},
-    "reward": {"reward_dispatch_enable": "委托", "reward_mail_enable": "邮件", "reward_assist_enable": "支援礼盒",
-               "reward_srpass_enable": "无名勋礼", "reward_message_enable": "短信", "reward_achievement_enable": "成就"},
-    "daily": {"daily_material_enable": "合成材料", "daily_memory_one_enable": "回忆一", "daily_himeko_try_enable": "试用姬子"},
-}
+# One-line summaries for the full-run steps in the plan preview. Filled in with Nexus Anima steps (M7).
+SUMMARY_TEXT: dict[str, str] = {}
+# Option switches whose labels the preview lists for a step: {step: {switch: label}}.
+OPTIONS: dict[str, dict[str, str]] = {}
 
 
 def summary(key, cfg, touch=False):
@@ -37,27 +25,7 @@ def summary(key, cfg, touch=False):
         selected = [tr(label) for switch, label in OPTIONS[key].items() if cfg.get_value(switch, False)]
         if selected:
             return " · ".join(selected[:2]) + ("…" if len(selected) > 2 else "")
-    if key in SUMMARY_TEXT:
-        return tr(SUMMARY_TEXT[key])
-    if key == "power":
-        if cfg.power_plan:
-            return tr("体力计划 · {count} 项").format(count=len(cfg.power_plan))
-        if cfg.build_target_enable and not touch:
-            return tr("培养目标")
-        name = cfg.instance_names.get(cfg.instance_type, "")
-        return tr(name) if name else tr(cfg.instance_type)
-    if key in ("echo", "relic_cleanup"):
-        day = cfg.echo_of_war_start_day_of_week if key == "echo" else cfg.weekly_relic_cleanup_day_of_week
-        return tr("周{day}起执行").format(day=day)
-    if key == "currencywars":
-        return tr("速通模式") if cfg.currencywars_fast_mode else tr("每周积分奖励")
-    if key == "weekly_divergent":
-        return tr("难度 {level} · 周积分").format(level=cfg.weekly_divergent_level)
-    if key in ("divergent_count", "universe"):
-        label = tr("每周 {count} 次") if cfg.universe_frequency == "weekly" else tr("每天 {count} 次")
-        return label.format(count=cfg.universe_count)
-    levels = getattr(cfg, key + "_level")
-    return tr("挑战第 {level} 层").format(level="–".join(map(str, levels)) if isinstance(levels, (tuple, list)) else levels)
+    return tr(SUMMARY_TEXT[key]) if key in SUMMARY_TEXT else ""
 
 
 def preview(config, now, *, touch=False, backend="local", current_step=None):
@@ -66,7 +34,7 @@ def preview(config, now, *, touch=False, backend="local", current_step=None):
         step = plan.STEPS[key]
         state = plan.entry_state(key, config, touch=touch, now=now)
         if state == "pending":
-            state = plan.detail_state(key, config, now=now, backend=backend, headless=lambda: config.browser_headless_enable)
+            state = plan.detail_state(key, config, now=now, backend=backend, headless=lambda: False)
         if key == current_step:
             state = "running"
         detail = summary(key, config, touch)
@@ -133,12 +101,9 @@ def checks(config, now, setup, backend, last, schedule, *, schedule_available=Tr
                            "setting:scheduled_tasks"))
     hour = config.refresh_hour if isinstance(getattr(config, "bound_account", None), str) else 4
     if (last and last.status in ("failed", "partial", "aborted") and backend == last.login_required
-            and backend in ("cloud", "local") and game_day(last.ended_at or last.started_at, hour) == game_day(now, hour)):
-        cloud = backend == "cloud"
+            and backend == "local" and game_day(last.ended_at or last.started_at, hour) == game_day(now, hour)):
         items.append(Check("login", "warning", tr("上次运行需要登录"),
-                           tr("云游戏等待登录超时，请打开云游戏完成登录。") if cloud
-                           else tr("上次启动时游戏要求重新登录，请打开本地客户端登录。"),
-                           "setting:cloud_game_login_timeout" if cloud else "setting:control_backend"))
+                           tr("上次启动时游戏要求重新登录，请打开本地客户端登录。"), "setting:control_backend"))
     return tuple(items)
 
 

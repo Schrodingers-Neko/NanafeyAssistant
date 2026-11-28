@@ -21,8 +21,8 @@ def test_application_initialization_keeps_tray_running(qapp, monkeypatch):
     # 从 Qt 的默认退出策略开始，只有生产初始化逻辑才能关闭它。
     qapp.setQuitOnLastWindowClosed(True)
     try:
-        app = module.create_application(["March7th Launcher"])
-        constructor.assert_called_once_with(["March7th Launcher"])
+        app = module.create_application(["Nanafey Launcher"])
+        constructor.assert_called_once_with(["Nanafey Launcher"])
         assert app is qapp
         assert not app.quitOnLastWindowClosed()
     finally:

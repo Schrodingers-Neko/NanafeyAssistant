@@ -24,11 +24,10 @@ from utils.runs import AFTER_FINISH_CHOICES
 def parse_args():
     """解析命令行参数"""
     parser = argparse.ArgumentParser(
-        prog='March7th Assistant',
-        description='三月七小助手 - 崩坏：星穹铁道自动化工具 (CLI)',
-        epilog='更多信息请访问: https://m7a.top\n'
-               '运行自定义流程: March7th Assistant.exe --workflow-name "流程名称"\n'
-               '脚本与 AI Agent 请使用不需要管理员权限的 m7a.exe（参数相同），说明见 assets/agent/skills/march7th-assistant/SKILL.md\n'
+        prog='Nanafey Assistant',
+        description='Nanafey 小助手 - 崩坏：因缘精灵启动器与助手 (CLI)',
+        epilog='运行自定义流程: Nanafey Assistant.exe --workflow-name "流程名称"\n'
+               '脚本与 AI Agent 请使用不需要管理员权限的 m7a.exe（参数相同），说明见 assets/agent/skills/nanafey-assistant/SKILL.md\n'
                '退出码: 0 成功 / 1 失败 / 2 参数错误 / 3 需先在图形界面完成首次使用确认 / '
                '4 已有任务在运行 / 5 未获得管理员权限 / 6 任务被停止',
         add_help=False,
@@ -138,7 +137,8 @@ def parse_args():
     optional.add_argument("--data-session", help=argparse.SUPPRESS)
     from module.overview.plan import STEPS
     optional.add_argument('--retry-step', choices=sorted(STEPS.keys() - {'prepare'}), help=argparse.SUPPRESS)
-    optional.add_argument('--page-task', choices=('activity', 'reward', 'echo', 'assets', 'daily'), help=argparse.SUPPRESS)
+    from module.task_catalog import BY_ID as PAGE_TASKS
+    optional.add_argument('--page-task', choices=tuple(PAGE_TASKS), help=argparse.SUPPRESS)
     optional.add_argument('--startup-task', action='store_true', help=argparse.SUPPRESS)
     optional.add_argument('--scheduled', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -186,8 +186,8 @@ def parse_args():
             print(f"  {task_id:<20} {task_name}")
         print("-" * 40)
         print("\n使用示例:")
-        print("  启动并执行完整运行:     March7th Assistant.exe main")
-        print("  执行每日实训:           March7th Assistant.exe daily")
+        print("  启动并执行完整运行:     Nanafey Assistant.exe main")
+        print("  执行每日实训:           Nanafey Assistant.exe daily")
         sys.exit(0)
 
     # 处理 --list-workflows 参数
@@ -214,8 +214,8 @@ def parse_args():
             print("  （暂无流程，请先在图形界面的流程编排中创建）")
         print("-" * 40)
         print("\n使用示例:")
-        print('  运行流程:       March7th Assistant.exe --workflow-name "流程名称"')
-        print('  运行指定步骤:   March7th Assistant.exe --workflow-name "流程名称" --workflow-step-path 0/1')
+        print('  运行流程:       Nanafey Assistant.exe --workflow-name "流程名称"')
+        print('  运行指定步骤:   Nanafey Assistant.exe --workflow-name "流程名称" --workflow-step-path 0/1')
         sys.exit(0)
 
     # 查询类命令：无需管理员权限，不运行任务
@@ -270,12 +270,9 @@ if args.after_finish:
 
 
 import atexit
-import base64
 import time
 
-# ADB 自检通过设备端服务执行，无需 Windows 管理员权限。
-adb_check_only = args.task == "adb_check" and not args.workflow_name
-requires_admin = not adb_check_only
+requires_admin = True
 
 if sys.platform == 'win32':
     from utils.admin import is_user_admin
@@ -290,7 +287,7 @@ if sys.platform == 'win32':
         try:
             backend = get_control_backend(cfg)
             get_ui_profile(cfg)
-            requires_admin = task_is_supported(requested, cfg) and not (requested == "screen_test" and backend == "adb")
+            requires_admin = task_is_supported(requested, cfg)
         except InvalidGameConnection:
             requires_admin = False  # 由运行记录入口报告无效配置，无需提权。
     # 带 --run-id 的是入口转交出来的管理员进程：即使没拿到管理员权限也不能再转交一次，否则会不断重复启动自己
@@ -424,27 +421,11 @@ from module.workflow import WorkflowRunner, load_workflow_execution_payload, des
 from utils.screenshot_util import save_error_screenshot
 
 import tasks.game as game
-from module.game import cloud_game
-from module.game.adb_transport import AdbError
-from module.game.adb_status import publish_status
-from tasks.game import GameStartupUnavailable, adb_check
-from module.game.cloud import CloudGamePaidTimeExhaustedError, CloudGameZeroDurationError
+from tasks.game import GameStartupUnavailable
 from tasks.base.task_steps import GameRecoveryError
-import tasks.reward as reward
-import tasks.challenge as challenge
 import tasks.version as version
 import tasks.version.app_update as app_update_task
 
-from tasks.daily.daily import Daily
-from tasks.daily.fight import Fight
-from tasks.power.power import Power
-from tasks.weekly.universe import Universe
-from tasks.daily.redemption import Redemption
-from tasks.weekly.currency_wars import CurrencyWars
-from tasks.weekly.divergent_universe import DivergentUniverse
-from tasks.base.genshin_starRail_fps_unlocker import Genshin_StarRail_fps_unlocker
-from tasks.base import screen_test
-from tasks import character_export
 
 
 from utils.console import pause_on_error, pause_on_success, pause_always, is_docker_started
@@ -463,7 +444,7 @@ telemetry.init(
 telemetry.track_feature("run_invoker", run_session.record["invoker"])
 
 # 安装登记：供 AI Agent / 脚本查找本机的小助手安装位置
-if not adb_check_only and not is_docker_started():
+if not is_docker_started():
     try:
         from utils.install_registry import register_install
         register_install(cfg.version)
@@ -471,7 +452,7 @@ if not adb_check_only and not is_docker_started():
         pass
 
 # 会操控游戏或替换程序文件的任务：同一时间只允许一个在运行
-EXCLUSIVE_ACTIONS = PAUSABLE_TASKS | {"game", "game_update", "game_pre_download", "app_update", "adb_check"}
+EXCLUSIVE_ACTIONS = PAUSABLE_TASKS | {"game", "game_update", "game_pre_download", "app_update"}
 
 
 def _force_stop():
@@ -506,8 +487,8 @@ def ensure_exclusive_run():
 
 
 def first_run():
-    if not is_docker_started() and not cfg.get_value(base64.b64decode("YXV0b191cGRhdGU=").decode("utf-8")):
-        log.error("首次使用请先打开图形界面 March7th Launcher，阅读并确认免责声明")
+    if not is_docker_started() and not cfg.get_value("auto_update"):
+        log.error("首次使用请先打开图形界面 Nanafey Launcher，阅读并确认免责声明")
         pause_always()
         sys.exit(EXIT_FIRST_RUN_REQUIRED)
 
@@ -519,22 +500,11 @@ def _game_connection(task_id):
             raise GameStartupUnavailable(tr(UNSUPPORTED_TASK))
         if task_id not in HOST_TASKS:
             game.prepare_game_connection(backend, profile.name)
-        if backend == "adb" and task_id not in HOST_TASKS:
-            controller = game.get_game_controller("adb")
-            with publish_status(controller, run_session):
-                try:
-                    yield
-                finally:
-                    controller.close()
-        else:
-            if "adb_status_endpoint" in run_session.record:
-                run_session.record.pop("adb_status_endpoint")
-                run_session.update_record()
-            recover_temporary_graphics(log)
-            try:
-                yield
-            finally:
-                restore_temporary_graphics(final=True)
+        recover_temporary_graphics(log)
+        try:
+            yield
+        finally:
+            restore_temporary_graphics(final=True)
 
 
 def run_main_actions(no_run_immediately=False):
@@ -558,12 +528,7 @@ def run_main_actions(no_run_immediately=False):
                 from utils.runs import publish_full_plan
                 publish_full_plan(cfg, touch=get_ui_profile(cfg).name == "touch_720", backend=get_control_backend(cfg))
                 publish_progress(phase="execute")
-                if get_ui_profile(cfg).name == "touch_720":
-                    from tasks.touch import rewards
-
-                    success = rewards.routine(full_run=True)
-                else:
-                    success = Daily.start()
+                success = run_routine(full_run=True)
                 publish_progress(phase="finish")
                 telemetry.track_task_complete("main", success is not False, time.time() - main_start_time)
                 if success is False:
@@ -576,11 +541,6 @@ def run_main_actions(no_run_immediately=False):
                         game.stop(False, success=False)
                     return False
                 game.stop(True)
-            except CloudGameZeroDurationError as e:
-                telemetry.track_task_complete("main", False, time.time() - main_start_time)
-                # 时长为 0 时重启也无法恢复：循环模式等到下次定时再运行，避免容器反复重启并推送通知
-                if not game.wait_after_cloud_zero_duration(e):
-                    raise
             except GameRecoveryError as error:
                 telemetry.track_task_complete("main", False, time.time() - main_start_time)
                 if effective_after_finish(cfg.after_finish) != "Loop" or is_gui_started():
@@ -600,126 +560,51 @@ def run_main_actions(no_run_immediately=False):
                 raise
 
 
+def run_routine(*, full_run=False, only=None):
+    """Run the Nexus Anima routine steps. The plan is empty until automation tasks exist (milestone M7)."""
+    from module.overview import plan
+    from tasks.base.task_steps import run_steps
+
+    touch = get_ui_profile(cfg).name == "touch_720"
+    order = plan.plan_order(cfg, touch) if full_run else plan.TOUCH if touch else plan.PREPARATION
+    steps = plan.select_steps(order, cfg, {}, full_run=full_run, touch=touch, only=only)
+    if not steps:
+        log.info("暂无可执行的日常步骤")
+        return True
+    return run_steps(steps)
+
+
 def run_sub_task(action, task_override=None):
     from utils.runs import effective_after_finish, observe_step, publish_progress
 
     publish_progress(phase="launch")
-    # 不兼容无窗口模式的任务仅覆盖本次启动方式，不修改用户配置。
-    visible_cloud_tasks = {"fight", "universe"}
-    success = True
-    if action in ("currencywars", "currencywarsloop"):
-        game.start(headless=None, screen_ready=CurrencyWars.game_screen_ready, preserve_cloud_session=True)
-    elif action not in ("currencywarstemp", "divergenttemp"):
-        game.start(headless=False if action in visible_cloud_tasks else None)
-    else:
-        task_power_request.acquire(log)
-        backend = get_control_backend(cfg)
-        if action == "divergenttemp":
-            if backend == "cloud" and not cloud_game.start_game_process():
-                raise ConnectionError("启动或连接浏览器失败")
-            game.switch_to_game()
-        elif backend == "cloud":
-            if not game.connect_to_running_cloud_game():
-                raise GameStartupUnavailable("连续无法连接正在运行的云游戏，请检查会话后继续任务")
-        else:
-            game.prepare_local_takeover()
-
-    def _run_loop_task_with_telemetry(task_id, task_fn):
-        while True:
-            pause_ctl.checkpoint()
-            telemetry.track_task_start(task_id)
-            task_start_time = time.time()
-            try:
-                success = bool(task_fn())
-                telemetry.track_task_complete(task_id, success, time.time() - task_start_time)
-            except Exception:
-                telemetry.track_task_complete(task_id, False, time.time() - task_start_time)
-                raise
-
-    def currencywars(mode=None):
-        war = CurrencyWars()
-        if mode == "loop":
-            _run_loop_task_with_telemetry("currencywarsloop", lambda: war.start(loop=True))
-        else:
-            return war.start(resume=mode == "temp")
-
-    def divergent(mode=None):
-        universe = DivergentUniverse()
-        if mode == "loop":
-            _run_loop_task_with_telemetry("divergentloop", universe.start)
-        elif mode == "temp":
-            return universe.loop()
-        else:
-            return universe.start()
+    game.start()
 
     sub_tasks = {
-        "routine": Daily.routine,
-        "daily": Daily.run_standalone,
-        "power": Power.run,
-        "currencywars": lambda: currencywars(),
-        "currencywarsloop": lambda: currencywars("loop"),
-        "currencywarstemp": lambda: currencywars("temp"),
-        "divergent": lambda: divergent(),
-        "divergentloop": lambda: divergent("loop"),
-        "divergenttemp": lambda: divergent("temp"),
-        "fight": Fight.start,
-        "screen_test": screen_test.run,
-        "character_export": character_export.run,
-        "universe": lambda: Universe.start(category="universe"),
-        "forgottenhall": lambda: challenge.start("memoryofchaos"),
-        "purefiction": lambda: challenge.start("purefiction"),
-        "apocalyptic": lambda: challenge.start("apocalyptic"),
-        "redemption": Redemption.start
+        "routine": run_routine,
     }
     publish_progress(phase="execute")
+    success = True
     task = task_override or sub_tasks.get(action)
     if task:
         if action != "routine":
             task = observe_step(action, task)
-        if action in ("currencywarsloop", "divergentloop"):
-            task()
-        else:
-            telemetry.track_task_start(action)
-            task_start_time = time.time()
-            try:
-                result = task()
-                success = result is not False
-                telemetry.track_task_complete(action, success, time.time() - task_start_time)
-            except Exception:
-                telemetry.track_task_complete(action, False, time.time() - task_start_time)
-                raise
+        telemetry.track_task_start(action)
+        task_start_time = time.time()
+        try:
+            result = task()
+            success = result is not False
+            telemetry.track_task_complete(action, success, time.time() - task_start_time)
+        except Exception:
+            telemetry.track_task_complete(action, False, time.time() - task_start_time)
+            raise
     publish_progress(phase="finish")
-    if action not in ("screen_test", "character_export"):
-        if success:
-            game.stop(False)
-        elif effective_after_finish(cfg.after_finish) == "Exit":
-            # 失败时仅响应显式退出游戏，不执行成功后的系统操作或循环等待。
-            game.get_game_controller().stop_game()
+    if success:
+        game.stop(False)
+    elif effective_after_finish(cfg.after_finish) == "Exit":
+        # 失败时仅响应显式退出游戏，不执行成功后的系统操作或循环等待。
+        game.get_game_controller().stop_game()
     return success
-
-
-def run_sub_task_gui(action):
-    gui_tasks = {
-        "universe_gui": Universe.gui,
-        "fight_gui": Fight.gui
-    }
-    task = gui_tasks.get(action)
-    if task and not task():
-        pause_always()
-    sys.exit(0)
-
-
-def run_sub_task_update(action):
-    update_tasks = {
-        "universe_update": Universe.update,
-        "fight_update": Fight.update,
-        "mobileui_update": Genshin_StarRail_fps_unlocker.update
-    }
-    task = update_tasks.get(action)
-    if task:
-        task()
-    pause_always()
-    sys.exit(0)
 
 
 def run_notify_action():
@@ -779,7 +664,6 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
     from utils.runs import publish_progress
 
     touch = get_ui_profile(cfg).name == "touch_720"
-    touch_tasks = {"routine", "daily", "power"}
     backend = get_control_backend(cfg)
     first_run()
     # 启动暂停控制器（仅在 GUI 注入了 MARCH7TH_CONTROL_FILE 时生效，其余场景惰性关闭）
@@ -793,21 +677,14 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
     if (action or "main") in EXCLUSIVE_ACTIONS:
         ensure_exclusive_run()
 
-    if action == "adb_check":
-        if backend != "adb":
-            raise AdbError("backend_required", tr("ADB 自检需要设置 control_backend: adb"))
-        publish_progress(phase="execute")
-        task_power_request.acquire(log)
-        return adb_check.run(game.get_game_controller("adb"))
-
     # 完整运行
     if action is None or action == "main":
         return run_main_actions(no_run_immediately)
 
     # 子任务
-    elif action in ["routine", "daily", "power", "currencywars", "currencywarsloop", "currencywarstemp", "divergent", "divergentloop", "divergenttemp", "fight", "universe", "forgottenhall", "purefiction", "apocalyptic", "redemption", "screen_test", "character_export"]:
+    elif action == "routine":
         page_task = run_session.record.get("page_task")
-        if action == "routine" and isinstance(page_task, str):
+        if isinstance(page_task, str):
             from tasks.page_actions import run_page
             from module.task_catalog import BY_ID
             if touch and not BY_ID[page_task].touch:
@@ -815,33 +692,12 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
                 return False
             return run_sub_task(action, task_override=lambda: run_page(page_task, cfg, touch=touch))
         retry_step = run_session.record.get("retry_step")
-        if action == "routine" and isinstance(retry_step, str):
-            if touch:
-                from tasks.touch import rewards
-
-                return run_sub_task(action, task_override=lambda: rewards.routine(full_run=True, only=retry_step))
-            return run_sub_task(action, task_override=lambda: Daily.start(only=retry_step))
-        if touch and action in touch_tasks:
-            from tasks.touch import power, rewards
-
-            touch_actions = {
-                "daily": rewards.run_daily_training,
-                "power": power.run_standalone,
-                "routine": rewards.routine,
-            }
-            return run_sub_task(action, task_override=touch_actions[action])
+        if isinstance(retry_step, str):
+            return run_sub_task(action, task_override=lambda: run_routine(only=retry_step))
         return run_sub_task(action)
 
     publish_progress(phase="launch" if action == "game" else "execute")
-    # 子任务 原生图形界面
-    if action in ["universe_gui", "fight_gui"]:
-        run_sub_task_gui(action)
-
-    # 子任务 更新项目
-    elif action in ["universe_update", "fight_update", "mobileui_update"]:
-        run_sub_task_update(action)
-
-    elif action == "game":
+    if action == "game":
         game.start(optimize_graphics=False)
 
     elif action == "app_update":
@@ -918,9 +774,6 @@ if __name__ == "__main__":
             # 外部停止指令（图形界面停止按钮或 --control <运行编号> stop）：不再发出任何键鼠操作，
             # 也不按错误处理（不截图、不推送）
             release_input(close=True)
-            connection = getattr(e, "game_connection", None)
-            if connection and connection[0] == "cloud" and args.task not in HOST_TASKS:
-                cloud_game.preserve_running_browser()
             try:
                 pause_ctl.stop()
             except Exception as e:
@@ -928,15 +781,10 @@ if __name__ == "__main__":
             run_session.note(status=STATUS_STOPPED)
             log.warning("任务已按停止指令结束")
             sys.exit(EXIT_STOPPED)
-        except CloudGamePaidTimeExhaustedError as error:
-            release_input()
-            run_session.note(error=str(error), reason="cloud_game_paid_time_exhausted")
-            notif.flush_batch()
-            sys.exit(EXIT_FAILED)
         except InvalidGameConnection as error:
             _report_invalid_connection(error)
             sys.exit(EXIT_FAILED)
-        except (AdbError, ProfileAssetNotFoundError, TouchProfileInputError) as e:
+        except (ProfileAssetNotFoundError, TouchProfileInputError) as e:
             release_input()
             run_session.note(error=str(e))
             log.error(str(e))
@@ -955,8 +803,6 @@ if __name__ == "__main__":
             terminal = isinstance(e, GameRecoveryError)
             connection = getattr(e, "game_connection", None)
             with pin_game_connection(cfg, connection=connection) if connection else nullcontext():
-                if terminal and get_control_backend(cfg) == "cloud":
-                    cloud_game.preserve_running_browser()
                 screenshot_path = e.screenshot if terminal else save_error_screenshot(log)
             run_session.note(error=str(e), screenshot=screenshot_path, reason=e.reason if terminal else None)
             # 合并模式下先发送已收集的通知

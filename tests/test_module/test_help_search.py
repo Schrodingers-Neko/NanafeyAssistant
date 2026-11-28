@@ -18,8 +18,7 @@ def test_body_search_returns_section_ranges_and_title_priority():
     assert search_help("ｉｎｓｔａｌｌａｔｉｏｎ", "en_US").hits[0].section.title == "Download and Installation"
     assert search_help("不起作用的不存在词9281").suggestions == SearchIndex.suggestions()
     assert not search_help(" ").hits
-    assert any(h.section.doc_id == "TasksTable" and not h.section.anchor for h in search_help("派遣委托").hits)
-    assert any(h.section.doc_id == "Changelog" and h.section.anchor for h in search_help("Topics").hits)
+    assert any(h.section.doc_id == "Changelog" and h.section.anchor for h in search_help("分叉").hits)
     assert any("后台" in h.section.title for h in search_help("不占鼠标").hits)
 
 

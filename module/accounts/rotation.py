@@ -33,7 +33,7 @@ class ChildJob:
     def __init__(self, child_id):
         import win32job as api
 
-        self.name = "Local\\M7A-rotation-" + child_id
+        self.name = "Local\\Nanafey-rotation-" + child_id
         self.handle = api.CreateJobObject(None, self.name)
         info = api.QueryInformationJobObject(self.handle, api.JobObjectExtendedLimitInformation)
         info["BasicLimitInformation"]["LimitFlags"] |= (

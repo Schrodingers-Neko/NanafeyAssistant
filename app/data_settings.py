@@ -84,7 +84,7 @@ def build_data_cards(owner, parent):
 
 def save_data(parent, diagnostics):
     title = tr("导出排查包") if diagnostics else tr("备份数据")
-    filename = "March7th-diagnostics.zip" if diagnostics else "March7th-backup.zip"
+    filename = "Nanafey-diagnostics.zip" if diagnostics else "Nanafey-backup.zip"
     path, _ = QFileDialog.getSaveFileName(parent, title, filename, "ZIP (*.zip)")
     if path:
         try:

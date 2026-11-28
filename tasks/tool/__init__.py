@@ -2,7 +2,6 @@ from typing import Literal
 from module.config import cfg
 from module.config.platform import get_control_backend
 from .screenshot import ScreenshotApp
-from .autoplot import AutoPlot
 from module.game import get_game_controller
 from module.automation.screenshot import Screenshot
 from module.logger import log
@@ -32,15 +31,10 @@ class ToolManager:
         # 连接信号到槽函数
         self.signals.show_window.connect(self._show_screenshot_window_slot)
         self.signals.show_error.connect(self._show_error_dialog_slot)
-        # AutoPlot instance
-        self.autoplot_instance = None
-
-    def run(self, tool: Literal["screenshot", "plot"]):
+    def run(self, tool: Literal["screenshot"]):
         try:
             if tool == "screenshot":
                 self.run_screenshot()
-            elif tool == "plot":
-                self.run_plot()
         except Exception as e:
             log.error(e)
 
@@ -145,36 +139,15 @@ class ToolManager:
         """触发显示错误弹窗的信号（可从任何线程调用）"""
         self.signals.show_error.emit(message)
 
-    def get_autoplot_instance(self):
-        """获取或创建AutoPlot实例"""
-        if self.autoplot_instance is None:
-            self.autoplot_instance = AutoPlot(cfg.game_title_name)
-        return self.autoplot_instance
-
-    def run_plot(self):
-        """自动对话（后台运行，无窗口）"""
-        instance = self.get_autoplot_instance()
-        instance.start()
-
-    def stop_plot(self):
-        """停止自动对话"""
-        if self.autoplot_instance is not None:
-            self.autoplot_instance.stop()
-
-    def update_plot_options(self, options: dict):
-        """更新自动对话配置"""
-        instance = self.get_autoplot_instance()
-        instance.update_options(options)
-
 
 # 全局工具管理器实例
 _tool_manager = ToolManager()
 
 
-def start(tool: Literal["screenshot", "plot"]):
+def start(tool: Literal["screenshot"]):
     """
     启动工具管理器的方法。
-    :param tool: 启动工具，可以是'screenshot'或'plot'。
+    :param tool: 启动工具，目前只有'screenshot'。
     """
     if tool == "screenshot":
         # 在后台线程中执行截图
@@ -191,19 +164,6 @@ def start(tool: Literal["screenshot", "plot"]):
         # 在后台线程执行截图，不阻塞主线程
         capture_thread = threading.Thread(target=capture_and_show, daemon=True)
         capture_thread.start()
-    elif tool == "plot":
-        # 直接主线程调用窗口
-        _tool_manager.run_plot()
-
-
-def stop_plot():
-    """停止自动对话"""
-    _tool_manager.stop_plot()
-
-
-def update_plot_options(options: dict):
-    """更新自动对话配置"""
-    _tool_manager.update_plot_options(options)
 
 
 def start_screenshot_from_file(file_path: str):

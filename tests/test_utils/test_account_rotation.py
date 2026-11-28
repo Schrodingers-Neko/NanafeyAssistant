@@ -436,61 +436,11 @@ def test_diagnostics_and_backup_exclude_old_password(setup, tmp_path):
         assert "虚构甲".encode() not in output
 
 
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地客户端轮流运行")
-def test_joined_rotation_uses_two_isolated_plans_and_notices(setup, monkeypatch, tmp_path):
-    from module.config.config import Config
-    from module.accounts import runtime
-
-    store, config, args, parent = setup
-    cfg = object.__new__(Config)
-    Config.__init__(
-        cfg, "assets/config/version.txt", "assets/config/config.example.yaml", str(tmp_path / "config.yaml")
-    )
-    cfg.set_values({"control_backend": "local", "auto_update": True, "notify_merge": True})
-    store.update(B, plan="independent")
-    store.modify(B, "plan.yaml", lambda d: d.update(universe_count=17))
-    monkeypatch.setattr(runtime, "server_for_path", lambda _: "cn")
-    monkeypatch.setattr(runtime, "check_client", lambda *args, **kwargs: None)
-    monkeypatch.setenv("M7A_ROTATION_MERGE", "1")
-    seen = []
-
-    def fake_child(session, row, task, args):
-        # Each child gets its own Config, simulated client identity, and real storage/record semantics.
-        child = runs.RunSession.begin(task=task, run_id=row["run_id"], capture=False)
-        child.update_record(parent_run_id=session.run_id)
-        monkeypatch.setattr(runtime, "gamereg_uid", lambda _: int(row["uid"]))
-        separate = object.__new__(Config)
-        Config.__init__(
-            separate, "assets/config/version.txt", "assets/config/config.example.yaml", cfg.config_path
-        )
-        runtime.begin_account_run(separate, row["uid"], task, child)
-        runtime.verify_ready(separate)
-        seen.append((separate.last_run_timestamp, separate.universe_count))
-        separate.save_timestamp("last_run_timestamp")
-        messages.collect(Mock(), child.record, "虚构任务已完成", None, "all")
-        child.finish(0)
-        return "success", None
-
-    sink = Mock()
-
-    def finish(session, config, rotation):
-        messages.send_summary(rotation, True, notifier=sink)
-
-    assert rotation.rotate(parent, cfg, args, store=store, run_child=fake_child, finish=finish) == 0
-    assert seen == [(0, cfg.universe_count), (0, 17)]
-    assert all(store.read(uid, "state.yaml")["last_run_timestamp"] > 0 for uid in (A, B))
-    assert cfg.last_run_timestamp == 0
-    body = sink.notify.call_args.kwargs["content"]
-    assert body.count("虚构任务已完成") == 2 and "虚构甲" in body and "虚构乙" in body
-
-
 @pytest.mark.parametrize(
     "selector,task,enabled,expected_reason",
     [
-        ("虚构乙", "daily", False, "account_unsupported"),
-        pytest.param("不存在的虚构名称", "daily", True, "account_not_found",
-                     marks=pytest.mark.skipif(sys.platform != "win32", reason="启用轮流后才检查账号身份")),
-        pytest.param(B, "currencywarstemp", True, "account_mismatch",
+        ("虚构乙", "routine", False, "account_unsupported"),
+        pytest.param("不存在的虚构名称", "routine", True, "account_not_found",
                      marks=pytest.mark.skipif(sys.platform != "win32", reason="启用轮流后才检查账号身份")),
         ("all", "workflow", True, "account_unsupported"),
     ],

@@ -6,7 +6,7 @@ import time
 
 class WinotifyNotifier(Notifier):
     def send(self, title: str, content: str):
-        toast = Notification(app_id="March7thAssistant",
+        toast = Notification(app_id="NanafeyAssistant",
                              title=title,
                              msg=content,
                              icon=os.path.join(os.getcwd(), "assets", "screenshot", "March7th.png"),

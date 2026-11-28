@@ -17,15 +17,6 @@ def save_error_screenshot(logger, *, propagate_errors=()):
         # 延迟导入以避免循环依赖
         from module.automation import auto
 
-        # 云游戏模式下，若浏览器已关闭则跳过截图
-        from module.config import cfg
-        from module.config.platform import get_control_backend
-        if get_control_backend(cfg) == 'cloud':
-            from module.game import cloud_game
-            if not cloud_game.driver:
-                logger.debug("云游戏浏览器未运行，跳过错误截图")
-                return None
-
         # 确保截图目录存在
         screenshot_dir = paths.error_screenshots_dir()
         if not os.path.exists(screenshot_dir):

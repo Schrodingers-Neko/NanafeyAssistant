@@ -42,6 +42,8 @@ class MetaRow(QWidget):
         layout.addWidget(self.versionLabel)
         layout.addStretch(1)
         layout.addWidget(self.websiteButton)
+        from utils import brand
+        self.websiteButton.setVisible(bool(brand.DOCS_URL))
         self.retranslate(page)
 
     def retranslate(self, page):
@@ -157,6 +159,8 @@ class DocPage(ScrollArea):
 
     def copySectionLink(self, anchor):
         url = website_url(self.doc.id, anchor, self.doc.language)
+        if not url:
+            return
         QApplication.clipboard().setText(url)
         InfoBar.success(title="", content=tr("已复制本节的官网链接"), duration=1800,
                         position=InfoBarPosition.TOP, parent=self.interface.window())

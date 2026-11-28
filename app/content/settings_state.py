@@ -71,8 +71,6 @@ MANUAL = {
     "control_backend": "运行方式需要检查任务状态",
     "update_source": "切换更新源会检查更新",
     "autostart_open_gui": "需要同步系统计划任务",
-    "adb_path": "设备连接由运行方式页面管理",
-    "adb_serial": "设备连接由运行方式页面管理",
     "scheduled_tasks": "定时计划由运行页管理",
 }
 
@@ -108,19 +106,6 @@ def refresh_card(item, host):
     if key == "game_launch_method":
         _sync_combo(host.gamePathCard.comboBox, value)
         host.gamePathCard._updateDescription()
-        return
-    if item.widget.startswith("adbAdvancedCard."):
-        panel = host.adbAdvancedCard
-        if key == "adb_device_type":
-            _sync_combo(panel.typeComboBox, value or "auto")
-        elif key == "adb_tap_ms":
-            with QSignalBlocker(panel.tapSpinBox):
-                panel.tapSpinBox.setValue(value)
-        elif key == "adb_path":
-            card.setContent(panel._pathText())
-        elif key == "adb_serial":
-            panel.refreshSerial()
-            host.adbDeviceCard.setSelectedSerial()
         return
     if key in ("ui_theme", "ui_language", "autostart_open_gui", "mirrorchyan_cdk"):
         return
@@ -160,9 +145,6 @@ def refresh_card(item, host):
             card.contentLabel.setText(card.translate_to_chinese(value))
         elif hasattr(card, "_get_display_text"):
             card.contentLabel.setText(card._get_display_text())
-        elif key == "browser_launch_argument":
-            card.configvalue = str(value)
-            card.contentLabel.setText(card.configvalue)
     if hasattr(card, "_update_content_text"):
         card._update_content_text()
     if hasattr(card, "refreshTimestampContent"):

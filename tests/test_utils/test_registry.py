@@ -219,6 +219,8 @@ class TestGameAutoHdr:
 
 class TestGameAccount:
     def test_get_reg_path_uses_selected_game(self):
-        from utils.registry.gameaccount import get_reg_path
-        with patch("utils.registry.star_rail_setting.get_registry_key_path", return_value="selected-path"):
-            assert get_reg_path() == "selected-path"
+        from utils.registry.gameaccount import get_reg_path, reg_path_cn
+        assert get_reg_path(r"C:\Games\NexusAnima Game\NexusAnima.exe") == reg_path_cn
+        assert get_reg_path(r"C:\Games\Star Rail\StarRail.exe") is None
+        with patch("module.config.cfg.get_value", return_value=r"D:\NexusAnima.exe"):
+            assert get_reg_path() == reg_path_cn

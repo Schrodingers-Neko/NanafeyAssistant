@@ -241,7 +241,7 @@ class AccountsInterface(QWidget):
             self.showAccount(dialog.login.uid)
 
     def addFromClient(self):
-        path, _ = QFileDialog.getOpenFileName(self.window_, tr("选择游戏客户端"), "", "StarRail.exe (StarRail.exe)")
+        path, _ = QFileDialog.getOpenFileName(self.window_, tr("选择游戏客户端"), "", "NexusAnima.exe (NexusAnima.exe)")
         if not path:
             return
         dialog = AddAccountDialog(lambda: self.model.login(path), self.window_)
@@ -292,7 +292,7 @@ class AccountsInterface(QWidget):
         info = self.info()
         if info is None:
             return
-        path, _ = QFileDialog.getOpenFileName(self.window_, tr("选择游戏客户端"), info.game_path, "StarRail.exe (StarRail.exe)")
+        path, _ = QFileDialog.getOpenFileName(self.window_, tr("选择游戏客户端"), info.game_path, "NexusAnima.exe (NexusAnima.exe)")
         if path:
             self._run(tr("游戏客户端"), self.model.set_game_path, info.uid, path)
 

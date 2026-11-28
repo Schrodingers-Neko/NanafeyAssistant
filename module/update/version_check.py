@@ -45,7 +45,10 @@ class VersionCheckError(RuntimeError):
 
 # ── GitHub API 镜像列表 ──────────────────────────────────────────────
 
-GITHUB_REPO = "moesnow/March7thAssistant"
+from utils import brand
+
+# Empty until Nanafey Assistant publishes releases; check_for_update reports "up to date" meanwhile.
+GITHUB_REPO = brand.GITHUB_REPO
 GITHUB_API_BASE = f"https://api.github.com/repos/{GITHUB_REPO}"
 GITHUB_API_BASES = (GITHUB_API_BASE, f"https://github.kotori.top/{GITHUB_API_BASE}")
 
@@ -214,9 +217,11 @@ def _check_mirrorchyan(
 
     返回 UpdateInfo 如果有新版本；返回 None 如果已是最新。
     """
+    if not brand.MIRRORCHYAN_RESOURCE:
+        raise VersionCheckError("Mirror酱 更新源尚未开放")
     api_url = (
-        "https://mirrorchyan.com/api/resources/March7thAssistant/latest"
-        f"?current_version={current_version}&cdk={cdk}&user_agent=m7a_app"
+        f"https://mirrorchyan.com/api/resources/{brand.MIRRORCHYAN_RESOURCE}/latest"
+        f"?current_version={current_version}&cdk={cdk}&user_agent=nanafey_app"
     )
     if prerelease:
         api_url += "&channel=beta"
@@ -248,7 +253,7 @@ def _check_mirrorchyan(
     dl_url = data["data"]["url"]
     sha256 = normalize_sha256(data["data"].get("sha256"))
     release_note = data["data"].get("release_note", "")
-    file_name = f"March7thAssistant-{version_name}.zip"
+    file_name = f"NanafeyAssistant-{version_name}.zip"
     log.info(f"Mirror酱 发现新版本: {version_name}")
     return UpdateInfo(
         source="MirrorChyan",
@@ -266,9 +271,11 @@ def validate_mirrorchyan_cdk(
 ) -> int | float:
     """验证 Mirror酱 CDK 有效性，返回 cdk_expired_time 时间戳。"""
     current_version = get_local_version()
+    if not brand.MIRRORCHYAN_RESOURCE:
+        raise VersionCheckError("Mirror酱 更新源尚未开放")
     api_url = (
-        "https://mirrorchyan.com/api/resources/March7thAssistant/latest"
-        f"?current_version={current_version}&cdk={cdk}&user_agent=m7a_app"
+        f"https://mirrorchyan.com/api/resources/{brand.MIRRORCHYAN_RESOURCE}/latest"
+        f"?current_version={current_version}&cdk={cdk}&user_agent=nanafey_app"
     )
     masked_url = api_url.replace(f"cdk={cdk}", f"cdk=***" if cdk else f"cdk={cdk}")
     log.debug(f"Mirror酱 CDK 验证: {masked_url}")
@@ -508,6 +515,9 @@ def check_for_update(
     Raises:
         VersionCheckError: 检测失败。mirrorchyan_fallback=False 时 Mirror酱 错误会直接抛出。
     """
+    if not GITHUB_REPO:
+        log.debug("尚未配置发布仓库，跳过版本检测")
+        return None
     current_version = get_local_version()
     request_proxies = get_update_download_requests_proxies()
     proxy_desc = get_update_requests_proxy_description()

@@ -8,7 +8,7 @@ import pytest
 from tools.pyinstaller_openssl import OPENSSL_DLLS, OPENSSL_RUNTIME_HOOKS, python_openssl_binaries
 
 REPO = Path(__file__).resolve().parents[2]
-SPECS = ["March7th Assistant.spec", "March7th Launcher.spec", "March7th Updater.spec"]
+SPECS = ["Nanafey Assistant.spec", "Nanafey Launcher.spec", "Nanafey Updater.spec"]
 OPENSSL_ENV_KEYS = ("SSLKEYLOGFILE", "OPENSSL_CONF")
 
 

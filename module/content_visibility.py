@@ -4,15 +4,11 @@ import sys
 
 from module.connection_values import configured_backend, configured_profile
 from module.content_pages import PAGE_BY_ID
-from tasks.weekly.currency_wars_strategy import STRATEGY_NAMES
 from utils.desktop_twin import in_desktop_twin
 
-TOUCH_PAGES = {"power", "echo", "reward", "daily"}
-TOUCH_HIDDEN = {
-    "build_target_enable", "build_target_scheme", "build_target_ornament_weekly_count",
-    "build_target_use_user_instance_when_only_erosion_and_ornament", "daily_memory_one_enable",
-    "daily_memory_one_team", "reward_redemption_code_enable", "reward_achievement_enable",
-}
+# Task pages and settings shown in touch mode. Nexus Anima task pages are added in milestone M7.
+TOUCH_PAGES: set[str] = set()
+TOUCH_HIDDEN: set[str] = set()
 
 
 @dataclass(frozen=True)
@@ -28,13 +24,11 @@ class Visibility:
     def read(cls, config, platform=None):
         windows = (platform or sys.platform) == "win32"
         backend, profile = configured_backend(config), configured_profile(config)
-        invalid_backend = backend not in ("cloud", "adb", "local")
+        invalid_backend = backend != "local"
         if invalid_backend:
-            backend = "local" if windows else "cloud"
-        invalid_profile = profile not in ("pc_1080", "touch_720")
-        touch = backend == "adb" if invalid_profile else profile == "touch_720"
-        return cls(backend, touch, windows, invalid_backend or invalid_profile,
-                   config.get_value("currencywars_strategy") in tuple(STRATEGY_NAMES), in_desktop_twin())
+            backend = "local"
+        invalid_profile = profile != "pc_1080"
+        return cls(backend, False, windows, invalid_backend or invalid_profile, True, in_desktop_twin())
 
     def page(self, page):
         if page == "accounts":
@@ -53,20 +47,9 @@ class Visibility:
             return self.windows
         if self.touch and item.id in TOUCH_HIDDEN:
             return False
-        if item.id in {"currencywarsStrategyCard", "currencywars_strategy", "currencywars_investment_priority",
-                       "currencywars_unfinished_match"}:
-            return not self.known_strategy if item.role == "header" else self.known_strategy
         return True
 
     def tool(self, key):
         if key == "desktop_twin":
             return not self.twin
-        if key == "autoplot":
-            return self.backend != "adb" and not self.invalid
-        if key in ("unlock_fps", "cloud_touch"):
-            return self.backend != "adb"
-        if key in ("redemption", "character_export"):
-            return not self.touch and self.backend != "adb"
-        if key == "screen_test":
-            return not (self.touch and self.backend == "cloud")
         return True

@@ -5,16 +5,24 @@ import sys
 if sys.platform == "win32":
     import winreg
 
-reg_path_cn = r"Software\miHoYo\崩坏：星穹铁道"
-reg_path_oversea = r"Software\Cognosphere\Star Rail"
+# Nexus Anima's PC beta is CN-only; its client keeps settings and the login session (MIHOYOSDK_ADL_*) here.
+reg_path_cn = r"Software\miHoYo\ABC"
+# Unconfirmed: no global client exists yet. Following miHoYo's usual vendor split until one ships.
+reg_path_oversea = r"Software\Cognosphere\ABC"
+# Star Rail stored the last UID under this name; Nexus Anima's beta client doesn't (open question, PLAN.md S2).
 uid_key = "App_LastUserID_h2841727341"
 
 
 def get_reg_path(game_path=None):
+    """Registry key of the client at game_path (the configured client when None)."""
     if sys.platform != "win32":
         return None
-    from utils.registry.star_rail_setting import get_registry_key_path, registry_path_for_game
-    return get_registry_key_path() if game_path is None else registry_path_for_game(game_path)
+    import ntpath
+    from module.hna import GAME_EXE
+    if game_path is None:
+        from module.config import cfg
+        game_path = cfg.get_value("game_path") or ""
+    return reg_path_cn if ntpath.basename(game_path).lower() == GAME_EXE.lower() else None
 
 
 def server_for_path(game_path):

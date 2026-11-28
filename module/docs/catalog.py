@@ -19,15 +19,11 @@ SIDEBAR = (
     Manual("FAQ", "常见问题", "FIF.HELP", "faq"),
     Manual("Background", "后台运行", "FIF.GAME"),
     Manual("Workflow", "流程编排", "FIF.CODE"),
-    Manual("TasksTable", "每日实训对照表", "UiIcon.CLIPBOARD_TASK", "table"),
     Manual("Changelog", "更新日志", "FIF.UPDATE", "changelog"),
 )
 RELATED = (
-    Manual("Android", "安卓版教程", "FIF.PHONE"),
     Manual("Agent", "AI 助手", "FIF.ROBOT"),
     Manual("DesktopTwin", "桌面分身", "FIF.CONNECT"),
-    Manual("Docker", "Docker 部署", "FIF.COMMAND_PROMPT"),
-    Manual("Termux", "Termux 安卓部署", "FIF.COMMAND_PROMPT"),
 )
 DOCUMENTS = {manual.id: manual for manual in (*SIDEBAR, *RELATED)}
 
@@ -56,7 +52,10 @@ def source_for(doc_id: str, language: str | None = None) -> Source:
 
 def website_url(doc_id: str, anchor: str = "", language: str | None = None) -> str:
     source = source_for(doc_id, language)
-    url = "https://m7a.top/docs/#/assets/docs/" + source.path.stem
+    from utils import brand
+    if not brand.DOCS_URL:
+        return ""
+    url = brand.DOCS_URL + source.path.stem
     if anchor:
         from .reader import website_anchor
         web_id = website_anchor(source, anchor)

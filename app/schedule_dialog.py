@@ -9,7 +9,7 @@ from app.components.ascii_spin_box import AsciiSpinBox
 from qfluentwidgets import InfoBar, InfoBarPosition
 from qfluentwidgets import FluentIcon as FIF
 from utils.tasks import TASK_NAMES, supported_tasks, task_is_supported, UNSUPPORTED_TASK
-from app.tools.adb_service import display_connection
+from app.tools.connection import display_connection
 from module.overview.schedule import schedule_conflict
 from module.workflow import load_workflows
 import uuid
@@ -348,7 +348,7 @@ class AddEditScheduleDialog(MessageBox):
         label = BodyLabel(tr("完成后终止进程："))
         label.setFixedWidth(label_width)
         self.kill_processes_edit = LineEdit(self)
-        self.kill_processes_edit.setPlaceholderText(tr("例如：StarRail.exe, YuanShen.exe（逗号分隔多个进程）"))
+        self.kill_processes_edit.setPlaceholderText(tr("例如：NexusAnima.exe, launcher.exe（逗号分隔多个进程）"))
         row.addWidget(label)
         row.addWidget(self.kill_processes_edit)
         form.addLayout(row)

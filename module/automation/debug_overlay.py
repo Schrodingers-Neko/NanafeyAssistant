@@ -67,7 +67,7 @@ else:
     # 透明颜色键 — 品红色像素变为全透明
     TRANSPARENCY_KEY = win32api.RGB(255, 0, 255)
 
-    CLASS_NAME = "M7ADebugOverlayW"
+    CLASS_NAME = "NanafeyDebugOverlayW"
     _window_map = {}
     _window_map_lock = threading.Lock()
 

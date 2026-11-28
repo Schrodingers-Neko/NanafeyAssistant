@@ -16,7 +16,6 @@ from app.content.account_model import AccountModel
 from .accounts.editing import EditingAccount
 from .pages.common import NoticeStrip, SectionView, is_evernight, secondary, shared
 from .pages.decorations import CardDecorations
-from .pages.power_order import PowerOrderView
 from .pages.tasks import ChecksCard, TaskHeader, TaskListPanel
 
 
@@ -47,14 +46,11 @@ class TaskPage(ScrollArea):
         self.vBoxLayout.addWidget(self.estimate)
         self.host = PageHost(window, self.view)
         self.views = {}
-        self.checks = self.order = None
+        self.checks = None
         for section in build_page(task.id, self.host):
             if section.id == "header" and not section.cards:
                 continue
-            if (task.id, section.id) == ("power", "instances"):
-                view = self.order = PowerOrderView(section, model.config, self.view)
-            else:
-                view = SectionView(section, self.view)
+            view = SectionView(section, self.view)
             if section.checks:
                 self.checks = ChecksCard(model, view)
                 view.addExtra(self.checks)
@@ -87,8 +83,6 @@ class TaskPage(ScrollArea):
                 self.estimate.setRatio(estimate.ratio)
             if self.checks is not None:
                 self.checks.refresh()
-            if self.order is not None:
-                self.order.refreshOrder()
         except Exception as exc:
             log.warning(f"刷新任务页失败：{task_id} {type(exc).__name__}: {exc}")
 
@@ -191,9 +185,7 @@ class TaskInterface(QWidget):
             return widget
         if setting.role == "check" and page.checks is not None:
             return page.checks.boxes.get(setting.id, page.checks)
-        if setting.id == "currencywarsStrategyCard":
-            return page.notice
-        if setting.id in ("currencywarsPresetCard", "fightPresetCard"):
+        if setting.id.endswith("PresetCard"):
             return page.header.presetButton
         if setting.role in ("header", "state"):
             return page.header

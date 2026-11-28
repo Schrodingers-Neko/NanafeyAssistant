@@ -16,7 +16,6 @@ from utils.singleton import SingletonMeta
 from utils.image_utils import ImageUtils
 from utils.pause import pause_ctl, pause_guard
 from module.game import get_game_controller
-from module.game.adb_transport import AdbError
 from module.localization import tr
 from module.ocr import ocr
 from module.config import cfg
@@ -117,7 +116,7 @@ class Automation(metaclass=SingletonMeta):
         if not bool(cfg.get_value('debug_mode_enable', False)):
             return False
         backend = get_control_backend(cfg)
-        return backend == 'local' or (backend == 'cloud' and not cfg.get_value('browser_headless_enable', False))
+        return backend == 'local'
 
     def _ensure_debug_overlay(self):
         """确保调试叠加层已初始化并显示。"""
@@ -219,10 +218,7 @@ class Automation(metaclass=SingletonMeta):
         """
         start_time = time.monotonic()
         timeout = _screenshot_retry_timeout.get()
-        adb = get_control_backend(cfg) == "adb"
         while True:
-            if adb:
-                pause_ctl.checkpoint()
             handler = getattr(self, 'input_handler', None)
             background = getattr(handler, 'is_background', False) is True
             if background:
@@ -246,9 +242,9 @@ class Automation(metaclass=SingletonMeta):
                         if crop != (0, 0, 1, 1):
                             self._debug_draw_crop_region(crop)
                     return result
-                elif timeout > 0 and not adb:
+                elif timeout > 0:
                     self.logger.error("截图失败：未能获取游戏窗口画面" if background else "截图失败：没有找到游戏窗口")
-            except (AdbError, GameWindowLost):
+            except GameWindowLost:
                 raise
             except Exception as e:
                 if timeout <= 0:
@@ -256,8 +252,6 @@ class Automation(metaclass=SingletonMeta):
                 self.logger.error(f"截图失败：{e}")
             remaining = timeout - (time.monotonic() - start_time)
             if remaining <= 0:
-                if adb:
-                    raise AdbError("frame_timeout", tr("ADB 截图超时，未取得可用的游戏画面"))
                 raise RuntimeError("截图超时")
             time.sleep(min(1, remaining))
 

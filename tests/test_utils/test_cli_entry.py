@@ -90,11 +90,11 @@ class TestWorkerCommand:
         assert cmd.count("--non-interactive") == 1
 
     def test_frozen_mode_uses_assistant_exe(self, tmp_path, monkeypatch):
-        (tmp_path / "March7th Assistant.exe").write_bytes(b"")
+        (tmp_path / "Nanafey Assistant.exe").write_bytes(b"")
         monkeypatch.setattr(sys, "frozen", True, raising=False)
         monkeypatch.setattr(sys, "executable", str(tmp_path / "m7a.exe"))
         cmd = cli_entry.worker_command(["power"], "20261030-000001-aaaa")
-        assert cmd[0] == str(tmp_path / "March7th Assistant.exe")
+        assert cmd[0] == str(tmp_path / "Nanafey Assistant.exe")
         assert cmd[1:] == ["power", "--run-id", "20261030-000001-aaaa", "--non-interactive"]
 
     def test_frozen_mode_falls_back_to_self(self, tmp_path, monkeypatch):
@@ -206,7 +206,7 @@ class TestRunViaUacFreeTask:
 
     def test_other_install_falls_back_to_uac_with_hint(self, workdir, monkeypatch):
         monkeypatch.setattr(uac_free, "state",
-                            lambda: (uac_free.STATE_OTHER, {"path": "D:\\Other\\March7th Assistant.exe"}))
+                            lambda: (uac_free.STATE_OTHER, {"path": "D:\\Other\\Nanafey Assistant.exe"}))
         monkeypatch.setattr(cli_entry, "_launch_elevated", _fake_launcher(0))
         out = io.StringIO()
         assert cli_entry.run_task_elevated(["daily"], out=out, poll_interval=0.05) == 0
@@ -386,22 +386,22 @@ runpy.run_path(entry, run_name="__main__")
 
 @pytest.mark.parametrize("values, invalid_key", [
     ({"control_backend": "bad_backend", "ui_profile": "pc_1080"}, "control_backend"),
-    ({"control_backend": "adb", "ui_profile": "bad_profile"}, "ui_profile"),
+    ({"control_backend": "local", "ui_profile": "bad_profile"}, "ui_profile"),
 ])
 def test_invalid_game_connection_keeps_task_listing_and_records_blocked_run(tmp_path, values, invalid_key):
     result = _run_with_invalid_game_connection(tmp_path, values, "main.py", "--list", "--json")
     assert result.returncode == 0, result.stderr
-    assert "daily" in {task["id"] for task in json.loads(result.stdout)}
+    assert "routine" in {task["id"] for task in json.loads(result.stdout)}
     assert invalid_key.encode() in result.stderr and values[invalid_key].encode() in result.stderr
 
     launcher = _run_with_invalid_game_connection(tmp_path, values, "app.py", "--list")
     assert launcher.returncode == 0, launcher.stderr
     assert "可用的任务列表" in launcher.stdout.decode("utf-8")
-    assert b"daily" in launcher.stdout
+    assert b"routine" in launcher.stdout
     assert values[invalid_key].encode() in launcher.stderr
     assert not list(tmp_path.glob("*.json"))
 
-    run = _run_with_invalid_game_connection(tmp_path, values, "main.py", "daily", "--non-interactive", "--json")
+    run = _run_with_invalid_game_connection(tmp_path, values, "main.py", "routine", "--non-interactive", "--json")
     assert run.returncode == runs.EXIT_FAILED, run.stderr
     record = json.loads(run.stdout)
     assert record["reason"] == "invalid_game_connection"
@@ -423,7 +423,7 @@ class TestReadOnlyCommands:
         result = _run_main("--list", "--json")
         assert result.returncode == 0
         tasks = json.loads(result.stdout)
-        assert {"id": "daily"}.items() <= next(t for t in tasks if t["id"] == "daily").items()
+        assert {"id": "routine"}.items() <= next(t for t in tasks if t["id"] == "routine").items()
 
     @pytest.mark.parametrize("lang", ["zh_CN", "zh_TW", "en_US", "ja_JP", "ko_KR"])
     def test_list_json_with_explicit_language_and_missing_translation(self, lang, compiled_locales):
@@ -441,10 +441,10 @@ class TestReadOnlyCommands:
         assert result.returncode == 0, result.stderr.decode("utf-8", "replace")
         tasks = json.loads(result.stdout)
         assert all(set(task) == {"id", "name"} for task in tasks)
-        assert {"daily", "character_export", "missing"} <= {task["id"] for task in tasks}
+        assert {"routine", "missing"} <= {task["id"] for task in tasks}
         catalog = gettext.translation("march7th", compiled_locales, languages=[lang])
-        daily = next(task for task in tasks if task["id"] == "daily")
-        assert daily["name"] == catalog.gettext(AVAILABLE_TASKS["daily"])
+        daily = next(task for task in tasks if task["id"] == "routine")
+        assert daily["name"] == catalog.gettext(AVAILABLE_TASKS["routine"])
 
     def test_missing_translation_does_not_initialize_logger(self):
         code = ("import sys; import module.localization as loc; "
@@ -460,7 +460,7 @@ class TestReadOnlyCommands:
         assert result.returncode == 0, result.stderr.decode("utf-8", "replace")
         assert isinstance(json.loads(result.stdout)["workflows"], list)
 
-    @pytest.mark.parametrize("backend", ["local", "cloud", "adb"])
+    @pytest.mark.parametrize("backend", ["local"])
     def test_saved_accounts_in_readonly_queries(self, backend):
         from module.accounts.files import write_yaml
 
@@ -476,7 +476,7 @@ class TestReadOnlyCommands:
             "enabled": True, "effective": sys.platform == "win32" and backend == "local",
             "current": uid, "list": [{"uid": uid, "name": "示例主号", "rotate": True}]}
         listing = _run_main("--list", "--json")
-        assert listing.returncode == 0 and any(row["id"] == "daily" for row in json.loads(listing.stdout))
+        assert listing.returncode == 0 and any(row["id"] == "routine" for row in json.loads(listing.stdout))
         assert list(index.parent.iterdir()) == [index] and index.read_bytes() == before
         assert not (root / "backup" / ".accounts.lock").exists()
 

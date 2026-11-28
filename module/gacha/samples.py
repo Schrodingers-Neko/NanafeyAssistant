@@ -59,7 +59,7 @@ def sample_account(uid):
         row["id"] = str(10_000_000_000 + i)
     updated = end.replace(hour=21, minute=5, tzinfo=timezone(timedelta(hours=8)))
     return {"info": {"uid": uid, "lang": "zh-cn", "region_time_zone": 8, "srgf_version": "v1.0",
-                     "export_timestamp": int(updated.timestamp()), "export_app": "March7thAssistant"},
+                     "export_timestamp": int(updated.timestamp()), "export_app": "NanafeyAssistant"},
             "list": records}
 
 

@@ -3,7 +3,7 @@
 
 设计说明：
 - 由用户在图形界面「设置 → 高级」中自行开启：已提权的图形界面注册一个没有触发器、以最高权限运行的
-  计划任务，操作为 ``March7th Assistant.exe $(Arg0)``（源码运行时为 ``python main.py $(Arg0)``）。
+  计划任务，操作为 ``Nanafey Assistant.exe $(Arg0)``（源码运行时为 ``python main.py $(Arg0)``）。
 - 任务的安全描述符只给当前用户读取与执行权限：未提权的 m7a.exe 可以按需启动它，但不能修改它；
   其他 Windows 账户无法使用。
 - m7a.exe 运行任务时，若该任务存在、已启用且指向本安装，就把本次参数替换进 $(Arg0) 启动它，
@@ -22,7 +22,7 @@ from utils.runs import EXIT_FAILED, STATUS_RUNNING, effective_status, load_run
 
 IS_WINDOWS = sys.platform == "win32"
 
-TASK_NAME = "March7thAssistantNoUAC"
+TASK_NAME = "NanafeyAssistantNoUAC"
 # 任务操作参数中的占位符：启动任务时替换为本次运行的参数
 ARGS_PLACEHOLDER = "$(Arg0)"
 # 启动任务后等待运行记录出现的最长时间（程序冷启动、杀毒软件扫描都可能较慢）
@@ -41,10 +41,10 @@ class LaunchError(OSError):
 def task_action() -> tuple:
     """本安装对应的任务操作（程序路径, 参数模板）。
 
-    打包后直接启动 ``March7th Assistant.exe``；源码运行时为 ``python main.py``。
+    打包后直接启动 ``Nanafey Assistant.exe``；源码运行时为 ``python main.py``。
     """
     if getattr(sys, "frozen", False):
-        return os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "March7th Assistant.exe"), ARGS_PLACEHOLDER
+        return os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "Nanafey Assistant.exe"), ARGS_PLACEHOLDER
     return sys.executable, f"{list2cmdline([os.path.abspath('main.py')])} {ARGS_PLACEHOLDER}"
 
 
@@ -97,7 +97,7 @@ def enable() -> bool:
             program_path=program,
             program_args=arguments,
             working_dir=os.getcwd(),
-            description="三月七小助手：供 m7a.exe 免 UAC 以管理员权限运行任务（在图形界面「设置 → 高级」中开启或关闭）",
+            description="Nanafey 小助手：供 m7a.exe 免 UAC 以管理员权限运行任务（在图形界面「设置 → 高级」中开启或关闭）",
             sddl=task_sddl(user_sid),
             user_sid=user_sid,
         )

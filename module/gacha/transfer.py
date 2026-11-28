@@ -56,7 +56,7 @@ def _export_info():
         app_version = version.read_text(encoding="utf-8").strip()
     except OSError:
         app_version = ""
-    return {"export_timestamp": int(time.time()), "export_app": "March7thAssistant",
+    return {"export_timestamp": int(time.time()), "export_app": "NanafeyAssistant",
             "export_app_version": app_version}
 
 

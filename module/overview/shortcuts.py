@@ -9,21 +9,12 @@ from utils.tasks import AVAILABLE_TASKS
 from .types import Shortcut, ShortcutAction
 
 KEY = "overview_shortcuts"
-HOME_EXTRA_TASKS = {
-    "_reset_universe_config": "重置模拟宇宙配置文件",
-    "_open_universe_dir": "打开模拟宇宙目录",
-    "_open_universe_homepage": "打开模拟宇宙项目主页",
-    "_reset_fight_config": "重置锄大地配置文件",
-    "_open_fight_dir": "打开锄大地程序目录",
-    "_open_fight_homepage": "打开锄大地项目主页",
-}
-TOOLS = {"autoplot": "自动对话", "screenshot": "游戏截图"}
+# Extra home actions for external tools. M7A's HSR tools were removed; none exist for Nexus Anima yet.
+HOME_EXTRA_TASKS: dict[str, str] = {}
+TOOLS = {"screenshot": "游戏截图"}
 ACTIONS = AVAILABLE_TASKS | HOME_EXTRA_TASKS | TOOLS
-# 两个默认菜单：按钮写玩法名，菜单项写运行方式，和任务页的叫法一致。
-MENUS = {
-    "currencywars": {"currencywars": "运行一次", "currencywarsloop": "循环运行", "currencywarstemp": "中途接管"},
-    "divergent": {"divergent": "运行一次", "divergentloop": "循环运行", "divergenttemp": "中途接管"},
-}
+# Default menus: the button names the activity and each item names a way to run it.
+MENUS: dict[str, dict[str, str]] = {}
 MENU_NAMES = {key: name for menu in MENUS.values() for key, name in menu.items()}
 BUILTIN_LABELS = (
     frozenset(ACTIONS.values()) | frozenset(MENU_NAMES.values()) | {"任务菜单"}
@@ -31,29 +22,19 @@ BUILTIN_LABELS = (
     | {label for task in TASKS for _, label in task.menu}
 )
 ACTION_ICONS = {
-    "main": "FIF.PLAY", "routine": "UiIcon.CLIPBOARD_TASK", "daily": "UiIcon.CLIPBOARD_TASK",
-    "power": "UiIcon.BATTERY_CHARGE", "currencywars": "UiIcon.COIN_STACK", "divergent": "UiIcon.PLANET",
-    "universe": "UiIcon.PLANET", "fight": "UiIcon.MAP", "forgottenhall": "UiIcon.TROPHY",
-    "purefiction": "UiIcon.TROPHY", "apocalyptic": "UiIcon.TROPHY", "redemption": "UiIcon.TICKET",
-    "character_export": "UiIcon.EXPORT", "game": "FIF.PLAY", "screen_test": "UiIcon.COMPASS",
-    "autoplot": "UiIcon.PEOPLE_CHAT", "screenshot": "FIF.CAMERA", "notify": "UiIcon.SEND",
+    "main": "FIF.PLAY", "routine": "UiIcon.CLIPBOARD_TASK", "game": "FIF.PLAY",
+    "screenshot": "FIF.CAMERA", "notify": "UiIcon.SEND",
     "app_update": "UiIcon.REFRESH", "game_update": "UiIcon.REFRESH", "game_pre_download": "UiIcon.CLOUD_DOWNLOAD",
-    "mobileui_update": "UiIcon.REFRESH",
 }
 ICONS = tuple(sorted(set(ACTION_ICONS.values()) | {"UiIcon.TOOLBOX", "UiIcon.GIFT", "UiIcon.LIST", "UiIcon.STAR"}))
 
 
 def icon_for(action):
-    if action in ACTION_ICONS:
-        return ACTION_ICONS[action]
-    for family in ("currencywars", "divergent", "universe", "fight"):
-        if action.startswith(family) or action in HOME_EXTRA_TASKS and family in action:
-            return ACTION_ICONS[family]
-    return "UiIcon.TOOLBOX"
+    return ACTION_ICONS.get(action, "UiIcon.TOOLBOX")
 
 
 def defaults():
-    shortcuts = [Shortcut(key, ACTIONS[key], icon_for(key)) for key in ("routine", "power")]
+    shortcuts = [Shortcut(key, ACTIONS[key], icon_for(key)) for key in ("routine", "game")]
     for task, names in MENUS.items():
         menu = tuple(ShortcutAction(key, name) for key, name in names.items())
         shortcuts.append(Shortcut("menu", ACTIONS[task], icon_for(task), menu))
@@ -112,14 +93,10 @@ def _edit_lock(config):
 
 
 def available_actions(config):
-    from module.config.platform import InvalidGameConnection, get_control_backend
+    from module.config.platform import InvalidGameConnection
     from utils.tasks import supported_tasks
     try:
         tasks = supported_tasks(config)
-        if "fight" in tasks:
-            tasks.update(HOME_EXTRA_TASKS)
-        if get_control_backend(config) != "adb":
-            tasks["autoplot"] = TOOLS["autoplot"]
     except InvalidGameConnection:
         tasks = {}
     tasks["screenshot"] = TOOLS["screenshot"]

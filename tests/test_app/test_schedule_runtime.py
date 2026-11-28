@@ -83,7 +83,7 @@ def schedule_clock(monkeypatch):
 
 
 def scheduled_task(task_id='root', **overrides):
-    task = {'id': task_id, 'name': task_id, 'time': '04:00', 'program': 'self', 'args': 'daily'}
+    task = {'id': task_id, 'name': task_id, 'time': '04:00', 'program': 'self', 'args': 'routine'}
     task.update(overrides)
     return task
 
@@ -143,25 +143,6 @@ def test_second_plan_of_the_same_minute_is_logged_once(schedule_runtime, schedul
         assert schedule_runtime._pending_start_task_after_stop[0]['id'] == 'first'
 
 
-def test_unsupported_timed_task_cannot_stop_active_task(schedule_runtime, schedule_clock):
-    blocked = scheduled_task(args='currencywars', kill_processes=['game.exe'], post_action='Shutdown')
-    old = scheduled_task('old')
-    schedule_runtime.settings.update(control_backend='adb', scheduled_tasks=[blocked], scheduled_on_conflict='stop')
-    schedule_runtime.process = SimpleNamespace(state=lambda: QProcess.Running)
-    schedule_runtime._pending_task_meta = old
-    schedule_runtime.stopTask = Mock()
-
-    schedule_runtime._checkScheduledTime()
-    schedule_runtime._checkScheduledTime()
-
-    schedule_runtime.startTask.assert_not_called()
-    schedule_runtime.stopTask.assert_not_called()
-    assert schedule_runtime._pending_task_meta is old
-    assert schedule_runtime._pending_start_task_after_stop is None
-    assert schedule_runtime.settings['scheduled_tasks'] == [blocked]
-    assert sum('当前后端不支持，未执行' in line for line in schedule_runtime.logs) == 1
-
-
 def test_desktop_twin_update_schedule_cannot_stop_active_task(schedule_runtime, schedule_clock, monkeypatch):
     from utils.tasks import supported_tasks
 
@@ -181,13 +162,12 @@ def test_desktop_twin_update_schedule_cannot_stop_active_task(schedule_runtime, 
 
 
 @pytest.mark.parametrize('file_contents, message', [
-    ('control_backend: adb\n', '当前后端不支持，未执行'),
     ('[\n', '配置加载失败'),
 ])
 def test_time_conflict_checks_disk_before_stopping_active_task(schedule_runtime, schedule_clock, file_contents, message):
     from pathlib import Path
 
-    scheduled = scheduled_task(args='currencywars')
+    scheduled = scheduled_task(args='game')
     schedule_runtime.settings.update(control_backend='local', scheduled_tasks=[scheduled], scheduled_on_conflict='stop')
     schedule_runtime.process = SimpleNamespace(state=lambda: QProcess.Running)
     schedule_runtime.stopTask = Mock()
@@ -204,128 +184,6 @@ def test_time_conflict_checks_disk_before_stopping_active_task(schedule_runtime,
     assert schedule_runtime._pending_start_task_after_stop is None
     assert path.read_text(encoding='utf-8') == file_contents
     assert any(message in line for line in schedule_runtime.logs)
-
-
-@pytest.mark.parametrize('file_contents, overrides', [
-    ('ui_profile: touch_720\n', {'MARCH7TH_CLOUD_GAME_ENABLE': 'true'}),
-    ('control_backend: adb\n', {'MARCH7TH_DESKTOP_TWIN': '1', 'MARCH7TH_CLOUD_GAME_ENABLE': 'true'}),
-])
-def test_time_conflict_disk_snapshot_honors_environment(schedule_runtime, schedule_clock, monkeypatch,
-                                                         file_contents, overrides):
-    from pathlib import Path
-
-    scheduled = scheduled_task(args='currencywars')
-    schedule_runtime.settings.update(scheduled_tasks=[scheduled], scheduled_on_conflict='stop')
-    schedule_runtime.process = SimpleNamespace(state=lambda: QProcess.Running)
-    schedule_runtime.stopTask = Mock()
-    Path(run_controller.cfg.config_path).write_text(file_contents, encoding='utf-8')
-    for name, value in overrides.items():
-        monkeypatch.setenv(name, value)
-
-    schedule_runtime._checkScheduledTime()
-
-    schedule_runtime.stopTask.assert_called_once_with(user_initiated=False)
-    assert schedule_runtime._pending_start_task_after_stop is not None
-
-
-@pytest.mark.parametrize('program, args', [('self', 'currencywars'), ('workflow', '示例流程')])
-def test_unsupported_manual_schedule_is_reported_and_retained(schedule_runtime, program, args):
-    blocked = scheduled_task(program=program, args=args, kill_processes=['game.exe'], post_action='Shutdown')
-    schedule_runtime.settings.update(control_backend='adb', scheduled_tasks=[blocked])
-
-    assert not schedule_runtime.runScheduledTask(blocked, manual=True)
-
-    schedule_runtime.startTask.assert_not_called()
-    assert schedule_runtime._pending_task_meta is None
-    assert schedule_runtime._active_task_chain == []
-    assert schedule_runtime._pending_post_action_timer is None
-    assert schedule_runtime.settings['scheduled_tasks'] == [blocked]
-    assert any('当前后端不支持，未执行' in line for line in schedule_runtime.logs)
-
-
-def test_run_now_keyboard_reports_unsupported_schedule(schedule_runtime, qtbot, monkeypatch):
-    from app.content.run_models import ScheduleModel
-    from app.run.schedule import SchedulePage
-    parent = QWidget()
-    qtbot.addWidget(parent)
-    parent.runController = schedule_runtime
-    blocked = scheduled_task(args="currencywars")
-    schedule_runtime.settings.update(control_backend="adb", scheduled_tasks=[blocked])
-    model = ScheduleModel(parent)
-    page = SchedulePage(model, parent)
-    outcomes = []
-    page.runClicked.connect(lambda rid: outcomes.append(model.run_now(rid)))
-    qtbot.keyClick(page.rows[0][0].runButton, Qt.Key.Key_Space)
-    assert len(outcomes) == 1 and not outcomes[0].ok
-    assert any("当前后端不支持" in text for text in schedule_runtime.logs)
-    assert model._tasks() == [blocked]
-    schedule_runtime.startTask.assert_not_called()
-
-
-def test_direct_unsupported_task_cannot_replace_active_task(schedule_runtime):
-    schedule_runtime.settings['control_backend'] = 'adb'
-    active = SimpleNamespace(state=lambda: QProcess.Running)
-    schedule_runtime.process = active
-    schedule_runtime.stopTask = Mock()
-    started = Mock()
-    schedule_runtime.taskStarted.connect(started)
-
-    RunController.startTask(schedule_runtime, 'currencywars')
-
-    schedule_runtime.stopTask.assert_not_called()
-    started.assert_not_called()
-    assert schedule_runtime.process is active
-    assert any('当前后端不支持，未执行' in line for line in schedule_runtime.logs)
-
-
-@pytest.mark.parametrize('continue_on_failure', [True, False])
-def test_unsupported_chain_child_respects_failure_policy(schedule_runtime, monkeypatch, continue_on_failure):
-    root = scheduled_task(post_action='Shutdown')
-    blocked = scheduled_task('blocked', trigger_mode='chain', args='currencywars',
-                             kill_processes=['game.exe'], post_action='Shutdown')
-    next_task = scheduled_task('next', trigger_mode='chain')
-    tasks = [root, blocked, next_task]
-    schedule_runtime.settings.update(control_backend='adb', scheduled_tasks=tasks,
-                                     scheduled_chain_continue_on_failure=continue_on_failure)
-    kill = Mock()
-    monkeypatch.setattr(run_controller.sp, 'run', kill)
-    completed = Mock()
-    schedule_runtime.taskSequenceFinished.connect(completed)
-    assert schedule_runtime.runScheduledTask(root)
-    schedule_runtime.process = None
-
-    schedule_runtime._onProcessFinished(0, QProcess.NormalExit)
-    if continue_on_failure:
-        schedule_runtime.process = None
-        schedule_runtime._onProcessFinished(0, QProcess.NormalExit)
-
-    expected = ['root', 'next'] if continue_on_failure else ['root']
-    assert [call.args[0]['id'] for call in schedule_runtime.startTask.call_args_list] == expected
-    completed.assert_called_once_with(1)
-    kill.assert_not_called()
-    assert schedule_runtime._pending_post_action_timer is None
-    assert schedule_runtime.settings['scheduled_tasks'] == tasks
-    assert any('当前后端不支持，未执行（blocked）' in line for line in schedule_runtime.logs)
-
-
-def test_delayed_replacement_rechecks_backend_before_dispatch(schedule_runtime, schedule_clock):
-    pending = scheduled_task(args='currencywars', kill_processes=['game.exe'], post_action='Shutdown')
-    schedule_runtime.settings.update(scheduled_tasks=[pending], scheduled_on_conflict='stop')
-    schedule_runtime.process = SimpleNamespace(state=lambda: QProcess.Running)
-    schedule_runtime.stopTask = Mock()
-    schedule_runtime._checkScheduledTime()
-    schedule_runtime.stopTask.assert_called_once_with(user_initiated=False)
-    assert schedule_runtime._pending_start_task_after_stop is not None
-
-    schedule_runtime.settings['control_backend'] = 'adb'
-    schedule_runtime.process = None
-    schedule_runtime._onProcessFinished(1, QProcess.NormalExit)
-
-    schedule_runtime.startTask.assert_not_called()
-    assert schedule_runtime._pending_start_task_after_stop is None
-    assert schedule_runtime._pending_task_meta is None
-    assert schedule_runtime._pending_post_action_timer is None
-    assert any('当前后端不支持，未执行' in line for line in schedule_runtime.logs)
 
 
 @pytest.mark.parametrize('program', ['self', 'workflow'])
@@ -372,7 +230,7 @@ def test_schedule_origin_reaches_worker_without_changing_elevation(schedule_runt
     monkeypatch.setattr(run_controller, 'is_user_admin', lambda: False)
     task = scheduled_task()
     assert schedule_runtime.runScheduledTask(task, [task], manual=manual)
-    args = ['daily']
+    args = ['routine']
     schedule_runtime._linkScheduledRun(SimpleNamespace(), args)
     assert ('--scheduled' in args) == (not manual)
     assert ('--run-id' in args) == (sys.platform != 'win32')
@@ -382,12 +240,12 @@ def test_schedule_origin_reaches_worker_without_changing_elevation(schedule_runt
 def test_scheduled_run_id_does_not_bypass_windows_elevation(schedule_runtime, monkeypatch):
     monkeypatch.setattr(run_controller, 'is_user_admin', lambda: False)
     schedule_runtime._pending_task_meta = scheduled_task()
-    arguments = ['daily']
+    arguments = ['routine']
     process = SimpleNamespace()
 
     schedule_runtime._linkScheduledRun(process, arguments)
 
-    assert arguments == ['daily']
+    assert arguments == ['routine']
     assert not hasattr(process, '_scheduled_run_id')
 
 

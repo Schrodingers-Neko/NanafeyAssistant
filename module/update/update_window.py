@@ -292,7 +292,7 @@ class UpdaterWindow(MessageBoxBase):
             return
 
         self._cancel_requested = True
-        self.title_label.setText(tr("正在更新 March7th Assistant"))
+        self.title_label.setText(tr("正在更新 Nanafey Assistant"))
         self.status_label.setText(tr("已请求取消更新，正在等待当前步骤结束"))
         self.detail_label.setText("")
         self._set_indeterminate(True)
@@ -316,7 +316,7 @@ class UpdaterWindow(MessageBoxBase):
         self.raise_()
         self.activateWindow()
         self._set_running_state(True)
-        self.title_label.setText(tr("正在更新 March7th Assistant"))
+        self.title_label.setText(tr("正在更新 Nanafey Assistant"))
         self.status_label.setText(tr("请勿关闭此窗口，更新完成后会自动启动新版本"))
         self.detail_label.setText("")
         self._set_indeterminate(True)
@@ -346,7 +346,7 @@ class UpdaterWindow(MessageBoxBase):
         if self._cancel_requested:
             return
 
-        self.title_label.setText(tr("正在更新 March7th Assistant"))
+        self.title_label.setText(tr("正在更新 Nanafey Assistant"))
 
         if progress.indeterminate or not progress.total:
             self._set_indeterminate(True)
@@ -367,7 +367,7 @@ class UpdaterWindow(MessageBoxBase):
             self.detail_label.setText(f"{_format_size(current)} / {_format_size(total)}")
 
     def _launch_helper(self, file_name: str, extract_folder_path: str):
-        source_file = os.path.abspath("./March7th Updater.exe")
+        source_file = os.path.abspath("./Nanafey Updater.exe")
         if not os.path.exists(source_file):
             raise FileNotFoundError(tr("未找到更新程序"))
 

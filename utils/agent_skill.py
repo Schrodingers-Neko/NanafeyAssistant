@@ -23,7 +23,7 @@ from utils.cli_entry import read_version
 from utils.pause import _atomic_write_json, _read_json
 from utils.version import Version
 
-SKILL_NAME = "march7th-assistant"
+SKILL_NAME = "nanafey-assistant"
 BUNDLED_SKILL_DIR = Path("assets", "agent", "skills", SKILL_NAME)
 
 # 副本里的标记文件：记录写入它的小助手版本与当时的内容摘要

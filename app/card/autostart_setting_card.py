@@ -33,7 +33,7 @@ from module.localization import tr
 from app.common.signal_bus import signalBus
 from utils import autostart
 from utils.tasks import AVAILABLE_TASKS, supported_tasks, UNSUPPORTED_TASK
-from app.tools.adb_service import display_connection
+from app.tools.connection import display_connection
 
 
 class AutostartConfigDialog(MessageBoxBase):

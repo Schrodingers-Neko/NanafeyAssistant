@@ -14,7 +14,7 @@ KEY_ICONS = {
     "hotkey_interact": FIF.GAME, "hotkey_character_details": FIF.PEOPLE,
     "hotkey_technique": UiIcon.WAND, "hotkey_map": UiIcon.MAP, "hotkey_warp": UiIcon.STAR,
     "hotkey_message": FIF.CHAT, "hotkey_auto_battle": FIF.GAME, "hotkey_stop_task": FIF.CLOSE,
-    "hotkey_pause_task": FIF.PAUSE, "hotkey_toggle_autoplot": FIF.CHAT,
+    "hotkey_pause_task": FIF.PAUSE,
 }
 
 

@@ -8,6 +8,16 @@ import pytest
 # 确保项目根目录在 Python 路径中
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+# Nanafey has no release repository, docs site or homepage yet, so utils/brand.py leaves them empty and
+# the app turns those features off. Tests exercise the features with example values, set before any
+# module copies them at import time.
+from utils import brand  # noqa: E402
+
+brand.GITHUB_REPO = "example/NanafeyAssistant"
+brand.HOMEPAGE_URL = "https://github.com/example/NanafeyAssistant"
+brand.DOCS_URL = "https://docs.example.org/docs/#/assets/docs/"
+brand.MIRRORCHYAN_RESOURCE = "NanafeyAssistant"
+
 
 @pytest.hookimpl(trylast=True)
 def pytest_configure(config):

@@ -16,15 +16,16 @@ def test_old_yaml_load_keeps_existing_behavior(tmp_path, battle, resolution):
     path.write_text(f"auto_battle_detect_enable: {str(battle).lower()}\nauto_set_resolution_enable: {str(resolution).lower()}\n", encoding="utf-8")
     config = Config.__new__(Config)
     Config.__init__(config, "assets/config/version.txt", "assets/config/config.example.yaml", str(path))
-    assert config.game_optimization_enable is True
+    # The Star Rail optimizations aren't adapted to Nexus Anima yet, so the master switch defaults to off.
+    assert config.game_optimization_enable is False
     assert config.auto_lower_graphics_enable is False
+    assert not game_option_enabled(config, "auto_battle_detect_enable")
+    assert not game_option_enabled(config, "auto_set_resolution_enable")
+    config.set_value("game_optimization_enable", True)
+    config._load_config()
+    assert config.game_optimization_enable is True
     assert game_option_enabled(config, "auto_battle_detect_enable") == battle
     assert game_option_enabled(config, "auto_set_resolution_enable") == resolution
-    config.set_value("game_optimization_enable", False)
-    config._load_config()
-    assert config.game_optimization_enable is False
-    assert config.auto_battle_detect_enable == battle
-    assert config.auto_set_resolution_enable == resolution
 
 
 def test_confirmed_switch_does_not_save_before_acceptance(qtbot, monkeypatch):

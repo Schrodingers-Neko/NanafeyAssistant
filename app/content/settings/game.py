@@ -2,7 +2,6 @@ from PySide6.QtWidgets import QFileDialog
 from qfluentwidgets import FluentIcon as FIF
 from qfluentwidgets import PushSettingCard, MessageBox
 from app.common.icon import UiIcon
-from app.card.comboboxsettingcard2 import ComboBoxSettingCard2
 from app.card.switchsettingcard1 import SwitchSettingCard1
 from app.card.rangesettingcard1 import RangeSettingCard1
 from app.card.expandable_switch_setting_card import ExpandableSwitchSettingCard
@@ -59,11 +58,41 @@ def build(host):
         tr("用于判断游戏每日刷新及任务状态，默认凌晨四点"),
         parent=host.card_parent,
     )
-    host.updateViaLauncherEnableCard = ExpandableSwitchSettingCard(
-        "update_via_launcher",
-        FIF.UPDATE,
-        tr('通过启动器更新游戏'),
+    host.hnaUnlockerCard = ExpandableSwitchSettingCard(
+        "hnaunlocker_enable",
+        FIF.SPEED_HIGH,
+        tr("通过 HNAUnlocker 启动游戏"),
+        tr("启动游戏时应用帧率上限、视场角和防角色淡出。HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议"),
+        parent=host.card_parent,
+    )
+    host.hnaFpsCard = RangeSettingCard1(
+        "hnaunlocker_fps",
+        [10, 480],
+        FIF.SPEED_HIGH,
+        tr("帧率上限"),
         "",
+        parent=host.card_parent,
+    )
+    host.hnaFovCard = RangeSettingCard1(
+        "hnaunlocker_fov",
+        [-60, 60],
+        FIF.ZOOM,
+        tr("视场角增量（度）"),
+        "",
+        parent=host.card_parent,
+    )
+    host.hnaAntiFadeCard = SwitchSettingCard1(
+        FIF.VIEW,
+        tr("防止角色淡出"),
+        tr("低角度和近距离时保持角色不透明"),
+        "hnaunlocker_anti_fade",
+        parent=host.card_parent,
+    )
+    host.hnaExitWithGameCard = SwitchSettingCard1(
+        FIF.POWER_BUTTON,
+        tr("游戏退出后关闭 HNAUnlocker"),
+        "",
+        "hnaunlocker_exit_with_game",
         parent=host.card_parent,
     )
     host.launcherPathCard = PushSettingCard(
@@ -71,22 +100,6 @@ def build(host):
         FIF.GAME,
         tr("启动器路径"),
         cfg.launcher_path,
-        parent=host.card_parent,
-    )
-    host.launcherType = ComboBoxSettingCard2(
-        "launcher_title_name",
-        FIF.GAME,
-        tr('启动器类型'),
-        '',
-        texts={tr('米哈游启动器'): '米哈游启动器', tr('HoYoPlay'): 'HoYoPlay'},
-        parent=host.card_parent,
-    )
-    host.updateGameTimeoutCard = RangeSettingCard1(
-        "update_game_timeout",
-        [1, 24],
-        UiIcon.CLOCK,
-        tr("更新游戏超时时间（时）"),
-        "",
         parent=host.card_parent,
     )
     host.autoSetResolutionEnableCard = SwitchSettingCard1(
@@ -132,5 +145,5 @@ def build(host):
 
     host.refresh_options = refresh_options
     return host.finish("game", (
-        ("updateViaLauncherEnableCard", ('launcherPathCard', 'launcherType', 'updateGameTimeoutCard')),
+        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard', 'hnaExitWithGameCard')),
     ))

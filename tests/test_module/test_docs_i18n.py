@@ -1,17 +1,10 @@
 # coding:utf-8
-"""多语言文档（assets/docs/TasksTable*.md 等）与统一加载函数测试。"""
+"""多语言文档（assets/docs/*.md）与统一加载函数测试。"""
 import os
 
 from module.localization.languages import get_lang_meta, localized_doc_path
 from tools.i18n import DOC_BASES, check_docs
 
-TASKS_TABLE_FILES = {
-    "assets/docs/TasksTable.md",
-    "assets/docs/TasksTable_zh_TW.md",
-    "assets/docs/TasksTable_ja_JP.md",
-    "assets/docs/TasksTable_ko_KR.md",
-    "assets/docs/TasksTable_en_US.md",
-}
 
 # 界面经 localized_doc_path 加载的文档，每个语言都应有独立版本
 # 与工具链的 DOC_BASES 同源（曾各自维护，导致 Workflow 漏出后缀登记校验）
@@ -19,16 +12,13 @@ LOCALIZED_DOC_BASES = DOC_BASES
 ALL_SUFFIXES = ("zh_TW", "ja_JP", "ko_KR", "en_US")
 
 
-def _rows(path):
-    return sum(1 for line in open(path, encoding="utf-8").read().splitlines() if line.strip().startswith("|"))
-
 
 class TestDocBasesSingleSource:
     def test_doc_bases_complete(self):
         # 后缀登记校验 / 译文完整性校验 / zh_TW 生成 / 测试清单必须同源
         from tools.i18n import ZH_TW_DOC_BASES
-        assert set(DOC_BASES) == {"Tutorial", "Workflow", "FAQ", "Background", "TasksTable", "Changelog"}
-        assert tuple(ZH_TW_DOC_BASES) == (*DOC_BASES, "Android")
+        assert set(DOC_BASES) == {"Tutorial", "Workflow", "FAQ", "Background", "Changelog"}
+        assert tuple(ZH_TW_DOC_BASES) == tuple(DOC_BASES)
         assert tuple(LOCALIZED_DOC_BASES) == tuple(DOC_BASES)
 
     def test_suffix_check_covers_workflow(self, tmp_path):
@@ -40,26 +30,6 @@ class TestDocBasesSingleSource:
             "未注册后缀的 Workflow_en.md 应被告警"
         assert not [w for w in warnings if "Workflow_zh_TW.md" in w and "后缀" in w], \
             "已注册后缀的 Workflow_zh_TW.md 不应告警"
-
-
-class TestTasksTableDocs:
-    def test_all_language_files_exist(self):
-        for p in TASKS_TABLE_FILES:
-            assert os.path.exists(p), f"缺少 {p}"
-
-    def test_first_line_is_title(self):
-        for p in TASKS_TABLE_FILES:
-            first = open(p, encoding="utf-8").readline()
-            assert first.startswith("# "), f"{p} 首行应为 # 标题"
-
-    def test_contains_markdown_table(self):
-        for p in TASKS_TABLE_FILES:
-            text = open(p, encoding="utf-8").read()
-            assert "|" in text and "---" in text, f"{p} 应包含 markdown 表格"
-
-    def test_row_counts_consistent(self):
-        counts = {p: _rows(p) for p in TASKS_TABLE_FILES}
-        assert len(set(counts.values())) == 1, f"各语言表格行数不一致: {counts}"
 
 
 class TestLocalizedDocPath:
@@ -74,11 +44,11 @@ class TestLocalizedDocPath:
 
     def test_localized_exists(self, monkeypatch):
         monkeypatch.setattr("module.localization._current_lang", "ja_JP")
-        assert localized_doc_path("TasksTable") == "./assets/docs/TasksTable_ja_JP.md"
+        assert localized_doc_path("Tutorial") == "./assets/docs/Tutorial_ja_JP.md"
 
     def test_zh_tw_has_own_docs(self, monkeypatch):
         monkeypatch.setattr("module.localization._current_lang", "zh_TW")
-        assert localized_doc_path("TasksTable") == "./assets/docs/TasksTable_zh_TW.md"
+        assert localized_doc_path("Tutorial") == "./assets/docs/Tutorial_zh_TW.md"
 
     def test_suffix_matches_registry(self):
         for code in ("zh_TW", "ja_JP", "ko_KR", "en_US"):

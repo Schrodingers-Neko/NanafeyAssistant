@@ -1,6 +1,6 @@
 """命令行更新入口。
 
-检测到新版本后启动 March7th Updater.exe 进行完整更新。
+检测到新版本后启动 Nanafey Updater.exe 进行完整更新。
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def start_minimized_to_tray() -> bool:
 
 
 def start():
-    log.hr("开始更新三月七小助手", 0)
+    log.hr("开始更新 Nanafey 小助手", 0)
     try:
         source = getattr(cfg, "update_source", "GitHub")
         cdk = getattr(cfg, "mirrorchyan_cdk", "")
@@ -43,9 +43,9 @@ def start():
         log.debug(f"下载URL: {info.url[:80]}..., 文件名: {info.file_name}")
 
         # 启动更新程序
-        updater = os.path.abspath("./March7th Updater.exe")
+        updater = os.path.abspath("./Nanafey Updater.exe")
         if not os.path.exists(updater):
-            raise FileNotFoundError("未找到更新程序 March7th Updater.exe")
+            raise FileNotFoundError("未找到更新程序 Nanafey Updater.exe")
 
         log.info("启动更新器")
         creationflags = (

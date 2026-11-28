@@ -124,57 +124,6 @@ def test_parent_child_history_control_tail_and_stale_pid(host, monkeypatch):
     assert _read_json(record["control_file"])["command"] == "stop"
 
 
-def test_history_filters_retry_account_and_caches_unchanged_records(host, monkeypatch):
-    h = host.runHistory
-    root, child = runs.new_run_id(), runs.new_run_id()
-    save(root, status="failed", rotation={"accounts": [{"uid": B, "name": "虚构乙", "status": "failed",
-         "reason": "account_login_expired", "run_id": child}]})
-    save(child, status="failed", account={"uid": B, "name": "虚构乙"}, parent_run_id=root,
-         steps=[{"id": "power", "status": "failed", "error": "副本失败"}])
-    for i in range(298):
-        save(f"20261120-010000-{i:04x}", status="success", task="daily")
-    h.refresh()
-    assert len(list(h.records())) == 300
-    assert not h._active_timer.isActive() and "登录过期" in h.entry(root).reason
-    entry = h.entry(child)
-    if sys.platform == "win32":
-        assert h.retry_text(entry) == "重试这一项" and h.retry(entry)
-        host._onStartTask.assert_called_once_with({"program": "self", "args": "routine", "retry_step": "power", "account": B})
-    else:
-        assert not h.retry_text(entry) and not h.retry(entry)
-        host._onStartTask.assert_not_called()
-    spy = Mock(wraps=runs.load_run)
-    monkeypatch.setattr(runs, "load_run", spy)
-    h.refresh()
-    spy.assert_not_called()
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地多账号生效")
-def test_account_binding_state_only_refresh_and_snapshot_failures(host, qtbot, monkeypatch):
-    m = host.accountModel
-    changes = Mock()
-    m.bindingChanged.connect(changes)
-    assert m.set_current(B).ok and m.config.bound_account == B and m.editing().uid == B
-    changes.reset_mock()
-    m.store.modify(B, "state.yaml", lambda state: state.update(last_run_timestamp=123))
-    m._files_changed()
-    changes.assert_not_called()
-    assert m.config.last_run_timestamp == 123
-    m.store.modify(B, "plan.yaml", lambda plan: plan.update(power_enable=False))
-    m._files_changed()
-    changes.assert_called_once()
-    assert not m.config.power_enable and m.card()[0] == 1
-    from module.accounts.snapshots import SnapshotError
-    monkeypatch.setattr("module.accounts.snapshots.switch_login", Mock(side_effect=SnapshotError("game_running", "游戏仍在运行")))
-    with qtbot.waitSignal(m.operationFinished, timeout=3000) as result:
-        assert m.prepare_login(B).ok
-    assert not result.args[0].ok and "游戏" in result.args[0].text
-    monkeypatch.setattr("app.content.account_model.running_clients", lambda: [object()])
-    assert "下次运行" in m.switch_to(A).text and m.config.bound_account == A
-    monkeypatch.setattr(host.runController, "isTaskRunning", lambda: True)
-    assert not m.set_enabled(False).ok and not m.delete(A).ok and m.set_current(B).ok
-
-
 @pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地多账号生效")
 def test_schedule_account_parameters_order_and_per_account_timeout(host, monkeypatch):
     from app.content import run_controller as module

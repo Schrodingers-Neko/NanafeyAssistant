@@ -1,20 +1,18 @@
 """首次配置里可调整的完整运行开关、副本和耗时估算。"""
 from dataclasses import dataclass
 
-from module.instance_limits import GOLDEN_CALYX, CRIMSON_CALYX, STAGNANT_SHADOW, CAVERN, ORNAMENT
-from module.localization import get_instance_names, get_raw_instance_names, tr
+from module.localization import tr
 from module.task_catalog import BY_ID
 
-TASK_IDS = ("power", "daily", "reward", "activity", "echo", "currencywars", "universe", "challenge", "fight")
-WEEKLY = frozenset(("echo", "currencywars", "universe", "challenge"))
-PRESETS = {"recommended": TASK_IDS[:7], "daily": TASK_IDS[:4], "all": TASK_IDS}
+# Full-run tasks offered by the first-run setup. M7A's HSR tasks were removed; Nexus Anima tasks are added
+# in milestone M7 together with their typical durations.
+TASK_IDS: tuple[str, ...] = ()
+WEEKLY: frozenset[str] = frozenset()
+PRESETS = {"recommended": TASK_IDS, "daily": TASK_IDS, "all": TASK_IDS}
 # 常见配置的下限、上限，单位为分钟。每次完整运行只计一次启动和收尾。
-MINUTES = {
-    "startup": (3, 5), "power": (8, 20), "daily": (2, 6), "reward": (1, 3),
-    "activity": (1, 2), "fight": (60, 120), "echo": (6, 12), "currencywars": (30, 90),
-    "universe": (30, 60), "challenge": (20, 60),
-}
-INSTANCE_TYPES = (GOLDEN_CALYX, CRIMSON_CALYX, STAGNANT_SHADOW, CAVERN, ORNAMENT)
+MINUTES = {"startup": (3, 5)}
+# Stages the setup lets the user pick for spending stamina. Nexus Anima has none yet.
+INSTANCE_TYPES: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -41,16 +39,9 @@ class InstanceType:
 
 
 def tasks(available):
-    descriptions = {
-        "power": tr("把开拓力用在你选择的副本上"), "daily": tr("完成实训，领取 500 活跃度奖励"),
-        "reward": tr("委托、邮件、无名勋礼、兑换码等"), "activity": tr("每日签到和双倍掉落"),
-        "echo": tr("每周 3 次，优先消耗开拓力"), "currencywars": tr("每周自动完成积分奖励"),
-        "universe": tr("每周自动完成积分奖励"), "challenge": tr("混沌回忆等三项，需要先配好队伍"),
-        "fight": tr("需要前台全屏，通常超过 1 小时"),
-    }
-    names = {"currencywars": tr("货币战争积分"), "universe": tr("差分宇宙积分")}
-    return tuple(SetupTask(key, names.get(key) or tr(BY_ID[key].name), descriptions[key], BY_ID[key].icon,
-                           key in WEEKLY) for key in TASK_IDS if available(key))
+    descriptions: dict[str, str] = {}
+    return tuple(SetupTask(key, tr(BY_ID[key].name), descriptions.get(key, tr(BY_ID[key].description)),
+                           BY_ID[key].icon, key in WEEKLY) for key in TASK_IDS if available(key))
 
 
 def enabled_tasks(config, available):
@@ -62,23 +53,14 @@ def preset_tasks(preset, available):
 
 
 def instances():
-    raw = get_raw_instance_names()
-    local = get_instance_names() or {}
-    return tuple(InstanceType(kind, tr(kind), tuple(
-        InstanceItem(name, tr(name), local.get(tr(kind), {}).get(tr(name), ""))
-        for name in raw.get(kind, {}))) for kind in INSTANCE_TYPES)
+    return ()
 
 
 def instance(config):
-    kind = config.get_value("instance_type")
-    return kind, (config.get_value("instance_names") or {}).get(kind, "")
+    return "", ""
 
 
 def instance_note(config):
-    if config.get_value("power_plan"):
-        return tr("已启用体力计划，清体力时会按计划选择副本。")
-    if config.get_value("build_target_enable"):
-        return tr("已启用培养目标，清体力时会按培养目标选择副本。")
     return ""
 
 
@@ -90,15 +72,6 @@ def task_changes(config, available, enabled, selected, before_enabled, before_in
         on = key in enabled
         if any(bool(config.get_value(switch)) != on for switch in switches):
             values.update(dict.fromkeys(switches, on))
-    if selected and selected != before_instance and "power" in available and not instance_note(config):
-        kind, name = selected
-        if kind not in INSTANCE_TYPES or name not in get_raw_instance_names().get(kind, {}):
-            raise ValueError(tr("请选择列表中的副本。"))
-        names = config.get_value("instance_names") or {}
-        if names.get(kind) != name:
-            values["instance_names"] = {**names, kind: name}
-        if config.get_value("instance_type") != kind:
-            values["instance_type"] = kind
     return values
 
 

@@ -120,7 +120,6 @@ def window(qtbot, monkeypatch, tmp_path, request):
     config['auto_detect_game_hotkeys_enable'] = False
     monkeypatch.setattr('app.card.autostart_setting_card.AutostartSettingCard.refreshState', lambda *_: None)
     monkeypatch.setattr('utils.uac_free.is_enabled', lambda: False)
-    monkeypatch.setattr('app.tools.adb_service.list_devices', lambda *_: [])
     config['evernight_unlocked'] = False
     # set_value 被替换为 Mock，重建的设置页会显示配置里的语言；固定初值，避免开发者本机的 ui_language 让切换落空。
     config['ui_language'] = 'auto'
@@ -198,8 +197,8 @@ def test_actual_language_combo_keeps_settings_tab_scroll_and_expansion(window, q
     window.switchTo(window.settingInterface)
     setting = window.settingInterface
     setting.showCategory("game")
-    setting.pages["game"].host.updateViaLauncherEnableCard.setExpand(True)
-    setting.pages["game"].host.updateViaLauncherEnableCard.expandAni.setCurrentTime(setting.pages["game"].host.updateViaLauncherEnableCard.expandAni.duration())
+    setting.pages["game"].host.hnaUnlockerCard.setExpand(True)
+    setting.pages["game"].host.hnaUnlockerCard.expandAni.setCurrentTime(setting.pages["game"].host.hnaUnlockerCard.expandAni.duration())
     qtbot.wait(20)
     setting.pages["game"].verticalScrollBar().setValue(80)
     assert setting.pages["game"].verticalScrollBar().value() == 80
@@ -223,7 +222,7 @@ def test_actual_language_combo_keeps_settings_tab_scroll_and_expansion(window, q
             assert window.stackedWidget.currentWidget() is window.settingInterface
             assert window.settingInterface.currentCategory() == 'game'
             assert window.settingInterface.pages["game"].verticalScrollBar().value() == 80
-            assert window.settingInterface.pages["game"].host.updateViaLauncherEnableCard.isExpand
+            assert window.settingInterface.pages["game"].host.hnaUnlockerCard.isExpand
             assert window.logInterface is log and log.controller.process is process
             assert process.processId() == pid and process.state() == QProcess.Running
             assert log.controller.log_entries()[-1].text == 'do not discard this log'
@@ -323,10 +322,6 @@ def test_persistent_pages_keep_models_workers_tabs_and_user_state(window, qtbot,
     overview = window.homeInterface
     overview_model = overview.model
     tools = window.toolsInterface
-    automatic = tools.automaticPlotCard
-    automatic.switchButton.blockSignals(True)
-    automatic.switchButton.setChecked(True)
-    automatic.switchButton.blockSignals(False)
     workflow = window.workflowInterface
     model = workflow.workflows
     items = dict(workflow.pathItemMap)
@@ -348,8 +343,7 @@ def test_persistent_pages_keep_models_workers_tabs_and_user_state(window, qtbot,
     assert window.stackedWidget.currentWidget() is workflow
     assert window.homeInterface is overview and overview.model is overview_model
     assert overview.shortcutsCard.titleLabel.text() == localization.tr("快捷启动")
-    assert window.toolsInterface is tools and tools.automaticPlotCard is automatic
-    assert automatic.getSwitchState()
+    assert window.toolsInterface is tools
     start.assert_not_called()
     assert workflow.workflows is model
     assert workflow.pathItemMap == items
@@ -368,7 +362,7 @@ def test_persistent_pages_keep_models_workers_tabs_and_user_state(window, qtbot,
     assert warp.updater is window.gachaUpdater is updater and updater._task is worker
     assert updater.last_link == 'fixture-link'
     assert not warp.updateButton.isEnabled() and warp.copyAction.isEnabled()
-    assert tools.redemptionCodeCard.contentLabel.text() == localization.tr('批量使用兑换码，每行一个，自动过滤空格等无效字符')
+    assert tools.gameScreenshotCard.contentLabel.text() == localization.tr('检查程序获取的图像是否正确，支持OCR识别文字（可用于自行排查异常）')
     cfg.set_value.assert_called_once_with('ui_language', 'en_US')
     cfg.set_values.assert_not_called()
 
@@ -503,103 +497,6 @@ def test_config_reload_failure_disposes_unused_settings(window, monkeypatch, fai
         assert window.stackedWidget.count() == 9
         assert len(window.findChildren(module.SettingInterface)) == 1
     assert warning.call_count == 2
-
-
-def test_config_reload_refreshes_overview_and_tools_for_new_backend(window, monkeypatch, qtbot):
-    from app import main_window as module
-    from app import tools_interface as tools
-    from module import notification
-
-    config = module.cfg
-    runtime_calls = Mock()
-    monkeypatch.setattr(module.auto, "reload_connection", runtime_calls.bind_input)
-    monkeypatch.setattr(module.screen, "reload_profile", runtime_calls.reload_screen)
-    config.config.update(control_backend="local", ui_profile="pc_1080", overview_shortcuts=None)
-    window.refreshBackendTasks()
-    page = window.homeInterface
-    qtbot.waitUntil(lambda: len(page.shortcutsCard._buttons) == 4)
-    assert [s.id for s in page._snapshot.shortcuts] == ["routine", "power", "menu", "menu"]
-    labels = ("日常", "清体力", "货币战争", "差分宇宙")
-    assert [button.text() for button in page.shortcutsCard._buttons] == [module.tr(name) for name in labels]
-    runtime_calls.reset_mock()
-    monkeypatch.setattr(notification, "init_notifiers", Mock())
-    monkeypatch.setattr(config, "_load_config", lambda *_a, **_kw: config.config.update(
-        control_backend="adb", ui_profile="touch_720"))
-    window._on_config_file_changed()
-
-    assert window.settingInterface.pages["run_mode"].chooser.cards["adb"].isSelected()
-    qtbot.waitUntil(lambda: [s.id for s in page._snapshot.shortcuts] == ["routine", "power"])
-    assert [button.text() for button in page.shortcutsCard._buttons] == [module.tr("日常"), module.tr("清体力")]
-    assert window.toolsInterface.cloudTouchCard.isHidden()
-    assert not window.toolsInterface.gameScreenshotCard.isHidden()
-    assert runtime_calls.method_calls == [call.bind_input(), call.reload_screen()]
-    monkeypatch.setattr(tools, "tr", lambda text: "Choose local image" if text == "手动选择图片" else text)
-    window.toolsInterface.retranslateUi()
-    screenshot = window.toolsInterface.gameScreenshotCard
-    assert screenshot.button.isHidden() and not screenshot.fileButton.isHidden()
-    assert screenshot.fileButton.text() == "Choose local image"
-    from_file = Mock()
-    capture = Mock()
-    monkeypatch.setattr(tools.QFileDialog, 'getOpenFileName', Mock(return_value=('saved.png', '')))
-    monkeypatch.setattr(tools.tool, 'start_screenshot_from_file', from_file)
-    monkeypatch.setattr(tools.tool, 'start', capture)
-    screenshot.fileButton.click()
-    from_file.assert_called_once_with('saved.png')
-    capture.assert_not_called()
-
-    runtime_calls.reset_mock()
-    monkeypatch.setattr(window.toolsInterface.automaticPlotCard, "getSwitchState", lambda: True)
-    monkeypatch.setattr(window.toolsInterface, "_ToolsInterface__startAutoPlot", runtime_calls.start_plot)
-    monkeypatch.setattr(config, "_load_config", lambda *_a, **_kw: config.config.update(
-        control_backend="local", ui_profile="pc_1080"))
-    window._on_config_file_changed()
-
-    if sys.platform == "win32":
-        assert runtime_calls.method_calls == [call.bind_input(), call.reload_screen(), call.start_plot()]
-    else:
-        assert runtime_calls.method_calls == [call.bind_input(), call.reload_screen()]
-
-
-@pytest.mark.parametrize('checked', [False, True])
-def test_switch_button_visible_text_refreshes_without_toggling(log_page, qtbot, monkeypatch, checked):
-    from app.content import run_controller
-    from app.toolbox import autoplot
-    from module.config import cfg
-    from qfluentwidgets import FluentIcon
-
-    # 这里只检验两种真实开关的重翻译，不必为此重复构造整个主窗口。
-    # 页面级语言切换、导航、布局和后台状态仍由其余 window 用例覆盖。
-    monkeypatch.setattr(cfg, 'config', deepcopy(cfg.config))
-    monkeypatch.setattr(cfg, 'set_value', Mock())
-    monkeypatch.setattr(cfg, 'set_values', Mock())
-    automatic = autoplot.AutoPlotCard(FluentIcon.CHAT)
-    qtbot.addWidget(automatic)
-    automatic.show()
-    log_page.widget.show()
-    qtbot.wait(1)
-    from app.run import cards
-    monkeypatch.setattr(cards, 'tr', lambda text: 'new:' + text)
-    monkeypatch.setattr(autoplot, 'tr', lambda text: 'new:' + text)
-    card = log_page.widget.currentPage.card
-    log_page._overlay_enabled = checked
-    switches = [automatic.switchButton, card.overlaySwitch]
-    toggled = Mock()
-    for switch in switches:
-        switch.blockSignals(True)
-        switch.setChecked(checked)
-        switch.blockSignals(False)
-        switch.checkedChanged.connect(toggled)
-    log_page.widget.retranslateUi()
-    automatic.retranslateUi()
-    for switch in switches:
-        assert switch.isChecked() == checked
-    assert automatic.switchButton.label.isHidden()
-    assert automatic.switchButton.accessibleName() == 'new:自动对话'
-    assert automatic.rememberStateCheckBox.text() == 'new:记住自动对话开关状态'
-    assert card.overlaySwitch.accessibleName() == 'new:在游戏内显示日志'
-    toggled.assert_not_called()
-    cfg.set_value.assert_not_called()
-    cfg.set_values.assert_not_called()
 
 
 @pytest.mark.parametrize('selected_path', [None, (0,), (1,), (2, 0)])

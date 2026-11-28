@@ -14,11 +14,11 @@ from utils.agent_skill import STAMP_NAME, sync_installed_skills
 
 REPO = Path(__file__).resolve().parents[2]
 OLD_SKILL = {
-    "SKILL.md": "---\nname: march7th-assistant\n---\n旧版说明\n",
+    "SKILL.md": "---\nname: nanafey-assistant\n---\n旧版说明\n",
     "references/config.md": "旧版配置\n",
 }
 NEW_SKILL = {
-    "SKILL.md": "---\nname: march7th-assistant\n---\n新版说明\n",
+    "SKILL.md": "---\nname: nanafey-assistant\n---\n新版说明\n",
     "references/config.md": "新版配置\n",
     "references/install.md": "安装说明\n",
 }
@@ -173,7 +173,7 @@ class TestLeftAlone:
         assert read_skill(copy)["SKILL.md"] == NEW_SKILL["SKILL.md"]
 
     def test_lookalike_paths(self, env):
-        lite = env.add_copy(name="march7th-assistant-lite")
+        lite = env.add_copy(name="nanafey-assistant-lite")
         elsewhere = env.home / "Documents" / "skills" / agent_skill.SKILL_NAME
         write_skill(elsewhere, OLD_SKILL)
         assert sync_installed_skills() == []

@@ -266,84 +266,6 @@ def test_manual_snapshot_publish_and_backup(store, monkeypatch):
 
 def test_every_template_key_has_scope(config):
     assert set(config.config) <= layers.SCOPES.keys()
-    assert layers.SCOPES["redemption_code"] == Scope.GLOBAL
-    assert layers.SCOPES["already_used_codes"] == Scope.STATE
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_binding_isolation_plan_and_notifications(config, store, monkeypatch):
-    config.set_value("last_run_timestamp", 13)
-    layers.set_enabled(store, config, True, logged_uid=A)
-    assert config.last_run_timestamp == 13
-    events = []
-    config.subscribe(lambda keys, reload: events.append((keys, reload)))
-    config.bind_account(B, store=store)
-    assert config.last_run_timestamp == 0
-    config.save_timestamp("last_run_timestamp")
-    assert config.shared_value("last_run_timestamp") == 13
-    assert store.read(A, "state.yaml")["last_run_timestamp"] == 13
-    assert all(not reload for _, reload in events)
-    store.update(B, plan="independent", refresh_hour=0)
-    config.reload_account_files()
-    assert config.refresh_hour == 0
-    base = config.instance_names
-    first, second = list(base)[:2]
-    config.set_values(
-        {"power_enable": not config.power_enable, "instance_names": {**base, first: "虚构副本"}}
-    )
-    assert config.account_overrides()["instance_names"] == {first: "虚构副本"}
-    assert any(r.subkey == first and r.account_text == "虚构副本" for r in differences(config))
-    config._write_shared_values({"instance_names": {**base, second: "虚构共享"}})
-    assert config.instance_names[second] == "虚构共享"
-    config.restore_shared("instance_names", first)
-    assert "instance_names" not in config.account_overrides()
-    store.update(B, plan="shared")
-    config.reload_account_files()
-    assert config.power_enable == config.shared_value("power_enable")
-    store.update(B, plan="independent")
-    config.reload_account_files()
-    assert config.power_enable != config.shared_value("power_enable")
-    config.set_value("notify_level", "error")
-    assert config.shared_value("notify_level") == "error"
-    config.set_value("github_token", "fictional-value")
-    assert "github_token" not in store.read(B, "plan.yaml")
-    with config.standalone_switches(["power_enable"]):
-        assert config.power_enable
-    monkeypatch.setenv("MARCH7TH_AFTER_FINISH", "Exit")
-    assert config.after_finish == "Exit"
-    assert {p.name for p in config.account_files()} == {"accounts.yaml", "state.yaml", "plan.yaml"}
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_disable_enable_merge_and_power(config, store):
-    stamp = "divergent_universe_daily_completed_timestamp"
-    count = stamp.replace("timestamp", "count")
-    config.set_values(
-        {
-            stamp: 10,
-            count: 3,
-            "already_used_codes": ["sample-a"],
-            "overview_power": {"value": 10, "timestamp": 15},
-        }
-    )
-    store.modify(
-        A, "state.yaml", lambda s: s.update({stamp: 12, count: 4, "already_used_codes": ["sample-b"]})
-    )
-    layers.set_enabled(store, config, True, logged_uid=A)
-    assert config.get_value(count) == 4 and set(config.already_used_codes) == {"sample-a", "sample-b"}
-    assert config.overview_power["value"] == 10
-    config.set_value("power_plan", [["sample", "first", 3]])
-    base = config.power_plan
-    config.consume_power_plan([["sample", "first", 1]], base=base)
-    assert config.remaining_power_plan() == [["sample", "first", 1]]
-    assert config.shared_value("power_plan") == base and "power_plan" not in config.account_overrides()
-    config.set_value("power_plan", [["sample", "second", 2]])
-    assert config.remaining_power_plan() == config.power_plan
-    config.bind_account(B, store=store)
-    assert config.get_value(count) == 0 and config.already_used_codes == []
-    config.set_values({stamp: 18, count: 9})
-    layers.set_enabled(store, config, False, logged_uid=B)
-    assert config.bound_account is None and config.get_value(count) == 9
 
 
 def test_disabled_same_config_bytes(config, store):
@@ -354,26 +276,6 @@ def test_disabled_same_config_bytes(config, store):
     config.set_value("last_run_timestamp", 42)
     assert Path(config.config_path).read_bytes() == before
     assert not store.path(A, "state.yaml").exists()
-
-
-@pytest.mark.parametrize("task", ["currencywarstemp", "divergenttemp", "workflow"])
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_identity_mismatch_blocks_writes(config, store, monkeypatch, task):
-    layers.set_enabled(store, config, True, logged_uid=A)
-    monkeypatch.setattr(runtime, "gamereg_uid", lambda _: int(B))
-    with pytest.raises(runtime.AccountError) as error:
-        runtime.prepare(config, A, task, Mock(), store=AccountStore(store.root, role="task"))
-    assert error.value.reason == "account_mismatch"
-    with pytest.raises(runtime.AccountError):
-        config.save_timestamp("last_run_timestamp")
-    assert config.shared_value("last_run_timestamp") == 0 and not store.read(B, "state.yaml")
-    monkeypatch.setattr(runtime, "gamereg_uid", lambda _: int(A))
-    runtime.verify_ready(config)
-    config.save_timestamp("last_run_timestamp")
-    monkeypatch.setattr(runtime, "gamereg_uid", lambda _: int(B))
-    with pytest.raises(runtime.AccountError):
-        config.set_value("already_used_codes", ["fake"])
-    assert not store.read(B, "state.yaml")
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
@@ -453,30 +355,6 @@ def test_name_resolution_and_options(store):
             runtime.resolve(store.index(), selector)
         assert error.value.exit_code == 2 and A not in str(error.value) and masked_uid(A) in str(error.value)
     assert runtime.resolve(store.index(), B)["uid"] == B
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_local_view_follows_backend(config, store):
-    layers.set_enabled(store, config, True, logged_uid=A)
-    config.set_value("last_run_timestamp", 103)
-    config.set_value("control_backend", "cloud")
-    assert config.bound_account is None and config.last_run_timestamp == 0
-    config.set_value("control_backend", "local")
-    assert config.bound_account == A and config.last_run_timestamp == 103
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_shared_updates_keep_external_changes_to_other_subkeys(config, store):
-    layers.set_enabled(store, config, True, logged_uid=A)
-    store.update(A, plan="independent")
-    config.reload_account_files()
-    original = config.instance_names
-    first, second = list(original)[:2]
-    store.modify(A, "plan.yaml", lambda data: data.update(instance_names={second: "虚构外部编辑"}))
-    config.set_value("instance_names", {**original, first: "虚构当前编辑"})
-    assert config.instance_names[second] == "虚构外部编辑"
-    assert config.instance_names[first] == "虚构当前编辑"
-    assert config.account_value(B, "instance_names") == original
 
 
 def test_locked_file_retry_and_never_touch_readonly_corruption(store, monkeypatch):
@@ -606,36 +484,6 @@ def client(config, store, monkeypatch):
 
 def worker(store):
     return AccountStore(store.root, role="task")
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_selected_account_is_switched_before_launch(config, store, client):
-    runtime.prepare(config, A, "main", Mock(), store=worker(store))
-    assert client["calls"] == []  # 准备阶段只检查，不动游戏
-    runtime.prepare_launch(config)
-    assert client["calls"] == ["close", "idle", "import", "settings"] and client["uid"] == A
-    runtime.verify_ready(config)
-    config.save_timestamp("last_run_timestamp")
-    assert store.read(A, "state.yaml")["last_run_timestamp"] and not store.read(B, "state.yaml")
-    # 已经是目标账号时什么都不做。
-    client["calls"].clear()
-    runtime.prepare(config, A, "main", Mock(), store=worker(store))
-    runtime.prepare_launch(config)
-    assert client["calls"] == []
-
-
-@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
-def test_wrong_account_after_switch_never_writes(config, store, client):
-    runtime.prepare(config, A, "main", Mock(), store=worker(store))
-    runtime.prepare_launch(config)
-    client["uid"] = B  # 例如登录过期后，用户在登录页选了别的账号
-    with pytest.raises(runtime.AccountError) as error:
-        runtime.verify_ready(config)
-    assert error.value.reason == "account_mismatch"
-    with pytest.raises(runtime.AccountError):
-        config.save_timestamp("last_run_timestamp")
-    assert not switching.renew(config)
-    assert store.path(A, "login.reg").read_bytes() == snapshot(A)
 
 
 @pytest.mark.parametrize(

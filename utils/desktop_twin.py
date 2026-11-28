@@ -18,7 +18,7 @@ from utils.windows_session import SessionIdentity, child_session_id, process_ses
 
 SESSION_ARG = "--desktop-twin-session"
 SESSION_ENV = "MARCH7TH_DESKTOP_TWIN"
-_CONNECTION_MUTEX = r"Global\March7thAssistant_DesktopTwin"
+_CONNECTION_MUTEX = r"Global\NanafeyAssistant_DesktopTwin"
 
 
 class DesktopTwinError(RuntimeError):

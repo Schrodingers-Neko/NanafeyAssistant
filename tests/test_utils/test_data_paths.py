@@ -19,30 +19,8 @@ def test_paths_remain_fixed_after_chdir(tmp_path, monkeypatch):
     assert Path(paths.gacha_path()) == current.root / "gacha/warp.json"
     assert Path(paths.browser_profile_dir()) == current.root / "browser"
     assert Path(paths.characters_path(partial=True)) == current.root / "exports/characters.partial.json"
-    assert Path(paths.universe_config_path(tmp_path, legacy=True)) == tmp_path / "info_old.yml"
-    assert Path(paths.fight_config_path(tmp_path)) == tmp_path / "config.json"
     assert Path(paths.config_backup_path(tmp_path / "custom.yml")) == tmp_path / "custom.yml.bak"
     assert not current.root.exists()
-
-
-def test_browser_resolves_the_profile_when_preparing_a_session(tmp_path, monkeypatch):
-    from module.game.cloud import CloudGameController
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(paths, "_layout", paths.select(tmp_path))
-    # Explicit binaries take the existing fast path without starting a browser or a download.
-    monkeypatch.setenv('MARCH7TH_BROWSER_PATH', 'browser')
-    monkeypatch.setenv('MARCH7TH_DRIVER_PATH', 'driver')
-    controller = SimpleNamespace(BROWSER_INSTALL_PATH=CloudGameController.BROWSER_INSTALL_PATH,
-                                 cfg=SimpleNamespace(browser_type='chrome'), log_debug=lambda _: None)
-    assert CloudGameController._prepare_browser_and_driver(controller, 'chrome', False) == ('browser', 'driver')
-    assert Path(controller.user_profile_path) == tmp_path / 'userdata/browser/Chrome'
-
-
-def test_docker_mounts_match_the_runtime_paths():
-    from ruamel.yaml import YAML
-    compose = YAML(typ='safe').load(ROOT / 'docker-compose.yml')
-    volumes = compose['services']['march7thassistant']['volumes']
-    assert volumes == ['./userdata:/m7a/userdata']
 
 
 def test_workflow_metadata_stays_absolute_after_chdir(tmp_path, monkeypatch):

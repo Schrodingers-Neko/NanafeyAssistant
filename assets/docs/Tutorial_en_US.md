@@ -1,28 +1,14 @@
 # Tutorial
 
-> This document was translated from the Simplified Chinese version using AI. Last updated: 2026-05-03. If anything differs, the Simplified Chinese version takes precedence.
-
 ## Before You Run
 
-| Platform | Local Game | Cloud Game |
-|------|---------|--------|
-| Windows | ✅ | ✅ |
-| macOS | ❌ | ✅ |
-| Linux | ❌ | ✅ |
-| Docker | ❌ | ✅ |
-| Android (Termux) | ❌ | ✅ |
+Only the Windows PC client of Honkai: Nexus Anima (`NexusAnima.exe`) is supported for now.
 
-Local game mode supports Windows only. You must use the PC client and run the game in a 1920×1080 window. If windowed mode is unavailable, use fullscreen instead.
+Automated game tasks will be added after the official release. You can already use game launch, scheduled runs, workflows, notifications and the screenshot tool.
 
-The in-game language must be set to Simplified Chinese. You should also disable FPS monitoring HUDs, MSI Afterburner, GamePP, HDR, NVIDIA Freestyle filters, and similar tools that may overlay or alter the captured image.
+Frame rate, field of view and character anti-fade come from the bundled HNAUnlocker and are applied when the game starts.
 
-Cloud game mode supports Windows, macOS, Linux, and Android. macOS and Linux users can run it from source, or use [Docker Deployment](/assets/docs/Docker.md); Android users can refer to [Termux Android Deployment](/assets/docs/Termux.md).
-
-> After enabling `Cloud Honkai: Star Rail`, tasks such as spending Trailblaze Power, Daily Training, and Divergent Universe no longer require a fixed window.
->
-> They can run in the background. Field farming and Simulated Universe still require the game to stay fullscreen in the foreground.
->
-> To keep using your computer while the local game runs, enable Windows background mode in `Settings → Miscellaneous → Local control mode`; if it must not touch your current desktop at all, you can also use a remote local multi-user desktop. See [Background Running](/assets/docs/Background_en_US.md).
+To keep using your computer while tasks run on the local client, turn on Windows background mode under `Settings → Run mode → Local control mode`. If you need the current desktop left alone entirely, use a remote local multi-user desktop. See [Background Running](/assets/docs/Background.md).
 
 ## Download and Installation
 
@@ -93,74 +79,6 @@ Disabled tasks are skipped automatically. Tasks already completed or not yet ref
 
 The default daily refresh time is 4:00 AM. Weekly content usually refreshes every Monday at 4:00 AM.
 
-### Daily
-
-The `Daily` menu on the home page includes `Daily`, `Daily Training`, and `Spend Trailblaze Power`.
-
-`Daily` ignores refresh timers for this daily slice and runs the enabled steps based on your current settings: redemption codes, cultivation target initialization, activity checks, Echo of War, spending Trailblaze Power, Daily Training, and final reward collection. Only disabled items are skipped automatically.
-
-`Daily Training` first checks which training objectives are still unfinished, then attempts to complete them automatically. If you only want to farm stages with Trailblaze Power, use `Spend Trailblaze Power` directly.
-
-`Spend Trailblaze Power` automatically calculates the number of runs based on the instance type and instance name you selected in settings,
-
-and also works together with options such as Reserved Trailblaze Power, Fuel, support characters, and training targets.
-
-If you disable `Enable Spend Power` in Power Settings, both `Full Run` and `Daily` will skip Echo of War and Spend Trailblaze Power together. Running `Spend Trailblaze Power` as a standalone task is not affected by this switch.
-
-### Currency Wars
-
-The current version supports `Currency Wars: Voyage Into the Canvas`. The home-page entry offers `Run Once`, `Loop Run`, and `Currency War Mid-takeover`. Use the Simplified Chinese PC client.
-
-If you enabled `Currency Wars score rewards` in settings, the full workflow checks weekly score rewards automatically.
-
-If they are not finished, it will enter Currency Wars and process the weekly score.
-
-In settings, you can further configure `Standard Match / Overclock Match`, quick presets, rank difficulty, strategy, speedrun mode,
-
-and whether to start fast planar ornament extraction after claiming score rewards.
-
-### Divergent Universe / Simulated Universe
-
-The current version supports `Divergent Universe: Grove of Epiphany`. The home-page entry offers `Run Once`, `Loop Run`, and `Take Over Mid-Run`.
-
-If you enabled `Divergent Universe score rewards` in settings, the full workflow will check the weekly score rewards automatically.
-
-If they are not finished, it will enter Divergent Universe and complete the weekly score.
-
-In settings, you can further configure `Ordinary Extrapolation / Cyclical Extrapolation`, difficulty level, station priority, low-performance compatibility mode,
-
-and whether to automatically run ornament extraction after claiming score rewards.
-
-> The `Simulated Universe / Divergent Universe` settings page is generally used to repeatedly farm relic EXP and Lost Crystal until the weekly cap of 100 elite enemies.
->
-> The Simulated Universe part relies on the [Auto_Simulated_Universe](https://github.com/CHNZYX/Auto_Simulated_Universe) project, which is currently in a stalled maintenance state. If you encounter problems, it is recommended to switch to Divergent Universe instead.
-
-### Field Farming
-
-Field farming relies on the [Fhoe-Rail](https://github.com/linruowuyin/Fhoe-Rail) project. The home-page menu provides `Quick Start`, `Original Run`, `Update Field Farming`, `Reset Config`, `Open Program Directory`, and `Open Project Homepage`.
-
-If you need to continue from an interrupted route, use `Original Run` to open Fhoe-Rail’s own interface, then choose the appropriate mode in that project.
-
-Before using it, make sure all required anchors are unlocked and clear any quests that may interfere with teleporting or pathfinding.
-
-Adult female ranged characters without displacement are usually more stable, such as Asta and March 7th. Characters like Acheron can be paired with dedicated route variants.
-
-> 60 FPS is required. Other graphics settings usually do not matter much.
->
-> All field-farming routes are recorded manually by volunteers. Optimized routes and new-version maps are always welcome.
-
-### Treasures Lightward
-
-The current `Treasures Lightward` section contains three challenge categories:
-
-- `Memory of Chaos`
-- `Pure Fiction`
-- `Apocalyptic Shadow`
-
-All three can be enabled independently and configured with their own stage range and two-team lineups. After the weekly reset, the full workflow processes them in order based on your switches and configuration.
-
-If you only want to run one of them separately, you can also start it directly from the home page.
-
 ### Toolbox
 
 The `Toolbox` in the left navigation bar provides several commonly used helper features:
@@ -215,106 +133,6 @@ Scheduled tasks support:
 - Automatically terminating specified processes after completion
 
 If you run the assistant 24/7, prefer `Scheduled Tasks` on the Logs page instead of relying on the old loop mode.
-
-### Trailblaze Power and Daily Settings
-
-#### Instance Type / Instance Name
-
-These two options together determine which instance is farmed when spending Trailblaze Power. The assistant calculates the number of runs automatically.
-
-If events such as `Planar Fissure` are detected, the assistant also prioritizes the configured instance here.
-
-#### Use Reserved Trailblaze Power / Use Fuel
-
-These options control whether Reserved Trailblaze Power or Fuel is consumed when spending Trailblaze Power. Each has its own single-run limit.
-
-#### Support Character
-
-After enabling `Use Support Character`, the assistant will try to use support when needed. After enabling `Force Use Support Character`, it will prioritize support characters for every run.
-
-#### Training Target
-
-After enabling `Training Target`, the assistant automatically matches trace or relic instances based on the target. If it cannot identify the target, it falls back to the default instance you configured manually.
-
-#### Echo of War
-
-After enabling it, the full workflow prioritizes the weekly three `Echo of War` attempts and supports configuring from which weekday they start.
-
-### Currency Wars Settings
-
-If you only want to automatically claim all weekly Currency Wars score rewards, just enable `Enable Currency Wars score rewards`.
-
-Common options include:
-
-- `Category`: Standard Match / Overclock Match
-- `Quick Preset` offers `Weekly Score`, `Promotion Points`, and `Rank Climb`. The Promotion Points preset uses Overclock Match at A4-6 or the highest unlocked rank if A4-6 is locked.
-- `Rank Difficulty`
-- `Currency Wars Strategy` offers `Default`, `Anaxa Combo (S2)`, and `Anaxa Combo (High Difficulty)`. The default strategy is for earning weekly points at the lowest rank. It deploys higher-cost characters first, breaks ties by star level, skips character purchases, and prioritizes uncollected investments.
-- `Enable Speedrun Mode`
-
-The defaults are Overclock Match and the lowest rank. Unlock Overclock Match in the game first. You can change old Aglaea or Seele settings manually. Starting Currency Wars with either old strategy automatically migrates it to `Anaxa Combo (High Difficulty)`.
-
-### Divergent Universe / Simulated Universe Settings
-
-If you only want to automatically claim all weekly Divergent Universe score rewards, enable `Enable Divergent Universe score rewards`.
-
-The `Divergent Universe` page is mainly for weekly score rewards, index unlocks, and level progression,
-
-including Ordinary Extrapolation / Cyclical Extrapolation, difficulty, low-performance compatibility mode, ornament extraction after rewards, station priority, and more.
-
-The `Simulated Universe / Divergent Universe` page is used for farming relic EXP and Lost Crystal until the weekly cap of 100 elite enemies. Available options include:
-
-- `Run Mode`: Integrated / Source code (Simulated Universe only)
-- `Category`: Divergent Universe / Simulated Universe
-- `Run Frequency`: Weekly / Daily
-- `Run Count`
-- `Automatically claim Simulated Universe immersion rewards`
-- `Path` (Simulated Universe only)
-- `Difficulty` (Simulated Universe only)
-- `Enable Simulated Universe GPU acceleration` (Simulated Universe only)
-
-If you choose `Source code` mode, make sure a usable Python environment is available on the machine.
-
-### Field Farming Settings
-
-Besides the enable switch, the field farming page also supports:
-
-- `Run Mode`: Integrated / Source code
-- `Auto switch team`
-- `Map version`
-- `Preferred planet`
-- `Buy technique snacks and synthesize snacks`
-- `Buy tokens and expired parcels`
-
-If you choose `Source code` mode, make sure a usable Python environment is available on the machine.
-
-### Treasures Lightward Settings
-
-`Memory of Chaos`, `Pure Fiction`, and `Apocalyptic Shadow` each support configuring:
-
-- Whether to enable it
-- Stage range
-- Two-team lineup
-- Last run time
-
-It is recommended to configure your teams first, then let the full workflow handle the weekly content.
-
-### Cloud Honkai: Star Rail
-
-In Settings → Game connection, set Game location to Cloud Honkai: Star Rail. The assistant will control the cloud game in a browser to run tasks such as spending Trailblaze Power.
-
-Common options include:
-
-- `Run in fullscreen`
-- `Maximum queue wait time`
-- `Browser type`
-- `Use domestic mirror to download browser and driver`
-- `Save browser data`
-- `Browser image scaling (DPI)`
-- `Enable headless mode (background run)`
-- `Automatically switch to windowed mode when not logged in`
-
-Headless mode does not support Simulated Universe (not including Divergent Universe) or field farming. If you want to run daily tasks and Trailblaze Power farming in the background, this group of settings is especially important.
 
 ### Miscellaneous Settings
 

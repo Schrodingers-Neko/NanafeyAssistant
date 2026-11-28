@@ -263,7 +263,6 @@ TABLE_SOURCES = [
     ("module/update/version_check.py", (("_CDK_ERROR_MESSAGES", None),)),
     # 任务名常量存中文原文（msgid），显示时才 tr()
     ("utils/tasks.py", (("AVAILABLE_TASKS", None), ("CLI_ONLY_TASKS", None), ("UNSUPPORTED_TASK", None))),
-    ("tasks/weekly/currency_wars_strategy.py", (("STRATEGY_NAMES", None),)),
 ]
 
 # 取值会经 tr() 传入的数据文件（display_name 等展示字段即 msgid）
@@ -516,7 +515,7 @@ def run_checks() -> tuple[list[str], list[str]]:
 
 # 原生帮助阅读器侧栏的六篇手册，文档源由 module.docs.catalog.source_for 选择。
 # 后缀登记校验、译文完整性校验、zh_TW 生成共用此清单，防止多处清单漂移。
-DOC_BASES = ("Tutorial", "Workflow", "FAQ", "Background", "TasksTable", "Changelog")
+DOC_BASES = ("Tutorial", "Workflow", "FAQ", "Background", "Changelog")
 
 
 def check_docs(docs_dir: Path | None = None) -> list[str]:
@@ -571,13 +570,13 @@ def check_docs(docs_dir: Path | None = None) -> list[str]:
 # ---------------------------------------------------------------------------
 
 # 同步桌面帮助和另有繁体版本的安卓教程。
-ZH_TW_DOC_BASES = (*DOC_BASES, "Android")
+ZH_TW_DOC_BASES = DOC_BASES
 
 # 生成器把转换声明放在标题后的第一个引用块，阅读器按声明文字识别。
 ZH_TW_DOC_NOTE = "> 本文件由簡體中文版經 OpenCC 簡繁轉換產生，用語以台灣習慣為準；內容如有差異，請以簡體中文版為準。"
 
 # 纯表格文档不带声明（与其它语言保持一致）
-ZH_TW_DOC_NO_NOTE = {"TasksTable"}
+ZH_TW_DOC_NO_NOTE: set[str] = set()
 
 
 def render_zh_tw_doc(base: str, docs_dir: Path | None = None) -> str:

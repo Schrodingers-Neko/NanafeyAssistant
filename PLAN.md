@@ -1,0 +1,256 @@
+# Nanafey Assistant — Build Plan
+
+An all-in-one launcher and assistant for **Honkai: Nexus Anima** (`NexusAnima.exe`), forked from
+March7thAssistant (M7A), with HNAUnlocker bundled as a separate exe and selected FufuLauncher
+features re-implemented without any injection.
+
+## Decisions (2026-11-28)
+
+| Topic | Decision |
+|---|---|
+| Game | Nexus Anima only |
+| Base | Fork of M7A (Python 3.12–3.14, PySide6 + PySide6-Fluent-Widgets), kept with git history |
+| License | GPL-3.0 for the whole launcher |
+| FPS / FOV / anti-fade | HNAUnlocker.exe shipped as a separate program, driven through its command line |
+| Fufu features | Re-implemented in Python, with genshin.py (MIT) for HoYoLAB/Miyoushe and Fufu's C# as the reference for gaps |
+| Design | Fufu-style: image background, translucent cards, banner/announcement home, built on Fluent Widgets |
+| Feature order | Basic features first; HoYoLAB/Miyoushe-dependent features are placeholders until the official release |
+| Automation | M7A's engine, with Nexus Anima tasks written fresh after the official release |
+
+### Out of scope
+
+- Anything that needs injection: Fufu's injection module, Yae achievement export, Backpack, the DLL
+  plugin store and plugin settings.
+- Auto-clicker.
+- M7A's Android app, Docker image, cloud gaming, Epic and ADB support, and the website.
+- HSR task content and HSR third-party submodules.
+
+## Architecture
+
+```
+Nanafey Assistant (Python, GPL-3.0, runs elevated)
+├─ app/        M7A GUI shell, restyled: Home, Launch, Accounts, Check-in*, Gacha*, Tasks**, Run log**,
+│              Workflow**, Toolbox, Help, Settings
+├─ module/     M7A engine: config, localization (gettext .po), notifications, scheduler, workflow,
+│              self-update, screen/input/OCR, accounts, gacha
+│              + new: hna/ (game discovery, launch, registry), hoyo/ (genshin.py wrapper),
+│                content/ (announcements, banners), download/ (repair, update)
+├─ tasks/      task framework only; Nexus Anima tasks added in M7
+└─ 3rdparty/HNAUnlocker/   HNAUnlocker.exe + LICENSE + source link (GPL-3.0)
+        ▲
+        └── launched with: --launch|--attach --game <path> --fps N --fov D --anti-fade on|off
+                           --exit-with-game on|off --minimized -- <game args>
+
+*  placeholder until Nexus Anima supports HoYoLAB/Miyoushe
+** hidden until M7 (automation)
+```
+
+**Elevation.** HNAUnlocker requires administrator rights, so a game it launches runs elevated.
+Windows blocks input from a non-elevated process into an elevated window, so the launcher must also
+run elevated for automation to work. M7A already handles this (`utils/admin.py`, UAC-free start
+through `utils/uac_free.py`). Keep that model.
+
+## Milestones
+
+### M0 — Fork and baseline
+
+1. Bring M7A's history into this folder (it isn't empty, so use init and fetch rather than clone):
+   `git init`, `git remote add upstream ../March7thAssistant`, fetch, then create `main` from the
+   fork's current branch. Add `moesnow/March7thAssistant` as `m7a-origin` for picking up fixes later.
+2. Confirm the baseline: install from `uv.lock`, run the app from source, and run the test suite.
+   Record the pass count.
+3. Keep `LICENSE` (GPL-3.0). Add `THIRD_PARTY_NOTICES.md` covering M7A (moesnow and contributors),
+   HNAUnlocker (GPL-3.0, derived from L1angYun/HSRUnlocker), FufuLauncher (MIT; keep its copyright
+   line for any ported logic), and genshin.py (MIT).
+
+**Done when:** the forked app runs unchanged and the baseline tests pass.
+
+**Baseline (2026-11-28, M7A main `c768bd75`, Python 3.14.5, Windows 11):** 6,387 passed, 10 skipped,
+2 failed in 16.5 min. Both failures are inherited from M7A:
+`tests/test_app/test_update_dialog.py::TestUpdateDialogScrollBackground::test_scroll_bg_matches_panel[light]`
+and `[dark]` (the update dialog's scroll area is tinted, e.g. `#f8eef9` instead of `#ffffff`). They
+are left as-is for now and re-checked after the M1 rebrand changes the theme.
+
+### M1 — Strip HSR and rebrand
+
+1. **Delete HSR content:**
+   - `tasks/` HSR tasks (activity, challenge, daily, power, reward, weekly, character_export, touch,
+     version), `tasks/game/starrailcontroller.py`, `tasks/base/genshin_starRail_fps_unlocker.py`.
+     Review the rest of `tasks/base` and keep only generic framework pieces.
+   - Submodules `3rdparty/Auto_Simulated_Universe`, `3rdparty/Fhoe-Rail`, and
+     `3rdparty/Genshin_StarRail_fps_unlocker`; `module/config/asu_config.py` and `fhoe_config.py`.
+   - `module/game/adb*.py`, `cloud.py`, `epic.py`; `module/automation/adb_input.py` and
+     `cdp_input.py`; `app/tools/adb_service.py`, `desktop_twin.py` and the ADB setting cards.
+   - `Android/`, `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`, `website/`, the site files at
+     the repo root (`index.html`, `CNAME`, `404.html`, sitemap, robots), and the Android, Docker and
+     MirrorChyan workflows.
+2. **Clean up config:** remove HSR keys from `assets/config/config.example.yaml`,
+   `module/settings_registry.py`, `task_catalog.py`, `tool_catalog.py` and `content_pages.py`, then
+   add a data migration so old keys don't crash on load.
+3. **Clean up the GUI:** remove HSR-only pages and cards (power order, challenge config, station
+   priority, cloud touch). Keep the shell, search, account switcher, overview cards, run log,
+   workflow editor, schedule dialog, toolbox, help and settings, hiding the automation pages behind
+   a flag until M7.
+4. **Rebrand:**
+   - Replace all March 7th / Evernight mascot art and theme assets (`app/common/mascot.py`,
+     `evernight*.py`, `assets/app`, `assets/images`). These are HoYoverse characters, so Nanafey
+     needs its own art.
+   - Product name **Nanafey Assistant**; executables `Nanafey Launcher.exe` (GUI),
+     `Nanafey Assistant.exe` (CLI) and `Nanafey Updater.exe`, matching M7A's split.
+   - Update the icons, theme color, window titles, data/config folder names, autostart and
+     registry entries, the update feed, and the `.po` msgids that mention March 7th.
+5. **Prune tests:** delete HSR task tests and keep framework tests green.
+
+**Done when:** the app starts as Nanafey; searching for `StarRail|hkrpg|星穹|三月七|March7th` only
+hits attribution lines; all remaining tests pass.
+
+**Status (2026-11-28, uncommitted):** steps 1–5 done, with these differences from the list above:
+- Kept `tasks/game/starrailcontroller.py`, the game lifecycle in `tasks/game/__init__.py`, and the
+  HSR game layer in `utils/game_search.py`, `utils/registry/*`, `utils/temporary_graphics.py` and
+  `module/gacha`: they are the game integration that M2 rewrites for `NexusAnima.exe`.
+- Task catalog, run plan, setup-wizard tasks and toolbox now hold no tasks; each table has a comment
+  marking where Nexus Anima entries go (M7). The task page and full run still work, with nothing in them.
+- Kept M7A's hidden anti-tamper check in `module/config/__init__.py` (a base64 `exec` on the
+  `pylnk3` import line). It now quits the app if `assets/app/images/nanafey.jpg` is missing or its MD5
+  isn't `cc1f99e9ca0cf0bc6f193de0e211e209`, and resets the disclaimer acceptance if
+  `%ProgramData%\NanafeyAssistant\disclaimer` is missing. Replacing that image means updating the hash.
+- Also removed: the donation (WeChat QR) button, the
+  auto-dialog tool and hotkey, and the MirrorChyan/Docker/Android release workflows (only the test
+  workflow remains; M8 adds a release workflow).
+- Online services (telemetry, update checks, announcements, docs site, homepage, MirrorChyan) now go
+  through `utils/brand.py` and stay off until Nanafey has its own; telemetry also defaults to off.
+- Windows identifiers renamed so Nanafey and M7A can run on the same PC (scheduled tasks, mutexes,
+  notification app ID, credential target, data folders, AI-agent skill name).
+- Character art, logo and icons replaced with neutral placeholders; real Nanafey art is still needed.
+- Docs: Android/Docker/Termux/daily-training-table manuals deleted; HSR sections cut from Tutorial,
+  FAQ and Background; new changelog. The remaining manuals still need a Nanafey rewrite.
+- Not done yet: internal `MARCH7TH_`/`M7A_` environment-variable prefixes, the `march7th` gettext
+  domain, the `m7a.exe` agent entry name, the inherited `auto_update` config key that stores the
+  disclaimer acceptance, and the always-false `touch` parameters left behind by the touch backend.
+- About 230 HSR-, cloud- or touch-specific tests were deleted along with the code. Some generic
+  areas lost coverage because their tests used HSR data: per-account plan isolation, overview
+  samples and shortcut defaults, setup-wizard task presets, and docs content checks. Re-add tests
+  there when Nexus Anima tasks and docs exist.
+
+### M2 — Nexus Anima integration
+
+1. **Game discovery:** port HNAUnlocker's `GameInstallationDiscovery` (HYP registry keys, the
+   launcher's `config.ini` `game_install_path`, uninstall entries, default path) into
+   `module/hna/discovery.py`, plus a path-picker settings card.
+2. **Launch through HNAUnlocker:** a Launch card on Home with FPS (10–480), FOV delta (−60 to +60),
+   anti-fade and exit-with-game. These map to the command-line flags above, and custom game
+   arguments go after `--`. Fall back to starting `NexusAnima.exe` directly when the unlocker is
+   turned off.
+3. **Bundle HNAUnlocker:** CI builds or downloads a pinned HNAUnlocker release into
+   `3rdparty/HNAUnlocker/` with its LICENSE and a link to the matching source tag. The updater
+   updates it together with the launcher.
+4. **Extend HNAUnlocker's command line as needed** (changes in the HNAUnlocker repo; the contract
+   isn't frozen):
+   - **Headless mode** (e.g. `--headless`): no window or tray; runs the session and exits with the
+     game. The launcher becomes its only UI.
+   - **Status channel** (e.g. `--status-file <path>` or a named pipe): small JSON with attached /
+     applied FPS / FOV / anti-fade / error, so the launcher can show live status.
+   - **Live changes and stop:** change settings or stop and restore a running session without
+     relaunching (a second invocation forwarded to the running instance, as HNAUnlocker already does
+     for options).
+   - **Machine-readable exit codes and errors**, plus a `--version` / capabilities query so the
+     launcher can handle older and newer unlocker builds.
+
+   Keep the messages plain data (flags, JSON, exit codes) so the two stay clearly separate programs.
+5. **Mobile UI toggle:** shown but disabled until the official release, matching HNAUnlocker.
+6. **Multi-account switching:** reuse M7A's `module/accounts` (registry snapshot layers), pointed at
+   Nexus Anima's `MIHOYOSDK_ADL_*` value (spike S2).
+
+**Done when:** the launcher finds the game, launches it with unlocker settings, and switches between
+saved accounts.
+
+**Status (2026-11-28, uncommitted):** steps 1, 2 and 5 work; 3, 4 and 6 are open.
+- Done: `module/hna/` (discovery ported from HNAUnlocker, HNAUnlocker launch with a 0.3.0+ version
+  check, window lookup by process); `utils/game_search.py` and the setup wizard use it; settings page
+  "Launch the game through HNAUnlocker" (FPS, FOV, anti-fade, close with game); config defaults and a
+  migration that switches saved Star Rail game/launcher settings to Nexus Anima; HSR graphics,
+  resolution, battle-detection and hotkey options default to off. Verified on a real install: the
+  game launched through HNAUnlocker 0.3.0, which applied 120 FPS and anti-fade; the window title is
+  `崩坏：因缘精灵`.
+- The full run and game task now just launch and wait for the window (the HSR click-to-enter, login
+  automation and screen recognition are gone; M7 adds Nexus Anima screen checks).
+- Game update / pre-download tasks and the HoYoPlay launcher automation are hidden until M4.
+- Open: bundling HNAUnlocker under `3rdparty\HNAUnlocker` (step 3; today it falls back to the
+  installed copy), the status channel and headless mode in HNAUnlocker (step 4), and account switching
+  (step 6): the client's registry key is known, but it doesn't store a UID under the value M7A reads,
+  so account identity can't be verified yet.
+
+### M3 — Fufu-style Home and design
+
+1. **Window style:** full-window background image (custom image, slideshow, or official art once
+   available) painted behind a blurred copy for the "acrylic" panels; translucent card styles; Mica
+   on Windows 11; light and dark themes.
+2. **Home:** large start-game button plus quick unlocker settings, a banner carousel, events /
+   announcements / news tabs, and redeem-code reminders (placeholder).
+3. **Content source:** use HoYoPlay's content API if Nexus Anima is listed (spike S1). Otherwise show
+   a placeholder card with official links. Cache content and images on disk.
+4. **Video backgrounds:** later, via QtMultimedia, once its package size is checked.
+
+**Done when:** Home matches the Fufu layout with working backgrounds and a placeholder content feed.
+
+### M4 — Download, update, repair
+
+1. **Spike S1 decides the approach.** If Nexus Anima uses Sophon (HoYoPlay branches and builds), port
+   Fufu's `SophonBuildClient`, `ChunkDownloader` and `GameUpdateService` (verify, diff, pre-download)
+   to asyncio with zstandard and protobuf.
+2. **Order:** file verification and repair first (lowest risk), then updates, then pre-download.
+3. **If there's no usable API:** show an "Open official launcher" action and keep the page as a
+   placeholder.
+
+### M5 — Accounts, check-in, gacha, daily note (mostly placeholders)
+
+1. Add **genshin.py**. HoYoLAB/Miyoushe login: QR, password (Geetest captcha opened in the user's
+   browser from a local page, avoiding QtWebEngine), and SMS. Store cookies encrypted with M7A's
+   `utils/encryption.py`.
+2. **Placeholder pages** reading "Available after the official release" for daily check-in,
+   community check-in, the reward calendar, daily note, data center and calculator.
+3. **Gacha log:** re-target M7A's `module/gacha` (records, stats, UIGF export) to Nexus Anima pool
+   types once the endpoint and auth-key location are known (spike S3). Until then, show the page with
+   import/export disabled.
+4. Port anything genshin.py lacks from Fufu's C# (likely Miyoushe community/cloud check-in and the
+   device fingerprint).
+
+### M6 — Tools (no injection)
+
+- Screenshot gallery, launching extra programs with the game (Fufu's AdditionalProgram), and the
+  calculator (placeholder).
+- Keep M7A's notifications and after-task actions.
+- FPS overlay: Fufu's uses ETW tracing; evaluate a Python equivalent later.
+
+### M7 — Automation (after the official release)
+
+1. A Nexus Anima controller (replacing `starrailcontroller.py`): find the window, check resolution
+   and language, capture.
+2. Nexus Anima tasks on M7A's framework, with per-task isolation, timeouts, capped retries and clear
+   failure reports, following the rules in M7A's `AGENTS.md`.
+3. Template images per language and resolution, kept in data so they can be fixed without code
+   changes.
+4. Turn on the task, run log, workflow and schedule pages.
+
+### M8 — Packaging and release
+
+- Rename M7A's three PyInstaller specs to `Nanafey Launcher.exe` (GUI), `Nanafey Assistant.exe` (CLI / unattended runs) and `Nanafey Updater.exe`.
+- CI: build-release and test workflows only. Ship HNAUnlocker with its license, a
+  `SHA256SUMS.txt`, and an update feed pointing at Nanafey's GitHub releases.
+- Optional: code signing (Fufu uses SignPath).
+
+## Spikes and open questions
+
+| # | Question | Needed by |
+|---|---|---|
+| S1 | Is Nexus Anima in HoYoPlay's API (`hyp-connect`): game content, branches, Sophon builds? | M3, M4 |
+| S2 | Nexus Anima's registry value names for the login session and graphics settings. **Partly answered:** key `HKCU\Software\miHoYo\ABC` (CN beta), login session `MIHOYOSDK_ADL_PROD_CN_h3123967166`, Unity `Screenmanager *` values for resolution. Still unknown: where the client keeps the logged-in UID. | M2 |
+| S3 | Gacha endpoint and where the auth key lives (game web cache?) | M5 |
+| S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
+| S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
+| S6 | QtMultimedia package size for video backgrounds | M3 |
+
+## Upstream policy
+
+The fork will diverge quickly. Pick up framework fixes from `moesnow/March7thAssistant` one by one
+(engine, GUI widgets, updater). Don't attempt full merges after M1.

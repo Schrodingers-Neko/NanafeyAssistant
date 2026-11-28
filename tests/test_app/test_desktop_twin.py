@@ -200,7 +200,7 @@ def test_intro_offers_docs_and_reports_errors_inline(qtbot):
     dialog.show()
 
     assert dialog._docs_button.isVisible()
-    assert dialog._docs_button.getUrl().toString() == "https://m7a.top/docs/#/assets/docs/DesktopTwin"
+    assert dialog._docs_button.getUrl().toString() == "https://docs.example.org/docs/#/assets/docs/DesktopTwin"
     assert dialog._intro.isVisible() and dialog._rdp.isHidden()
 
     height = dialog.height()
@@ -213,7 +213,7 @@ def test_intro_offers_docs_and_reports_errors_inline(qtbot):
     dialog._errorBar.closeButton.click()
     assert dialog._error == "" and not dialog._errorHolder.isVisible()
     assert dialog._docs_button.text() == ui.tr("使用文档")
-    assert dialog._docs_button.getUrl().toString() == "https://m7a.top/docs/#/assets/docs/DesktopTwin"
+    assert dialog._docs_button.getUrl().toString() == "https://docs.example.org/docs/#/assets/docs/DesktopTwin"
     dialog.close()
 
 
@@ -240,7 +240,7 @@ def test_connection_error_opens_matching_docs(qtbot, monkeypatch, rdp_code, sect
     monkeypatch.setattr(QDesktopServices, "openUrl", open_url)
     dialog._docs_button.click()
     open_url.assert_called_once()
-    assert open_url.call_args.args[0].toString() == f"https://m7a.top/docs/#/assets/docs/DesktopTwin?id={section}"
+    assert open_url.call_args.args[0].toString() == f"https://docs.example.org/docs/#/assets/docs/DesktopTwin?id={section}"
     dialog.close()
 
 
@@ -775,7 +775,6 @@ def main_window(qtbot, monkeypatch, tmp_path):
         monkeypatch.setattr(cfg, "save_config", Mock())
         monkeypatch.setattr(cfg, "writes_suspended", False)
         monkeypatch.setattr(tool, "start", Mock())
-        monkeypatch.setattr(tool, "stop_plot", Mock())
         monkeypatch.setattr(module, "checkThemeChange", lambda _: Mock())
         monkeypatch.setattr(module, "checkUpdate", lambda *a, **k: None)
         monkeypatch.setattr(module, "checkAnnouncement", lambda *a, **k: None)

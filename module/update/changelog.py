@@ -47,7 +47,9 @@ def clean_release_body(body: str) -> str:
 
 
 def changelog_url(target_version: str) -> str:
-    return ("https://github.com/moesnow/March7thAssistant/blob/"
+    if not GITHUB_REPO:
+        return ""
+    return (f"https://github.com/{GITHUB_REPO}/blob/"
             + quote(target_version, safe="") + "/assets/docs/Changelog.md")
 
 

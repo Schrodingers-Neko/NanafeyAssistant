@@ -12,22 +12,18 @@ from .files import read_yaml, write_yaml
 
 SCOPES = {key: item.key_scope(key) for item in SETTINGS for key in item.keys}
 _EXTRA = {
-    Scope.STATE: "weekly_relic_cleanup_timestamp already_used_codes",
-    Scope.PLAN: (
-        "calyx_golden_preference fuel_ticket_batch_enable daily_himeko_try_enable daily_tasks "
-        "divergent_team_type currencywars_remembrance_trailblazer_name"
-    ),
     Scope.SECRET: "telemetry_secret",
     Scope.GLOBAL: (
-        "no_run_immediately ocr_slow_threshold window_y universe_requirements python_exe_path "
-        "scheduled_chain_continue_on_failure setup_wizard_pending redemption_code window_maximized log_overlay_enable "
-        "launcher_process_name autoplot_click_enable autoplot_battle_detect_enable pypi_mirror_urls locales "
-        "scheduled_time scheduled_run_time autoplot_skip_enable genshin_starRail_fps_unlocker_allow "
-        "overview_shortcuts loop_mode telemetry_id fight_requirements autoplot_remember_enable "
-        "browser_debug_port browser_mirror_urls hotkey_toggle_autoplot_enable genshin_starRail_fps_unlocker_path "
-        "scheduled_run_enable autoplot_phone_detect_enable window_x adb_service_jar autoplot_enable "
-        "window_height auto_update browser_dump_cookies_enable log_retention_days autoplot_hero_chronicle_enable "
-        "window_width evernight_unlocked scheduled_on_conflict game_title_name fight_path game_process_name universe_path"
+        "no_run_immediately ocr_slow_threshold window_y python_exe_path "
+        "scheduled_chain_continue_on_failure setup_wizard_pending window_maximized log_overlay_enable "
+        "launcher_process_name pypi_mirror_urls locales "
+        "scheduled_time scheduled_run_time "
+        "overview_shortcuts loop_mode telemetry_id "
+        " "
+        "scheduled_run_enable window_x "
+        "window_height auto_update log_retention_days "
+        "window_width evernight_unlocked scheduled_on_conflict game_title_name game_process_name "
+        "hnaunlocker_path launcher_title_name update_game_timeout update_via_launcher"
     ),
 }
 for scope, names in _EXTRA.items():

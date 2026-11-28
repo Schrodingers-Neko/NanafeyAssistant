@@ -1256,8 +1256,7 @@ class WorkflowInterface(ScrollArea):
                 main_window.switchTo(main_window.logInterface)
             return
 
-        # 云游戏由任务进程连接并校验会话，不依赖桌面窗口或 GUI 进程里的 driver。
-        if not cfg.cloud_game_enable and not game.is_game_running():
+        if not game.is_game_running():
             InfoBar.warning(
                 title=tr("启动游戏"),
                 content=tr("无法获取游戏窗口截图，请确认游戏窗口已打开"),
@@ -1269,7 +1268,7 @@ class WorkflowInterface(ScrollArea):
             )
             return
 
-        if not cfg.cloud_game_enable and not game.switch_to_game():
+        if not game.switch_to_game():
             InfoBar.warning(
                 title=tr("启动游戏"),
                 content=tr("无法获取游戏窗口截图，请确认游戏窗口已打开"),

@@ -1,0 +1,62 @@
+# Third-Party Notices
+
+Nanafey Assistant is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
+It builds on the projects below. Each keeps its own license and copyright.
+
+## Base project
+
+### March7thAssistant
+
+- Source: https://github.com/moesnow/March7thAssistant
+- License: GPL-3.0
+- Copyright: moesnow and the March7thAssistant contributors
+- Use: Nanafey Assistant is a fork of March7thAssistant and keeps its git history. The GUI shell,
+  engine, utilities, localization toolchain, updater and build scripts come from it.
+
+## Bundled programs
+
+### HNAUnlocker *(bundled from milestone M2)*
+
+- Source: https://github.com/Schrodingers-Neko/HNAUnlocker
+- License: GPL-3.0-only
+- Derived from: [L1angYun/HSRUnlocker](https://github.com/L1angYun/HSRUnlocker) (GPL-3.0)
+- Use: shipped as a separate program (`HNAUnlocker.exe`) and started by the launcher through its
+  command line. Each release includes HNAUnlocker's license and a link to the matching source tag.
+
+## Reference and ported code
+
+### FufuLauncher
+
+- Source: https://github.com/CodeCubist/FufuLauncher
+- License: MIT
+- Copyright (c) 2025 Dev. CodeCubist; FufuLauncher Development Team
+- Use: design reference. Logic ported from its C# sources is marked in the file header with this
+  notice:
+
+  > Portions ported from FufuLauncher, Copyright (c) 2025 Dev. CodeCubist, licensed under the MIT
+  > License.
+
+## Planned dependencies
+
+### genshin.py *(planned for milestone M5)*
+
+- Source: https://github.com/thesadru/genshin.py
+- License: MIT
+- Use: HoYoLAB / Miyoushe login, check-in and gacha APIs.
+
+## Removed from the fork
+
+March7thAssistant bundled these HSR-specific tools. Nanafey Assistant no longer ships them:
+[Genshin_StarRail_fps_unlocker](https://github.com/winTEuser/Genshin_StarRail_fps_unlocker) (MIT),
+[Auto_Simulated_Universe](https://github.com/CHNZYX/Auto_Simulated_Universe) (AGPL-3.0) and
+[Fhoe-Rail](https://github.com/linruowuyin/Fhoe-Rail) (GPL-3.0).
+
+March7thAssistant's March 7th / Evernight character art (HoYoverse characters), its logo and its
+donation images were also removed; the images now in `assets/app/images` and `assets/logo` are
+neutral placeholders until Nanafey has its own art.
+
+## Python dependencies
+
+Packages listed in `pyproject.toml` and `uv.lock` (including PySide6, PySide6-Fluent-Widgets,
+OpenCV, ONNX Runtime and RapidOCR) are distributed under their own licenses. Collecting their
+license files into release builds is part of milestone M8.

@@ -1,7 +1,7 @@
 # coding:utf-8
-"""安装登记：记录本机三月七小助手的安装位置，供 AI Agent 与脚本查找已有安装，而不必搜索整个磁盘。
+"""安装登记：记录本机Nanafey 小助手的安装位置，供 AI Agent 与脚本查找已有安装，而不必搜索整个磁盘。
 
-登记文件位于当前用户目录（Windows：``%LOCALAPPDATA%\\March7thAssistant\\installs.json``），
+登记文件位于当前用户目录（Windows：``%LOCALAPPDATA%\\NanafeyAssistant\\installs.json``），
 图形界面与命令行任务启动时更新。只记录安装路径、版本、是否为打包版，以及图形界面进程标识
 （用于判断图形界面是否正在运行），不包含任何配置内容。
 """
@@ -22,7 +22,7 @@ def registry_path() -> str:
         base = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
     else:
         base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
-    return os.path.join(base, "March7thAssistant", "installs.json")
+    return os.path.join(base, "NanafeyAssistant", "installs.json")
 
 
 def _same_path(a, b) -> bool:

@@ -28,7 +28,9 @@ def classify_link(url, source):
     try:
         parts = urlsplit(url)
         scheme = parts.scheme.lower()
-        official = scheme in ("http", "https") and parts.netloc.lower() == "m7a.top"
+        from utils import brand
+        official_host = urlsplit(brand.DOCS_URL).netloc.lower() if brand.DOCS_URL else ""
+        official = scheme in ("http", "https") and bool(official_host) and parts.netloc.lower() == official_host
         web = ((official and parts.path in ("", "/", "/docs", "/docs/")) or
                (not scheme and not parts.netloc and not parts.path)) and parts.fragment.startswith("/assets/docs/")
         if web:

@@ -18,7 +18,6 @@ def toolbox(qtbot, monkeypatch):
     monkeypatch.setattr(tools, "display_connection", lambda _: connection)
     monkeypatch.setattr(tools, "in_desktop_twin", lambda: False)
     monkeypatch.setattr(tools.tool, "start", Mock())
-    monkeypatch.setattr(tools.tool, "stop_plot", Mock())
     page = tools.ToolsInterface()
     qtbot.addWidget(page)
     return page, connection
@@ -51,24 +50,6 @@ def test_grid_packs_all_visibility_combinations(toolbox):
                     card_rows.add(row)
                     assert grid.grid.getItemPosition(grid.grid.indexOf(label))[0] == row - 1
         assert sorted(card_rows) == list(range(1, 1 + len(card_rows) * 3, 3))
-
-
-@pytest.mark.parametrize("backend,profile,error,visible", [
-    ("local", "pc_1080", None, "11111111"),
-    ("cloud", "pc_1080", None, "11111111"),
-    ("adb", "touch_720", None, "00011001"),
-    ("cloud", "touch_720", None, "11110001"),
-    ("local", "pc_1080", "invalid", "01111111"),
-])
-def test_backend_cards_and_groups(toolbox, backend, profile, error, visible):
-    page, conn = toolbox
-    conn.control_backend, conn.ui_profile, conn.error = backend, profile, error
-    page.refreshBackendTasks()
-    groups = page.grid.groups
-    assert [not c.isHidden() for _, cards, _ in groups for c in cards] == [c == "1" for c in visible]
-    assert [not label.isHidden() for label, cards, _ in groups] == [any(not c.isHidden() for c in cards)
-                                                                    for _, cards, _ in groups]
-    assert page.gameScreenshotCard.button.isHidden() == (backend == "adb" or bool(error))
 
 
 def test_translated_cards_fit_with_expanded_navigation(toolbox, qapp):
@@ -154,65 +135,3 @@ def test_desktop_twin_hides_its_own_group(qtbot, monkeypatch):
     qtbot.addWidget(page)
     assert page.desktopTwinCard.isHidden() and page.groupLabels[-1].isHidden()
     assert page.grid.grid.indexOf(page.desktopTwinCard) == -1
-
-
-def test_windows_tools_stay_disabled_after_hosting_on_other_platforms(qtbot, monkeypatch):
-    monkeypatch.setattr(tools, "sys", SimpleNamespace(platform="linux"))
-    monkeypatch.setattr(tools.tool, "start", Mock())
-    monkeypatch.setattr(tools.tool, "stop_plot", Mock())
-    page = tools.ToolsInterface()
-    qtbot.addWidget(page)
-    page.setDesktopTwinHosting(True)
-    page.setDesktopTwinHosting(False)
-    assert all(not c.isEnabled() for c in (page.automaticPlotCard, page.unlockfpsCard,
-                                            page.cloudTouchCard, page.desktopTwinCard))
-    page.toggleAutoPlot()
-    tools.tool.start.assert_not_called()
-
-
-@pytest.mark.skipif(tools.sys.platform != "win32", reason="触屏模式工具只在 Windows 上启用")
-def test_touch_mode_confirms_all_three_steps_before_starting(toolbox, monkeypatch, tmp_path):
-    from app.common.mascot import Mascot
-    from tests.test_app.mascot_assertions import assert_pose
-    page, _ = toolbox
-    config = SimpleNamespace(genshin_starRail_fps_unlocker_path=str(tmp_path / "tools"),
-                             game_path=str(tmp_path / "game"), genshin_starRail_fps_unlocker_allow=False,
-                             set_value=Mock())
-    (tmp_path / "game").touch()
-    monkeypatch.setattr(tools, "cfg", config)
-    start = Mock()
-    monkeypatch.setattr(tools, "start_task", start)
-    for accepted in (False, True):
-        boxes = []
-        def confirm(box):
-            boxes.append(box.titleLabel.text())
-            assert_pose(box.mascotLabel.pixmap(), Mascot.SERIOUS)
-            return len(boxes) < 3 or accepted
-        monkeypatch.setattr(MessageBox, "exec", confirm)
-        page.cloudTouchCard.button.click()
-        assert len(set(boxes)) == 3
-        if accepted:
-            config.set_value.assert_called_once_with("genshin_starRail_fps_unlocker_allow", True)
-            start.assert_called_once_with("mobileui_update")
-        else:
-            config.set_value.assert_not_called()
-            start.assert_not_called()
-
-
-@pytest.mark.skipif(tools.sys.platform != "win32", reason="自动对话在 Windows 上运行")
-def test_backend_refresh_restores_autoplot_only_when_available(toolbox, monkeypatch):
-    page, conn = toolbox
-    monkeypatch.setattr(page.automaticPlotCard, "getSwitchState", lambda: True)
-    start, stop = tools.tool.start, tools.tool.stop_plot
-    start.reset_mock()
-    stop.reset_mock()
-    conn.control_backend, conn.ui_profile = "adb", "touch_720"
-    page.refreshBackendTasks(connection_changed=True)
-    stop.assert_called_once_with()
-    conn.control_backend, conn.ui_profile, conn.error = "local", "pc_1080", "invalid"
-    page.refreshBackendTasks(connection_changed=True)
-    start.assert_not_called()
-    conn.error = None
-    page.refreshBackendTasks(connection_changed=True)
-    page.refreshBackendTasks()
-    start.assert_called_once_with("plot")

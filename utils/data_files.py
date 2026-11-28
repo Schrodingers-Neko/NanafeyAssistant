@@ -124,8 +124,8 @@ def file_hash(path):
         return digest(stream)
 
 
-BACKUP_FORMAT = b"March7thAssistant data backup 1"
-DIAGNOSTIC_FORMAT = b"March7thAssistant diagnostics 1"
+BACKUP_FORMAT = b"NanafeyAssistant data backup 1"
+DIAGNOSTIC_FORMAT = b"NanafeyAssistant diagnostics 1"
 
 
 def write_zip(destination, items, *, kind=BACKUP_FORMAT):

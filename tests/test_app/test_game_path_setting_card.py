@@ -83,23 +83,16 @@ def test_native_card_layout_and_persistence(qtbot, config, language, theme, tmp_
         qtbot.mouseClick(card.card.expandButton, Qt.MouseButton.LeftButton)
         qtbot.wait(250)
         assert card.isExpand and card.height() > card.card.height()
-        assert not card.epicDescription.isVisible()
-        direct_height = card.height()
-        card.comboBox.setCurrentIndex(1)
-        qtbot.wait(80)
-        assert config.game_launch_method == "epic"
-        assert card.epicDescription.isVisible()
-        assert card.height() > direct_height
-        assert reload_config(config).game_launch_method == "epic"
+        # Nexus Anima has no Epic release: direct launch is the only choice.
+        assert card.comboBox.count() == 1
         # 自动探测与手选路径共用的写入操作不会改变启动方式。
-        config.set_value("game_path", r"D:\New Location\StarRail.exe")
-        assert reload_config(config).game_launch_method == "epic"
+        config.set_value("game_path", r"D:\New Location\NexusAnima.exe")
+        assert reload_config(config).game_launch_method == "direct"
         card.setContent(config.game_path)
         assert card.card.contentLabel.text() == config.game_path
         assert card.button.geometry().right() < card.card.expandButton.geometry().left()
         assert card.launchMethodCard.titleLabel.geometry().right() < card.comboBox.geometry().left()
         assert card.comboBox.geometry().right() < card.launchMethodCard.width()
-        assert card.epicDescription.height() >= card.epicDescription.heightForWidth(card.epicDescription.width())
         # 独立测试容器背景透明，将原生 Qt 渲染叠在对应窗口背景上以便目视检查。
         preview = QPixmap(group.size())
         preview.fill(palette.color(QPalette.ColorRole.Window))
@@ -115,7 +108,6 @@ def test_native_card_layout_and_persistence(qtbot, config, language, theme, tmp_
         card.comboBox.setCurrentIndex(0)
         qtbot.wait(50)
         assert reload_config(config).game_launch_method == "direct"
-        assert not card.epicDescription.isVisible()
         qtbot.mouseClick(card.card.expandButton, Qt.MouseButton.LeftButton)
         qtbot.wait(250)
         assert not card.isExpand and card.height() == card.card.height()
