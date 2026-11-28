@@ -143,9 +143,8 @@ def test_public_beta_empty_response_reports_correct_gui_status(monkeypatch, reco
         assert thread.mirrorchyan_assert_url == "https://example.com/mirror.zip"
         mirror.assert_called_once()
     else:
-        assert statuses == [UpdateStatus.FAILURE]
-        assert "更新接口未返回有效版本信息" in thread.error_msg
-        mirror.assert_not_called()
+        # 官方接口也返回空列表：仓库尚未发布任何版本，视为已是最新而不是检测失败。
+        assert statuses == [UpdateStatus.SUCCESS]
 
 
 def test_gui_reports_api_403_when_releases_page_is_unavailable(monkeypatch):

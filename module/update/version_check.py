@@ -47,10 +47,10 @@ class VersionCheckError(RuntimeError):
 
 from utils import brand
 
-# Empty until Nanafey Assistant publishes releases; check_for_update reports "up to date" meanwhile.
+# Empty turns update checks off; check_for_update then reports "up to date".
 GITHUB_REPO = brand.GITHUB_REPO
 GITHUB_API_BASE = f"https://api.github.com/repos/{GITHUB_REPO}"
-GITHUB_API_BASES = (GITHUB_API_BASE, f"https://github.kotori.top/{GITHUB_API_BASE}")
+GITHUB_API_BASES = (GITHUB_API_BASE,) + ((brand.GITHUB_API_MIRROR + GITHUB_API_BASE,) if brand.GITHUB_API_MIRROR else ())
 
 _GITHUB_API_URLS = [base + "/releases/latest" for base in GITHUB_API_BASES]
 
@@ -338,11 +338,21 @@ def _check_github(
             resp = requests.get(api_url, timeout=10, proxies=proxies, **auth)
             if resp.status_code == 403:
                 break
+            official = api_url == urls[0]
+            if official and resp.status_code == 404 and not prerelease:
+                # The official API answers 404 for /releases/latest until the first release is
+                # published. Nothing to update to, which is not an error. Mirrors are not trusted
+                # with this: a proxy can answer 404 for its own reasons.
+                log.info("GitHub 仓库尚未发布任何版本，跳过更新")
+                return None
             if resp.status_code != 200:
                 http_error = f"HTTP {resp.status_code}"
                 raise VersionCheckError(http_error)
             raw = resp.json()
             if prerelease:
+                if official and raw == []:
+                    log.info("GitHub 仓库尚未发布任何版本，跳过更新")
+                    return None
                 if not isinstance(raw, list) or not raw:
                     raise ValueError("发布列表为空或类型错误")
                 release = raw[0]

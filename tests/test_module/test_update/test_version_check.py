@@ -161,7 +161,7 @@ class TestCheckGithub:
         assert result.file_name == ("app_full.zip" if full else "update.7z")
         assert result.sha256 == ("a" * 64 if full else "")
 
-    @pytest.mark.parametrize("invalid", [[], {}, None, "bad response", [None], [{}],
+    @pytest.mark.parametrize("invalid", [{}, None, "bad response", [None], [{}],
                                          [{"tag_name": None}], [{"tag_name": 123}],
                                          [{"tag_name": ""}], [{"tag_name": "not-a-version"}]])
     def test_invalid_data_from_all_apis_is_a_clear_failure(self, github_api, invalid):
@@ -228,12 +228,32 @@ class TestCheckGithub:
     def test_official_first_also_falls_back_to_mirror(self, github_api, github_release):
         fastest, get = github_api
         fastest.side_effect = lambda urls, **kwargs: urls[0]
-        get.side_effect = [github_response([]), github_response([github_release])]
+        get.side_effect = [Mock(status_code=502), github_response([github_release])]
 
         result = version_check._check_github(True, "v2026.10.16")
 
         assert result.api_base == version_check.GITHUB_API_BASES[1]
         assert [args.args[0] for args in get.call_args_list] == version_check._GITHUB_API_PRERELEASE_URLS
+
+    def test_no_release_published_yet_is_up_to_date(self, github_api):
+        _, get = github_api
+        # 镜像的 404 和空列表不可信，以官方接口为准。
+        get.side_effect = [Mock(status_code=404), Mock(status_code=404)]
+        assert version_check._check_github(False, "v2026.10.16") is None
+        assert [args.args[0] for args in get.call_args_list] == version_check._GITHUB_API_URLS[::-1]
+
+        get.reset_mock(side_effect=True)
+        get.side_effect = [github_response([]), github_response([])]
+        assert version_check._check_github(True, "v2026.10.16") is None
+        assert get.call_count == 2
+
+    def test_mirror_404_alone_is_not_trusted(self, github_api):
+        fastest, get = github_api
+        fastest.side_effect = lambda urls, **kwargs: urls[0]
+        get.side_effect = [Mock(status_code=502), Mock(status_code=404)]
+
+        with pytest.raises(version_check.VersionCheckError, match="HTTP 404"):
+            version_check._check_github(False, "v2026.10.16")
 
     def test_all_requests_fail_without_retrying_same_api(self, github_api):
         _, get = github_api

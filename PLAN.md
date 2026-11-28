@@ -119,6 +119,10 @@ hits attribution lines; all remaining tests pass.
   workflow remains; M8 adds a release workflow).
 - Online services (telemetry, update checks, announcements, docs site, homepage, MirrorChyan) now go
   through `utils/brand.py` and stay off until Nanafey has its own; telemetry also defaults to off.
+  Update checks and the About page homepage now point at
+  https://github.com/Schrodingers-Neko/NanafeyAssistant; until the first release is published the
+  check reports "up to date". M7A's GitHub API proxy (github.kotori.top) is no longer used;
+  `brand.GITHUB_API_MIRROR` can name Nanafey's own proxy later.
 - Windows identifiers renamed so Nanafey and M7A can run on the same PC (scheduled tasks, mutexes,
   notification app ID, credential target, data folders, AI-agent skill name).
 - Character art, logo and icons replaced with neutral placeholders; real Nanafey art is still needed.
