@@ -12,6 +12,7 @@ on:
       - "requirements.txt"
       - "pyproject.toml"
       - "uv.lock"
+      - ".github/workflows/8.test.yml"
 
   pull_request:
     branches:
@@ -23,47 +24,24 @@ on:
       - "requirements.txt"
       - "pyproject.toml"
       - "uv.lock"
+      - ".github/workflows/8.test.yml"
 
 jobs:
+  # Nexus Anima and HNAUnlocker are Windows-only, and so is Nanafey Assistant: M7A's macOS / Linux
+  # jobs (cloud gaming and touch backends) were dropped with those backends.
   test:
-    name: Test (${{ matrix.os }}, ${{ matrix.arch }})
-    runs-on: ${{ matrix.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows
-            arch: x86
-            runner: windows-latest
-            python-version: "3.14.8"
-          - os: macos
-            arch: arm64
-            runner: macos-latest
-            python-version: "3.14.8"
-          - os: linux
-            arch: x86
-            runner: ubuntu-latest
-            python-version: "3.14.8"
-          - os: linux
-            arch: arm64
-            runner: ubuntu-24.04-arm
-            python-version: "3.14.8"
+    name: Test (windows, x86)
+    runs-on: windows-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
 
-      - name: Install Qt dependencies (Linux)
-        if: matrix.os == 'linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libdbus-1-3
-
       - name: Set up uv
         uses: astral-sh/setup-uv@v8.1.0
         with:
           version: "0.13.0"
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.14.8"
           enable-cache: true
           cache-python: true
           prune-cache: false
@@ -74,12 +52,5 @@ jobs:
       - name: Check translation catalogs
         run: uv run python -m tools.i18n check
 
-      - name: Run tests (Linux, offscreen)
-        if: matrix.os == 'linux'
-        env:
-          QT_QPA_PLATFORM: offscreen
-        run: uv run pytest tests/ -v --tb=short
-
-      - name: Run tests (Windows and macOS)
-        if: matrix.os != 'linux'
+      - name: Run tests
         run: uv run pytest tests/ -v --tb=short
