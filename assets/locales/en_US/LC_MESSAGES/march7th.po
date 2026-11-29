@@ -758,7 +758,7 @@ msgstr "Push Error Notifications Only"
 msgid "消息推送格式"
 msgstr "Notification Format"
 
-#: app/content/settings/game.py:128
+#: app/content/settings/game.py:137
 msgid "启用自动战斗和二倍速检测"
 msgstr "Enable Auto-Battle and 2x Speed Check"
 
@@ -798,11 +798,11 @@ msgstr "OpenVINO (CPU)"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime (CPU)"
 
-#: app/content/settings/game.py:107
+#: app/content/settings/game.py:116
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "Auto Change Resolution & Disable Auto HDR"
 
-#: app/content/settings/game.py:108
+#: app/content/settings/game.py:117
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr ""
 "Auto set 1920x1080 & disable Auto HDR when launching via app. Doesn't affect"
@@ -1331,7 +1331,7 @@ msgstr "Clear Warp History"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "Are you sure? This is irreversible."
 
-#: module/settings_registry.py:138
+#: module/settings_registry.py:141
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "Technique (Only for Power/Trotter runs)"
 
@@ -1343,11 +1343,11 @@ msgstr "Map"
 msgid "跃迁"
 msgstr "Warp"
 
-#: module/settings_registry.py:142
+#: module/settings_registry.py:145
 msgid "自动战斗"
 msgstr "Auto-Battle"
 
-#: module/settings_registry.py:143
+#: module/settings_registry.py:146
 msgid "停止任务（全局热键，支持后台）"
 msgstr "Stop Task (Global Hotkey, Background)"
 
@@ -3807,7 +3807,7 @@ msgstr "Confirm"
 msgid "重返未来 M9A"
 msgstr "1999 M9A"
 
-#: module/settings_registry.py:141
+#: module/settings_registry.py:144
 msgid "短信"
 msgstr "Message"
 
@@ -5073,7 +5073,7 @@ msgstr "No Audio Path Entered"
 msgid "未选择模板"
 msgstr "No Template Selected"
 
-#: module/update/version_check.py:389
+#: module/update/version_check.py:399
 msgid "没有找到合适的下载URL"
 msgstr "No suitable download URL found"
 
@@ -5374,7 +5374,7 @@ msgstr "Press {stop} to stop · {pause} to pause"
 msgid "继续任务"
 msgstr "Resume Task"
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:147
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "Pause/Resume Task (Global Hotkey, Background)"
 
@@ -5735,7 +5735,7 @@ msgstr ""
 msgid "{error}（详情见日志）"
 msgstr "{error} (see logs for details)"
 
-#: app/content/settings/game.py:101
+#: app/content/settings/game.py:110
 msgid "启动器路径"
 msgstr "Launcher Path"
 
@@ -5829,7 +5829,7 @@ msgstr "In-Game Log"
 msgid "下次：{time}"
 msgstr "Next: {time}"
 
-#: module/update/version_check.py:374
+#: module/update/version_check.py:384
 msgid "更新接口未返回有效版本信息，请稍后重试"
 msgstr ""
 "The update service did not return valid version information. Please try "
@@ -6104,7 +6104,7 @@ msgstr ""
 "Close 5 seconds after all tasks succeed; game exit is independent.\n"
 "Stay open with enabled time-based schedules or pending post-task actions."
 
-#: app/content/settings/game.py:121
+#: app/content/settings/game.py:130
 msgid "启用游戏优化"
 msgstr "Enable game optimizations"
 
@@ -6113,11 +6113,11 @@ msgstr ""
 "Expand to configure auto-battle, resolution and temporary graphics; turning "
 "this off keeps individual settings"
 
-#: app/content/settings/game.py:114
+#: app/content/settings/game.py:123
 msgid "任务期间自动降低画质"
 msgstr "Temporarily lower graphics during tasks"
 
-#: app/content/settings/game.py:115
+#: app/content/settings/game.py:124
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr ""
 "Off by default. Only affects local Windows games launched by the assistant; "
@@ -6391,7 +6391,7 @@ msgstr "The ADB backend is not implemented yet."
 msgid "界面图文件不存在：{path}"
 msgstr "Screen graph file is missing: {path}"
 
-#: tasks/game/__init__.py:154
+#: tasks/game/__init__.py:158
 msgid "启动游戏失败"
 msgstr "Failed to start the game."
 
@@ -7262,13 +7262,13 @@ msgstr "Spend the remaining resources on the default stage."
 msgid "游戏连接"
 msgstr "Game connection"
 
-#: app/content/settings/game.py:122
+#: app/content/settings/game.py:131
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr ""
 "Controls auto-battle detection and local resolution and graphics "
 "adjustments."
 
-#: app/content/settings/game.py:129
+#: app/content/settings/game.py:138
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr ""
 "Checks auto-battle and 2× speed during combat and enables them as needed."
@@ -7512,7 +7512,7 @@ msgstr "Minutes per run; 0 means no limit"
 msgid "GitHub Token"
 msgstr "GitHub Token"
 
-#: module/update/version_check.py:381
+#: module/update/version_check.py:391
 msgid "读取 GitHub Releases 页面失败（GitHub API 返回 HTTP 403）"
 msgstr ""
 "Could not load the GitHub Releases page (GitHub API returned HTTP 403)"
@@ -7566,15 +7566,15 @@ msgstr ""
 "Timed out waiting for the Express Supply pop-up to close and the main screen"
 " to return. Check in-game whether you received the reward."
 
-#: module/settings_registry.py:135
+#: module/settings_registry.py:138
 msgid "自动识别游戏按键"
 msgstr "Detect game keybinds automatically"
 
-#: module/settings_registry.py:136
+#: module/settings_registry.py:139
 msgid "交互"
 msgstr "Interact"
 
-#: module/settings_registry.py:137
+#: module/settings_registry.py:140
 msgid "战斗内角色详情"
 msgstr "In-battle character details"
 
@@ -9099,7 +9099,7 @@ msgstr "Special item collection"
 msgid "用于“回忆一”的队伍配置"
 msgstr "Team for Memory Stage 1"
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:170
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -12649,6 +12649,166 @@ msgstr "Prevent character fading"
 msgid "低角度和近距离时保持角色不透明"
 msgstr "Keeps characters opaque at low camera angles and close range"
 
-#: app/content/settings/game.py:93
+#: app/content/settings/game.py:100
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr "Close HNAUnlocker when the game exits"
+
+#: app/content/hna_setup.py:33
+msgid "安装 HNAUnlocker 时发生意外错误：{error}"
+msgstr "Unexpected error while installing HNAUnlocker: {error}"
+
+#: app/content/hna_setup.py:39
+msgid "未知版本"
+msgstr "unknown version"
+
+#: app/content/hna_setup.py:45
+msgid "未安装。安装后才能应用帧率、视场角和防淡出"
+msgstr ""
+"Not installed. Install it to apply the frame rate, field of view and anti-"
+"fade"
+
+#: app/content/hna_setup.py:45
+msgid "安装"
+msgstr "Install"
+
+#: app/content/hna_setup.py:46
+msgid "已安装 {version}：{path}"
+msgstr "Installed {version}: {path}"
+
+#: app/content/hna_setup.py:48
+msgid "版本过旧，需要更新到 {version} 或以上"
+msgstr "too old, update to {version} or later"
+
+#: app/content/hna_setup.py:51
+msgid "可更新到 {version}"
+msgstr "{version} available"
+
+#: app/content/hna_setup.py:52
+msgid "重新安装"
+msgstr "Reinstall"
+
+#: app/content/hna_setup.py:62
+msgid "HNAUnlocker 程序"
+msgstr "HNAUnlocker program"
+
+#: app/content/hna_setup.py:74
+msgid "无法读取 HNAUnlocker 状态"
+msgstr "Couldn't read the HNAUnlocker status"
+
+#: app/content/hna_setup.py:84
+msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
+msgstr ""
+"Installing HNAUnlocker. A first install may also download Microsoft "
+"runtimes, please wait"
+
+#: app/content/hna_setup.py:86
+msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
+msgstr "Downloading the HNAUnlocker installer: {done:.1f} / {total:.1f} MB"
+
+#: app/content/hna_setup.py:89
+msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
+msgstr "Downloading the HNAUnlocker installer: {done:.1f} MB"
+
+#: app/content/hna_setup.py:96
+msgid "HNAUnlocker 安装失败"
+msgstr "HNAUnlocker installation failed"
+
+#: app/content/hna_setup.py:99
+msgid "HNAUnlocker 已安装"
+msgstr "HNAUnlocker installed"
+
+#: app/content/hna_setup.py:104
+msgid "安装 HNAUnlocker"
+msgstr "Install HNAUnlocker"
+
+#: app/content/hna_setup.py:105
+msgid ""
+"将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
+"\n"
+"HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议。安装期间请保持网络连接，不要关闭助手。"
+msgstr ""
+"The official HNAUnlocker {version} installer (about {size} MB) will be downloaded from GitHub, checked, and installed on this PC. If the Microsoft .NET 8 or Windows App runtime is missing, the installer downloads and installs it too.\n"
+"\n"
+"HNAUnlocker modifies the game process, which may violate the game's terms of service. Stay online and keep the assistant open during the installation."
+
+#: app/content/hna_setup.py:123
+msgid "正在准备安装 HNAUnlocker"
+msgstr "Preparing to install HNAUnlocker"
+
+#: module/hna/setup.py:128
+msgid "下载 HNAUnlocker 失败：{error}"
+msgstr "Couldn't download HNAUnlocker: {error}"
+
+#: module/hna/setup.py:131
+msgid "HNAUnlocker 安装程序校验失败，已删除，请重试"
+msgstr ""
+"The HNAUnlocker installer failed verification and was deleted. Please try "
+"again"
+
+#: module/hna/setup.py:141
+msgid "HNAUnlocker 仅支持 Windows"
+msgstr "HNAUnlocker supports Windows only"
+
+#: module/hna/setup.py:144
+msgid "HNAUnlocker 正在运行，请先关闭 HNAUnlocker（以及通过它启动的游戏）后再安装"
+msgstr ""
+"HNAUnlocker is running. Close HNAUnlocker (and the game it started) before "
+"installing"
+
+#: module/hna/setup.py:162
+msgid "安装 HNAUnlocker 超过 {minutes} 分钟仍未完成，已停止。安装日志：{log}"
+msgstr ""
+"Installing HNAUnlocker took over {minutes} minutes and was stopped. "
+"Installer log: {log}"
+
+#: module/hna/setup.py:165
+msgid "无法运行 HNAUnlocker 安装程序：{error}"
+msgstr "Couldn't run the HNAUnlocker installer: {error}"
+
+#: module/hna/setup.py:167
+msgid "安装失败"
+msgstr "Installation failed"
+
+#: module/hna/setup.py:168
+msgid "{reason}（退出码 {code}）。安装日志：{log}"
+msgstr "{reason} (exit code {code}). Installer log: {log}"
+
+#: module/hna/setup.py:174
+msgid "安装程序已结束，但没有找到可用的 HNAUnlocker。安装日志：{log}"
+msgstr ""
+"The installer finished, but no usable HNAUnlocker was found. Installer log: "
+"{log}"
+
+#: module/hna/setup.py:53
+msgid "准备安装时失败，通常是无法下载或安装所需的 Microsoft 运行时，请检查网络后重试"
+msgstr ""
+"Preparing the installation failed, usually because the required Microsoft "
+"runtimes couldn't be downloaded or installed. Check your network and try "
+"again"
+
+#: module/hna/setup.py:53
+msgid "安装在开始前被取消"
+msgstr "The installation was cancelled before it started"
+
+#: module/hna/setup.py:53
+msgid "安装程序无法启动"
+msgstr "The installer couldn't start"
+
+#: module/hna/setup.py:53
+msgid "安装被取消"
+msgstr "The installation was cancelled"
+
+#: module/hna/setup.py:53
+msgid "安装需要重启电脑后才能完成，请重启后再试"
+msgstr ""
+"The installation needs a restart to finish. Restart the PC and try again"
+
+#: app/content/settings/game.py:93
+msgid "在后台运行 HNAUnlocker"
+msgstr "Run HNAUnlocker in the background"
+
+#: app/content/settings/game.py:94
+msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
+msgstr ""
+"No HNAUnlocker window or tray icon; it closes when the game exits. Needs "
+"HNAUnlocker 0.4.0 or later"

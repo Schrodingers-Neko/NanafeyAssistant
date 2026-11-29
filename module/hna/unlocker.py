@@ -9,10 +9,14 @@ import subprocess
 import sys
 from dataclasses import dataclass
 
-BUNDLED_PATH = os.path.join("3rdparty", "HNAUnlocker", "HNAUnlocker.exe")
 INSTALLED_PATH = os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "HNAUnlocker", "HNAUnlocker.exe")
+# HNAUnlocker's Inno Setup AppId: the installer records the chosen folder under this uninstall key.
+UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{B7F4D8C1-6A2E-4C9B-8F13-4E9A2D5C8B71}_is1"
 FPS_RANGE = (10, 480)
 FOV_RANGE = (-60.0, 60.0)
+
+
+TIMEOUT_RANGE = (10, 3600)
 
 
 @dataclass(frozen=True)
@@ -21,6 +25,7 @@ class UnlockerOptions:
     fov: float
     anti_fade: bool
     exit_with_game: bool
+    headless: bool = False
 
     @classmethod
     def from_config(cls, config):
@@ -36,11 +41,32 @@ class UnlockerOptions:
             fov=number("hnaunlocker_fov", 0.0, float, *FOV_RANGE),
             anti_fade=bool(config.get_value("hnaunlocker_anti_fade", True)),
             exit_with_game=bool(config.get_value("hnaunlocker_exit_with_game", True)),
+            headless=bool(config.get_value("hnaunlocker_headless", True)),
         )
 
 
 # First release with the --launch / --fps / --fov / --anti-fade command line.
 MIN_VERSION = (0, 3, 0)
+# First release with --headless, --status-file, --timeout, --stop and stable exit codes.
+HEADLESS_VERSION = (0, 4, 0)
+
+# HNAUnlocker's stable exit codes (README "Exit codes"); new codes are only ever added.
+EXIT_OK, EXIT_REFUSED = 0, 7
+EXIT_REASONS = {
+    1: "HNAUnlocker 发生意外错误",
+    2: "HNAUnlocker 不接受这些启动参数",
+    3: "HNAUnlocker 找不到游戏，或无法启动游戏",
+    4: "游戏没有在限定时间内出现或加载完成",
+    5: "HNAUnlocker 连接、修改或恢复游戏失败",
+    6: "当前游戏版本找不到帧率上限，HNAUnlocker 暂不支持",
+    7: "已打开的 HNAUnlocker 拒绝了这次请求",
+    8: "HNAUnlocker 需要管理员权限",
+    9: "没有正在运行的 HNAUnlocker",
+}
+
+
+def exit_reason(code):
+    return EXIT_REASONS.get(code, f"HNAUnlocker 异常退出（退出码 {code}）")
 
 
 def file_version(path):
@@ -62,31 +88,129 @@ def supports_command_line(path, version_of=file_version):
     return version is None or tuple(version) >= MIN_VERSION
 
 
-def resolve_path(config):
-    """The configured HNAUnlocker.exe, else the bundled copy, else an installed one. None if none exists."""
-    configured = config.get_value("hnaunlocker_path") or ""
-    for candidate in (configured, BUNDLED_PATH, INSTALLED_PATH):
+def supports_headless(path, version_of=file_version):
+    """True only for a readable version that has headless mode: an unknown build gets the 0.3.0 command line."""
+    version = version_of(path)
+    return version is not None and tuple(version) >= HEADLESS_VERSION
+
+
+def registered_path(read_location=None):
+    """HNAUnlocker.exe in the folder its installer recorded, or None."""
+    if read_location is None:
+        if sys.platform != "win32":
+            return None
+        read_location = _read_install_location
+    location = read_location()
+    if not location:
+        return None
+    return os.path.join(location.strip().strip('"'), "HNAUnlocker.exe")
+
+
+def _read_install_location():
+    import winreg
+    for view in (winreg.KEY_WOW64_64KEY, winreg.KEY_WOW64_32KEY):
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, UNINSTALL_KEY, 0, winreg.KEY_READ | view) as key:
+                value, _ = winreg.QueryValueEx(key, "InstallLocation")
+                if isinstance(value, str) and value.strip():
+                    return value
+        except OSError:
+            continue
+    return None
+
+
+def installed_path():
+    """The installed HNAUnlocker.exe (the folder chosen at install time, else Program Files), or None."""
+    for candidate in (registered_path(), INSTALLED_PATH):
         if candidate and os.path.isfile(candidate):
             return os.path.abspath(candidate)
     return None
 
 
-def build_command(unlocker, game_path, options: UnlockerOptions, game_arguments=()):
-    command = [unlocker, "--launch", "--game", game_path,
-               "--fps", str(options.fps),
-               "--fov", f"{options.fov:g}",
-               "--anti-fade", "on" if options.anti_fade else "off",
-               "--exit-with-game", "on" if options.exit_with_game else "off",
-               "--minimized"]
+def resolve_path(config):
+    """The configured HNAUnlocker.exe, else the installed one. None if neither exists."""
+    configured = config.get_value("hnaunlocker_path") or ""
+    if configured and os.path.isfile(configured):
+        return os.path.abspath(configured)
+    return installed_path()
+
+
+def build_command(unlocker, game_path, options: UnlockerOptions, game_arguments=(), *,
+                  status_file=None, timeout=None):
+    """The command line for HNAUnlocker. With options.headless (0.4.0+) there's no window or tray icon,
+    it always exits with the game (so --exit-with-game is left out), and it reports to status_file."""
+    command = [unlocker]
+    if options.headless:
+        command.append("--headless")
+    command += ["--launch", "--game", game_path,
+                "--fps", str(options.fps),
+                "--fov", f"{options.fov:g}",
+                "--anti-fade", "on" if options.anti_fade else "off"]
+    if options.headless:
+        if status_file:
+            command += ["--status-file", status_file]
+        if timeout is not None:
+            command += ["--timeout", str(int(min(max(timeout, TIMEOUT_RANGE[0]), TIMEOUT_RANGE[1])))]
+    else:
+        command += ["--exit-with-game", "on" if options.exit_with_game else "off", "--minimized"]
     if game_arguments:
         command += ["--", *game_arguments]
     return command
 
 
-def launch(unlocker, game_path, options: UnlockerOptions, game_arguments=(), popen=subprocess.Popen):
+def launch(unlocker, game_path, options: UnlockerOptions, game_arguments=(), popen=subprocess.Popen, **extra):
     """Start HNAUnlocker detached. Returns the Popen object; raises OSError if it cannot start."""
     flags = 0
     if sys.platform == "win32":
         flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-    return popen(build_command(unlocker, game_path, options, game_arguments),
-                 cwd=os.path.dirname(unlocker), creationflags=flags, close_fds=True)
+    return popen(build_command(unlocker, game_path, options, game_arguments, **extra),
+                 cwd=os.path.dirname(unlocker), creationflags=flags, close_fds=True,
+                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+# ── Status file (format 1, written by headless HNAUnlocker 0.4.0+) ───────────
+
+STATUS_FORMAT = 1
+
+
+def read_status(path):
+    """The latest status snapshot as a dict, or None while it's missing, half-written or another format."""
+    import json
+    try:
+        with open(path, "r", encoding="utf-8") as stream:
+            status = json.load(stream)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(status, dict) or status.get("format") != STATUS_FORMAT or status.get("app") != "HNAUnlocker":
+        return None
+    return status
+
+
+def _feature(status, name, label, unit=""):
+    feature = status.get(name) if isinstance(status.get(name), dict) else {}
+    state = feature.get("status")
+    if state == "off":
+        return None
+    if state == "unavailable":
+        return f"{label}不可用（{feature.get('error') or '当前游戏版本不支持'}）"
+    if state == "active":
+        applied = feature.get("applied")
+        if isinstance(applied, bool):
+            return label
+        return f"{label} {applied:g}{unit}" if isinstance(applied, (int, float)) else label
+    return f"{label}等待中"
+
+
+def summarize_status(status):
+    """(outcome, text) for logging: outcome is "applied", "failed" or "pending"."""
+    error = status.get("error") if isinstance(status.get("error"), dict) else None
+    state = status.get("state")
+    if error or state == "error" or (status.get("final") and status.get("exitCode") not in (None, EXIT_OK)):
+        message = (error or {}).get("message") or exit_reason(status.get("exitCode"))
+        return "failed", message
+    if state == "applied":
+        fps = status.get("fps") if isinstance(status.get("fps"), dict) else {}
+        parts = [f"帧率上限 {fps.get('applied')}"]
+        parts += [p for p in (_feature(status, "fov", "视场角", "°"), _feature(status, "antiFade", "防淡出")) if p]
+        return "applied", "、".join(parts)
+    return "pending", status.get("message") or state or ""

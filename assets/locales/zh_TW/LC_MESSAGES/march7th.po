@@ -723,7 +723,7 @@ msgstr "僅推播錯誤通知"
 msgid "消息推送格式"
 msgstr "訊息推播格式"
 
-#: app/content/settings/game.py:128
+#: app/content/settings/game.py:137
 msgid "启用自动战斗和二倍速检测"
 msgstr "啟用自動戰鬥和兩倍速偵測"
 
@@ -758,11 +758,11 @@ msgstr "OpenVINO（CPU）"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime（CPU）"
 
-#: app/content/settings/game.py:107
+#: app/content/settings/game.py:116
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "啟用自動修改解析度並關閉自動 HDR"
 
-#: app/content/settings/game.py:108
+#: app/content/settings/game.py:117
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr "透過軟體啟動遊戲會自動修改 1920x1080 解析度並關閉自動 HDR，不影響手動啟動遊戲（支援陸服和國際服）"
 
@@ -1274,7 +1274,7 @@ msgstr "清空抽卡紀錄"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "確定要清空抽卡紀錄嗎？此操作不可還原。"
 
-#: module/settings_registry.py:138
+#: module/settings_registry.py:141
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "秘技（只對清體力和逐光撿金場景生效）"
 
@@ -1286,11 +1286,11 @@ msgstr "地圖"
 msgid "跃迁"
 msgstr "躍遷"
 
-#: module/settings_registry.py:142
+#: module/settings_registry.py:145
 msgid "自动战斗"
 msgstr "自動戰鬥"
 
-#: module/settings_registry.py:143
+#: module/settings_registry.py:146
 msgid "停止任务（全局热键，支持后台）"
 msgstr "停止任務（全域熱鍵，支援背景）"
 
@@ -3714,7 +3714,7 @@ msgstr "確定"
 msgid "重返未来 M9A"
 msgstr "重返未來 M9A"
 
-#: module/settings_registry.py:141
+#: module/settings_registry.py:144
 msgid "短信"
 msgstr "訊息"
 
@@ -4937,7 +4937,7 @@ msgstr "未填寫音頻路徑"
 msgid "未选择模板"
 msgstr "未選擇模板"
 
-#: module/update/version_check.py:389
+#: module/update/version_check.py:399
 msgid "没有找到合适的下载URL"
 msgstr "沒有找到合適的下載URL"
 
@@ -5229,7 +5229,7 @@ msgstr "按下 {stop} 停止 · {pause} 暫停"
 msgid "继续任务"
 msgstr "繼續任務"
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:147
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "暫停/繼續任務（全域熱鍵，支援背景）"
 
@@ -5546,7 +5546,7 @@ msgstr "開啟後，下次啟動小助手時會還原自動對話的開關狀態
 msgid "{error}（详情见日志）"
 msgstr "{error}（詳情請見記錄）"
 
-#: app/content/settings/game.py:101
+#: app/content/settings/game.py:110
 msgid "启动器路径"
 msgstr "啟動器路徑"
 
@@ -5632,7 +5632,7 @@ msgstr "遊戲內記錄"
 msgid "下次：{time}"
 msgstr "下次：{time}"
 
-#: module/update/version_check.py:374
+#: module/update/version_check.py:384
 msgid "更新接口未返回有效版本信息，请稍后重试"
 msgstr "更新介面未傳回有效的版本資訊，請稍後再試"
 
@@ -5887,18 +5887,18 @@ msgstr ""
 "任務鏈全部成功後延遲 5 秒關閉，可與退出遊戲搭配。\n"
 "啟用按時任務或等待完成後操作時保持執行。"
 
-#: app/content/settings/game.py:121
+#: app/content/settings/game.py:130
 msgid "启用游戏优化"
 msgstr "啟用遊戲最佳化"
 
 msgid "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 msgstr "展開設定自動戰鬥、解析度與臨時畫質；關閉總開關不會清除各項設定"
 
-#: app/content/settings/game.py:114
+#: app/content/settings/game.py:123
 msgid "任务期间自动降低画质"
 msgstr "任務期間自動降低畫質"
 
-#: app/content/settings/game.py:115
+#: app/content/settings/game.py:124
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr "預設關閉，僅調整助手啟動的 Windows 本機遊戲；還原的畫質會在重新啟動遊戲後生效"
 
@@ -6143,7 +6143,7 @@ msgstr "ADB 後端尚未實作。"
 msgid "界面图文件不存在：{path}"
 msgstr "介面圖檔案不存在：{path}"
 
-#: tasks/game/__init__.py:154
+#: tasks/game/__init__.py:158
 msgid "启动游戏失败"
 msgstr "啟動遊戲失敗。"
 
@@ -6881,11 +6881,11 @@ msgstr "使用剩餘資源刷預設副本"
 msgid "游戏连接"
 msgstr "遊戲連線"
 
-#: app/content/settings/game.py:122
+#: app/content/settings/game.py:131
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr "控制自動戰鬥偵測與本機遊戲的解析度和畫質調整"
 
-#: app/content/settings/game.py:129
+#: app/content/settings/game.py:138
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr "戰鬥時偵測並開啟自動戰鬥及二倍速"
 
@@ -7110,7 +7110,7 @@ msgstr "單次執行的分鐘數，0 表示不限時"
 msgid "GitHub Token"
 msgstr "GitHub Token"
 
-#: module/update/version_check.py:381
+#: module/update/version_check.py:391
 msgid "读取 GitHub Releases 页面失败（GitHub API 返回 HTTP 403）"
 msgstr "讀取 GitHub Releases 頁面失敗（GitHub API 傳回 HTTP 403）"
 
@@ -7157,15 +7157,15 @@ msgstr "長夜"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "未能在時限內從「列車補給」視窗返回主畫面。請在遊戲中確認是否已領取獎勵。"
 
-#: module/settings_registry.py:135
+#: module/settings_registry.py:138
 msgid "自动识别游戏按键"
 msgstr "自動偵測遊戲按鍵"
 
-#: module/settings_registry.py:136
+#: module/settings_registry.py:139
 msgid "交互"
 msgstr "互動"
 
-#: module/settings_registry.py:137
+#: module/settings_registry.py:140
 msgid "战斗内角色详情"
 msgstr "戰鬥內角色詳情"
 
@@ -8635,7 +8635,7 @@ msgstr "特殊物品領取"
 msgid "用于“回忆一”的队伍配置"
 msgstr "用於“回憶一”的隊伍配置"
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:170
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -11991,6 +11991,148 @@ msgstr "防止角色淡出"
 msgid "低角度和近距离时保持角色不透明"
 msgstr "低角度和近距離時保持角色不透明"
 
-#: app/content/settings/game.py:93
+#: app/content/settings/game.py:100
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr "遊戲結束後關閉 HNAUnlocker"
+
+#: app/content/hna_setup.py:33
+msgid "安装 HNAUnlocker 时发生意外错误：{error}"
+msgstr "安裝 HNAUnlocker 時發生意外錯誤：{error}"
+
+#: app/content/hna_setup.py:39
+msgid "未知版本"
+msgstr "未知版本"
+
+#: app/content/hna_setup.py:45
+msgid "未安装。安装后才能应用帧率、视场角和防淡出"
+msgstr "未安裝。安裝後才能套用幀率、視角和防淡出"
+
+#: app/content/hna_setup.py:45
+msgid "安装"
+msgstr "安裝"
+
+#: app/content/hna_setup.py:46
+msgid "已安装 {version}：{path}"
+msgstr "已安裝 {version}：{path}"
+
+#: app/content/hna_setup.py:48
+msgid "版本过旧，需要更新到 {version} 或以上"
+msgstr "版本過舊，需要更新到 {version} 或以上"
+
+#: app/content/hna_setup.py:51
+msgid "可更新到 {version}"
+msgstr "可更新到 {version}"
+
+#: app/content/hna_setup.py:52
+msgid "重新安装"
+msgstr "重新安裝"
+
+#: app/content/hna_setup.py:62
+msgid "HNAUnlocker 程序"
+msgstr "HNAUnlocker 程式"
+
+#: app/content/hna_setup.py:74
+msgid "无法读取 HNAUnlocker 状态"
+msgstr "無法讀取 HNAUnlocker 狀態"
+
+#: app/content/hna_setup.py:84
+msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
+msgstr "正在安裝 HNAUnlocker，首次安裝可能還需要下載 Microsoft 執行階段，請稍候"
+
+#: app/content/hna_setup.py:86
+msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
+msgstr "正在下載 HNAUnlocker 安裝程式：{done:.1f} / {total:.1f} MB"
+
+#: app/content/hna_setup.py:89
+msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
+msgstr "正在下載 HNAUnlocker 安裝程式：{done:.1f} MB"
+
+#: app/content/hna_setup.py:96
+msgid "HNAUnlocker 安装失败"
+msgstr "HNAUnlocker 安裝失敗"
+
+#: app/content/hna_setup.py:99
+msgid "HNAUnlocker 已安装"
+msgstr "HNAUnlocker 已安裝"
+
+#: app/content/hna_setup.py:104
+msgid "安装 HNAUnlocker"
+msgstr "安裝 HNAUnlocker"
+
+#: app/content/hna_setup.py:105
+msgid ""
+"将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
+"\n"
+"HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议。安装期间请保持网络连接，不要关闭助手。"
+msgstr ""
+"將從 GitHub 下載 HNAUnlocker {version} 的官方安裝程式（約 {size} MB），校驗無誤後安裝到這台電腦。如果缺少 Microsoft .NET 8 或 Windows App 執行階段，安裝程式會一併下載安裝。\n"
+"\n"
+"HNAUnlocker 會修改遊戲程序，可能違反遊戲的使用者協議。安裝期間請保持網路連線，不要關閉助手。"
+
+#: app/content/hna_setup.py:123
+msgid "正在准备安装 HNAUnlocker"
+msgstr "正在準備安裝 HNAUnlocker"
+
+#: module/hna/setup.py:128
+msgid "下载 HNAUnlocker 失败：{error}"
+msgstr "下載 HNAUnlocker 失敗：{error}"
+
+#: module/hna/setup.py:131
+msgid "HNAUnlocker 安装程序校验失败，已删除，请重试"
+msgstr "HNAUnlocker 安裝程式校驗失敗，已刪除，請重試"
+
+#: module/hna/setup.py:141
+msgid "HNAUnlocker 仅支持 Windows"
+msgstr "HNAUnlocker 僅支援 Windows"
+
+#: module/hna/setup.py:144
+msgid "HNAUnlocker 正在运行，请先关闭 HNAUnlocker（以及通过它启动的游戏）后再安装"
+msgstr "HNAUnlocker 正在執行，請先關閉 HNAUnlocker（以及透過它啟動的遊戲）後再安裝"
+
+#: module/hna/setup.py:162
+msgid "安装 HNAUnlocker 超过 {minutes} 分钟仍未完成，已停止。安装日志：{log}"
+msgstr "安裝 HNAUnlocker 超過 {minutes} 分鐘仍未完成，已停止。安裝記錄：{log}"
+
+#: module/hna/setup.py:165
+msgid "无法运行 HNAUnlocker 安装程序：{error}"
+msgstr "無法執行 HNAUnlocker 安裝程式：{error}"
+
+#: module/hna/setup.py:167
+msgid "安装失败"
+msgstr "安裝失敗"
+
+#: module/hna/setup.py:168
+msgid "{reason}（退出码 {code}）。安装日志：{log}"
+msgstr "{reason}（結束代碼 {code}）。安裝記錄：{log}"
+
+#: module/hna/setup.py:174
+msgid "安装程序已结束，但没有找到可用的 HNAUnlocker。安装日志：{log}"
+msgstr "安裝程式已結束，但沒有找到可用的 HNAUnlocker。安裝記錄：{log}"
+
+#: module/hna/setup.py:53
+msgid "准备安装时失败，通常是无法下载或安装所需的 Microsoft 运行时，请检查网络后重试"
+msgstr "準備安裝時失敗，通常是無法下載或安裝所需的 Microsoft 執行階段，請檢查網路後重試"
+
+#: module/hna/setup.py:53
+msgid "安装在开始前被取消"
+msgstr "安裝在開始前被取消"
+
+#: module/hna/setup.py:53
+msgid "安装程序无法启动"
+msgstr "安裝程式無法啟動"
+
+#: module/hna/setup.py:53
+msgid "安装被取消"
+msgstr "安裝被取消"
+
+#: module/hna/setup.py:53
+msgid "安装需要重启电脑后才能完成，请重启后再试"
+msgstr "安裝需要重新啟動電腦後才能完成，請重新啟動後再試"
+
+#: app/content/settings/game.py:93
+msgid "在后台运行 HNAUnlocker"
+msgstr "在背景執行 HNAUnlocker"
+
+#: app/content/settings/game.py:94
+msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
+msgstr "不顯示 HNAUnlocker 視窗和系統匣圖示，遊戲結束時自動關閉；需要 HNAUnlocker 0.4.0 或以上"

@@ -1,7 +1,7 @@
 # Nanafey Assistant — Build Plan
 
 An all-in-one launcher and assistant for **Honkai: Nexus Anima** (`NexusAnima.exe`), forked from
-March7thAssistant (M7A), with HNAUnlocker bundled as a separate exe and selected FufuLauncher
+March7thAssistant (M7A), with HNAUnlocker as a separate program (installed from its official release) and selected FufuLauncher
 features re-implemented without any injection.
 
 ## Decisions (2026-11-28)
@@ -11,7 +11,7 @@ features re-implemented without any injection.
 | Game | Nexus Anima only |
 | Base | Fork of M7A (Python 3.12–3.14, PySide6 + PySide6-Fluent-Widgets), kept with git history |
 | License | GPL-3.0 for the whole launcher |
-| FPS / FOV / anti-fade | HNAUnlocker.exe shipped as a separate program, driven through its command line |
+| FPS / FOV / anti-fade | HNAUnlocker.exe as a separate program, driven through its command line; Nanafey installs the official release on request instead of bundling it |
 | Fufu features | Re-implemented in Python, with genshin.py (MIT) for HoYoLAB/Miyoushe and Fufu's C# as the reference for gaps |
 | Design | Fufu-style: image background, translucent cards, banner/announcement home, built on Fluent Widgets |
 | Feature order | Basic features first; HoYoLAB/Miyoushe-dependent features are placeholders until the official release |
@@ -36,7 +36,7 @@ Nanafey Assistant (Python, GPL-3.0, runs elevated)
 │              + new: hna/ (game discovery, launch, registry), hoyo/ (genshin.py wrapper),
 │                content/ (announcements, banners), download/ (repair, update)
 ├─ tasks/      task framework only; Nexus Anima tasks added in M7
-└─ 3rdparty/HNAUnlocker/   HNAUnlocker.exe + LICENSE + source link (GPL-3.0)
+└─ HNAUnlocker (installed separately from its official Setup.exe, GPL-3.0)
         ▲
         └── launched with: --launch|--attach --game <path> --fps N --fov D --anti-fade on|off
                            --exit-with-game on|off --minimized -- <game args>
@@ -145,9 +145,13 @@ hits attribution lines; all remaining tests pass.
    anti-fade and exit-with-game. These map to the command-line flags above, and custom game
    arguments go after `--`. Fall back to starting `NexusAnima.exe` directly when the unlocker is
    turned off.
-3. **Bundle HNAUnlocker:** CI builds or downloads a pinned HNAUnlocker release into
-   `3rdparty/HNAUnlocker/` with its LICENSE and a link to the matching source tag. The updater
-   updates it together with the launcher.
+3. **Ship HNAUnlocker:** ~~bundle it in `3rdparty/HNAUnlocker/`~~. Changed 2026-11-28: a copy that
+   runs without HNAUnlocker's installer must carry the .NET 8 and Windows App runtimes (a
+   self-contained build is 551 files / 245 MB, 68 MB compressed), and its own updater would install a
+   second copy into Program Files. Instead, Settings → Game → "HNAUnlocker program" downloads the
+   pinned official Setup.exe (`module/hna/setup.py`), checks its size and SHA-256, and runs it silently.
+   The installer adds any missing runtimes, and HNAUnlocker keeps its own updater. Bump `RELEASE`
+   when Nanafey needs a newer command line.
 4. **Extend HNAUnlocker's command line as needed** (changes in the HNAUnlocker repo; the contract
    isn't frozen):
    - **Headless mode** (e.g. `--headless`): no window or tray; runs the session and exits with the
@@ -179,10 +183,22 @@ saved accounts.
 - The full run and game task now just launch and wait for the window (the HSR click-to-enter, login
   automation and screen recognition are gone; M7 adds Nexus Anima screen checks).
 - Game update / pre-download tasks and the HoYoPlay launcher automation are hidden until M4.
-- Open: bundling HNAUnlocker under `3rdparty\HNAUnlocker` (step 3; today it falls back to the
-  installed copy), the status channel and headless mode in HNAUnlocker (step 4), and account switching
-  (step 6): the client's registry key is known, but it doesn't store a UID under the value M7A reads,
-  so account identity can't be verified yet.
+- Step 3 done as an installer instead of a bundle: Settings shows the installed version and installs
+  or updates the pinned release. The copy is found through HNAUnlocker's uninstall entry, so a custom
+  install folder works. Pinned to HNAUnlocker 0.4.0. Not yet run end to end on a PC without HNAUnlocker.
+- Step 4 done in HNAUnlocker 0.4.0 (`--version`, `--capabilities`, `--headless`, `--status-file`,
+  `--timeout`, `--stop`, live value changes over a pipe, stable exit codes 0–9). Nanafey uses it when
+  the installed copy is 0.4.0+ and "Run HNAUnlocker in the background" is on (default): no HNAUnlocker
+  window, `--timeout` follows the start-game timeout, and the status file lives in the cache folder.
+  If HNAUnlocker exits with an error before the game window appears, Nanafey logs the reason and starts
+  the game directly once (or, for exit code 7 from an open HNAUnlocker window, hands the options to that
+  window). Once the window is up it waits at most 60 s for the status file and logs what was applied;
+  tasks continue either way. Older or unreadable versions get the 0.3.0 window-mode command line.
+  Verified on the user's PC (2026-11-28): the game started from Nanafey through headless 0.4.0, with
+  no HNAUnlocker window, and the log reported the applied settings. Not yet used: `--stop` and live FPS / FOV / anti-fade changes
+  from the settings page.
+- Open: account switching (step 6): the client's registry key is known, but it doesn't store a UID
+  under the value M7A reads, so account identity can't be verified yet.
 
 ### M3 — Fufu-style Home and design
 
@@ -239,8 +255,8 @@ saved accounts.
 ### M8 — Packaging and release
 
 - Rename M7A's three PyInstaller specs to `Nanafey Launcher.exe` (GUI), `Nanafey Assistant.exe` (CLI / unattended runs) and `Nanafey Updater.exe`.
-- CI: build-release and test workflows only. Ship HNAUnlocker with its license, a
-  `SHA256SUMS.txt`, and an update feed pointing at Nanafey's GitHub releases.
+- CI: build-release and test workflows only. Ship a `SHA256SUMS.txt` and an update feed pointing at
+  Nanafey's GitHub releases. HNAUnlocker isn't in the package (see M2 step 3).
 - Optional: code signing (Fufu uses SignPath).
 
 ## Spikes and open questions

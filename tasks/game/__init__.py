@@ -31,6 +31,10 @@ from utils.windows_power import task_power_request
 from utils.windows_session import process_session_id
 
 
+# How long to wait, once the window is up, for HNAUnlocker to confirm what it applied. Tasks go on either way.
+UNLOCKER_REPORT_SECONDS = 60
+
+
 class GameClientOutdatedError(RuntimeError):
     """游戏客户端版本过低（供 except 类型判断，勿用文本匹配异常消息）。"""
 
@@ -157,6 +161,8 @@ def start_game(headless=None, *, optimize_graphics=True, screen_ready=None):
         pause_ctl.checkpoint()
         if controller.is_game_running():
             return True
+        # HNAUnlocker that already failed would otherwise leave us waiting out the whole timeout.
+        controller.recover_failed_unlocker()
         if controller.launched_new_process is False and _local_game_process_running(controller) is False:
             raise GameWindowLost("游戏进程已退出")
         return False
@@ -165,6 +171,7 @@ def start_game(headless=None, *, optimize_graphics=True, screen_ready=None):
         pause_ctl.checkpoint()
         raise GameStartupUnavailable("等待游戏窗口超时，已保留游戏现场")
     _wait_for_local_window(controller, max(1, remaining()))
+    controller.report_unlocker_status(min(UNLOCKER_REPORT_SECONDS, remaining()))
     if screen_ready is not None and not wait_until(screen_ready, remaining()):
         raise GameStartupUnavailable("未能确认游戏起始画面，已保留游戏现场")
 

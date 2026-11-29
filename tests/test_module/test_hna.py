@@ -60,7 +60,7 @@ def test_registry_errors_are_ignored():
 def test_options_are_clamped_and_command_matches_unlocker_cli():
     config = SimpleNamespace(get_value=lambda key, default=None: {
         "hnaunlocker_fps": 9999, "hnaunlocker_fov": "-75", "hnaunlocker_anti_fade": False,
-        "hnaunlocker_exit_with_game": True}.get(key, default))
+        "hnaunlocker_exit_with_game": True, "hnaunlocker_headless": False}.get(key, default))
     options = unlocker.UnlockerOptions.from_config(config)
     assert options == unlocker.UnlockerOptions(fps=480, fov=-60.0, anti_fade=False, exit_with_game=True)
     assert unlocker.build_command("HNAUnlocker.exe", GAME, options, ("-popupwindow",)) == [
@@ -83,7 +83,7 @@ def test_resolve_path_prefers_configured_then_falls_back(tmp_path, monkeypatch):
     for path in (configured, installed):
         path.parent.mkdir()
         path.write_bytes(b"")
-    monkeypatch.setattr(unlocker, "BUNDLED_PATH", str(tmp_path / "missing.exe"))
+    monkeypatch.setattr(unlocker, "registered_path", lambda: None)
     monkeypatch.setattr(unlocker, "INSTALLED_PATH", str(installed))
     config = SimpleNamespace(get_value=lambda key, default=None: str(configured))
     assert unlocker.resolve_path(config) == str(configured)
@@ -97,3 +97,101 @@ def test_old_unlocker_without_command_line_is_detected():
     assert unlocker.supports_command_line("x", version_of=lambda _: (0, 2, 0)) is False
     assert unlocker.supports_command_line("x", version_of=lambda _: (0, 3, 0)) is True
     assert unlocker.supports_command_line("x", version_of=lambda _: None) is True
+
+
+def test_headless_command_leaves_out_window_only_options():
+    options = unlocker.UnlockerOptions(144, 2.5, True, False, headless=True)
+    assert unlocker.build_command("HNAUnlocker.exe", GAME, options, ("-x",), status_file=r"C:\s.json", timeout=99999) == [
+        "HNAUnlocker.exe", "--headless", "--launch", "--game", GAME, "--fps", "144", "--fov", "2.5",
+        "--anti-fade", "on", "--status-file", r"C:\s.json", "--timeout", "3600", "--", "-x"]
+
+
+def test_headless_needs_a_known_new_enough_version():
+    assert unlocker.supports_headless("x", version_of=lambda _: (0, 4, 0))
+    assert not unlocker.supports_headless("x", version_of=lambda _: (0, 3, 0))
+    assert not unlocker.supports_headless("x", version_of=lambda _: None)
+
+
+def write_status(path, **values):
+    import json
+    status = {"format": 1, "app": "HNAUnlocker", "state": "starting", "final": False, "exitCode": None,
+              "fps": {"requested": 144, "applied": None},
+              "fov": {"requested": 5, "applied": None, "status": "pending", "error": None},
+              "antiFade": {"requested": True, "applied": None, "status": "pending", "error": None},
+              "error": None, "message": ""}
+    status.update(values)
+    path.write_text(json.dumps(status), encoding="utf-8")
+
+
+def test_status_file_is_read_tolerantly_and_summarized(tmp_path):
+    path = tmp_path / "status.json"
+    assert unlocker.read_status(str(path)) is None
+    path.write_text('{"format": 1, "app": "HNA', encoding="utf-8")  # Half-written.
+    assert unlocker.read_status(str(path)) is None
+    write_status(path, format=2)
+    assert unlocker.read_status(str(path)) is None
+
+    write_status(path, state="applied", fps={"requested": 144, "applied": 144},
+                 fov={"applied": 5, "status": "active"}, antiFade={"status": "unavailable", "error": "no"})
+    outcome, text = unlocker.summarize_status(unlocker.read_status(str(path)))
+    assert outcome == "applied" and "144" in text and "5°" in text and "防淡出不可用" in text
+
+    write_status(path, state="error", final=True, exitCode=6, error={"code": "unsupported-game", "message": "old"})
+    assert unlocker.summarize_status(unlocker.read_status(str(path))) == ("failed", "old")
+    write_status(path, state="stopped", final=True, exitCode=4)
+    assert unlocker.summarize_status(unlocker.read_status(str(path)))[0] == "failed"
+
+
+def make_controller(session):
+    from module.game.local import LocalGameController
+    controller = LocalGameController.__new__(LocalGameController)
+    controller.logger = Mock()
+    controller.game_path = GAME
+    controller.unlocker_session = session
+    controller._start_directly = Mock(return_value=True)
+    controller.is_game_running = Mock(return_value=False)
+    return controller
+
+
+def session(code, *, headless=True, status_file=None):
+    from module.game.local import UnlockerSession
+    return UnlockerSession("C:/HNAUnlocker.exe", unlocker.UnlockerOptions(120, 0, True, True, headless=headless),
+                           Mock(poll=Mock(return_value=code)), status_file)
+
+
+def test_failed_unlocker_falls_back_to_direct_start_once():
+    controller = make_controller(session(3))
+    controller.recover_failed_unlocker()
+    controller.recover_failed_unlocker()
+    controller._start_directly.assert_called_once()
+    assert "找不到游戏" in controller.logger.warning.call_args_list[0].args[0]
+
+
+def test_running_or_successful_unlocker_is_left_alone():
+    for code in (None, 0):
+        controller = make_controller(session(code))
+        controller.recover_failed_unlocker()
+        controller._start_directly.assert_not_called()
+
+
+def test_refusal_by_open_window_hands_over_without_headless(monkeypatch):
+    launch = Mock()
+    monkeypatch.setattr(unlocker, "launch", launch)
+    controller = make_controller(session(unlocker.EXIT_REFUSED))
+    controller.recover_failed_unlocker()
+    assert launch.call_args.args[2].headless is False
+    controller._start_directly.assert_not_called()
+
+
+def test_status_report_is_bounded_and_never_raises(tmp_path):
+    path = tmp_path / "status.json"
+    clock = iter(range(0, 1000, 10)).__next__
+    controller = make_controller(session(None, status_file=str(path)))
+    assert controller.report_unlocker_status(30, sleep=lambda _: None, clock=clock) == "pending"
+
+    write_status(path, state="applied", fps={"requested": 120, "applied": 120})
+    assert controller.report_unlocker_status(30, sleep=lambda _: None, clock=clock) == "applied"
+    write_status(path, state="error", final=True, exitCode=5, error={"code": "patch-failed", "message": "x"})
+    assert controller.report_unlocker_status(30, sleep=lambda _: None, clock=clock) == "failed"
+    assert "游戏会继续运行" in controller.logger.warning.call_args.args[0]
+    assert make_controller(None).report_unlocker_status(1) is None

@@ -57,11 +57,12 @@ update_game_timeout: 12 # 更新游戏超时时间（时）。
 
 # HNAUnlocker：通过它启动游戏，应用帧率、视场角和防角色淡出（独立程序，GPL-3.0）
 hnaunlocker_enable: true # 是否通过 HNAUnlocker 启动游戏。false 时直接启动 NexusAnima.exe。
-hnaunlocker_path: .\3rdparty\HNAUnlocker\HNAUnlocker.exe # HNAUnlocker.exe 路径；不存在时使用已安装的 HNAUnlocker。
+hnaunlocker_path: "" # 自定义 HNAUnlocker.exe 路径；留空时使用已安装的 HNAUnlocker（可在设置中安装）。
 hnaunlocker_fps: 120 # 帧率上限，10–480。
 hnaunlocker_fov: 0 # 视场角增量，-60 到 60（度）。
 hnaunlocker_anti_fade: true # 是否防止低角度和近距离时角色淡出。
-hnaunlocker_exit_with_game: true # 游戏退出后是否关闭 HNAUnlocker。
+hnaunlocker_exit_with_game: true # 游戏退出后是否关闭 HNAUnlocker（仅窗口模式；后台运行时总是随游戏退出）。
+hnaunlocker_headless: true # HNAUnlocker 0.4.0 及以上是否在后台运行，不显示窗口和托盘图标。
 
 # 平台设置（开发中，普通用户不要修改）
 ui_profile: pc_1080 # UI 形态，仅支持 pc_1080。

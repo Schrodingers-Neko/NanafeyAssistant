@@ -1326,6 +1326,81 @@ msgstr ""
 msgid "还没有成功更新过抽卡记录。"
 msgstr ""
 
+#: app/content/hna_setup.py:33
+msgid "安装 HNAUnlocker 时发生意外错误：{error}"
+msgstr ""
+
+#: app/content/hna_setup.py:39
+msgid "未知版本"
+msgstr ""
+
+#: app/content/hna_setup.py:45
+msgid "未安装。安装后才能应用帧率、视场角和防淡出"
+msgstr ""
+
+#: app/content/hna_setup.py:45
+msgid "安装"
+msgstr ""
+
+#: app/content/hna_setup.py:46
+msgid "已安装 {version}：{path}"
+msgstr ""
+
+#: app/content/hna_setup.py:48
+msgid "版本过旧，需要更新到 {version} 或以上"
+msgstr ""
+
+#: app/content/hna_setup.py:51
+msgid "可更新到 {version}"
+msgstr ""
+
+#: app/content/hna_setup.py:52
+msgid "重新安装"
+msgstr ""
+
+#: app/content/hna_setup.py:62
+msgid "HNAUnlocker 程序"
+msgstr ""
+
+#: app/content/hna_setup.py:74
+msgid "无法读取 HNAUnlocker 状态"
+msgstr ""
+
+#: app/content/hna_setup.py:84
+msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
+msgstr ""
+
+#: app/content/hna_setup.py:86
+msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
+msgstr ""
+
+#: app/content/hna_setup.py:89
+msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
+msgstr ""
+
+#: app/content/hna_setup.py:96
+msgid "HNAUnlocker 安装失败"
+msgstr ""
+
+#: app/content/hna_setup.py:99
+msgid "HNAUnlocker 已安装"
+msgstr ""
+
+#: app/content/hna_setup.py:104
+msgid "安装 HNAUnlocker"
+msgstr ""
+
+#: app/content/hna_setup.py:105
+msgid ""
+"将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
+"\n"
+"HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议。安装期间请保持网络连接，不要关闭助手。"
+msgstr ""
+
+#: app/content/hna_setup.py:123
+msgid "正在准备安装 HNAUnlocker"
+msgstr ""
+
 #: app/content/notify_model.py:51
 msgid "绑定超时，请重新发起绑定"
 msgstr ""
@@ -1799,42 +1874,50 @@ msgid "低角度和近距离时保持角色不透明"
 msgstr ""
 
 #: app/content/settings/game.py:93
+msgid "在后台运行 HNAUnlocker"
+msgstr ""
+
+#: app/content/settings/game.py:94
+msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
+msgstr ""
+
+#: app/content/settings/game.py:100
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr ""
 
-#: app/content/settings/game.py:101
+#: app/content/settings/game.py:110
 msgid "启动器路径"
 msgstr ""
 
-#: app/content/settings/game.py:107
+#: app/content/settings/game.py:116
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr ""
 
-#: app/content/settings/game.py:108
+#: app/content/settings/game.py:117
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr ""
 
-#: app/content/settings/game.py:114
+#: app/content/settings/game.py:123
 msgid "任务期间自动降低画质"
 msgstr ""
 
-#: app/content/settings/game.py:115
+#: app/content/settings/game.py:124
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr ""
 
-#: app/content/settings/game.py:121
+#: app/content/settings/game.py:130
 msgid "启用游戏优化"
 msgstr ""
 
-#: app/content/settings/game.py:122
+#: app/content/settings/game.py:131
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr ""
 
-#: app/content/settings/game.py:128
+#: app/content/settings/game.py:137
 msgid "启用自动战斗和二倍速检测"
 msgstr ""
 
-#: app/content/settings/game.py:129
+#: app/content/settings/game.py:138
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr ""
 
@@ -5397,6 +5480,42 @@ msgstr ""
 msgid "游戏返回的抽卡记录不完整，请重新打开跃迁记录后重试。"
 msgstr ""
 
+#: module/hna/setup.py:128
+msgid "下载 HNAUnlocker 失败：{error}"
+msgstr ""
+
+#: module/hna/setup.py:131
+msgid "HNAUnlocker 安装程序校验失败，已删除，请重试"
+msgstr ""
+
+#: module/hna/setup.py:141
+msgid "HNAUnlocker 仅支持 Windows"
+msgstr ""
+
+#: module/hna/setup.py:144
+msgid "HNAUnlocker 正在运行，请先关闭 HNAUnlocker（以及通过它启动的游戏）后再安装"
+msgstr ""
+
+#: module/hna/setup.py:162
+msgid "安装 HNAUnlocker 超过 {minutes} 分钟仍未完成，已停止。安装日志：{log}"
+msgstr ""
+
+#: module/hna/setup.py:165
+msgid "无法运行 HNAUnlocker 安装程序：{error}"
+msgstr ""
+
+#: module/hna/setup.py:167
+msgid "安装失败"
+msgstr ""
+
+#: module/hna/setup.py:168
+msgid "{reason}（退出码 {code}）。安装日志：{log}"
+msgstr ""
+
+#: module/hna/setup.py:174
+msgid "安装程序已结束，但没有找到可用的 HNAUnlocker。安装日志：{log}"
+msgstr ""
+
 #: module/notification/channels.py:48
 msgid "已填写 {count} 个字段"
 msgstr ""
@@ -5927,15 +6046,15 @@ msgstr ""
 msgid "Mirror酱 API 请求失败"
 msgstr ""
 
-#: module/update/version_check.py:374
+#: module/update/version_check.py:384
 msgid "更新接口未返回有效版本信息，请稍后重试"
 msgstr ""
 
-#: module/update/version_check.py:381
+#: module/update/version_check.py:391
 msgid "读取 GitHub Releases 页面失败（GitHub API 返回 HTTP 403）"
 msgstr ""
 
-#: module/update/version_check.py:389
+#: module/update/version_check.py:399
 msgid "没有找到合适的下载URL"
 msgstr ""
 
@@ -6063,7 +6182,7 @@ msgstr ""
 msgid "条件"
 msgstr ""
 
-#: tasks/game/__init__.py:154
+#: tasks/game/__init__.py:158
 msgid "启动游戏失败"
 msgstr ""
 
@@ -6613,7 +6732,7 @@ msgstr ""
 msgid "云游戏"
 msgstr ""
 
-#: module/settings_registry.py:136
+#: module/settings_registry.py:139
 msgid "交互"
 msgstr ""
 
@@ -6685,7 +6804,7 @@ msgstr ""
 msgid "使用截图、兑换码和角色面板导出等工具。"
 msgstr ""
 
-#: module/settings_registry.py:143
+#: module/settings_registry.py:146
 msgid "停止任务（全局热键，支持后台）"
 msgstr ""
 
@@ -6719,6 +6838,10 @@ msgstr ""
 
 #: module/overview/snapshot.py:12
 msgid "准备"
+msgstr ""
+
+#: module/hna/setup.py:53
+msgid "准备安装时失败，通常是无法下载或安装所需的 Microsoft 运行时，请检查网络后重试"
 msgstr ""
 
 #: module/channel_catalog.py:97
@@ -7213,6 +7336,22 @@ msgstr ""
 msgid "安卓设备"
 msgstr ""
 
+#: module/hna/setup.py:53
+msgid "安装在开始前被取消"
+msgstr ""
+
+#: module/hna/setup.py:53
+msgid "安装程序无法启动"
+msgstr ""
+
+#: module/hna/setup.py:53
+msgid "安装被取消"
+msgstr ""
+
+#: module/hna/setup.py:53
+msgid "安装需要重启电脑后才能完成，请重启后再试"
+msgstr ""
+
 #: module/search/terms.py:7
 msgid "完成后操作"
 msgstr ""
@@ -7313,7 +7452,7 @@ msgstr ""
 msgid "快捷键"
 msgstr ""
 
-#: module/settings_registry.py:137
+#: module/settings_registry.py:140
 msgid "战斗内角色详情"
 msgstr ""
 
@@ -7513,7 +7652,7 @@ msgstr ""
 msgid "显示用户名"
 msgstr ""
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:147
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr ""
 
@@ -7741,7 +7880,7 @@ msgstr ""
 msgid "画面"
 msgstr ""
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:170
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr ""
 
@@ -7773,7 +7912,7 @@ msgstr ""
 msgid "目标房间 ID，例如 !xxx:matrix.org"
 msgstr ""
 
-#: module/settings_registry.py:141
+#: module/settings_registry.py:144
 msgid "短信"
 msgstr ""
 
@@ -7785,7 +7924,7 @@ msgstr ""
 msgid "私聊用户 ID"
 msgstr ""
 
-#: module/settings_registry.py:138
+#: module/settings_registry.py:141
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr ""
 
@@ -7861,7 +8000,7 @@ msgstr ""
 msgid "自动复制"
 msgstr ""
 
-#: module/settings_registry.py:142
+#: module/settings_registry.py:145
 msgid "自动战斗"
 msgstr ""
 
@@ -7869,7 +8008,7 @@ msgstr ""
 msgid "自动识别 Windows 本地客户端的按键，缺失时使用以下设置"
 msgstr ""
 
-#: module/settings_registry.py:135
+#: module/settings_registry.py:138
 msgid "自动识别游戏按键"
 msgstr ""
 

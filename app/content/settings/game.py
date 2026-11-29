@@ -88,6 +88,13 @@ def build(host):
         "hnaunlocker_anti_fade",
         parent=host.card_parent,
     )
+    host.hnaHeadlessCard = SwitchSettingCard1(
+        FIF.HIDE,
+        tr("在后台运行 HNAUnlocker"),
+        tr("不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"),
+        "hnaunlocker_headless",
+        parent=host.card_parent,
+    )
     host.hnaExitWithGameCard = SwitchSettingCard1(
         FIF.POWER_BUTTON,
         tr("游戏退出后关闭 HNAUnlocker"),
@@ -95,6 +102,8 @@ def build(host):
         "hnaunlocker_exit_with_game",
         parent=host.card_parent,
     )
+    from app.content.hna_setup import build_card as build_hna_setup_card
+    host.hnaInstallCard = build_hna_setup_card(host)
     host.launcherPathCard = PushSettingCard(
         tr('修改'),
         FIF.GAME,
@@ -139,11 +148,19 @@ def build(host):
     refresh_game_optimization_options()
     host.launcherPathCard.clicked.connect(choose_launcher_path)
     build_keys(host, "game")
+    def refresh_unlocker_options(*_args):
+        # Headless HNAUnlocker always exits with the game, so the switch only matters in window mode.
+        host.hnaExitWithGameCard.setEnabled(not host.hnaHeadlessCard.switchButton.isChecked())
+    host.hnaHeadlessCard.switchButton.checkedChanged.connect(refresh_unlocker_options)
+    refresh_unlocker_options()
+
     def refresh_options():
         refresh_game_optimization_options()
+        refresh_unlocker_options()
+        host.hnaInstallCard.refresh_status()
         host.refresh_detected_keys(host.auto_detect_game_hotkeys_enableCard.switchButton.isChecked())
 
     host.refresh_options = refresh_options
     return host.finish("game", (
-        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard', 'hnaExitWithGameCard')),
+        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard', 'hnaHeadlessCard', 'hnaExitWithGameCard')),
     ))

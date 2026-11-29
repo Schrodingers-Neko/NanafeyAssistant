@@ -13,15 +13,17 @@ It builds on the projects below. Each keeps its own license and copyright.
 - Use: Nanafey Assistant is a fork of March7thAssistant and keeps its git history. The GUI shell,
   engine, utilities, localization toolchain, updater and build scripts come from it.
 
-## Bundled programs
+## Programs Nanafey installs
 
-### HNAUnlocker *(bundled from milestone M2)*
+### HNAUnlocker
 
 - Source: https://github.com/Schrodingers-Neko/HNAUnlocker
 - License: GPL-3.0-only
 - Derived from: [L1angYun/HSRUnlocker](https://github.com/L1angYun/HSRUnlocker) (GPL-3.0)
-- Use: shipped as a separate program (`HNAUnlocker.exe`) and started by the launcher through its
-  command line. Each release includes HNAUnlocker's license and a link to the matching source tag.
+- Use: a separate program (`HNAUnlocker.exe`) started by the launcher through its command line. It
+  isn't included in Nanafey's package: when the user asks, Nanafey downloads HNAUnlocker's official
+  installer from its GitHub release, checks the published SHA-256, and runs it. The installer carries
+  HNAUnlocker's own license and notices.
 
 ## Reference and ported code
 

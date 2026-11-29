@@ -47,6 +47,13 @@ class GameControllerBase:
         """启动游戏进程"""
         ...
 
+    def recover_failed_unlocker(self) -> None:
+        """Hook for controllers that start the game through HNAUnlocker; nothing to do otherwise."""
+
+    def report_unlocker_status(self, timeout=60.0):
+        """Hook for controllers that start the game through HNAUnlocker; nothing to report otherwise."""
+        return None
+
     @abstractmethod
     def stop_game(self) -> bool:
         """终止游戏"""

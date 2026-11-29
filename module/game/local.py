@@ -1,8 +1,10 @@
 import os
 import sys
+import time
 import psutil
 import getpass
 import subprocess
+from dataclasses import dataclass, field, replace
 from utils import clipboard
 from utils.desktop_twin import in_desktop_twin
 from typing import Optional
@@ -10,6 +12,16 @@ from module.config.config import Config
 from module.game.base import GameControllerBase
 from utils.logger.logger import Logger
 from utils.temporary_graphics import recover_temporary_graphics, restore_temporary_graphics
+
+
+@dataclass
+class UnlockerSession:
+    """The HNAUnlocker process this controller started for the current launch."""
+    path: str
+    options: object
+    process: object
+    status_file: str | None = None
+    recovered: bool = field(default=False)
 
 
 class LocalGameController(GameControllerBase):
@@ -20,6 +32,7 @@ class LocalGameController(GameControllerBase):
         self.window_name = ""
         self.window_class = 'UnityWndClass'
         self.launched_new_process: bool | None = None
+        self.unlocker_session: UnlockerSession | None = None
         self.reload_config(cfg)
 
     def reload_config(self, cfg: Config) -> None:
@@ -34,6 +47,7 @@ class LocalGameController(GameControllerBase):
     def start_game_process(self) -> bool:
         """启动游戏。直启标记为 True，复用游戏标记为 False，渠道启动的归属待确认。"""
         self.launched_new_process = None
+        self.unlocker_session = None  # Only a session started by this call is checked and reported.
         # 包括图形界面的“启动游戏”：先恢复已退出任务的备份，不给手动启动降画质。
         if self.logger is not None:
             recover_temporary_graphics(self.logger)
@@ -65,7 +79,9 @@ class LocalGameController(GameControllerBase):
 
         if self._launch_with_unlocker():
             return True
+        return self._start_directly()
 
+    def _start_directly(self) -> bool:
         game_folder = self.game_path.rpartition('\\')[0]
         if not os.system(f'cmd /C start "" /D "{game_folder}" "{self.game_path}"'):
             self.launched_new_process = True
@@ -85,25 +101,104 @@ class LocalGameController(GameControllerBase):
 
     def _launch_with_unlocker(self) -> bool:
         """Start the game through HNAUnlocker when enabled and available. False means: start it directly."""
+        self.unlocker_session = None
         if not self._config.get_value("hnaunlocker_enable", True):
             return False
         from module.hna import unlocker
         path = unlocker.resolve_path(self._config)
         if path is None:
-            self.log_warning("未找到 HNAUnlocker，直接启动游戏（不应用帧率、视场角和防淡出）")
+            self.log_warning("未找到 HNAUnlocker，本次直接启动游戏（不应用帧率、视场角和防淡出）。可在“设置 → 游戏 → HNAUnlocker 程序”中安装")
             return False
         if not unlocker.supports_command_line(path):
             version = ".".join(map(str, unlocker.file_version(path) or ()))
-            self.log_warning(f"HNAUnlocker {version} 不支持命令行启动，请更新到 0.3.0 或以上；本次直接启动游戏")
+            self.log_warning(f"HNAUnlocker {version} 不支持命令行启动，本次直接启动游戏。可在“设置 → 游戏 → HNAUnlocker 程序”中更新")
             return False
+        options = unlocker.UnlockerOptions.from_config(self._config)
+        status_file = None
+        extra = {}
+        if options.headless and not unlocker.supports_headless(path):
+            self.log_info("当前 HNAUnlocker 不支持后台运行（需要 0.4.0 或以上），改为显示 HNAUnlocker 窗口")
+            options = replace(options, headless=False)
+        if options.headless:
+            from utils import paths
+            folder = os.path.join(paths.cache_dir(), "HNAUnlocker")
+            os.makedirs(folder, exist_ok=True)
+            status_file = os.path.join(folder, "status.json")
+            try:
+                os.remove(status_file)  # A snapshot from an earlier session must not be read as this one.
+            except OSError:
+                pass
+            timeout = int(self._config.get_value("start_game_timeout", 10) or 10) * 60
+            extra = {"status_file": status_file, "timeout": timeout}
         try:
-            unlocker.launch(path, self.game_path, unlocker.UnlockerOptions.from_config(self._config))
+            process = unlocker.launch(path, self.game_path, options, **extra)
         except OSError as error:
             self.log_error(f"启动 HNAUnlocker 失败：{error}，改为直接启动游戏")
             return False
+        self.unlocker_session = UnlockerSession(path, options, process, status_file)
         self.launched_new_process = True
-        self.log_info(f"通过 HNAUnlocker 启动游戏：{self.game_path}")
+        mode = "后台" if options.headless else "窗口"
+        self.log_info(f"通过 HNAUnlocker（{mode}模式）启动游戏：{self.game_path}")
         return True
+
+    def recover_failed_unlocker(self) -> None:
+        """While waiting for the game window: if HNAUnlocker already exited with an error, say why and
+        start the game another way once, instead of waiting out the whole start timeout. Never raises."""
+        session = getattr(self, "unlocker_session", None)
+        if session is None or session.recovered:
+            return
+        try:
+            code = session.process.poll()
+        except Exception:
+            return
+        from module.hna import unlocker
+        if code is None or code == unlocker.EXIT_OK:
+            return
+        session.recovered = True
+        self.log_warning(f"{unlocker.exit_reason(code)}（退出码 {code}）")
+        if code == unlocker.EXIT_REFUSED and session.options.headless:
+            # A visible HNAUnlocker window refuses headless sessions; it accepts the same options without it.
+            try:
+                unlocker.launch(session.path, self.game_path, replace(session.options, headless=False))
+                self.log_info("已有 HNAUnlocker 窗口，改由该窗口启动游戏")
+                return
+            except OSError as error:
+                self.log_error(f"无法交给已打开的 HNAUnlocker：{error}")
+        if self.is_game_running():
+            return
+        self.log_warning("改为直接启动游戏（不应用帧率、视场角和防淡出）")
+        self._start_directly()
+
+    def report_unlocker_status(self, timeout=60.0, *, sleep=time.sleep, clock=time.monotonic) -> str | None:
+        """After the window appears, log what headless HNAUnlocker applied. Waits at most `timeout`
+        seconds and never raises; returns "applied", "failed", "pending" or None (no status file)."""
+        session = getattr(self, "unlocker_session", None)
+        if session is None or not session.status_file:
+            return None
+        from module.hna import unlocker
+        deadline = clock() + timeout
+        outcome, text = "pending", ""
+        while True:
+            status = unlocker.read_status(session.status_file)
+            if status is not None:
+                outcome, text = unlocker.summarize_status(status)
+                if outcome != "pending" or status.get("final"):
+                    break
+            if clock() >= deadline:
+                break
+            try:
+                if session.process.poll() is not None and status is None:
+                    break
+            except Exception:
+                break
+            sleep(1)
+        if outcome == "applied":
+            self.log_info(f"HNAUnlocker 已应用：{text}")
+        elif outcome == "failed":
+            self.log_warning(f"HNAUnlocker 未能应用设置：{text}。游戏会继续运行，但不应用帧率、视场角和防淡出")
+        else:
+            self.log_info(f"HNAUnlocker 仍在等待游戏加载{('：' + text) if text else ''}，任务继续进行")
+        return outcome
 
     def is_game_running(self) -> bool:
         running = super().is_game_running()
