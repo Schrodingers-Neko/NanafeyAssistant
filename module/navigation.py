@@ -8,7 +8,8 @@ from module.settings_registry import Setting, find_setting
 from module.tool_catalog import TOOL_BY_ID
 
 TOP_PAGES = {
-    "overview": ("总览", "homeInterface", "FIF.HOME"),
+    "home": ("主页", "launcherInterface", "FIF.HOME"),
+    "overview": ("助手总览", "homeInterface", "FIF.APPLICATION"),
     "tasks": ("任务", "taskInterface", "UiIcon.CLIPBOARD_TASK"),
     "run": ("运行", "logInterface", "FIF.COMMAND_PROMPT"),
     "warp": ("抽卡记录", "warpInterface", "FIF.SHARE"),

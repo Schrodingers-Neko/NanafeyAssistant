@@ -146,5 +146,9 @@ class AccountSwitcher(FlyoutViewBase):
         signal.emit(*args)
 
     def open(self, target):
-        self.flyout = Flyout.make(self, target, target.window(), aniType=FlyoutAnimationType.DROP_DOWN)
+        # From the compact sidebar's avatar, open beside it: centred under a 40 px avatar the panel would
+        # stick out past the window's left edge.
+        compact = getattr(target, "isCompacted", False)
+        animation = FlyoutAnimationType.SLIDE_RIGHT if compact else FlyoutAnimationType.DROP_DOWN
+        self.flyout = Flyout.make(self, target, target.window(), aniType=animation)
         return self.flyout

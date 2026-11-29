@@ -213,6 +213,28 @@ saved accounts.
 
 **Done when:** Home matches the Fufu layout with working backgrounds and a placeholder content feed.
 
+**Status (2026-11-28, uncommitted):** first pass done.
+- Navigation: the new Home (主页, `launcherInterface`) is the first page; M7A's Overview stays as
+  "助手总览" (`homeInterface`) with its Star Rail stamina / daily / weekly cards hidden until M7.
+  Settings → Appearance → "Open at startup" picks Home or Overview (`startup_page`, default home).
+- Content: `module/hna/content.py` reads HoYoPlay (`getAllGameBasicInfo`, `getGameContent`) for the CN
+  beta launcher, caches it and its images under the cache folder, refreshes at most every 30 minutes,
+  and keeps the last good copy offline. Only http(s) links are kept; images are size-capped and
+  checked by signature. Tests never reach the network (`content.NETWORK_ENABLED`).
+- Background: the official still image (or "Home background" in Appearance settings) is painted by
+  the window behind the sidebar, title bar and Home while Home is open; other pages keep the normal
+  look. Glass panels paint a blurred copy under a tint. The theme overlay image and the video aren't
+  used yet (S6).
+- Home: banner carousel (6 s, arrows on hover, click opens the article), activity / announcement /
+  news tabs, the HNAUnlocker summary (opens its settings) and a Start Game button that shares the
+  sidebar item's launch and enabled state, plus a refresh button.
+- Sidebar: Fufu-style 48 px icon strip by default (tooltips; ☰ opens the full sidebar as an overlay;
+  the account card becomes an avatar whose switcher opens to its right). Settings → Appearance →
+  "Sidebar" can keep M7A's always-expanded 240 px sidebar (`sidebar_style`). The minimum window width
+  follows: 1128 px compact, 1320 px expanded.
+- Not done yet: redeem-code reminders, social links, slideshow / video backgrounds, the theme
+  overlay, and a light-theme check of every other page over Mica.
+
 ### M4 — Download, update, repair
 
 1. **Spike S1 decides the approach.** If Nexus Anima uses Sophon (HoYoPlay branches and builds), port
@@ -263,7 +285,7 @@ saved accounts.
 
 | # | Question | Needed by |
 |---|---|---|
-| S1 | Is Nexus Anima in HoYoPlay's API (`hyp-connect`): game content, branches, Sophon builds? | M3, M4 |
+| S1 | Is Nexus Anima in HoYoPlay's API (`hyp-connect`): game content, branches, Sophon builds? **Yes (2026-11-28):** the CN beta's standalone HoYoPlay launcher uses `launcher_id=43JGi7muvL`, game `b1Sa67ugM6` (`abc_cn`). `getAllGameBasicInfo` gives a still background, a video and a theme image; `getGameContent` gives banners, posts and social links; `getGameBranches` gives a Sophon `main` branch (tag 0.75.0, chunk download mode); `getGamePackages` is empty. | M3, M4 |
 | S2 | Nexus Anima's registry value names for the login session and graphics settings. **Partly answered:** key `HKCU\Software\miHoYo\ABC` (CN beta), login session `MIHOYOSDK_ADL_PROD_CN_h3123967166`, Unity `Screenmanager *` values for resolution. Still unknown: where the client keeps the logged-in UID. | M2 |
 | S3 | Gacha endpoint and where the auth key lives (game web cache?) | M5 |
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |

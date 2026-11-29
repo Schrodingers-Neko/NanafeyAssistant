@@ -24,6 +24,22 @@ def build(host):
         cfg.set_value('banner_path', path)
         host.overviewBackgroundCard.setContent(path or tr('星轨背景'))
 
+    def choose_home_background():
+        path, _ = QFileDialog.getOpenFileName(host.card_parent, tr('选择图片'), '', 'Images (*.png *.jpg *.jpeg *.webp *.bmp)')
+        if path:
+            set_home_background(path)
+
+    def set_home_background(path):
+        cfg.set_value('home_background_path', path)
+        host.homeBackgroundCard.setContent(path or tr('游戏官方背景'))
+        from app.home.background import home_background
+        home_background().reload()
+
+    host.homeBackgroundCard = DualPushSettingCard(
+        tr('选择图片'), tr('恢复默认'), FIF.PHOTO, tr('主页背景'),
+        cfg.get_value('home_background_path') or tr('游戏官方背景'),
+        parent=host.card_parent,
+    )
     host.overviewBackgroundCard = DualPushSettingCard(
         tr('选择图片'), tr('恢复默认'), FIF.PHOTO, tr('问候区背景图'),
         background_path(cfg) or tr('星轨背景'),
@@ -51,6 +67,24 @@ def build(host):
         texts={tr('记忆窗口大小'): 'size', tr('记忆窗口位置'): 'position', tr('记忆窗口大小和位置'): 'size_and_position', tr('都不记忆'): 'none'},
         parent=host.card_parent,
     )
+    host.startupPageCard = ComboBoxSettingCard2(
+        "startup_page",
+        FIF.HOME,
+        tr('启动时打开'),
+        tr('选择打开助手时显示的页面'),
+        texts={tr('主页'): 'home', tr('助手总览'): 'overview'},
+        parent=host.card_parent,
+    )
+    host.sidebarStyleCard = ComboBoxSettingCard2(
+        "sidebar_style",
+        FIF.MENU,
+        tr('侧栏样式'),
+        tr('紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开'),
+        texts={tr('紧凑'): 'compact', tr('常驻展开'): 'expanded'},
+        parent=host.card_parent,
+    )
+    host.sidebarStyleCard.comboBox.currentIndexChanged.connect(
+        lambda _: getattr(host.window, 'applySidebarStyle', lambda: None)())
     host.languageCard = ComboBoxSettingCardLanguage(
         "ui_language",
         FIF.LANGUAGE,
@@ -59,6 +93,8 @@ def build(host):
         texts={tr('自动'): AUTO_LANGUAGE, **available_languages()},
         parent=host.card_parent,
     )
+    host.homeBackgroundCard.leftClicked.connect(choose_home_background)
+    host.homeBackgroundCard.rightClicked.connect(lambda: set_home_background(''))
     host.overviewBackgroundCard.leftClicked.connect(choose_background)
     host.overviewBackgroundCard.rightClicked.connect(lambda: set_background(''))
     return host.finish("appearance")

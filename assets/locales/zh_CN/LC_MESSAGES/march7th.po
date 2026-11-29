@@ -14,10 +14,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:663
+#: app/main_window.py:680
 msgid "设置"
 msgstr "设置"
 
+#: app/content/settings/appearance.py:75
 msgid "主页"
 msgstr "主页"
 
@@ -41,11 +42,11 @@ msgstr "更新日志"
 msgid "抽卡记录"
 msgstr "抽卡记录"
 
-#: app/main_window.py:641
+#: app/main_window.py:658
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:647
+#: app/main_window.py:664
 msgid "启动游戏"
 msgstr "启动游戏"
 
@@ -267,7 +268,7 @@ msgstr "邮件"
 msgid "支援"
 msgstr "支援"
 
-#: app/overview_interface.py:114
+#: app/overview_interface.py:119
 msgid "每日实训"
 msgstr "每日实训"
 
@@ -675,15 +676,15 @@ msgstr "声音提示"
 msgid "任务完成后列车长唱歌提示帕！"
 msgstr "任务完成后列车长唱歌提示帕！"
 
-#: app/content/settings/appearance.py:41
+#: app/content/settings/appearance.py:57
 msgid "关闭窗口时"
 msgstr "关闭窗口时"
 
-#: app/content/settings/appearance.py:42
+#: app/content/settings/appearance.py:58
 msgid "选择关闭窗口时的默认行为，也可以在关闭时由对话框询问"
 msgstr "选择关闭窗口时的默认行为，也可以在关闭时由对话框询问"
 
-#: app/content/settings/appearance.py:43
+#: app/content/settings/appearance.py:59
 msgid "询问"
 msgstr "询问"
 
@@ -877,11 +878,11 @@ msgstr ""
 "如果喜欢本项目，可以微信赞赏送作者一杯咖啡☕\n"
 "您的支持就是作者开发和维护项目的动力🚀"
 
-#: app/main_window.py:695
+#: app/main_window.py:721
 msgid "显示主界面"
 msgstr "显示主界面"
 
-#: app/main_window.py:700
+#: app/main_window.py:726
 msgid "完整运行"
 msgstr "完整运行"
 
@@ -893,31 +894,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任务正在运行"
 
-#: app/main_window.py:880
+#: app/main_window.py:906
 msgid "请先停止当前任务后再启动新任务"
 msgstr "请先停止当前任务后再启动新任务"
 
-#: app/main_window.py:1285
+#: app/main_window.py:1311
 msgid "配置已更新"
 msgstr "配置已更新"
 
-#: app/main_window.py:1286
+#: app/main_window.py:1312
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "检测到配置文件变化，已自动重新加载"
 
-#: app/main_window.py:1297
+#: app/main_window.py:1323
 msgid "配置加载失败"
 msgstr "配置加载失败"
 
-#: app/main_window.py:1475
+#: app/main_window.py:1526
 msgid "启动成功(＾∀＾●)"
 msgstr "启动成功(＾∀＾●)"
 
-#: app/main_window.py:1423
+#: app/main_window.py:1485
 msgid "启动失败"
 msgstr "启动失败"
 
-#: app/main_window.py:1485
+#: app/main_window.py:1536
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "游戏路径配置错误(╥╯﹏╰╥)"
 
@@ -942,7 +943,7 @@ msgstr "下载成功后，将自动启动云·星穹铁道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在启动游戏(❁´◡`❁)"
 
-#: app/main_window.py:1378
+#: app/main_window.py:1404
 msgid "程序已最小化到托盘"
 msgstr "程序已最小化到托盘"
 
@@ -1274,7 +1275,7 @@ msgstr "清空抽卡记录"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "确定要清空抽卡记录吗？此操作不可撤销。"
 
-#: module/settings_registry.py:141
+#: module/settings_registry.py:144
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "秘技（只对清体力和逐光捡金场景生效）"
 
@@ -1286,11 +1287,11 @@ msgstr "地图"
 msgid "跃迁"
 msgstr "跃迁"
 
-#: module/settings_registry.py:145
+#: module/settings_registry.py:148
 msgid "自动战斗"
 msgstr "自动战斗"
 
-#: module/settings_registry.py:146
+#: module/settings_registry.py:149
 msgid "停止任务（全局热键，支持后台）"
 msgstr "停止任务（全局热键，支持后台）"
 
@@ -1585,15 +1586,15 @@ msgstr "历战余响"
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 
-#: module/search/setting_text.py:111
+#: module/search/setting_text.py:112
 msgid "秘技 / 开怪"
 msgstr "秘技 / 开怪"
 
-#: module/search/setting_text.py:111
+#: module/search/setting_text.py:112
 msgid "秘技 1 次"
 msgstr "秘技 1 次"
 
-#: module/search/setting_text.py:111
+#: module/search/setting_text.py:112
 msgid "秘技 2 次"
 msgstr "秘技 2 次"
 
@@ -2704,7 +2705,7 @@ msgstr "鸣潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1141
+#: app/main_window.py:1167
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -3599,27 +3600,27 @@ msgstr "类别为“模拟宇宙”时，自动领取沉浸奖励"
 msgid "启用模拟宇宙 GPU 加速"
 msgstr "启用模拟宇宙 GPU 加速"
 
-#: app/content/settings/appearance.py:49
+#: app/content/settings/appearance.py:65
 msgid "窗口记忆"
 msgstr "窗口记忆"
 
-#: app/content/settings/appearance.py:50
+#: app/content/settings/appearance.py:66
 msgid "选择启动时恢复的窗口状态"
 msgstr "选择启动时恢复的窗口状态"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "记忆窗口大小"
 msgstr "记忆窗口大小"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "记忆窗口位置"
 msgstr "记忆窗口位置"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "记忆窗口大小和位置"
 msgstr "记忆窗口大小和位置"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "都不记忆"
 msgstr "都不记忆"
 
@@ -3714,7 +3715,7 @@ msgstr "确定"
 msgid "重返未来 M9A"
 msgstr "重返未来 M9A"
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:147
 msgid "短信"
 msgstr "短信"
 
@@ -3876,7 +3877,7 @@ msgstr "活动热点通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次运行时发送带有活动热点截图的通知"
 
-#: app/main_window.py:642
+#: app/main_window.py:659
 msgid "流程编排"
 msgstr "流程编排"
 
@@ -4605,7 +4606,7 @@ msgstr "请检查日志后重试"
 msgid "正在解压更新包..."
 msgstr "正在解压更新包..."
 
-#: app/main_window.py:462
+#: app/main_window.py:475
 msgid "检测到新版本：{version}"
 msgstr "检测到新版本：{version}"
 
@@ -4737,11 +4738,11 @@ msgstr "Fate[UBW]角色联动跃迁"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光锥联动跃迁"
 
-#: app/main_window.py:1432
+#: app/main_window.py:1492
 msgid "游戏已在运行"
 msgstr "游戏已在运行"
 
-#: app/main_window.py:1433
+#: app/main_window.py:1493
 msgid "无需重复启动游戏"
 msgstr "无需重复启动游戏"
 
@@ -5072,7 +5073,7 @@ msgstr "执行完成(＾∀＾●)"
 msgid "执行出错"
 msgstr "执行出错"
 
-#: app/main_window.py:1164
+#: app/main_window.py:1190
 msgid "语言切换失败"
 msgstr "语言切换失败"
 
@@ -5229,7 +5230,7 @@ msgstr "按下 {stop} 停止 · {pause} 暂停"
 msgid "继续任务"
 msgstr "继续任务"
 
-#: module/settings_registry.py:147
+#: module/settings_registry.py:150
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "暂停/继续任务（全局热键，支持后台）"
 
@@ -5956,7 +5957,7 @@ msgstr "未连接"
 msgid "请以管理员身份运行小助手"
 msgstr "请以管理员身份运行小助手"
 
-#: app/main_window.py:422
+#: app/main_window.py:435
 msgid "桌面分身"
 msgstr "桌面分身"
 
@@ -5992,7 +5993,7 @@ msgstr "重新连接"
 msgid "隐藏"
 msgstr "隐藏"
 
-#: app/main_window.py:954
+#: app/main_window.py:980
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "请先结束主桌面的任务再连接分身"
 
@@ -6094,27 +6095,27 @@ msgstr "注销分身"
 msgid "隐藏窗口"
 msgstr "隐藏窗口"
 
-#: app/main_window.py:424
+#: app/main_window.py:437
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 
-#: app/main_window.py:1009
+#: app/main_window.py:1035
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（运行中）"
 
-#: app/main_window.py:867
+#: app/main_window.py:893
 msgid "桌面分身运行中"
 msgstr "桌面分身运行中"
 
-#: app/main_window.py:1017
+#: app/main_window.py:1043
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 
-#: app/main_window.py:868
+#: app/main_window.py:894
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 
-#: app/main_window.py:1018
+#: app/main_window.py:1044
 msgid "打开分身窗口"
 msgstr "打开分身窗口"
 
@@ -6852,7 +6853,7 @@ msgstr "已完成 {count} 次挑战，剩余开拓力 {power}/300"
 msgid "；"
 msgstr "；"
 
-#: module/settings_registry.py:95
+#: module/settings_registry.py:98
 msgid "游戏运行位置"
 msgstr "游戏运行位置"
 
@@ -7157,15 +7158,15 @@ msgstr "长夜"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 
-#: module/settings_registry.py:138
+#: module/settings_registry.py:141
 msgid "自动识别游戏按键"
 msgstr "自动识别游戏按键"
 
-#: module/settings_registry.py:139
+#: module/settings_registry.py:142
 msgid "交互"
 msgstr "交互"
 
-#: module/settings_registry.py:140
+#: module/settings_registry.py:143
 msgid "战斗内角色详情"
 msgstr "战斗内角色详情"
 
@@ -7631,7 +7632,7 @@ msgstr "早上好，开拓者"
 msgid "星轨背景"
 msgstr "星轨背景"
 
-#: app/content/settings/appearance.py:33
+#: app/content/settings/appearance.py:49
 msgid "显示 Q 版小人"
 msgstr "显示 Q 版小人"
 
@@ -7720,6 +7721,7 @@ msgstr "每月购买所选物品"
 msgid "没有可运行的定时计划"
 msgstr "没有可运行的定时计划"
 
+#: app/home/widgets.py:15
 msgid "活动"
 msgstr "活动"
 
@@ -7783,7 +7785,7 @@ msgstr "重新运行"
 msgid "重试这一项"
 msgstr "重试这一项"
 
-#: app/content/settings/appearance.py:28
+#: app/content/settings/appearance.py:44
 msgid "问候区背景图"
 msgstr "问候区背景图"
 
@@ -7960,7 +7962,7 @@ msgstr "用时 {duration}"
 msgid "{trigger}触发"
 msgstr "{trigger}触发"
 
-#: app/main_window.py:637
+#: app/overview/greeting.py:292
 msgid "总览"
 msgstr "总览"
 
@@ -7976,7 +7978,7 @@ msgstr "稍后会自动重试。"
 msgid "相机"
 msgstr "相机"
 
-#: app/main_window.py:639
+#: app/main_window.py:656
 msgid "运行"
 msgstr "运行"
 
@@ -8052,43 +8054,43 @@ msgstr "{minutes} 分钟"
 msgid "{hours} 小时"
 msgstr "{hours} 小时"
 
-#: app/overview_interface.py:115
+#: app/overview_interface.py:120
 msgid "本周周常"
 msgstr "本周周常"
 
-#: app/overview_interface.py:116
+#: app/overview_interface.py:121
 msgid "下次定时运行"
 msgstr "下次定时运行"
 
-#: app/overview_interface.py:199
+#: app/overview_interface.py:204
 msgid "管理定时"
 msgstr "管理定时"
 
-#: app/overview_interface.py:153
+#: app/overview_interface.py:158
 msgid "暂时读不到每日实训"
 msgstr "暂时读不到每日实训"
 
-#: app/overview_interface.py:172
+#: app/overview_interface.py:177
 msgid "暂时读不到周常进度"
 msgstr "暂时读不到周常进度"
 
-#: app/overview_interface.py:189
+#: app/overview_interface.py:194
 msgid "暂时读不到定时计划"
 msgstr "暂时读不到定时计划"
 
-#: app/overview_interface.py:192
+#: app/overview_interface.py:197
 msgid "未安排"
 msgstr "未安排"
 
-#: app/overview_interface.py:193
+#: app/overview_interface.py:198
 msgid "还没有定时运行"
 msgstr "还没有定时运行"
 
-#: app/overview_interface.py:193
+#: app/overview_interface.py:198
 msgid "添加定时"
 msgstr "添加定时"
 
-#: app/overview_interface.py:289
+#: app/overview_interface.py:295
 msgid "更换问候区背景"
 msgstr "更换问候区背景"
 
@@ -8100,35 +8102,35 @@ msgstr "暂时读不到开拓力"
 msgid "运行一次清体力后显示"
 msgstr "运行一次清体力后显示"
 
-#: app/overview_interface.py:165
+#: app/overview_interface.py:170
 msgid "今天还没有完成"
 msgstr "今天还没有完成"
 
-#: app/overview_interface.py:176
+#: app/overview_interface.py:181
 msgid "/ {count} 项"
 msgstr "/ {count} 项"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:187
 msgid "本周的都完成了"
 msgstr "本周的都完成了"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:187
 msgid "没有开启每周任务"
 msgstr "没有开启每周任务"
 
-#: app/overview_interface.py:291
+#: app/overview_interface.py:297
 msgid "恢复默认背景"
 msgstr "恢复默认背景"
 
-#: app/overview_interface.py:294
+#: app/overview_interface.py:300
 msgid "隐藏 Q 版小人"
 msgstr "隐藏 Q 版小人"
 
-#: app/overview_interface.py:161
+#: app/overview_interface.py:166
 msgid "{time} 完成"
 msgstr "{time} 完成"
 
-#: app/overview_interface.py:180
+#: app/overview_interface.py:185
 msgid "剩余：{names}"
 msgstr "剩余：{names}"
 
@@ -8136,7 +8138,7 @@ msgstr "剩余：{names}"
 msgid "约{time} 回满"
 msgstr "约{time} 回满"
 
-#: app/overview_interface.py:163
+#: app/overview_interface.py:168
 msgid "今天还差 {points} 活跃度"
 msgstr "今天还差 {points} 活跃度"
 
@@ -8148,7 +8150,7 @@ msgstr "配置写入已暂停，请恢复后再保存。"
 msgid "操作类型"
 msgstr "操作类型"
 
-#: app/main_window.py:638
+#: app/main_window.py:655
 msgid "任务"
 msgstr "任务"
 
@@ -8635,7 +8637,7 @@ msgstr "特殊物品领取"
 msgid "用于“回忆一”的队伍配置"
 msgstr "用于“回忆一”的队伍配置"
 
-#: module/settings_registry.py:170
+#: module/settings_registry.py:173
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -8846,7 +8848,6 @@ msgstr "查看、导入和导出跃迁记录。"
 msgid "查看各版本的改动。"
 msgstr "查看各版本的改动。"
 
-#: module/search/setting_text.py:82
 msgid "查看开拓力、完整运行清单与最近结果。"
 msgstr "查看开拓力、完整运行清单与最近结果。"
 
@@ -9126,7 +9127,7 @@ msgstr "换个说法试试：{words}"
 msgid "搜索「{query}」"
 msgstr "搜索「{query}」"
 
-#: app/main_window.py:1087
+#: app/main_window.py:1113
 msgid "搜索功能、设置、帮助"
 msgstr "搜索功能、设置、帮助"
 
@@ -9138,7 +9139,7 @@ msgstr "搜索设置"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜索设置、任务、帮助和工具"
 
-#: app/main_window.py:1088
+#: app/main_window.py:1114
 msgid "搜索（Ctrl+K）"
 msgstr "搜索（Ctrl+K）"
 
@@ -9307,7 +9308,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 
-#: app/main_window.py:1486
+#: app/main_window.py:1537
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 
@@ -10677,7 +10678,7 @@ msgstr "正在处理账号操作，请稍后再试"
 msgid "正在暂停"
 msgstr "正在暂停"
 
-#: app/main_window.py:919
+#: app/main_window.py:945
 msgid "正在查看「{name}」"
 msgstr "正在查看「{name}」"
 
@@ -10881,7 +10882,7 @@ msgstr "警告和错误"
 msgid "计划未能启动，请查看运行日志"
 msgstr "计划未能启动，请查看运行日志"
 
-#: app/main_window.py:1451
+#: app/main_window.py:1509
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "请为这个账号设置同一服务器的游戏路径"
 
@@ -11260,7 +11261,7 @@ msgstr "只支持清体力、每日实训、领取奖励和历战余响"
 msgid "只有 Windows 通知"
 msgstr "只有 Windows 通知"
 
-#: app/main_window.py:780
+#: app/main_window.py:806
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「设置 › 高级」重新打开向导"
 
@@ -11422,7 +11423,7 @@ msgstr "支持全部任务，可以在前台运行，也可以设成后台运行
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:778
+#: app/main_window.py:804
 msgid "无法保存设置"
 msgstr "无法保存设置"
 
@@ -11430,7 +11431,7 @@ msgstr "无法保存设置"
 msgid "无法保存设置：{error}"
 msgstr "无法保存设置：{error}"
 
-#: app/main_window.py:759
+#: app/main_window.py:785
 msgid "无法打开首次配置向导"
 msgstr "无法打开首次配置向导"
 
@@ -12136,3 +12137,99 @@ msgstr "在后台运行 HNAUnlocker"
 #: app/content/settings/game.py:94
 msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
 msgstr "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
+
+#: app/content/settings/appearance.py:34
+msgid "游戏官方背景"
+msgstr "游戏官方背景"
+
+#: app/content/settings/appearance.py:39
+msgid "主页背景"
+msgstr "主页背景"
+
+#: app/content/settings/appearance.py:73
+msgid "启动时打开"
+msgstr "启动时打开"
+
+#: app/content/settings/appearance.py:74
+msgid "选择打开助手时显示的页面"
+msgstr "选择打开助手时显示的页面"
+
+#: app/content/settings/appearance.py:75
+msgid "助手总览"
+msgstr "助手总览"
+
+#: app/home/widgets.py:301
+msgid "暂无内容"
+msgstr "暂无内容"
+
+#: app/home_interface.py:83
+msgid "HNAUnlocker 已关闭"
+msgstr "HNAUnlocker 已关闭"
+
+#: app/home_interface.py:86
+msgid "HNAUnlocker 未安装"
+msgstr "HNAUnlocker 未安装"
+
+#: app/home_interface.py:90
+msgid "视场角 {fov:+g}°"
+msgstr "视场角 {fov:+g}°"
+
+#: app/home_interface.py:92
+msgid "防淡出"
+msgstr "防淡出"
+
+#: app/home_interface.py:105
+msgid "HNAUnlocker 设置"
+msgstr "HNAUnlocker 设置"
+
+#: app/home_interface.py:106
+msgid "开始游戏"
+msgstr "开始游戏"
+
+#: app/home_interface.py:149
+msgid "刷新主页内容"
+msgstr "刷新主页内容"
+
+#: app/home_interface.py:167
+msgid "正在获取游戏资讯…"
+msgstr "正在获取游戏资讯…"
+
+#: app/home_interface.py:186
+msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
+msgstr "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
+
+#: app/home_interface.py:196
+msgid "暂无活动横幅"
+msgstr "暂无活动横幅"
+
+#: module/search/setting_text.py:82
+msgid "启动游戏，查看官方活动、公告与资讯。"
+msgstr "启动游戏，查看官方活动、公告与资讯。"
+
+#: module/search/setting_text.py:82
+msgid "查看完整运行清单、定时计划与最近结果。"
+msgstr "查看完整运行清单、定时计划与最近结果。"
+
+#: app/home/widgets.py:15
+msgid "公告"
+msgstr "公告"
+
+#: app/home/widgets.py:15
+msgid "资讯"
+msgstr "资讯"
+
+#: app/content/settings/appearance.py:81
+msgid "侧栏样式"
+msgstr "侧栏样式"
+
+#: app/content/settings/appearance.py:82
+msgid "紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开"
+msgstr "紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开"
+
+#: app/content/settings/appearance.py:83
+msgid "紧凑"
+msgstr "紧凑"
+
+#: app/content/settings/appearance.py:83
+msgid "常驻展开"
+msgstr "常驻展开"

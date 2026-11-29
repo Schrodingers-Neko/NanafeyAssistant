@@ -151,6 +151,8 @@ def test_channel_can_be_removed_from_the_list(editable, qtbot, monkeypatch):
 
 
 def test_sidebar_search_text_is_never_cut(window):
+    # The sidebar starts as icons; its search text shows in the expanded overlay (the ☰ button).
+    window.navigationInterface.panel.expand(useAni=False)
     box = window.searchBox
     assert box.text() == "搜索功能、设置、帮助"
     if sys.platform == "win32":
@@ -168,3 +170,24 @@ def test_default_window_size_matches_config():
     from app.main_window import DEFAULT_WINDOW_HEIGHT, MIN_WINDOW_WIDTH
     example = YAML(typ="safe").load(Path(cfg.example_path))
     assert (example["window_width"], example["window_height"]) == (MIN_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
+
+
+def test_sidebar_is_icons_by_default_and_can_stay_expanded(window, qtbot):
+    from qfluentwidgets.components.navigation.navigation_panel import NavigationDisplayMode
+    from app import main_window as module
+    panel = window.navigationInterface.panel
+    assert panel.displayMode == NavigationDisplayMode.COMPACT
+    assert window.navigationInterface.width() == module.SIDEBAR_COMPACT_WIDTH
+    compact_minimum = window.minimumWidth()
+
+    cfg.config["sidebar_style"] = "expanded"
+    window.applySidebarStyle()
+    qtbot.waitUntil(lambda: panel.displayMode == NavigationDisplayMode.EXPAND)
+    assert window.minimumWidth() >= compact_minimum  # The page keeps the same room for its cards.
+
+    cfg.config["sidebar_style"] = "compact"
+    window.applySidebarStyle()
+    qtbot.waitUntil(lambda: panel.displayMode == NavigationDisplayMode.COMPACT)
+    assert window.minimumWidth() == compact_minimum
+    # The account card and search shrink to an avatar and an icon, and still open their popups.
+    assert window.accountNavCard.isCompacted and window.searchBox.isCompacted

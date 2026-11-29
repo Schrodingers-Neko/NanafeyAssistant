@@ -19,6 +19,11 @@ brand.HOMEPAGE_URL = "https://github.com/example/NanafeyAssistant"
 brand.DOCS_URL = "https://docs.example.org/docs/#/assets/docs/"
 brand.MIRRORCHYAN_RESOURCE = "NanafeyAssistant"
 
+# Home fetches HoYoPlay content when the main window is built; tests must never reach the real API.
+from module.hna import content as _home_content  # noqa: E402
+
+_home_content.NETWORK_ENABLED = False
+
 
 @pytest.hookimpl(trylast=True)
 def pytest_configure(config):

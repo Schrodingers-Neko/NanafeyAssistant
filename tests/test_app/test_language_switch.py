@@ -121,6 +121,8 @@ def window(qtbot, monkeypatch, tmp_path, request):
     monkeypatch.setattr('app.card.autostart_setting_card.AutostartSettingCard.refreshState', lambda *_: None)
     monkeypatch.setattr('utils.uac_free.is_enabled', lambda: False)
     config['evernight_unlocked'] = False
+    # These tests drive Overview's greeting, logo and cards, so open it like a user who picked it at startup.
+    config['startup_page'] = 'overview'
     # set_value 被替换为 Mock，重建的设置页会显示配置里的语言；固定初值，避免开发者本机的 ui_language 让切换落空。
     config['ui_language'] = 'auto'
     if config.get('ui_theme') == 'evernight':
@@ -379,7 +381,7 @@ def test_failed_state_restore_does_not_remove_old_settings(window, qtbot, monkey
     qtbot.waitUntil(lambda: warning.called, timeout=15000)
     assert window.settingInterface is old
     assert window.stackedWidget.currentWidget() is old
-    assert window.stackedWidget.count() == 9
+    assert window.stackedWidget.count() == 10  # Home, Overview, 7 pages, accounts
     assert localization.get_current_language() == 'zh_CN'
     assert QApplication.overrideCursor() is None
 
@@ -422,7 +424,7 @@ def test_failed_combo_change_restores_saved_preference_and_retries(
         QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         assert window.settingInterface is old
         assert window.stackedWidget.currentWidget() is old
-        assert window.stackedWidget.count() == 9
+        assert window.stackedWidget.count() == 10  # Home, Overview, 7 pages, accounts
         assert len(window.findChildren(module.SettingInterface)) == 1
         assert localization.get_current_language() == 'zh_CN'
         assert cfg.ui_language_now == 'zh_CN'
@@ -494,7 +496,7 @@ def test_config_reload_failure_disposes_unused_settings(window, monkeypatch, fai
         QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
         assert window.settingInterface is old
         assert window.stackedWidget.currentWidget() is old
-        assert window.stackedWidget.count() == 9
+        assert window.stackedWidget.count() == 10  # Home, Overview, 7 pages, accounts
         assert len(window.findChildren(module.SettingInterface)) == 1
     assert warning.call_count == 2
 

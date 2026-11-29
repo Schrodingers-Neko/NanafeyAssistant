@@ -1,4 +1,3 @@
-from utils.game_options import game_option_enabled
 from utils.desktop_twin import in_desktop_twin
 from PySide6.QtCore import Qt, QSize, QPoint, QFileSystemWatcher, Signal, QObject, QTimer, QThread, QSignalBlocker, QEvent, QVariantAnimation
 from PySide6.QtGui import QAction, QKeySequence, QPainter, QShortcut
@@ -197,9 +196,23 @@ class EasterEggClickFilter(QObject):
         return super().eventFilter(obj, event)
 
 
-# 所有设置卡和任务卡都能完整显示的最小窗口尺寸。
+# 所有设置卡和任务卡都能完整显示的最小窗口尺寸（侧栏展开时）。
 MIN_WINDOW_WIDTH = 1320
 MIN_WINDOW_HEIGHT = 640
+SIDEBAR_EXPANDED_WIDTH = 240
+SIDEBAR_COMPACT_WIDTH = 48
+# A compact sidebar opens as an overlay at any window width (it never pushes the page aside).
+_OVERLAY_ONLY = 1 << 20
+
+
+def sidebar_compact(config=None):
+    """Fufu-style icon sidebar unless the user chose to keep it expanded (sidebar_style)."""
+    return (config or cfg).get_value('sidebar_style', 'compact') != 'expanded'
+
+
+def minimum_window_width(compact):
+    """The cards need the same room either way; a compact sidebar leaves more of it to the page."""
+    return MIN_WINDOW_WIDTH - (SIDEBAR_EXPANDED_WIDTH - SIDEBAR_COMPACT_WIDTH if compact else 0)
 DEFAULT_WINDOW_HEIGHT = 758
 
 
@@ -330,7 +343,7 @@ class MainWindow(FluentWindow):
         # 设置最小尺寸：侧栏常驻展开后，这是所有设置卡和任务卡都能完整显示的最小宽度。
         # 屏幕比它还窄时（如 1080p 屏幕 150% 缩放）以屏幕为准，卡片说明会省略显示，按钮不会溢出。
         available = QApplication.primaryScreen().availableGeometry()
-        min_width = min(MIN_WINDOW_WIDTH, available.width())
+        min_width = min(minimum_window_width(sidebar_compact()), available.width())
         min_height = min(MIN_WINDOW_HEIGHT, available.height())
         self.setMinimumWidth(min_width)
         self.setMinimumHeight(min_height)
@@ -586,6 +599,8 @@ class MainWindow(FluentWindow):
     def initInterface(self):
         from app.content.account_model import AccountModel
         self.accountModel = AccountModel(self)
+        from .home_interface import HomeInterface
+        self.launcherInterface = HomeInterface(self)
         self.homeInterface = OverviewInterface(self)
         self.helpInterface = HelpInterface(self)
         self.warpInterface = WarpInterface(self)
@@ -623,9 +638,9 @@ class MainWindow(FluentWindow):
     def initNavigation(self):
         navigation = self.navigationInterface
         navigation.setReturnButtonVisible(False)
-        # 侧栏常驻展开：只看图标很难分辨页面。标题栏占满窗口宽度，侧栏从标题栏下方开始。
-        navigation.setMenuButtonVisible(False)
-        navigation.setExpandWidth(240)
+        # 默认是 Fufu 式的图标侧栏：悬停显示名称，☰ 按钮以浮层展开完整侧栏；设置里可改为常驻展开。
+        # 标题栏占满窗口宽度，侧栏从标题栏下方开始。
+        navigation.setExpandWidth(SIDEBAR_EXPANDED_WIDTH)
         navigation.panel.vBoxLayout.insertSpacing(0, 42)
         from .accounts.nav_card import AccountNavCard
         self.accountNavCard = AccountNavCard(self)
@@ -634,7 +649,9 @@ class MainWindow(FluentWindow):
         self.accountModel.changed.connect(self._refreshAccountNavigation)
         self.searchBox = NavigationSearchBox(self)
         navigation.addWidget('searchBox', self.searchBox, self.openSearch, NavigationItemPosition.TOP)
-        self.addSubInterface(self.homeInterface, FIF.HOME, tr('总览'))
+        # Home is transparent: the window paints the background art behind it (app/home/background.py).
+        self.addSubInterface(self.launcherInterface, FIF.HOME, tr('主页'), isTransparent=True)
+        self.addSubInterface(self.homeInterface, FIF.APPLICATION, tr('助手总览'))
         self.addSubInterface(self.taskInterface, FIF.CHECKBOX, tr('任务'))
         self.addSubInterface(self.logInterface, FIF.COMMAND_PROMPT, tr('运行'))
         self.addSubInterface(self.warpInterface, FIF.SHARE, tr('抽卡记录'))
@@ -668,7 +685,16 @@ class MainWindow(FluentWindow):
             'evey-decoration-upright.png', (-4, -9, 4, 3))
         self._searchShortcut = QShortcut(QKeySequence('Ctrl+K'), self)
         self._searchShortcut.activated.connect(self.openSearch)
-        navigation.setCollapsible(False)
+        self.applySidebarStyle()
+        self.stackedWidget.currentChanged.connect(lambda _: self.update())
+        if cfg.get_value('startup_page', 'home') == 'overview':
+            # Without the slide animation: a pending one would pull the view back if another page opens soon.
+            animated = self.stackedWidget.isAnimationEnabled()
+            self.stackedWidget.setAnimationEnabled(False)
+            try:
+                self.switchTo(self.homeInterface)
+            finally:
+                self.stackedWidget.setAnimationEnabled(animated)
 
         self.splashScreen.finish()
 
@@ -1077,7 +1103,7 @@ class MainWindow(FluentWindow):
         # 抽卡记录页的页头固定，统计和明细各自滚动、保留位置。
         self.warpInterface.retranslateUi()
         labels = {
-            'homeInterface': tr('总览'), 'taskInterface': tr('任务'), 'helpInterface': tr('帮助'),
+            'launcherInterface': tr('主页'), 'homeInterface': tr('助手总览'), 'taskInterface': tr('任务'), 'helpInterface': tr('帮助'),
             'warpInterface': tr('抽卡记录'), 'toolsInterface': tr('工具箱'),
             'workflowInterface': tr('流程编排'), 'logInterface': tr('运行'), 'accountsInterface': tr('账号'),
             'settingInterface': tr('设置'), 'startGameButton': tr('启动游戏'),
@@ -1415,6 +1441,42 @@ class MainWindow(FluentWindow):
                 2000
             )
 
+    def applySidebarStyle(self):
+        """Switch between the icon sidebar and the always-expanded one (also when the setting changes)."""
+        navigation = self.navigationInterface
+        compact = sidebar_compact()
+        if compact:
+            navigation.setMinimumExpandWidth(_OVERLAY_ONLY)
+            navigation.setMenuButtonVisible(True)
+            navigation.setCollapsible(True)
+            navigation.panel.collapse()
+        else:
+            navigation.setMenuButtonVisible(False)
+            navigation.setCollapsible(False)  # Expands it and keeps it expanded.
+        available = QApplication.primaryScreen().availableGeometry()
+        self.setMinimumWidth(min(minimum_window_width(compact), available.width()))
+        self.update()
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        home = getattr(self, 'launcherInterface', None)
+        if home is None or self.stackedWidget.currentWidget() is not home:
+            return
+        from .home.background import paint_window_background
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        paint_window_background(painter, self.rect(), dark=isDarkTheme(),
+                                sidebar_width=self.navigationInterface.width(), title_height=self.titleBar.height())
+
+    def _setStartGameEnabled(self, enabled):
+        """The sidebar's Start Game item and Home's button start the same launch, so they switch together."""
+        button = self.navigationInterface.widget('startGameButton')
+        if button:
+            button.setEnabled(enabled)
+        home = getattr(self, 'launcherInterface', None)
+        if home is not None:
+            home.setStartEnabled(enabled)
+
     def startGame(self):
         if self._desktop_twin_hosting:
             return
@@ -1423,9 +1485,7 @@ class MainWindow(FluentWindow):
             InfoBar.warning(title=tr('启动失败'), content=connection.error, orient=Qt.Horizontal,
                             position=InfoBarPosition.TOP, duration=5000, parent=self)
             return
-        start_game_button = self.navigationInterface.widget('startGameButton')
-        if start_game_button:
-            start_game_button.setEnabled(False)
+        self._setStartGameEnabled(False)
         game = get_game_controller()
         if game.is_game_running():
             InfoBar.warning(
@@ -1437,8 +1497,7 @@ class MainWindow(FluentWindow):
                 duration=5000,
                 parent=self
             )
-            if start_game_button:
-                start_game_button.setEnabled(True)
+            self._setStartGameEnabled(True)
             return
         account = self.accountModel.editing()
         if account and connection.control_backend == "local":
@@ -1446,25 +1505,17 @@ class MainWindow(FluentWindow):
             from utils.registry import gameaccount
             path = account.game_path or cfg.game_path
             if gameaccount.server_for_path(path) != account.server:
-                if start_game_button:
-                    start_game_button.setEnabled(True)
+                self._setStartGameEnabled(True)
                 InfoBar.warning(tr("启动失败"), tr("请为这个账号设置同一服务器的游戏路径"), parent=self)
                 return
             game = copy(game)
             game.game_path = path
             if str(gameaccount.gamereg_uid(path)) != account.uid:
-                if start_game_button:
-                    start_game_button.setEnabled(True)
+                self._setStartGameEnabled(True)
                 outcome = self.accountModel.prepare_login(account.uid, after=self.startGame)
                 if not outcome.ok:
                     InfoBar.warning(tr("启动失败"), outcome.text, parent=self)
                 return
-        from tasks.game.starrailcontroller import StarRailController
-        starrail = StarRailController(cfg=cfg, logger=log)
-        # 桌面分身与主桌面共用游戏设置，手动启动游戏也不改写自动战斗和二倍速。
-        if not in_desktop_twin() and game_option_enabled(cfg, "auto_battle_detect_enable"):
-            starrail.change_auto_battle(True)
-
         self.game_launch_thread = GameLaunchThread(game, cfg)
         self.game_launch_thread.finished_signal.connect(self.on_game_launched)
         self.game_launch_thread.start()
@@ -1500,6 +1551,4 @@ class MainWindow(FluentWindow):
                 duration=5000,
                 parent=self
             )
-        start_game_button = self.navigationInterface.widget('startGameButton')
-        if start_game_button:
-            start_game_button.setEnabled(True)
+        self._setStartGameEnabled(True)

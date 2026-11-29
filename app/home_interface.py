@@ -1,0 +1,246 @@
+"""Home (主页): the Fufu-style launcher page. Official background, banners, news and Start Game.
+
+The window paints the background (app/home/background.py); this page is transparent and only places
+the glass panels. Content comes from HoYoPlay through module/hna/content.py, cached on disk and
+refreshed in the background, so the page never waits on the network.
+"""
+import os
+
+from PySide6.QtCore import QObject, QRunnable, QSize, QThreadPool, QTimer, Signal, Slot
+from PySide6.QtGui import QPixmap
+from PySide6.QtWidgets import QHBoxLayout, QWidget
+from qfluentwidgets import FluentIcon as FIF
+from qfluentwidgets import PrimaryPushButton, TransparentPushButton, TransparentToolButton, setCustomStyleSheet
+
+from module.config import cfg
+from module.hna import content as hoyoplay
+from module.localization import tr
+from module.logger import log
+
+from .home.background import home_background
+from .home.widgets import GlassPanel, NewsCard
+
+MARGIN = 28
+
+
+class _LoadSignals(QObject):
+    done = Signal(object)
+
+
+class _Load(QRunnable):
+    def __init__(self, force):
+        super().__init__()
+        self.force = force
+        self.signals = _LoadSignals()
+
+    def run(self):
+        try:
+            from module.update.download_proxy import get_update_download_requests_proxies
+            result = hoyoplay.refresh(force=self.force, proxies=get_update_download_requests_proxies())
+        except Exception as error:  # refresh() doesn't raise; this guards the page against surprises.
+            log.warning(f"主页内容刷新失败：{error}")
+            result = hoyoplay.Refresh(None, False, str(error))
+        try:
+            self.signals.done.emit(result)
+        except RuntimeError:
+            pass  # The window closed while the refresh ran; nobody is left to show it.
+
+
+class HomeContentLoader(QObject):
+    """Runs one refresh at a time and periodically while the window is open."""
+
+    loaded = Signal(object)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._task = None
+        self.timer = QTimer(self)
+        self.timer.setInterval(hoyoplay.REFRESH_SECONDS * 1000)
+        self.timer.timeout.connect(lambda: self.start())
+
+    @property
+    def running(self):
+        return self._task is not None
+
+    def start(self, force=False):
+        if self._task is not None:
+            return False
+        self._task = _Load(force)
+        self._task.signals.done.connect(self._finished)
+        QThreadPool.globalInstance().start(self._task)
+        self.timer.start()
+        return True
+
+    @Slot(object)
+    def _finished(self, result):
+        self._task = None
+        self.loaded.emit(result)
+
+
+def unlocker_summary(config=cfg):
+    """One line describing what Start Game will apply, e.g. "HNAUnlocker · 120 FPS · 防淡出"."""
+    if not config.get_value("hnaunlocker_enable", True):
+        return tr("HNAUnlocker 已关闭")
+    from module.hna import unlocker
+    if unlocker.resolve_path(config) is None:
+        return tr("HNAUnlocker 未安装")
+    options = unlocker.UnlockerOptions.from_config(config)
+    parts = ["HNAUnlocker", f"{options.fps} FPS"]
+    if options.fov:
+        parts.append(tr("视场角 {fov:+g}°").format(fov=options.fov))
+    if options.anti_fade:
+        parts.append(tr("防淡出"))
+    return " · ".join(parts)
+
+
+class LaunchPanel(GlassPanel):
+    """Bottom-right: what HNAUnlocker will apply, and the big Start Game button."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent, radius=30)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(14, 8, 8, 8)
+        layout.setSpacing(10)
+        self.unlockerButton = TransparentPushButton(self)
+        self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+        self.startButton = PrimaryPushButton(FIF.PLAY, tr("开始游戏"), self)
+        self.startButton.setFixedSize(QSize(180, 44))
+        self.startButton.setIconSize(QSize(18, 18))
+        font = self.startButton.font()
+        font.setPixelSize(16)
+        font.setBold(True)
+        self.startButton.setFont(font)
+        # Added to Fluent's own button style (a plain setStyleSheet would replace it and drop the fill).
+        pill = "PrimaryPushButton { border-radius: 22px; }"
+        setCustomStyleSheet(self.startButton, pill, pill)
+        layout.addWidget(self.unlockerButton)
+        layout.addWidget(self.startButton)
+        self.refresh()
+
+    def refresh(self):
+        try:
+            text = unlocker_summary()
+        except Exception as error:
+            log.warning(f"读取 HNAUnlocker 设置失败：{error}")
+            text = "HNAUnlocker"
+        self.unlockerButton.setText(text)
+        self.adjustSize()
+
+    def retranslateUi(self):
+        self.startButton.setText(tr("开始游戏"))
+        self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+        self.refresh()
+
+
+class HomeInterface(QWidget):
+    """The launcher home page. Panels are placed by hand so the art stays visible in the middle."""
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.setObjectName("launcherInterface")
+        self.setStyleSheet("#launcherInterface { background: transparent; }")
+        self._window = window
+        self._pixmaps = {}
+        self._content = None
+        self.newsCard = NewsCard(self)
+        self.launchPanel = LaunchPanel(self)
+        self.toolbar = GlassPanel(self, radius=20)
+        self.refreshButton = TransparentToolButton(FIF.SYNC, self.toolbar)
+        self.refreshButton.setToolTip(tr("刷新主页内容"))
+        bar = QHBoxLayout(self.toolbar)
+        bar.setContentsMargins(2, 2, 2, 2)
+        bar.addWidget(self.refreshButton)
+        self.toolbar.setFixedSize(40, 40)
+
+        self.loader = HomeContentLoader(self)
+        self.loader.loaded.connect(self._loaded)
+        self.refreshButton.clicked.connect(lambda: self.refreshContent(force=True))
+        self.launchPanel.startButton.clicked.connect(self._startGame)
+        self.launchPanel.unlockerButton.clicked.connect(self._openUnlockerSettings)
+        home_background().changed.connect(self._backgroundChanged)
+
+        cached = hoyoplay.load()
+        if cached is not None:
+            images = {url: hoyoplay.image_path(url) for url in self._urls(cached) if url}
+            self._show(cached, {url: path for url, path in images.items() if os.path.isfile(path)})
+        else:
+            self.newsCard.setMessage(tr("正在获取游戏资讯…"))
+        QTimer.singleShot(0, self.refreshContent)
+
+    # ── Content ─────────────────────────────────────────────────────────────
+
+    @staticmethod
+    def _urls(content):
+        return [content.background, *(banner.image for banner in content.banners)]
+
+    def refreshContent(self, force=False):
+        if self.loader.start(force):
+            self.refreshButton.setEnabled(False)
+
+    @Slot(object)
+    def _loaded(self, result):
+        self.refreshButton.setEnabled(True)
+        if result.error:
+            log.info(f"主页内容：{result.error}")
+        if result.content is None:
+            self.newsCard.setMessage(tr("暂时无法获取游戏资讯，请检查网络后点击右上角刷新"))
+            home_background().setOfficial("")
+            return
+        self._show(result.content, result.images)
+
+    def _show(self, content, images):
+        self._content = content
+        self._pixmaps = {url: QPixmap(path) for url, path in images.items()}
+        self.newsCard.setContent(content, self._pixmaps)
+        if not content.banners:
+            self.newsCard.setMessage(tr("暂无活动横幅"))
+        home_background().setOfficial(images.get(content.background, ""))
+
+    def _backgroundChanged(self):
+        self._window.update()
+        self.update()
+
+    # ── Actions ─────────────────────────────────────────────────────────────
+
+    def setStartEnabled(self, enabled):
+        self.launchPanel.startButton.setEnabled(enabled)
+
+    def _startGame(self):
+        self._window.startGame()
+
+    def _openUnlockerSettings(self):
+        from .navigation import navigate
+        navigate(self._window, "setting:hnaunlocker_enable")
+
+    def refreshLaunchPanel(self):
+        self.launchPanel.refresh()
+        self._place()
+
+    def retranslateUi(self):
+        self.newsCard.retranslateUi()
+        self.launchPanel.retranslateUi()
+        self.refreshButton.setToolTip(tr("刷新主页内容"))
+        self._place()
+
+    # ── Layout ──────────────────────────────────────────────────────────────
+
+    def _place(self):
+        width = min(360, max(260, self.width() - 2 * MARGIN))
+        self.newsCard.setFixedWidth(width)
+        self.newsCard.move(MARGIN, max(MARGIN, self.height() - self.newsCard.height() - MARGIN))
+        self.launchPanel.adjustSize()
+        panel = self.launchPanel.sizeHint()
+        self.launchPanel.resize(panel)
+        self.launchPanel.move(self.width() - panel.width() - MARGIN, self.height() - panel.height() - MARGIN)
+        self.toolbar.move(self.width() - self.toolbar.width() - MARGIN, 12)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._place()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.launchPanel.refresh()
+        self._place()
+        if hoyoplay.stale(self._content):
+            self.refreshContent()

@@ -40,6 +40,11 @@ class OverviewInterface(ScrollArea):
         self.dailyCard = StatCard(UiIcon.CLIPBOARD_TASK, self.view)
         self.weeklyCard = StatCard(FIF.CALENDAR, self.view)
         self.scheduleCard = StatCard(FIF.DATE_TIME, self.view)
+        # Stamina, daily training and the weekly list are Star Rail readings; they come back with Nexus
+        # Anima's own once its automation exists (PLAN.md, M7).
+        self._gameStatCards = (self.powerCard, self.dailyCard, self.weeklyCard)
+        for card in self._gameStatCards:
+            card.hide()
         self.planCard = PlanCard(self.view)
         self.sideWidget = QWidget(self.view)
         self.lastRunCard = LastRunCard(self.sideWidget)
@@ -207,10 +212,11 @@ class OverviewInterface(ScrollArea):
         wide = width >= WIDE_LAYOUT
         if wide != self._wide:
             self._wide = wide
-            cards = (self.powerCard, self.dailyCard, self.weeklyCard, self.scheduleCard)
+            cards = tuple(card for card in (self.powerCard, self.dailyCard, self.weeklyCard, self.scheduleCard)
+                          if card not in self._gameStatCards)
             for card in cards:
                 self.statsGrid.removeWidget(card)
-            columns = 4 if wide else 2
+            columns = min(4 if wide else 2, len(cards))
             for index, card in enumerate(cards):
                 self.statsGrid.addWidget(card, index // columns, index % columns)
             for column in range(4):

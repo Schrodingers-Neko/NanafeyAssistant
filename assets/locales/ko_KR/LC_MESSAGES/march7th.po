@@ -14,10 +14,11 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:663
+#: app/main_window.py:680
 msgid "设置"
 msgstr "설정"
 
+#: app/content/settings/appearance.py:75
 msgid "主页"
 msgstr "홈"
 
@@ -41,11 +42,11 @@ msgstr "업데이트 로그"
 msgid "抽卡记录"
 msgstr "가챠 기록"
 
-#: app/main_window.py:641
+#: app/main_window.py:658
 msgid "工具箱"
 msgstr "도구 상자"
 
-#: app/main_window.py:647
+#: app/main_window.py:664
 msgid "启动游戏"
 msgstr "게임 실행"
 
@@ -268,7 +269,7 @@ msgstr "우편"
 msgid "支援"
 msgstr "지원"
 
-#: app/overview_interface.py:114
+#: app/overview_interface.py:119
 msgid "每日实训"
 msgstr "일일 훈련"
 
@@ -679,15 +680,15 @@ msgstr "소리 알림"
 msgid "任务完成后列车长唱歌提示帕！"
 msgstr "임무 완료 후 차장님이 노래로 알려줘요 폼!"
 
-#: app/content/settings/appearance.py:41
+#: app/content/settings/appearance.py:57
 msgid "关闭窗口时"
 msgstr "창을 닫을 때"
 
-#: app/content/settings/appearance.py:42
+#: app/content/settings/appearance.py:58
 msgid "选择关闭窗口时的默认行为，也可以在关闭时由对话框询问"
 msgstr "창을 닫을 때의 기본 동작 선택, 또는 닫을 때마다 묻기"
 
-#: app/content/settings/appearance.py:43
+#: app/content/settings/appearance.py:59
 msgid "询问"
 msgstr "묻기"
 
@@ -881,11 +882,11 @@ msgstr ""
 "이 프로젝트가 마음에 든다면 WeChat으로 커피 한 잔을 후원해주세요☕\n"
 "당신의 후원은 개발 및 유지보수의 원동력이 됩니다🚀"
 
-#: app/main_window.py:695
+#: app/main_window.py:721
 msgid "显示主界面"
 msgstr "메인 화면 표시"
 
-#: app/main_window.py:700
+#: app/main_window.py:726
 msgid "完整运行"
 msgstr "전체 실행"
 
@@ -897,31 +898,31 @@ msgstr "종료"
 msgid "任务正在运行"
 msgstr "임무 실행 중"
 
-#: app/main_window.py:880
+#: app/main_window.py:906
 msgid "请先停止当前任务后再启动新任务"
 msgstr "새 임무를 시작하려면 먼저 현재 임무를 중지하세요"
 
-#: app/main_window.py:1285
+#: app/main_window.py:1311
 msgid "配置已更新"
 msgstr "설정 업데이트됨"
 
-#: app/main_window.py:1286
+#: app/main_window.py:1312
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "설정 파일 변경 감지, 자동 재로드됨"
 
-#: app/main_window.py:1297
+#: app/main_window.py:1323
 msgid "配置加载失败"
 msgstr "설정 로드 실패"
 
-#: app/main_window.py:1475
+#: app/main_window.py:1526
 msgid "启动成功(＾∀＾●)"
 msgstr "시작 성공 (＾∀＾●)"
 
-#: app/main_window.py:1423
+#: app/main_window.py:1485
 msgid "启动失败"
 msgstr "시작 실패"
 
-#: app/main_window.py:1485
+#: app/main_window.py:1536
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "게임 경로 설정 오류 (╥╯﹏╰╥)"
 
@@ -946,7 +947,7 @@ msgstr "다운로드 완료 후 클라우드·붕괴: 스타레일을 자동 시
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "게임 시작 중 (❁´◡`❁)"
 
-#: app/main_window.py:1378
+#: app/main_window.py:1404
 msgid "程序已最小化到托盘"
 msgstr "프로그램이 트레이로 최소화되었습니다"
 
@@ -1280,7 +1281,7 @@ msgstr "가챠 기록 비우기"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "가챠 기록을 비우시겠습니까? 이 작업은 취소할 수 없습니다."
 
-#: module/settings_registry.py:141
+#: module/settings_registry.py:144
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "비술 (개척력 소모 및 버전 행사 일정에만 유효)"
 
@@ -1292,11 +1293,11 @@ msgstr "지도"
 msgid "跃迁"
 msgstr "워프"
 
-#: module/settings_registry.py:145
+#: module/settings_registry.py:148
 msgid "自动战斗"
 msgstr "자동 전투"
 
-#: module/settings_registry.py:146
+#: module/settings_registry.py:149
 msgid "停止任务（全局热键，支持后台）"
 msgstr "임무 중지 (전역 단축키, 백그라운드 지원)"
 
@@ -1591,15 +1592,15 @@ msgstr "전쟁의 여운"
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "설명: { } 안의 내용은 실제 전송 시 교체되며, \\n 은 줄바꿈을 의미합니다."
 
-#: module/search/setting_text.py:111
+#: module/search/setting_text.py:112
 msgid "秘技 / 开怪"
 msgstr "비술 / 전투 시작"
 
-#: module/search/setting_text.py:111
+#: module/search/setting_text.py:112
 msgid "秘技 1 次"
 msgstr "비술 1회"
 
-#: module/search/setting_text.py:111
+#: module/search/setting_text.py:112
 msgid "秘技 2 次"
 msgstr "비술 2회"
 
@@ -2711,7 +2712,7 @@ msgstr "명조 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1141
+#: app/main_window.py:1167
 msgid "更新成功"
 msgstr "업데이트 성공"
 
@@ -3611,27 +3612,27 @@ msgstr "류별이 '시뮬레이션 우주'일 때, 몰입 보상을 자동으로
 msgid "启用模拟宇宙 GPU 加速"
 msgstr "시뮬레이션 우주 GPU 가속 활성화"
 
-#: app/content/settings/appearance.py:49
+#: app/content/settings/appearance.py:65
 msgid "窗口记忆"
 msgstr "창 상태 기억"
 
-#: app/content/settings/appearance.py:50
+#: app/content/settings/appearance.py:66
 msgid "选择启动时恢复的窗口状态"
 msgstr "시작 시 복원할 창 상태를 선택하세요"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "记忆窗口大小"
 msgstr "창 크기 기억"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "记忆窗口位置"
 msgstr "창 위치 기억"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "记忆窗口大小和位置"
 msgstr "창 크기와 위치 기억"
 
-#: app/content/settings/appearance.py:51
+#: app/content/settings/appearance.py:67
 msgid "都不记忆"
 msgstr "아무것도 기억하지 않음"
 
@@ -3726,7 +3727,7 @@ msgstr "확인"
 msgid "重返未来 M9A"
 msgstr "리버스: 1999 M9A"
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:147
 msgid "短信"
 msgstr "문자 메시지"
 
@@ -3893,7 +3894,7 @@ msgstr "여정 하이라이트 알림"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "실행 시 여정 하이라이트 스크린샷 알림 전송"
 
-#: app/main_window.py:642
+#: app/main_window.py:659
 msgid "流程编排"
 msgstr "워크플로우 편집"
 
@@ -4624,7 +4625,7 @@ msgstr "로그를 확인한 후 재시도하세요"
 msgid "正在解压更新包..."
 msgstr "업데이트 패키지 압축 해제 중..."
 
-#: app/main_window.py:462
+#: app/main_window.py:475
 msgid "检测到新版本：{version}"
 msgstr "새 버전 감지: {version}"
 
@@ -4756,11 +4757,11 @@ msgstr "Fate[UBW] 캐릭터 컬래버 워프"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] 광추 컬래버레이션 워프"
 
-#: app/main_window.py:1432
+#: app/main_window.py:1492
 msgid "游戏已在运行"
 msgstr "게임이 이미 실행 중입니다"
 
-#: app/main_window.py:1433
+#: app/main_window.py:1493
 msgid "无需重复启动游戏"
 msgstr "게임을 다시 실행할 필요가 없습니다"
 
@@ -5091,7 +5092,7 @@ msgstr "실행 완료(＾∀＾●)"
 msgid "执行出错"
 msgstr "실행 오류"
 
-#: app/main_window.py:1164
+#: app/main_window.py:1190
 msgid "语言切换失败"
 msgstr "언어 전환 실패"
 
@@ -5249,7 +5250,7 @@ msgstr "{stop} 중지 · {pause} 일시 중지"
 msgid "继续任务"
 msgstr "임무 재개"
 
-#: module/settings_registry.py:147
+#: module/settings_registry.py:150
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "임무 일시 중지/재개 (전역 단축키, 백그라운드 지원)"
 
@@ -5997,7 +5998,7 @@ msgstr "연결 안 됨"
 msgid "请以管理员身份运行小助手"
 msgstr "도우미를 관리자 권한으로 실행해 주세요"
 
-#: app/main_window.py:422
+#: app/main_window.py:435
 msgid "桌面分身"
 msgstr "데스크톱 분신"
 
@@ -6033,7 +6034,7 @@ msgstr "다시 연결"
 msgid "隐藏"
 msgstr "숨기기"
 
-#: app/main_window.py:954
+#: app/main_window.py:980
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "주 데스크톱의 작업을 종료한 뒤 분신에 연결해 주세요."
 
@@ -6138,31 +6139,31 @@ msgstr "로그아웃"
 msgid "隐藏窗口"
 msgstr "창 숨기기"
 
-#: app/main_window.py:424
+#: app/main_window.py:437
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr ""
 "데스크톱 분신에서 실행 중인 도우미입니다. 분신 안에서는 항상 포그라운드 모드를 사용하며, 화질과 해상도를 바꾸지 않고 작업 완료 후 "
 "시스템 종료 등의 동작도 실행하지 않습니다"
 
-#: app/main_window.py:1009
+#: app/main_window.py:1035
 msgid "桌面分身（运行中）"
 msgstr "데스크톱 분신(실행 중)"
 
-#: app/main_window.py:867
+#: app/main_window.py:893
 msgid "桌面分身运行中"
 msgstr "데스크톱 분신 실행 중"
 
-#: app/main_window.py:1017
+#: app/main_window.py:1043
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "작업, 예약 실행, 설정은 분신 안의 도우미가 맡고 있습니다. 충돌을 막기 위해 메인 화면은 일시 중지되며, 분신에서 로그아웃하면 "
 "자동으로 복구됩니다."
 
-#: app/main_window.py:868
+#: app/main_window.py:894
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "메인 화면이 일시 중지된 동안에는 작업을 시작할 수 없습니다. 분신 안의 도우미에서 실행해 주세요"
 
-#: app/main_window.py:1018
+#: app/main_window.py:1044
 msgid "打开分身窗口"
 msgstr "분신 창 열기"
 
@@ -6930,7 +6931,7 @@ msgstr "도전 {count}회 완료, 남은 개척력 {power}/300"
 msgid "；"
 msgstr "; "
 
-#: module/settings_registry.py:95
+#: module/settings_registry.py:98
 msgid "游戏运行位置"
 msgstr "게임 실행 위치"
 
@@ -7237,15 +7238,15 @@ msgstr "긴 밤"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "열차 보급 팝업에서 제한 시간 안에 메인 화면으로 돌아가지 못했습니다. 게임에서 보상을 받았는지 확인하세요."
 
-#: module/settings_registry.py:138
+#: module/settings_registry.py:141
 msgid "自动识别游戏按键"
 msgstr "게임 키 설정 자동 감지"
 
-#: module/settings_registry.py:139
+#: module/settings_registry.py:142
 msgid "交互"
 msgstr "상호작용"
 
-#: module/settings_registry.py:140
+#: module/settings_registry.py:143
 msgid "战斗内角色详情"
 msgstr "전투 중 캐릭터 상세 정보"
 
@@ -7711,7 +7712,7 @@ msgstr "좋은 아침이에요, 개척자"
 msgid "星轨背景"
 msgstr "별 궤적 배경"
 
-#: app/content/settings/appearance.py:33
+#: app/content/settings/appearance.py:49
 msgid "显示 Q 版小人"
 msgstr "SD 캐릭터 표시"
 
@@ -7800,6 +7801,7 @@ msgstr "선택한 아이템 매월 구매"
 msgid "没有可运行的定时计划"
 msgstr "실행 가능한 일정이 없습니다"
 
+#: app/home/widgets.py:15
 msgid "活动"
 msgstr "이벤트"
 
@@ -7863,7 +7865,7 @@ msgstr "다시 실행"
 msgid "重试这一项"
 msgstr "이 항목 다시 시도"
 
-#: app/content/settings/appearance.py:28
+#: app/content/settings/appearance.py:44
 msgid "问候区背景图"
 msgstr "인사 영역 배경"
 
@@ -8040,7 +8042,7 @@ msgstr "소요 시간 {duration}"
 msgid "{trigger}触发"
 msgstr "실행 방식: {trigger}"
 
-#: app/main_window.py:637
+#: app/overview/greeting.py:292
 msgid "总览"
 msgstr "개요"
 
@@ -8056,7 +8058,7 @@ msgstr "잠시 후 자동으로 다시 시도합니다."
 msgid "相机"
 msgstr "카메라"
 
-#: app/main_window.py:639
+#: app/main_window.py:656
 msgid "运行"
 msgstr "실행"
 
@@ -8132,43 +8134,43 @@ msgstr "{minutes}분"
 msgid "{hours} 小时"
 msgstr "{hours}시간"
 
-#: app/overview_interface.py:115
+#: app/overview_interface.py:120
 msgid "本周周常"
 msgstr "이번 주 주간 임무"
 
-#: app/overview_interface.py:116
+#: app/overview_interface.py:121
 msgid "下次定时运行"
 msgstr "다음 예약 실행"
 
-#: app/overview_interface.py:199
+#: app/overview_interface.py:204
 msgid "管理定时"
 msgstr "예약 관리"
 
-#: app/overview_interface.py:153
+#: app/overview_interface.py:158
 msgid "暂时读不到每日实训"
 msgstr "지금은 일일 훈련을 불러올 수 없습니다"
 
-#: app/overview_interface.py:172
+#: app/overview_interface.py:177
 msgid "暂时读不到周常进度"
 msgstr "지금은 주간 진행 상황을 불러올 수 없습니다"
 
-#: app/overview_interface.py:189
+#: app/overview_interface.py:194
 msgid "暂时读不到定时计划"
 msgstr "지금은 예약 일정을 불러올 수 없습니다"
 
-#: app/overview_interface.py:192
+#: app/overview_interface.py:197
 msgid "未安排"
 msgstr "예약 없음"
 
-#: app/overview_interface.py:193
+#: app/overview_interface.py:198
 msgid "还没有定时运行"
 msgstr "예약된 실행이 없습니다"
 
-#: app/overview_interface.py:193
+#: app/overview_interface.py:198
 msgid "添加定时"
 msgstr "예약 추가"
 
-#: app/overview_interface.py:289
+#: app/overview_interface.py:295
 msgid "更换问候区背景"
 msgstr "인사말 배경 변경"
 
@@ -8180,35 +8182,35 @@ msgstr "지금은 개척력을 불러올 수 없습니다"
 msgid "运行一次清体力后显示"
 msgstr "개척력 소모를 한 번 실행하면 표시됩니다"
 
-#: app/overview_interface.py:165
+#: app/overview_interface.py:170
 msgid "今天还没有完成"
 msgstr "오늘은 아직 완료하지 않았습니다"
 
-#: app/overview_interface.py:176
+#: app/overview_interface.py:181
 msgid "/ {count} 项"
 msgstr "/ {count}개"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:187
 msgid "本周的都完成了"
 msgstr "이번 주 항목을 모두 완료했습니다"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:187
 msgid "没有开启每周任务"
 msgstr "켜 둔 주간 임무가 없습니다"
 
-#: app/overview_interface.py:291
+#: app/overview_interface.py:297
 msgid "恢复默认背景"
 msgstr "기본 배경 복원"
 
-#: app/overview_interface.py:294
+#: app/overview_interface.py:300
 msgid "隐藏 Q 版小人"
 msgstr "SD 캐릭터 숨기기"
 
-#: app/overview_interface.py:161
+#: app/overview_interface.py:166
 msgid "{time} 完成"
 msgstr "{time}에 완료"
 
-#: app/overview_interface.py:180
+#: app/overview_interface.py:185
 msgid "剩余：{names}"
 msgstr "남은 항목: {names}"
 
@@ -8216,7 +8218,7 @@ msgstr "남은 항목: {names}"
 msgid "约{time} 回满"
 msgstr "{time}쯤 완전 회복"
 
-#: app/overview_interface.py:163
+#: app/overview_interface.py:168
 msgid "今天还差 {points} 活跃度"
 msgstr "오늘 남은 활약도 {points}점"
 
@@ -8228,7 +8230,7 @@ msgstr "설정 저장이 일시 중지되었습니다. 다시 활성화한 후 �
 msgid "操作类型"
 msgstr "동작 유형"
 
-#: app/main_window.py:638
+#: app/main_window.py:655
 msgid "任务"
 msgstr "작업"
 
@@ -8716,7 +8718,7 @@ msgstr "특수 아이템 수령"
 msgid "用于“回忆一”的队伍配置"
 msgstr "기억 1단계에 사용할 파티"
 
-#: module/settings_registry.py:170
+#: module/settings_registry.py:173
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -8927,7 +8929,6 @@ msgstr "워프 기록을 보고 가져오거나 내보냅니다."
 msgid "查看各版本的改动。"
 msgstr "버전별 변경 사항을 확인합니다."
 
-#: module/search/setting_text.py:82
 msgid "查看开拓力、完整运行清单与最近结果。"
 msgstr "개척력, 전체 실행 목록, 최근 결과를 확인합니다."
 
@@ -9207,7 +9208,7 @@ msgstr "다른 단어로 검색해 보세요: {words}"
 msgid "搜索「{query}」"
 msgstr "‘{query}’ 검색"
 
-#: app/main_window.py:1087
+#: app/main_window.py:1113
 msgid "搜索功能、设置、帮助"
 msgstr "기능, 설정, 도움말 검색"
 
@@ -9219,7 +9220,7 @@ msgstr "설정 검색"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "설정, 작업, 도움말, 도구 검색"
 
-#: app/main_window.py:1088
+#: app/main_window.py:1114
 msgid "搜索（Ctrl+K）"
 msgstr "검색 (Ctrl+K)"
 
@@ -9389,7 +9390,7 @@ msgstr "초기화"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "도우미가 백그라운드에 있어도 전역 단축키로 작업을 중지하거나 일시 정지하고 자동 대화를 전환할 수 있습니다."
 
-#: app/main_window.py:1486
+#: app/main_window.py:1537
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "설정 → 실행 방식 → 게임 경로에서 올바른 게임 실행 파일을 선택하세요."
 
@@ -10765,7 +10766,7 @@ msgstr "계정 처리 중입니다. 잠시 후 다시 시도하세요."
 msgid "正在暂停"
 msgstr "일시 정지 중"
 
-#: app/main_window.py:919
+#: app/main_window.py:945
 msgid "正在查看「{name}」"
 msgstr "{name} 보는 중"
 
@@ -10969,7 +10970,7 @@ msgstr "경고 및 오류"
 msgid "计划未能启动，请查看运行日志"
 msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요."
 
-#: app/main_window.py:1451
+#: app/main_window.py:1509
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
@@ -11350,7 +11351,7 @@ msgstr "개척력 소모, 일일 훈련, 보상 수령, 전쟁의 여운만 지�
 msgid "只有 Windows 通知"
 msgstr "Windows 알림만"
 
-#: app/main_window.py:780
+#: app/main_window.py:806
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "설정 › 고급에서 마법사를 다시 열 수 있습니다."
 
@@ -11512,7 +11513,7 @@ msgstr "모든 작업을 지원합니다. 백그라운드 실행으로 전환하
 msgid "新手"
 msgstr "초보자"
 
-#: app/main_window.py:778
+#: app/main_window.py:804
 msgid "无法保存设置"
 msgstr "설정을 저장할 수 없음"
 
@@ -11520,7 +11521,7 @@ msgstr "설정을 저장할 수 없음"
 msgid "无法保存设置：{error}"
 msgstr "설정을 저장할 수 없습니다: {error}"
 
-#: app/main_window.py:759
+#: app/main_window.py:785
 msgid "无法打开首次配置向导"
 msgstr "초기 설정을 열 수 없음"
 
@@ -12239,3 +12240,99 @@ msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭
 msgstr ""
 "HNAUnlocker 창과 트레이 아이콘을 표시하지 않고 게임이 종료되면 자동으로 닫힙니다. HNAUnlocker 0.4.0 이상이 "
 "필요합니다"
+
+#: app/content/settings/appearance.py:34
+msgid "游戏官方背景"
+msgstr "게임 공식 배경"
+
+#: app/content/settings/appearance.py:39
+msgid "主页背景"
+msgstr "홈 배경"
+
+#: app/content/settings/appearance.py:73
+msgid "启动时打开"
+msgstr "시작 시 열기"
+
+#: app/content/settings/appearance.py:74
+msgid "选择打开助手时显示的页面"
+msgstr "어시스턴트를 열 때 표시할 페이지를 선택합니다"
+
+#: app/content/settings/appearance.py:75
+msgid "助手总览"
+msgstr "어시스턴트 개요"
+
+#: app/home/widgets.py:301
+msgid "暂无内容"
+msgstr "아직 내용이 없습니다"
+
+#: app/home_interface.py:83
+msgid "HNAUnlocker 已关闭"
+msgstr "HNAUnlocker 꺼짐"
+
+#: app/home_interface.py:86
+msgid "HNAUnlocker 未安装"
+msgstr "HNAUnlocker 미설치"
+
+#: app/home_interface.py:90
+msgid "视场角 {fov:+g}°"
+msgstr "시야각 {fov:+g}°"
+
+#: app/home_interface.py:92
+msgid "防淡出"
+msgstr "페이드 방지"
+
+#: app/home_interface.py:105
+msgid "HNAUnlocker 设置"
+msgstr "HNAUnlocker 설정"
+
+#: app/home_interface.py:106
+msgid "开始游戏"
+msgstr "게임 시작"
+
+#: app/home_interface.py:149
+msgid "刷新主页内容"
+msgstr "홈 콘텐츠 새로고침"
+
+#: app/home_interface.py:167
+msgid "正在获取游戏资讯…"
+msgstr "게임 소식을 불러오는 중…"
+
+#: app/home_interface.py:186
+msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
+msgstr "게임 소식을 불러올 수 없습니다. 네트워크를 확인한 후 오른쪽 위의 새로고침을 누르세요"
+
+#: app/home_interface.py:196
+msgid "暂无活动横幅"
+msgstr "현재 배너가 없습니다"
+
+#: module/search/setting_text.py:82
+msgid "启动游戏，查看官方活动、公告与资讯。"
+msgstr "게임을 시작하고 공식 이벤트, 공지, 소식을 확인합니다."
+
+#: module/search/setting_text.py:82
+msgid "查看完整运行清单、定时计划与最近结果。"
+msgstr "전체 실행 목록, 예약 계획, 최근 결과를 확인합니다."
+
+#: app/home/widgets.py:15
+msgid "公告"
+msgstr "공지"
+
+#: app/home/widgets.py:15
+msgid "资讯"
+msgstr "소식"
+
+#: app/content/settings/appearance.py:81
+msgid "侧栏样式"
+msgstr "사이드바"
+
+#: app/content/settings/appearance.py:82
+msgid "紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开"
+msgstr "컴팩트 사이드바는 아이콘만 표시합니다. 마우스를 올리면 이름이 보이고 ☰로 펼칩니다"
+
+#: app/content/settings/appearance.py:83
+msgid "紧凑"
+msgstr "컴팩트"
+
+#: app/content/settings/appearance.py:83
+msgid "常驻展开"
+msgstr "항상 펼치기"
