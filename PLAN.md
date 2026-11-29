@@ -241,6 +241,14 @@ saved accounts.
   painted in place of the still image at about 30 fps. It plays only while Home is showing and the
   window is visible, never over a custom image, and falls back to the still image on any error. Glass
   panels keep the still image's blur. Shipping it adds about 21 MB (S6).
+- Server and language (2026-11-29): Settings → Game → "Game server" (`game_server`: auto / cn /
+  global, `module/hna/servers.py`). Auto follows the selected client: HoYoPlay's own records of which
+  business installed that folder (full and standalone launcher layouts), then the game folder's
+  `config.ini` `cps`, else CN. Home's content, the client's registry key and M4's downloads use it.
+  Content follows the UI language and is cached per server and language (images shared). HoYoverse's
+  launcher (`VYTpXlbWo8`) already lists `abc_global` (`yneO4yGc4x`, pre-registration: one background,
+  no news, no build); while the chosen server has no news, Home keeps its art and shows CN's news with
+  a note. Neither server localises anything yet. Home now also retranslates on a language switch.
 - Not done yet: background slideshow, and a light-theme check of every other page over Mica.
 
 ### M4 — Download, update, repair

@@ -1098,6 +1098,7 @@ class MainWindow(FluentWindow):
             position = interface.verticalScrollBar().value()
             interface.retranslateUi()
             interface.verticalScrollBar().setValue(position)
+        self.launcherInterface.retranslateUi()  # Also switches Home's HoYoPlay content to the new language.
         # 帮助页按小节保存和恢复阅读位置：换语言后文档长度不同，不能沿用像素位置。
         self.runController.retranslateOverlay()
         self.accountModel.refresh()

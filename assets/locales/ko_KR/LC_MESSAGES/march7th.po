@@ -588,7 +588,7 @@ msgstr "런처를 통한 게임 업데이트"
 msgid "米哈游启动器路径"
 msgstr "HoYoPlay 런처 경로"
 
-#: app/content/settings/game.py:49
+#: app/content/settings/game.py:50
 msgid "启动游戏超时时间（分）"
 msgstr "게임 시작 타임아웃 (분)"
 
@@ -660,11 +660,11 @@ msgstr "예약 임무"
 msgid "定时任务时间"
 msgstr "예약 임무 시간"
 
-#: app/content/settings/game.py:57
+#: app/content/settings/game.py:58
 msgid "游戏刷新时间"
 msgstr "게임 리셋 시간"
 
-#: app/content/settings/game.py:58
+#: app/content/settings/game.py:59
 msgid "用于判断游戏每日刷新及任务状态，默认凌晨四点"
 msgstr "게임 일일 초기화 및 작업 상태 판단에 사용, 기본값 오전 4시"
 
@@ -728,7 +728,7 @@ msgstr "오류 알림만 푸시"
 msgid "消息推送格式"
 msgstr "알림 푸시 형식"
 
-#: app/content/settings/game.py:137
+#: app/content/settings/game.py:163
 msgid "启用自动战斗和二倍速检测"
 msgstr "자동 전투 및 2배속 감지 활성화"
 
@@ -763,11 +763,11 @@ msgstr "OpenVINO (CPU)"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime (CPU)"
 
-#: app/content/settings/game.py:116
+#: app/content/settings/game.py:142
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "자동 해상도 변경 및 자동 HDR 끄기 활성화"
 
-#: app/content/settings/game.py:117
+#: app/content/settings/game.py:143
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr "소프트웨어로 게임 시작 시 1920x1080 및 자동 HDR 끄기 적용. 수동 실행 시 영향 없음 (중국/글로벌 서버 지원)"
 
@@ -902,27 +902,27 @@ msgstr "임무 실행 중"
 msgid "请先停止当前任务后再启动新任务"
 msgstr "새 임무를 시작하려면 먼저 현재 임무를 중지하세요"
 
-#: app/main_window.py:1315
+#: app/main_window.py:1316
 msgid "配置已更新"
 msgstr "설정 업데이트됨"
 
-#: app/main_window.py:1316
+#: app/main_window.py:1317
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "설정 파일 변경 감지, 자동 재로드됨"
 
-#: app/main_window.py:1327
+#: app/main_window.py:1328
 msgid "配置加载失败"
 msgstr "설정 로드 실패"
 
-#: app/main_window.py:1555
+#: app/main_window.py:1556
 msgid "启动成功(＾∀＾●)"
 msgstr "시작 성공 (＾∀＾●)"
 
-#: app/main_window.py:1514
+#: app/main_window.py:1515
 msgid "启动失败"
 msgstr "시작 실패"
 
-#: app/main_window.py:1565
+#: app/main_window.py:1566
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "게임 경로 설정 오류 (╥╯﹏╰╥)"
 
@@ -947,7 +947,7 @@ msgstr "다운로드 완료 후 클라우드·붕괴: 스타레일을 자동 시
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "게임 시작 중 (❁´◡`❁)"
 
-#: app/main_window.py:1408
+#: app/main_window.py:1409
 msgid "程序已最小化到托盘"
 msgstr "프로그램이 트레이로 최소화되었습니다"
 
@@ -1281,7 +1281,7 @@ msgstr "가챠 기록 비우기"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "가챠 기록을 비우시겠습니까? 이 작업은 취소할 수 없습니다."
 
-#: module/settings_registry.py:145
+#: module/settings_registry.py:147
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "비술 (개척력 소모 및 버전 행사 일정에만 유효)"
 
@@ -1293,11 +1293,11 @@ msgstr "지도"
 msgid "跃迁"
 msgstr "워프"
 
-#: module/settings_registry.py:149
+#: module/settings_registry.py:151
 msgid "自动战斗"
 msgstr "자동 전투"
 
-#: module/settings_registry.py:150
+#: module/settings_registry.py:152
 msgid "停止任务（全局热键，支持后台）"
 msgstr "임무 중지 (전역 단축키, 백그라운드 지원)"
 
@@ -2712,7 +2712,7 @@ msgstr "명조 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1171
+#: app/main_window.py:1172
 msgid "更新成功"
 msgstr "업데이트 성공"
 
@@ -3727,7 +3727,7 @@ msgstr "확인"
 msgid "重返未来 M9A"
 msgstr "리버스: 1999 M9A"
 
-#: module/settings_registry.py:148
+#: module/settings_registry.py:150
 msgid "短信"
 msgstr "문자 메시지"
 
@@ -4757,11 +4757,11 @@ msgstr "Fate[UBW] 캐릭터 컬래버 워프"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] 광추 컬래버레이션 워프"
 
-#: app/main_window.py:1521
+#: app/main_window.py:1522
 msgid "游戏已在运行"
 msgstr "게임이 이미 실행 중입니다"
 
-#: app/main_window.py:1522
+#: app/main_window.py:1523
 msgid "无需重复启动游戏"
 msgstr "게임을 다시 실행할 필요가 없습니다"
 
@@ -5092,7 +5092,7 @@ msgstr "실행 완료(＾∀＾●)"
 msgid "执行出错"
 msgstr "실행 오류"
 
-#: app/main_window.py:1194
+#: app/main_window.py:1195
 msgid "语言切换失败"
 msgstr "언어 전환 실패"
 
@@ -5250,7 +5250,7 @@ msgstr "{stop} 중지 · {pause} 일시 중지"
 msgid "继续任务"
 msgstr "임무 재개"
 
-#: module/settings_registry.py:151
+#: module/settings_registry.py:153
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "임무 일시 중지/재개 (전역 단축키, 백그라운드 지원)"
 
@@ -5581,7 +5581,7 @@ msgstr ""
 msgid "{error}（详情见日志）"
 msgstr "{error} (자세한 내용은 로그 참조)"
 
-#: app/content/settings/game.py:110
+#: app/content/settings/game.py:136
 msgid "启动器路径"
 msgstr "런처 경로"
 
@@ -5594,7 +5594,7 @@ msgstr "미호요 런처"
 msgid "HoYoPlay"
 msgstr "HoYoPlay"
 
-#: app/content/settings/game.py:20
+#: app/content/settings/game.py:21
 msgid "选择启动器路径"
 msgstr "런처 경로 선택"
 
@@ -5928,27 +5928,27 @@ msgstr ""
 "전체 작업 성공 5초 후 종료하며, 게임 종료와 함께 사용할 수 있습니다.\n"
 "시간 예약 작업이 활성화되어 있거나 후속 동작 대기 중이면 종료하지 않습니다."
 
-#: app/content/settings/game.py:130
+#: app/content/settings/game.py:156
 msgid "启用游戏优化"
 msgstr "게임 최적화 활성화"
 
 msgid "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 msgstr "펼쳐서 자동 전투, 해상도, 임시 그래픽을 설정합니다. 전체 스위치를 꺼도 개별 설정은 유지됩니다"
 
-#: app/content/settings/game.py:123
+#: app/content/settings/game.py:149
 msgid "任务期间自动降低画质"
 msgstr "작업 중 그래픽 품질 일시적으로 낮추기"
 
-#: app/content/settings/game.py:124
+#: app/content/settings/game.py:150
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr ""
 "기본값은 꺼짐입니다. 도우미가 실행한 Windows 로컬 게임에만 적용되며, 복원된 그래픽은 게임을 다시 시작한 후 적용됩니다"
 
-#: app/content/settings/game.py:33
+#: app/content/settings/game.py:34
 msgid "启用临时降低画质前请确认"
 msgstr "임시 그래픽 품질 저하를 활성화하기 전에 확인하세요"
 
-#: app/content/settings/game.py:34
+#: app/content/settings/game.py:35
 msgid ""
 "此功能仅在执行任务时，由助手启动 Windows 本地游戏才生效；云游戏和已经运行的游戏不会调整。\n"
 "\n"
@@ -6960,11 +6960,11 @@ msgstr "남은 자원을 기본 던전에 사용합니다."
 msgid "游戏连接"
 msgstr "게임 연결"
 
-#: app/content/settings/game.py:131
+#: app/content/settings/game.py:157
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr "자동 전투 감지와 로컬 게임의 해상도 및 그래픽 조정을 제어합니다."
 
-#: app/content/settings/game.py:138
+#: app/content/settings/game.py:164
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr "전투 중 자동 전투와 2배속을 확인하고 필요하면 켭니다."
 
@@ -7238,15 +7238,15 @@ msgstr "긴 밤"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "열차 보급 팝업에서 제한 시간 안에 메인 화면으로 돌아가지 못했습니다. 게임에서 보상을 받았는지 확인하세요."
 
-#: module/settings_registry.py:142
+#: module/settings_registry.py:144
 msgid "自动识别游戏按键"
 msgstr "게임 키 설정 자동 감지"
 
-#: module/settings_registry.py:143
+#: module/settings_registry.py:145
 msgid "交互"
 msgstr "상호작용"
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:146
 msgid "战斗内角色详情"
 msgstr "전투 중 캐릭터 상세 정보"
 
@@ -8718,7 +8718,7 @@ msgstr "특수 아이템 수령"
 msgid "用于“回忆一”的队伍配置"
 msgstr "기억 1단계에 사용할 파티"
 
-#: module/settings_registry.py:174
+#: module/settings_registry.py:176
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -9208,7 +9208,7 @@ msgstr "다른 단어로 검색해 보세요: {words}"
 msgid "搜索「{query}」"
 msgstr "‘{query}’ 검색"
 
-#: app/main_window.py:1117
+#: app/main_window.py:1118
 msgid "搜索功能、设置、帮助"
 msgstr "기능, 설정, 도움말 검색"
 
@@ -9220,7 +9220,7 @@ msgstr "설정 검색"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "설정, 작업, 도움말, 도구 검색"
 
-#: app/main_window.py:1118
+#: app/main_window.py:1119
 msgid "搜索（Ctrl+K）"
 msgstr "검색 (Ctrl+K)"
 
@@ -9390,7 +9390,7 @@ msgstr "초기화"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "도우미가 백그라운드에 있어도 전역 단축키로 작업을 중지하거나 일시 정지하고 자동 대화를 전환할 수 있습니다."
 
-#: app/main_window.py:1566
+#: app/main_window.py:1567
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "설정 → 실행 방식 → 게임 경로에서 올바른 게임 실행 파일을 선택하세요."
 
@@ -10970,7 +10970,7 @@ msgstr "경고 및 오류"
 msgid "计划未能启动，请查看运行日志"
 msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요."
 
-#: app/main_window.py:1538
+#: app/main_window.py:1539
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
@@ -12064,33 +12064,33 @@ msgstr "control_backend 값 {value}이(가) 잘못되었습니다. local을 선�
 msgid "无效的 ui_profile：{value}，可选值为 pc_1080"
 msgstr "ui_profile 값 {value}이(가) 잘못되었습니다. pc_1080을 선택하세요."
 
-#: app/content/settings/game.py:64
+#: app/content/settings/game.py:90
 msgid "通过 HNAUnlocker 启动游戏"
 msgstr "HNAUnlocker로 게임 실행"
 
-#: app/content/settings/game.py:65
+#: app/content/settings/game.py:91
 msgid "启动游戏时应用帧率上限、视场角和防角色淡出。HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议"
 msgstr ""
 "게임을 실행할 때 프레임 상한, 시야각, 캐릭터 페이드 방지를 적용합니다. HNAUnlocker는 게임 프로세스를 수정하므로 이용 약관에"
 " 위반될 수 있습니다"
 
-#: app/content/settings/game.py:72
+#: app/content/settings/game.py:98
 msgid "帧率上限"
 msgstr "프레임 상한"
 
-#: app/content/settings/game.py:80
+#: app/content/settings/game.py:106
 msgid "视场角增量（度）"
 msgstr "시야각 증감(도)"
 
-#: app/content/settings/game.py:86
+#: app/content/settings/game.py:112
 msgid "防止角色淡出"
 msgstr "캐릭터 페이드 방지"
 
-#: app/content/settings/game.py:87
+#: app/content/settings/game.py:113
 msgid "低角度和近距离时保持角色不透明"
 msgstr "낮은 카메라 각도와 근거리에서도 캐릭터를 불투명하게 유지합니다"
 
-#: app/content/settings/game.py:100
+#: app/content/settings/game.py:126
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr "게임 종료 시 HNAUnlocker 닫기"
 
@@ -12231,11 +12231,11 @@ msgstr "설치가 취소되었습니다"
 msgid "安装需要重启电脑后才能完成，请重启后再试"
 msgstr "설치를 완료하려면 다시 시작해야 합니다. PC를 다시 시작한 후 다시 시도하세요"
 
-#: app/content/settings/game.py:93
+#: app/content/settings/game.py:119
 msgid "在后台运行 HNAUnlocker"
 msgstr "HNAUnlocker를 백그라운드에서 실행"
 
-#: app/content/settings/game.py:94
+#: app/content/settings/game.py:120
 msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
 msgstr ""
 "HNAUnlocker 창과 트레이 아이콘을 표시하지 않고 게임이 종료되면 자동으로 닫힙니다. HNAUnlocker 0.4.0 이상이 "
@@ -12261,47 +12261,47 @@ msgstr "어시스턴트를 열 때 표시할 페이지를 선택합니다"
 msgid "助手总览"
 msgstr "어시스턴트 개요"
 
-#: app/home/widgets.py:301
+#: app/home/widgets.py:315
 msgid "暂无内容"
 msgstr "아직 내용이 없습니다"
 
-#: app/home_interface.py:84
+#: app/home_interface.py:95
 msgid "HNAUnlocker 已关闭"
 msgstr "HNAUnlocker 꺼짐"
 
-#: app/home_interface.py:87
+#: app/home_interface.py:98
 msgid "HNAUnlocker 未安装"
 msgstr "HNAUnlocker 미설치"
 
-#: app/home_interface.py:91
+#: app/home_interface.py:102
 msgid "视场角 {fov:+g}°"
 msgstr "시야각 {fov:+g}°"
 
-#: app/home_interface.py:93
+#: app/home_interface.py:104
 msgid "防淡出"
 msgstr "페이드 방지"
 
-#: app/home_interface.py:106
+#: app/home_interface.py:117
 msgid "HNAUnlocker 设置"
 msgstr "HNAUnlocker 설정"
 
-#: app/home_interface.py:107
+#: app/home_interface.py:118
 msgid "开始游戏"
 msgstr "게임 시작"
 
-#: app/home/widgets.py:363
+#: app/home/widgets.py:377
 msgid "刷新主页内容"
 msgstr "홈 콘텐츠 새로고침"
 
-#: app/home_interface.py:164
+#: app/home_interface.py:191
 msgid "正在获取游戏资讯…"
 msgstr "게임 소식을 불러오는 중…"
 
-#: app/home_interface.py:183
+#: app/home_interface.py:214
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr "게임 소식을 불러올 수 없습니다. 네트워크를 확인한 후 오른쪽 위의 새로고침을 누르세요"
 
-#: app/home_interface.py:197
+#: app/home_interface.py:228
 msgid "暂无活动横幅"
 msgstr "현재 배너가 없습니다"
 
@@ -12337,7 +12337,7 @@ msgstr "컴팩트"
 msgid "常驻展开"
 msgstr "항상 펼치기"
 
-#: app/home/widgets.py:364
+#: app/home/widgets.py:378
 msgid "兑换码提醒：游戏正式上线后提供"
 msgstr "교환 코드 알림: 정식 출시 후 제공"
 
@@ -12350,3 +12350,27 @@ msgid "主页播放游戏官方的视频背景（约 4 MB，首次开启时下�
 msgstr ""
 "홈에서 게임 공식 영상 배경을 재생합니다(약 4 MB, 처음 켤 때 다운로드). 홈을 표시할 때만 재생하며 사용자 지정 이미지를 쓰면 "
 "재생하지 않습니다"
+
+#: app/content/settings/game.py:66
+msgid "无法判断所选客户端的服务器，自动时按国服处理"
+msgstr "선택한 클라이언트의 서버를 알 수 없어 자동일 때 중국 서버로 처리합니다"
+
+#: app/content/settings/game.py:68
+msgid "所选客户端：{server}"
+msgstr "선택한 클라이언트: {server}"
+
+#: app/content/settings/game.py:69
+msgid "决定主页资讯、账号和游戏下载使用哪个服务器"
+msgstr "홈 소식, 계정, 게임 다운로드에 사용할 서버입니다"
+
+#: app/content/settings/game.py:74
+msgid "游戏服务器"
+msgstr "게임 서버"
+
+#: app/content/settings/game.py:76
+msgid "自动（跟随客户端）"
+msgstr "자동(클라이언트 따름)"
+
+#: app/home/widgets.py:288
+msgid "国际服暂无资讯，显示国服内容"
+msgstr "글로벌 서버 소식이 아직 없어 중국 서버 내용을 표시합니다"

@@ -56,6 +56,7 @@ start_game_timeout: 10 # 启动游戏超时时间（分）。
 update_game_timeout: 12 # 更新游戏超时时间（时）。
 
 # HNAUnlocker：通过它启动游戏，应用帧率、视场角和防角色淡出（独立程序，GPL-3.0）
+game_server: auto # 游戏服务器，可选值："auto"（跟随所选客户端）, "cn"（国服）, "global"（国际服）。决定主页资讯、账号注册表和游戏下载的来源。
 hnaunlocker_enable: true # 是否通过 HNAUnlocker 启动游戏。false 时直接启动 NexusAnima.exe。
 hnaunlocker_path: "" # 自定义 HNAUnlocker.exe 路径；留空时使用已安装的 HNAUnlocker（可在设置中安装）。
 hnaunlocker_fps: 120 # 帧率上限，10–480。

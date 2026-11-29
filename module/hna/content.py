@@ -13,11 +13,9 @@ import time
 from dataclasses import asdict, dataclass, field
 from urllib.parse import urlsplit
 
-API = "https://hyp-api.mihoyo.com/hyp/hyp-connect/api"
+from .servers import CN, Server
+
 # The CN beta's standalone launcher and game ids (from the launcher's own requests, 2026-11-28).
-LAUNCHER_ID = "43JGi7muvL"
-GAME_ID = "b1Sa67ugM6"
-LANGUAGE = "zh-cn"  # The beta is CN-only and its launcher serves zh-cn content.
 
 TIMEOUT = 10
 # Tests turn this off (tests/conftest.py) so nothing reaches the real API unless a test passes its own get.
@@ -26,7 +24,7 @@ MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_VIDEO_BYTES = 64 * 1024 * 1024
 # Refresh at most this often; the official launcher's content changes a few times a week.
 REFRESH_SECONDS = 30 * 60
-CACHE_FORMAT = 2  # 2: social links.
+CACHE_FORMAT = 3  # 2: social links; 3: per server and language, fallback flag.
 
 # HoYoPlay post types, in the order Home shows them as tabs.
 POST_TYPES = ("POST_TYPE_ACTIVITY", "POST_TYPE_ANNOUNCE", "POST_TYPE_INFO")
@@ -76,6 +74,8 @@ class HomeContent:
     posts: tuple[Post, ...] = ()
     fetched_at: float = 0.0
     socials: tuple[Social, ...] = ()
+    # News and banners came from the CN server because the chosen one has none yet (global before launch).
+    fallback: bool = False
 
     def posts_of(self, kind):
         return tuple(post for post in self.posts if post.type == kind)
@@ -98,9 +98,9 @@ def _image_url(node):
     return _url(node.get("url")) if isinstance(node, dict) else ""
 
 
-def _get(get, endpoint, params, proxies):
+def _get(get, server: Server, endpoint, params, proxies):
     try:
-        response = get(f"{API}/{endpoint}", params=params, timeout=TIMEOUT, proxies=proxies)
+        response = get(f"{server.hyp_api}/{endpoint}", params=params, timeout=TIMEOUT, proxies=proxies)
         data = response.json()
     except Exception as error:
         raise ContentError(f"{endpoint}: {error}") from error
@@ -113,11 +113,11 @@ def _get(get, endpoint, params, proxies):
     return payload
 
 
-def parse(basic_info, game_content, *, now=None) -> HomeContent:
+def parse(basic_info, game_content, *, game_id=CN.game_id, now=None) -> HomeContent:
     """Build HomeContent from getAllGameBasicInfo and getGameContent payloads, skipping malformed parts."""
     background = theme = video = ""
     for game in basic_info.get("game_info_list") or ():
-        if not isinstance(game, dict) or (game.get("game") or {}).get("id") != GAME_ID:
+        if not isinstance(game, dict) or (game.get("game") or {}).get("id") != game_id:
             continue
         for item in game.get("backgrounds") or ():
             if isinstance(item, dict):
@@ -157,17 +157,17 @@ def parse(basic_info, game_content, *, now=None) -> HomeContent:
                        time.time() if now is None else now, tuple(socials))
 
 
-def fetch(*, get=None, proxies=None) -> HomeContent:
-    """Ask HoYoPlay for the current content. Raises ContentError."""
+def fetch(server: Server = CN, language="zh-cn", *, get=None, proxies=None) -> HomeContent:
+    """Ask the server's HoYoPlay for the current content in language. Raises ContentError."""
     if get is None:
         if not NETWORK_ENABLED:
             raise ContentError("网络访问已关闭")
         import requests
         get = requests.get
-    query = {"launcher_id": LAUNCHER_ID, "language": LANGUAGE}
-    basic = _get(get, "getAllGameBasicInfo", {**query, "game_id": GAME_ID}, proxies)
-    content = _get(get, "getGameContent", {**query, "game_id": GAME_ID}, proxies)
-    return parse(basic, content)
+    query = {"launcher_id": server.launcher_id, "language": language, "game_id": server.game_id}
+    basic = _get(get, server, "getAllGameBasicInfo", query, proxies)
+    content = _get(get, server, "getGameContent", query, proxies)
+    return parse(basic, content, game_id=server.game_id)
 
 
 # ── Disk cache ───────────────────────────────────────────────────────────────
@@ -177,25 +177,26 @@ def cache_dir():
     return os.path.join(paths.cache_dir(), "home")
 
 
-def _content_path(folder):
-    return os.path.join(folder, "content.json")
+def _content_path(folder, server: Server, language):
+    """One cached copy per server and language; images are shared (most URLs are the same)."""
+    return os.path.join(folder, f"content-{server.id}-{language}.json")
 
 
-def save(content: HomeContent, folder=None):
+def save(content: HomeContent, folder=None, *, server: Server = CN, language="zh-cn"):
     folder = folder or cache_dir()
     os.makedirs(folder, exist_ok=True)
     data = {"format": CACHE_FORMAT, **asdict(content)}
-    target = _content_path(folder)
+    target = _content_path(folder, server, language)
     temporary = target + ".tmp"
     with open(temporary, "w", encoding="utf-8") as stream:
         json.dump(data, stream, ensure_ascii=False)
     os.replace(temporary, target)
 
 
-def load(folder=None) -> HomeContent | None:
-    """The cached content, or None when there is none or it can't be read."""
+def load(folder=None, *, server: Server = CN, language="zh-cn") -> HomeContent | None:
+    """The cached content for server and language, or None when there is none or it can't be read."""
     try:
-        with open(_content_path(folder or cache_dir()), "r", encoding="utf-8") as stream:
+        with open(_content_path(folder or cache_dir(), server, language), "r", encoding="utf-8") as stream:
             data = json.load(stream)
         if data.get("format") != CACHE_FORMAT:
             return None
@@ -211,6 +212,7 @@ def load(folder=None) -> HomeContent | None:
                                               if _url(l.get("link"))),
                        s.get("note", ""), s.get("highlight") is True)
                 for s in data.get("socials", ()) if _url(s.get("icon"))),
+            fallback=data.get("fallback") is True,
         )
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return None
@@ -313,14 +315,60 @@ class Refresh:
     video_path: str = ""
 
 
-def refresh(*, force=False, video=False, get=None, proxies=None, folder=None) -> Refresh:
-    """Load the cache, fetch new content if it's stale (or forced), cache the images (and the video
-    background when video is True). Never raises."""
-    cached = load(folder)
+def _without_news(content):
+    return not (content.banners or content.posts or content.socials)
+
+
+def _fetch_with_fallback(server, language, get, proxies):
+    """The server's content; when it has no news yet (global before launch), news, banners and social
+    links come from CN in the same language while the server's own art is kept."""
+    content = fetch(server, language, get=get, proxies=proxies)
+    if server is CN or not _without_news(content):
+        return content
+    try:
+        cn = fetch(CN, language, get=get, proxies=proxies)
+    except ContentError:
+        return content
+    if _without_news(cn):
+        return content
+    art = content if content.background else cn
+    return HomeContent(art.background, art.theme, art.video, cn.banners, cn.posts, content.fetched_at,
+                       cn.socials, fallback=True)
+
+
+def _all_cached_urls(folder, video):
+    """Every image (and, when wanted, video) a cached copy refers to, so pruning keeps other languages'."""
+    urls = set()
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return urls
+    for name in names:
+        if not (name.startswith("content-") and name.endswith(".json")):
+            continue
+        try:
+            with open(os.path.join(folder, name), "r", encoding="utf-8") as stream:
+                data = json.load(stream)
+            urls.update(filter(None, (data.get("background"), data.get("theme"))))
+            urls.update(banner.get("image") for banner in data.get("banners", ()))
+            urls.update(social.get("icon") for social in data.get("socials", ()))
+            if video:
+                urls.add(data.get("video"))
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
+    urls.discard(None)
+    return urls
+
+
+def refresh(*, server: Server = CN, language="zh-cn", force=False, video=False, get=None, proxies=None,
+            folder=None) -> Refresh:
+    """Load the cache for server and language, fetch new content if it's stale (or forced), cache the
+    images (and the video background when video is True). Never raises."""
+    cached = load(folder, server=server, language=language)
     content, fresh, error = cached, False, ""
     if force or stale(cached):
         try:
-            content = fetch(get=get, proxies=proxies)
+            content = _fetch_with_fallback(server, language, get, proxies)
             fresh = True
         except ContentError as failure:
             error = str(failure)
@@ -343,8 +391,10 @@ def refresh(*, force=False, video=False, get=None, proxies=None, folder=None) ->
             error = error or f"视频下载失败：{failure}"
     if fresh:
         try:
-            save(content, folder)
-            prune_images([*images, content.video if video_path else ""], folder)
+            root = folder or cache_dir()
+            save(content, root, server=server, language=language)
+            _remove(os.path.join(root, "content.json"))  # The single cache file before CACHE_FORMAT 3.
+            prune_images([*images, content.video if video_path else "", *_all_cached_urls(root, video)], root)
         except OSError as failure:
             error = error or f"无法写入缓存：{failure}"
     return Refresh(content, fresh, error, images, video_path)

@@ -20,6 +20,7 @@ RECOGNIZED_NAMES = frozenset(name.casefold() for name in (
 ))
 HKCU, HKLM = "HKCU", "HKLM"
 VIEW_64, VIEW_32 = 64, 32
+BUSINESSES = ("abc_cn", "abc_global")
 
 ReadSubKeys = Callable[[str, int, str], Iterable[str]]
 ReadString = Callable[[str, int, str, str], "str | None"]
@@ -81,6 +82,23 @@ def _children(read: ReadSubKeys, hive, view, path, limit):
     return children
 
 
+def _hyp_installs(read_subkeys, read_value):
+    r"""(business id, raw GameInstallPath) from HoYoPlay's records, for the full launcher
+    (HYP\<version>\<business>) and the single-game standalone one
+    (HYP\standalone\<version>\<business>\<launcher id>\<business>, used by Nexus Anima's beta)."""
+    for vendor in ("miHoYo", "Cognosphere"):
+        root = rf"Software\{vendor}\HYP"
+        for version in _children(read_subkeys, HKCU, VIEW_64, root, MAX_HYP_VERSIONS):
+            for business in BUSINESSES:
+                yield business, read_value(HKCU, VIEW_64, "\\".join((root, version, business)), "GameInstallPath")
+        standalone = rf"{root}\standalone"
+        for version in _children(read_subkeys, HKCU, VIEW_64, standalone, MAX_HYP_VERSIONS):
+            for business in BUSINESSES:
+                base = "\\".join((standalone, version, business))
+                for launcher in _children(read_subkeys, HKCU, VIEW_64, base, MAX_HYP_VERSIONS):
+                    yield business, read_value(HKCU, VIEW_64, "\\".join((base, launcher, business)), "GameInstallPath")
+
+
 def find_installed(read_subkeys: ReadSubKeys, read_string: ReadString, file_exists: Callable[[str], bool],
                    read_lines: Callable[[str], "list[str] | None"]) -> list[str]:
     found = {}
@@ -118,11 +136,8 @@ def find_installed(read_subkeys: ReadSubKeys, read_string: ReadString, file_exis
         except Exception:
             pass
 
-    for vendor in ("miHoYo", "Cognosphere"):
-        root = rf"Software\{vendor}\HYP"
-        for version in _children(read_subkeys, HKCU, VIEW_64, root, MAX_HYP_VERSIONS):
-            for business in ("abc_cn", "abc_global"):
-                add_directory(value(HKCU, VIEW_64, rf"{root}\{version}\{business}", "GameInstallPath"), legacy=False)
+    for _, raw in _hyp_installs(read_subkeys, value):
+        add_directory(raw, legacy=False)
 
     add_executable(DEFAULT_GAME_PATH)
 
@@ -136,6 +151,22 @@ def find_installed(read_subkeys: ReadSubKeys, read_string: ReadString, file_exis
                 add_directory(value(hive, view, path, "InstallLocation"), legacy=True)
                 add_directory(value(hive, view, path, "InstallPath"), legacy=True)
     return sorted(found.values(), key=str.lower)
+
+
+def find_businesses(read_subkeys: ReadSubKeys, read_string: ReadString) -> dict:
+    """{normalised game folder: HoYoPlay business id} for every Nexus Anima client HoYoPlay installed."""
+    def value(hive, view, path, name):
+        try:
+            return read_string(hive, view, path, name)
+        except Exception:
+            return None
+
+    found = {}
+    for business, raw in _hyp_installs(read_subkeys, value):
+        folder = local_path(raw)
+        if folder is not None:
+            found.setdefault(ntpath.normcase(folder), business)
+    return found
 
 
 def _registry(hive, view):
@@ -167,6 +198,13 @@ def _read_lines(path):
         return None
     with open(path, encoding="utf-8-sig", errors="replace") as stream:
         return stream.read().splitlines()
+
+
+def installed_businesses() -> dict:
+    """{normalised game folder: "abc_cn" | "abc_global"} from HoYoPlay's records. Empty off Windows."""
+    if sys.platform != "win32":
+        return {}
+    return find_businesses(_read_subkeys, _read_string)
 
 
 def installed_clients() -> list[str]:

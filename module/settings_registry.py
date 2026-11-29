@@ -102,6 +102,8 @@ SETTINGS = (
     _global('gamePathCard.launchMethodCard', '游戏启动方式', 'run_mode', 'local', ('game_launch_method',)),
     _global('autoSetGamePathEnableCard', '启用自动配置游戏路径', 'run_mode', 'local',
         ('auto_set_game_path_enable',)),
+    _global('gameServerCard', '游戏服务器', 'game', 'launch', ('game_server',),
+        keywords=('国服', '国际服', 'CN', 'Global', 'server')),
     _global('hnaUnlockerCard', '通过 HNAUnlocker 启动游戏', 'game', 'launch', ('hnaunlocker_enable',)),
     _global('hnaFpsCard', '帧率上限', 'game', 'launch', ('hnaunlocker_fps',)),
     _global('hnaFovCard', '视场角增量（度）', 'game', 'launch', ('hnaunlocker_fov',)),

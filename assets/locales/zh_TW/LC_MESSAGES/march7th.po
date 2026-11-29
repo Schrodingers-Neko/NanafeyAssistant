@@ -584,7 +584,7 @@ msgstr "透過啟動器更新遊戲"
 msgid "米哈游启动器路径"
 msgstr "米哈遊啟動器路徑"
 
-#: app/content/settings/game.py:49
+#: app/content/settings/game.py:50
 msgid "启动游戏超时时间（分）"
 msgstr "啟動遊戲逾時時間（分）"
 
@@ -656,11 +656,11 @@ msgstr "排程任務"
 msgid "定时任务时间"
 msgstr "排程任務時間"
 
-#: app/content/settings/game.py:57
+#: app/content/settings/game.py:58
 msgid "游戏刷新时间"
 msgstr "遊戲重置時間"
 
-#: app/content/settings/game.py:58
+#: app/content/settings/game.py:59
 msgid "用于判断游戏每日刷新及任务状态，默认凌晨四点"
 msgstr "用於判斷遊戲每日刷新及任務狀態，預設凌晨四點"
 
@@ -724,7 +724,7 @@ msgstr "僅推播錯誤通知"
 msgid "消息推送格式"
 msgstr "訊息推播格式"
 
-#: app/content/settings/game.py:137
+#: app/content/settings/game.py:163
 msgid "启用自动战斗和二倍速检测"
 msgstr "啟用自動戰鬥和兩倍速偵測"
 
@@ -759,11 +759,11 @@ msgstr "OpenVINO（CPU）"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime（CPU）"
 
-#: app/content/settings/game.py:116
+#: app/content/settings/game.py:142
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "啟用自動修改解析度並關閉自動 HDR"
 
-#: app/content/settings/game.py:117
+#: app/content/settings/game.py:143
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr "透過軟體啟動遊戲會自動修改 1920x1080 解析度並關閉自動 HDR，不影響手動啟動遊戲（支援陸服和國際服）"
 
@@ -898,27 +898,27 @@ msgstr "任務正在運行"
 msgid "请先停止当前任务后再启动新任务"
 msgstr "請先停止目前任務後再啟動新任務"
 
-#: app/main_window.py:1315
+#: app/main_window.py:1316
 msgid "配置已更新"
 msgstr "設定已更新"
 
-#: app/main_window.py:1316
+#: app/main_window.py:1317
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "偵測到設定檔變化，已自動重新載入"
 
-#: app/main_window.py:1327
+#: app/main_window.py:1328
 msgid "配置加载失败"
 msgstr "設定載入失敗"
 
-#: app/main_window.py:1555
+#: app/main_window.py:1556
 msgid "启动成功(＾∀＾●)"
 msgstr "啟動成功(＾∀＾●)"
 
-#: app/main_window.py:1514
+#: app/main_window.py:1515
 msgid "启动失败"
 msgstr "啟動失敗"
 
-#: app/main_window.py:1565
+#: app/main_window.py:1566
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "遊戲路徑設定錯誤(╥╯﹏╰╥)"
 
@@ -943,7 +943,7 @@ msgstr "下載成功後，將自動啟動雲·星穹鐵道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在啟動遊戲(❁´◡`❁)"
 
-#: app/main_window.py:1408
+#: app/main_window.py:1409
 msgid "程序已最小化到托盘"
 msgstr "程式已縮小至系統匣"
 
@@ -1275,7 +1275,7 @@ msgstr "清空抽卡紀錄"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "確定要清空抽卡紀錄嗎？此操作不可還原。"
 
-#: module/settings_registry.py:145
+#: module/settings_registry.py:147
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "秘技（只對清體力和逐光撿金場景生效）"
 
@@ -1287,11 +1287,11 @@ msgstr "地圖"
 msgid "跃迁"
 msgstr "躍遷"
 
-#: module/settings_registry.py:149
+#: module/settings_registry.py:151
 msgid "自动战斗"
 msgstr "自動戰鬥"
 
-#: module/settings_registry.py:150
+#: module/settings_registry.py:152
 msgid "停止任务（全局热键，支持后台）"
 msgstr "停止任務（全域熱鍵，支援背景）"
 
@@ -2705,7 +2705,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1171
+#: app/main_window.py:1172
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -3715,7 +3715,7 @@ msgstr "確定"
 msgid "重返未来 M9A"
 msgstr "重返未來 M9A"
 
-#: module/settings_registry.py:148
+#: module/settings_registry.py:150
 msgid "短信"
 msgstr "訊息"
 
@@ -4738,11 +4738,11 @@ msgstr "Fate[UBW]角色聯動躍遷"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光錐聯動躍遷"
 
-#: app/main_window.py:1521
+#: app/main_window.py:1522
 msgid "游戏已在运行"
 msgstr "遊戲已在運行"
 
-#: app/main_window.py:1522
+#: app/main_window.py:1523
 msgid "无需重复启动游戏"
 msgstr "無需重複啟動遊戲"
 
@@ -5073,7 +5073,7 @@ msgstr "執行完成（＾∀＾●）"
 msgid "执行出错"
 msgstr "執行發生錯誤"
 
-#: app/main_window.py:1194
+#: app/main_window.py:1195
 msgid "语言切换失败"
 msgstr "語言切換失敗"
 
@@ -5230,7 +5230,7 @@ msgstr "按下 {stop} 停止 · {pause} 暫停"
 msgid "继续任务"
 msgstr "繼續任務"
 
-#: module/settings_registry.py:151
+#: module/settings_registry.py:153
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "暫停/繼續任務（全域熱鍵，支援背景）"
 
@@ -5547,7 +5547,7 @@ msgstr "開啟後，下次啟動小助手時會還原自動對話的開關狀態
 msgid "{error}（详情见日志）"
 msgstr "{error}（詳情請見記錄）"
 
-#: app/content/settings/game.py:110
+#: app/content/settings/game.py:136
 msgid "启动器路径"
 msgstr "啟動器路徑"
 
@@ -5560,7 +5560,7 @@ msgstr "米哈遊 啟動器"
 msgid "HoYoPlay"
 msgstr "HoYoPlay"
 
-#: app/content/settings/game.py:20
+#: app/content/settings/game.py:21
 msgid "选择启动器路径"
 msgstr "選擇啟動器路徑"
 
@@ -5888,26 +5888,26 @@ msgstr ""
 "任務鏈全部成功後延遲 5 秒關閉，可與退出遊戲搭配。\n"
 "啟用按時任務或等待完成後操作時保持執行。"
 
-#: app/content/settings/game.py:130
+#: app/content/settings/game.py:156
 msgid "启用游戏优化"
 msgstr "啟用遊戲最佳化"
 
 msgid "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 msgstr "展開設定自動戰鬥、解析度與臨時畫質；關閉總開關不會清除各項設定"
 
-#: app/content/settings/game.py:123
+#: app/content/settings/game.py:149
 msgid "任务期间自动降低画质"
 msgstr "任務期間自動降低畫質"
 
-#: app/content/settings/game.py:124
+#: app/content/settings/game.py:150
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr "預設關閉，僅調整助手啟動的 Windows 本機遊戲；還原的畫質會在重新啟動遊戲後生效"
 
-#: app/content/settings/game.py:33
+#: app/content/settings/game.py:34
 msgid "启用临时降低画质前请确认"
 msgstr "啟用臨時降低畫質前請確認"
 
-#: app/content/settings/game.py:34
+#: app/content/settings/game.py:35
 msgid ""
 "此功能仅在执行任务时，由助手启动 Windows 本地游戏才生效；云游戏和已经运行的游戏不会调整。\n"
 "\n"
@@ -6882,11 +6882,11 @@ msgstr "使用剩餘資源刷預設副本"
 msgid "游戏连接"
 msgstr "遊戲連線"
 
-#: app/content/settings/game.py:131
+#: app/content/settings/game.py:157
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr "控制自動戰鬥偵測與本機遊戲的解析度和畫質調整"
 
-#: app/content/settings/game.py:138
+#: app/content/settings/game.py:164
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr "戰鬥時偵測並開啟自動戰鬥及二倍速"
 
@@ -7158,15 +7158,15 @@ msgstr "長夜"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "未能在時限內從「列車補給」視窗返回主畫面。請在遊戲中確認是否已領取獎勵。"
 
-#: module/settings_registry.py:142
+#: module/settings_registry.py:144
 msgid "自动识别游戏按键"
 msgstr "自動偵測遊戲按鍵"
 
-#: module/settings_registry.py:143
+#: module/settings_registry.py:145
 msgid "交互"
 msgstr "互動"
 
-#: module/settings_registry.py:144
+#: module/settings_registry.py:146
 msgid "战斗内角色详情"
 msgstr "戰鬥內角色詳情"
 
@@ -8637,7 +8637,7 @@ msgstr "特殊物品領取"
 msgid "用于“回忆一”的队伍配置"
 msgstr "用於“回憶一”的隊伍配置"
 
-#: module/settings_registry.py:174
+#: module/settings_registry.py:176
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -9127,7 +9127,7 @@ msgstr "換個說法試試：{words}"
 msgid "搜索「{query}」"
 msgstr "搜尋「{query}」"
 
-#: app/main_window.py:1117
+#: app/main_window.py:1118
 msgid "搜索功能、设置、帮助"
 msgstr "搜尋功能、設定、幫助"
 
@@ -9139,7 +9139,7 @@ msgstr "搜尋設定"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜尋設定、任務、幫助和工具"
 
-#: app/main_window.py:1118
+#: app/main_window.py:1119
 msgid "搜索（Ctrl+K）"
 msgstr "搜尋（Ctrl+K）"
 
@@ -9308,7 +9308,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "隨時停止、暫停任務或切換自動對話的全域性快捷鍵，小助手在後臺時也能用。"
 
-#: app/main_window.py:1566
+#: app/main_window.py:1567
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "請在「設定 → 執行方式 → 遊戲路徑」中選擇正確的遊戲檔案"
 
@@ -10882,7 +10882,7 @@ msgstr "警告和錯誤"
 msgid "计划未能启动，请查看运行日志"
 msgstr "計畫未能啟動，請檢視執行日誌"
 
-#: app/main_window.py:1538
+#: app/main_window.py:1539
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "請為這個帳號設定同一伺服器的遊戲路徑"
 
@@ -11968,31 +11968,31 @@ msgstr "無效的 control_backend：{value}，可選值為 local。"
 msgid "无效的 ui_profile：{value}，可选值为 pc_1080"
 msgstr "無效的 ui_profile：{value}，可選值為 pc_1080。"
 
-#: app/content/settings/game.py:64
+#: app/content/settings/game.py:90
 msgid "通过 HNAUnlocker 启动游戏"
 msgstr "透過 HNAUnlocker 啟動遊戲"
 
-#: app/content/settings/game.py:65
+#: app/content/settings/game.py:91
 msgid "启动游戏时应用帧率上限、视场角和防角色淡出。HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议"
 msgstr "啟動遊戲時套用幀率上限、視野角和防角色淡出。HNAUnlocker 會修改遊戲程序，可能違反遊戲的使用者協議"
 
-#: app/content/settings/game.py:72
+#: app/content/settings/game.py:98
 msgid "帧率上限"
 msgstr "幀率上限"
 
-#: app/content/settings/game.py:80
+#: app/content/settings/game.py:106
 msgid "视场角增量（度）"
 msgstr "視野角增量（度）"
 
-#: app/content/settings/game.py:86
+#: app/content/settings/game.py:112
 msgid "防止角色淡出"
 msgstr "防止角色淡出"
 
-#: app/content/settings/game.py:87
+#: app/content/settings/game.py:113
 msgid "低角度和近距离时保持角色不透明"
 msgstr "低角度和近距離時保持角色不透明"
 
-#: app/content/settings/game.py:100
+#: app/content/settings/game.py:126
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr "遊戲結束後關閉 HNAUnlocker"
 
@@ -12130,11 +12130,11 @@ msgstr "安裝被取消"
 msgid "安装需要重启电脑后才能完成，请重启后再试"
 msgstr "安裝需要重新啟動電腦後才能完成，請重新啟動後再試"
 
-#: app/content/settings/game.py:93
+#: app/content/settings/game.py:119
 msgid "在后台运行 HNAUnlocker"
 msgstr "在背景執行 HNAUnlocker"
 
-#: app/content/settings/game.py:94
+#: app/content/settings/game.py:120
 msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
 msgstr "不顯示 HNAUnlocker 視窗和系統匣圖示，遊戲結束時自動關閉；需要 HNAUnlocker 0.4.0 或以上"
 
@@ -12158,47 +12158,47 @@ msgstr "選擇開啟助手時顯示的頁面"
 msgid "助手总览"
 msgstr "助手總覽"
 
-#: app/home/widgets.py:301
+#: app/home/widgets.py:315
 msgid "暂无内容"
 msgstr "暫無內容"
 
-#: app/home_interface.py:84
+#: app/home_interface.py:95
 msgid "HNAUnlocker 已关闭"
 msgstr "HNAUnlocker 已關閉"
 
-#: app/home_interface.py:87
+#: app/home_interface.py:98
 msgid "HNAUnlocker 未安装"
 msgstr "HNAUnlocker 未安裝"
 
-#: app/home_interface.py:91
+#: app/home_interface.py:102
 msgid "视场角 {fov:+g}°"
 msgstr "視角 {fov:+g}°"
 
-#: app/home_interface.py:93
+#: app/home_interface.py:104
 msgid "防淡出"
 msgstr "防淡出"
 
-#: app/home_interface.py:106
+#: app/home_interface.py:117
 msgid "HNAUnlocker 设置"
 msgstr "HNAUnlocker 設定"
 
-#: app/home_interface.py:107
+#: app/home_interface.py:118
 msgid "开始游戏"
 msgstr "開始遊戲"
 
-#: app/home/widgets.py:363
+#: app/home/widgets.py:377
 msgid "刷新主页内容"
 msgstr "重新整理首頁內容"
 
-#: app/home_interface.py:164
+#: app/home_interface.py:191
 msgid "正在获取游戏资讯…"
 msgstr "正在取得遊戲資訊…"
 
-#: app/home_interface.py:183
+#: app/home_interface.py:214
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr "暫時無法取得遊戲資訊，請檢查網路後點擊右上角重新整理"
 
-#: app/home_interface.py:197
+#: app/home_interface.py:228
 msgid "暂无活动横幅"
 msgstr "暫無活動橫幅"
 
@@ -12234,7 +12234,7 @@ msgstr "緊湊"
 msgid "常驻展开"
 msgstr "常駐展開"
 
-#: app/home/widgets.py:364
+#: app/home/widgets.py:378
 msgid "兑换码提醒：游戏正式上线后提供"
 msgstr "兌換碼提醒：遊戲正式上線後提供"
 
@@ -12245,3 +12245,27 @@ msgstr "動態背景"
 #: app/content/settings/appearance.py:47
 msgid "主页播放游戏官方的视频背景（约 4 MB，首次开启时下载），只在显示主页时播放；使用自定义图片时不播放"
 msgstr "首頁播放遊戲官方的影片背景（約 4 MB，首次開啟時下載），只在顯示首頁時播放；使用自訂圖片時不播放"
+
+#: app/content/settings/game.py:66
+msgid "无法判断所选客户端的服务器，自动时按国服处理"
+msgstr "無法判斷所選用戶端的伺服器，自動時按國服處理"
+
+#: app/content/settings/game.py:68
+msgid "所选客户端：{server}"
+msgstr "所選用戶端：{server}"
+
+#: app/content/settings/game.py:69
+msgid "决定主页资讯、账号和游戏下载使用哪个服务器"
+msgstr "決定首頁資訊、帳號和遊戲下載使用哪個伺服器"
+
+#: app/content/settings/game.py:74
+msgid "游戏服务器"
+msgstr "遊戲伺服器"
+
+#: app/content/settings/game.py:76
+msgid "自动（跟随客户端）"
+msgstr "自動（跟隨用戶端）"
+
+#: app/home/widgets.py:288
+msgid "国际服暂无资讯，显示国服内容"
+msgstr "國際服暫無資訊，顯示國服內容"

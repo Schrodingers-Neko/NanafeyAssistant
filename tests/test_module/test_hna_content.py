@@ -2,9 +2,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from module.hna import content
+from module.hna import content, servers
 
-GAME = {"id": content.GAME_ID, "biz": "abc_cn"}
+GAME = {"id": servers.CN.game_id, "biz": "abc_cn"}
 PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 32
 
 
@@ -42,7 +42,8 @@ def response(data, status=200):
 def api(basic=None, details=None):
     """requests.get stand-in for the two API calls."""
     def get(url, params=None, **kwargs):
-        assert params["launcher_id"] == content.LAUNCHER_ID and params["game_id"] == content.GAME_ID
+        server = servers.GLOBAL if "hoyoverse" in url else servers.CN
+        assert params["launcher_id"] == server.launcher_id and params["game_id"] == server.game_id
         if url.endswith("getAllGameBasicInfo"):
             return response({"retcode": 0, "data": basic or basic_info()})
         return response({"retcode": 0, "data": details or game_content()})
@@ -76,7 +77,7 @@ def test_cache_round_trip_and_staleness(tmp_path):
     assert content.stale(home, now=1000 + content.REFRESH_SECONDS)
     assert not content.stale(home, now=1001)
     assert content.stale(home, now=10)  # A clock that went backwards refreshes.
-    (tmp_path / "content.json").write_text("{broken", encoding="utf-8")
+    (tmp_path / "content-cn-zh-cn.json").write_text("{broken", encoding="utf-8")
     assert content.load(str(tmp_path)) is None
 
 
@@ -146,3 +147,34 @@ def test_video_is_checked_and_only_fetched_when_asked(tmp_path, monkeypatch):
     assert videos == []
     assert content.refresh(force=True, video=True, get=api(), folder=str(tmp_path / "a")).video_path == "/cache/bg.webm"
     assert videos == ["https://cdn.example/bg.webm"]
+
+
+def test_cache_is_kept_per_server_and_language(tmp_path):
+    home = content.parse(basic_info(), game_content(), now=1000)
+    content.save(home, str(tmp_path), server=servers.CN, language="en-us")
+    assert content.load(str(tmp_path), server=servers.CN, language="en-us") == home
+    assert content.load(str(tmp_path), server=servers.CN, language="zh-cn") is None
+    assert content.load(str(tmp_path), server=servers.GLOBAL, language="en-us") is None
+
+
+def test_global_without_news_falls_back_to_cn_news_but_keeps_its_art(tmp_path, monkeypatch):
+    monkeypatch.setattr(content, "download_image", lambda url, **kwargs: "/cache/x")
+    global_game = {"id": servers.GLOBAL.game_id, "biz": "abc_global"}
+    global_basic = {"game_info_list": [{"game": global_game, "backgrounds": [
+        {"background": {"url": "https://cdn.example/global-bg.webp"}}]}]}
+    calls = []
+
+    def get(url, params=None, **kwargs):
+        calls.append((url.split("/")[2], params["language"]))
+        if "hoyoverse" in url:
+            data = global_basic if url.endswith("getAllGameBasicInfo") else {"content": {"game": global_game}}
+        else:
+            data = basic_info() if url.endswith("getAllGameBasicInfo") else game_content()
+        return response({"retcode": 0, "data": data})
+
+    result = content.refresh(server=servers.GLOBAL, language="ja-jp", get=get, folder=str(tmp_path))
+    home = result.content
+    assert home.fallback and home.background == "https://cdn.example/global-bg.webp"
+    assert home.banners and home.posts  # From CN, in the same language.
+    assert {language for _, language in calls} == {"ja-jp"}
+    assert content.load(str(tmp_path), server=servers.GLOBAL, language="ja-jp").fallback

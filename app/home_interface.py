@@ -27,20 +27,31 @@ class _LoadSignals(QObject):
     done = Signal(object)
 
 
+def content_source(config=cfg):
+    """(server, HoYoPlay language) Home shows: the Server setting (or the client's) and the UI language."""
+    from module.hna import servers
+    from module.localization import get_current_language
+    return servers.resolve(config), servers.content_language(get_current_language())
+
+
 class _Load(QRunnable):
-    def __init__(self, force):
+    def __init__(self, force, source):
         super().__init__()
         self.force = force
+        self.source = source
         self.signals = _LoadSignals()
 
     def run(self):
         try:
             from module.update.download_proxy import get_update_download_requests_proxies
-            result = hoyoplay.refresh(force=self.force, video=bool(cfg.get_value("home_video_background", False)),
+            server, language = self.source
+            result = hoyoplay.refresh(server=server, language=language, force=self.force,
+                                      video=bool(cfg.get_value("home_video_background", False)),
                                       proxies=get_update_download_requests_proxies())
         except Exception as error:  # refresh() doesn't raise; this guards the page against surprises.
             log.warning(f"主页内容刷新失败：{error}")
             result = hoyoplay.Refresh(None, False, str(error))
+        result.source = self.source
         try:
             self.signals.done.emit(result)
         except RuntimeError:
@@ -63,10 +74,10 @@ class HomeContentLoader(QObject):
     def running(self):
         return self._task is not None
 
-    def start(self, force=False):
+    def start(self, force=False, source=None):
         if self._task is not None:
             return False
-        self._task = _Load(force)
+        self._task = _Load(force, source or content_source())
         self._task.signals.done.connect(self._finished)
         QThreadPool.globalInstance().start(self._task)
         self.timer.start()
@@ -156,12 +167,8 @@ class HomeInterface(QWidget):
         self.launchPanel.unlockerButton.clicked.connect(self._openUnlockerSettings)
         home_background().changed.connect(self._backgroundChanged)
 
-        cached = hoyoplay.load()
-        if cached is not None:
-            images = {url: hoyoplay.image_path(url) for url in self._urls(cached) if url}
-            self._show(cached, {url: path for url, path in images.items() if os.path.isfile(path)})
-        else:
-            self.newsCard.setMessage(tr("正在获取游戏资讯…"))
+        self._source = None
+        self._showCached(content_source())
         QTimer.singleShot(0, self.refreshContent)
 
     # ── Content ─────────────────────────────────────────────────────────────
@@ -170,13 +177,37 @@ class HomeInterface(QWidget):
     def _urls(content):
         return [content.background, *(banner.image for banner in content.banners)]
 
+    def _showCached(self, source):
+        """Switch to source (server, language): show its cached copy at once, if any."""
+        self._source = source
+        server, language = source
+        cached = hoyoplay.load(server=server, language=language)
+        if cached is not None:
+            images = {url: hoyoplay.image_path(url) for url in self._urls(cached) if url}
+            self._show(cached, {url: path for url, path in images.items() if os.path.isfile(path)})
+        else:
+            self._content = None
+            self.newsCard.setContent(None, {})
+            self.newsCard.setMessage(tr("正在获取游戏资讯…"))
+
+    def sourceChanged(self):
+        """The Server setting, the game path or the UI language changed: show that content instead."""
+        source = content_source()
+        if source != self._source:
+            self._showCached(source)
+            self.refreshContent()
+
     def refreshContent(self, force=False):
-        if self.loader.start(force):
+        if self.loader.start(force, self._source):
             self.refreshButton.setEnabled(False)
 
     @Slot(object)
     def _loaded(self, result):
         self.refreshButton.setEnabled(True)
+        if getattr(result, "source", self._source) != self._source:
+            # Finished for a server or language that's no longer selected: fetch the current one.
+            QTimer.singleShot(0, self.refreshContent)
+            return
         if result.error:
             log.info(f"主页内容：{result.error}")
         if result.content is None:
@@ -224,6 +255,7 @@ class HomeInterface(QWidget):
         self.launchPanel.retranslateUi()
         self.toolbar.retranslateUi()
         self._place()
+        self.sourceChanged()
 
     # ── Layout ──────────────────────────────────────────────────────────────
 
@@ -254,5 +286,7 @@ class HomeInterface(QWidget):
         super().showEvent(event)
         self.launchPanel.refresh()
         self._place()
-        if hoyoplay.stale(self._content):
+        if content_source() != self._source:
+            self.sourceChanged()
+        elif hoyoplay.stale(self._content):
             self.refreshContent()

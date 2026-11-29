@@ -194,3 +194,24 @@ def test_window_plays_video_only_when_it_can_be_seen(monkeypatch):
     monkeypatch.setattr(bg, "custom_path", lambda config=None: "")
     module.MainWindow.updateHomeVideo(window)
     assert calls == [True, False, False, "stop", "stop"]
+
+
+def test_home_switches_source_and_drops_late_results(home, tmp_path, monkeypatch):
+    from app import home_interface
+    from module.hna import servers
+    cn = content.HomeContent(posts=(content.Post("POST_TYPE_INFO", "国服资讯", "https://x"),), fetched_at=1.0)
+    glob = content.HomeContent(posts=(content.Post("POST_TYPE_INFO", "Global news", "https://y"),), fetched_at=1.0)
+    content.save(cn, str(tmp_path), server=servers.CN, language="zh-cn")
+    content.save(glob, str(tmp_path), server=servers.GLOBAL, language="en-us")
+    source = [(servers.CN, "zh-cn")]
+    monkeypatch.setattr(home_interface, "content_source", lambda config=None: source[0])
+    window, page = home()
+    assert page.newsCard.rows[0]._full == "国服资讯"
+
+    source[0] = (servers.GLOBAL, "en-us")
+    page.sourceChanged()
+    assert page.newsCard.rows[0]._full == "Global news"
+    late = content.Refresh(cn, True)
+    late.source = (servers.CN, "zh-cn")
+    page._loaded(late)
+    assert page.newsCard.rows[0]._full == "Global news"  # The old server's answer isn't shown.

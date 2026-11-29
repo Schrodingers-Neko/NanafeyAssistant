@@ -5,10 +5,12 @@ import sys
 if sys.platform == "win32":
     import winreg
 
-# Nexus Anima's PC beta is CN-only; its client keeps settings and the login session (MIHOYOSDK_ADL_*) here.
-reg_path_cn = r"Software\miHoYo\ABC"
-# Unconfirmed: no global client exists yet. Following miHoYo's usual vendor split until one ships.
-reg_path_oversea = r"Software\Cognosphere\ABC"
+from module.hna import servers
+
+# Each client keeps its settings and login session (MIHOYOSDK_ADL_*) under its server's key; the global
+# one is unconfirmed until a global client ships (module/hna/servers.py).
+reg_path_cn = servers.CN.registry_path
+reg_path_oversea = servers.GLOBAL.registry_path
 # Star Rail stored the last UID under this name; Nexus Anima's beta client doesn't (open question, PLAN.md S2).
 uid_key = "App_LastUserID_h2841727341"
 
@@ -19,10 +21,14 @@ def get_reg_path(game_path=None):
         return None
     import ntpath
     from module.hna import GAME_EXE
+    from module.config import cfg
     if game_path is None:
-        from module.config import cfg
         game_path = cfg.get_value("game_path") or ""
-    return reg_path_cn if ntpath.basename(game_path).lower() == GAME_EXE.lower() else None
+    if ntpath.basename(game_path).lower() != GAME_EXE.lower():
+        return None
+    # The client's own server when it can be told; otherwise the Server setting (CN while it's unknown).
+    server = servers.detect(game_path)
+    return (server or servers.resolve(cfg, detector=lambda _: None)).registry_path
 
 
 def server_for_path(game_path):

@@ -269,6 +269,11 @@ class NewsCard(GlassPanel):
         self.empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.empty)
         layout.addStretch(1)
+        # Shown when the chosen server has no news yet and CN's is shown instead.
+        self.note = QLabel(self)
+        self.note.setContentsMargins(16, 0, 16, 0)
+        self.note.hide()
+        layout.addWidget(self.note)
         self.setFixedHeight(self.BANNER_HEIGHT + 6 + 36 + 6 + POST_ROWS * 30 + 10)
         self._showKind(self._kind)
 
@@ -276,6 +281,14 @@ class NewsCard(GlassPanel):
         for kind in POST_TYPES:
             self.tabs.items[kind].setText(tr(TAB_NAMES[kind]))
         self._showKind(self._kind)
+        self._updateNote()
+
+    def _updateNote(self):
+        fallback = bool(self._content is not None and self._content.fallback)
+        self.note.setText(tr("国际服暂无资讯，显示国服内容") if fallback else "")
+        self.note.setStyleSheet(f"color: {text_color(0.5).name(QColor.NameFormat.HexArgb)}; font-size: 12px; "
+                                "background: transparent;")
+        self.note.setVisible(fallback)
 
     def setContent(self, content, pixmaps):
         """content: HomeContent or None; pixmaps: url -> QPixmap."""
@@ -288,6 +301,7 @@ class NewsCard(GlassPanel):
         else:
             self.banner.setBanners([])
             self._showKind(self._kind)
+        self._updateNote()
 
     def setMessage(self, text):
         self.banner.setMessage(text)
