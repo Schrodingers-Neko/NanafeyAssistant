@@ -120,3 +120,77 @@ def test_failed_refresh_keeps_page_usable(home, qtbot):
     assert page.refreshButton.isEnabled() and page._content is None
     page.setStartEnabled(False)
     assert not page.launchPanel.startButton.isEnabled()
+
+
+def test_toolbar_shows_social_links_tinted_with_red_dot(qtbot, monkeypatch):
+    from app.home import widgets
+    toolbar = widgets.HomeToolbar()
+    qtbot.addWidget(toolbar)
+    white = QPixmap(24, 24)
+    white.fill(QColor("white"))
+    social = content.Social("https://cdn.example/a.png", (content.SocialLink("助手", "https://help.example/"),),
+                            "测试反馈", True)
+    missing = content.Social("https://cdn.example/missing.png", (content.SocialLink("x", "https://x"),))
+    toolbar.setSocials((social, missing), {social.icon: white})
+    assert len(toolbar._socials) == 1  # An icon that didn't download is skipped.
+    button = toolbar._socials[0]
+    assert button.highlight and "测试反馈" in button.toolTip()
+    opened = []
+    monkeypatch.setattr(widgets, "open_link", opened.append)
+    button.click()
+    assert opened == ["https://help.example/"]
+    assert not toolbar.redeemButton.isEnabled()  # Redeem codes arrive with the official release.
+
+
+def test_theme_overlay_only_over_the_official_background(qtbot, tmp_path, monkeypatch):
+    official = image_file(tmp_path, "official.png", "red")
+    theme = image_file(tmp_path, "theme.png", "white")
+    custom = image_file(tmp_path, "custom.png", "blue")
+    values = {"home_background_path": ""}
+    monkeypatch.setattr(bg, "cfg", SimpleNamespace(get_value=lambda key, default=None: values.get(key, default)))
+    background = bg.HomeBackground()
+    background.setOfficial(official, theme)
+    assert background.overlay(QSize(80, 40)).size() == QSize(80, 40)
+    values["home_background_path"] = custom
+    background.reload()
+    assert background.overlay(QSize(80, 40)) is None
+
+
+def test_video_player_starts_lazily_and_falls_back_on_error(qtbot):
+    from app.home.video import HomeVideo
+    video = HomeVideo()
+    video.setActive(True)
+    assert video._player is None  # Nothing to play: QtMultimedia isn't even loaded.
+    video._frame = QImage(4, 4, QImage.Format.Format_RGB32)
+    with qtbot.waitSignal(video.frameReady):
+        video._error("decode", "bad file")
+    assert video.failed and video.frame.isNull()
+    video._frame = QImage(4, 4, QImage.Format.Format_RGB32)
+    video.stop()
+    assert video.frame.isNull() and not video._active
+
+
+def test_window_plays_video_only_when_it_can_be_seen(monkeypatch):
+    from app import main_window as module
+    from app.home import video as video_module
+    calls = []
+    fake = SimpleNamespace(stop=lambda: calls.append("stop"), setActive=lambda active: calls.append(active))
+    monkeypatch.setattr(video_module, "home_video", lambda: fake)
+    home = object()
+    values = {"home_video_background": True}
+    monkeypatch.setattr(module, "cfg", SimpleNamespace(get_value=lambda key, default=None: values.get(key, default)))
+    monkeypatch.setattr(bg, "custom_path", lambda config=None: "")
+    window = SimpleNamespace(isVisible=lambda: True, isMinimized=lambda: False, launcherInterface=home,
+                             stackedWidget=SimpleNamespace(currentWidget=lambda: home))
+    module.MainWindow.updateHomeVideo(window)
+    window.isMinimized = lambda: True
+    module.MainWindow.updateHomeVideo(window)
+    window.isMinimized = lambda: False
+    window.stackedWidget = SimpleNamespace(currentWidget=lambda: object())
+    module.MainWindow.updateHomeVideo(window)
+    monkeypatch.setattr(bg, "custom_path", lambda config=None: "C:/mine.png")
+    module.MainWindow.updateHomeVideo(window)
+    values["home_video_background"] = False
+    monkeypatch.setattr(bg, "custom_path", lambda config=None: "")
+    module.MainWindow.updateHomeVideo(window)
+    assert calls == [True, False, False, "stop", "stop"]

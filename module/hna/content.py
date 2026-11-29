@@ -23,13 +23,15 @@ TIMEOUT = 10
 # Tests turn this off (tests/conftest.py) so nothing reaches the real API unless a test passes its own get.
 NETWORK_ENABLED = True
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
+MAX_VIDEO_BYTES = 64 * 1024 * 1024
 # Refresh at most this often; the official launcher's content changes a few times a week.
 REFRESH_SECONDS = 30 * 60
-CACHE_FORMAT = 1
+CACHE_FORMAT = 2  # 2: social links.
 
 # HoYoPlay post types, in the order Home shows them as tabs.
 POST_TYPES = ("POST_TYPE_ACTIVITY", "POST_TYPE_ANNOUNCE", "POST_TYPE_INFO")
 _IMAGE_SIGNATURES = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")
+_WEBM_SIGNATURE = b"\x1a\x45\xdf\xa3"  # EBML header
 
 
 class ContentError(RuntimeError):
@@ -51,6 +53,21 @@ class Post:
 
 
 @dataclass(frozen=True)
+class SocialLink:
+    title: str
+    link: str
+
+
+@dataclass(frozen=True)
+class Social:
+    """One social-media entry: an icon with one or more links, and an optional highlighted note."""
+    icon: str
+    links: tuple[SocialLink, ...]
+    note: str = ""
+    highlight: bool = False
+
+
+@dataclass(frozen=True)
 class HomeContent:
     background: str = ""   # Still image.
     theme: str = ""        # Decorative overlay HoYoPlay draws on top of the background.
@@ -58,6 +75,7 @@ class HomeContent:
     banners: tuple[Banner, ...] = ()
     posts: tuple[Post, ...] = ()
     fetched_at: float = 0.0
+    socials: tuple[Social, ...] = ()
 
     def posts_of(self, kind):
         return tuple(post for post in self.posts if post.type == kind)
@@ -123,8 +141,20 @@ def parse(basic_info, game_content, *, now=None) -> HomeContent:
         if isinstance(title, str) and title.strip() and item.get("type") in POST_TYPES:
             date = item.get("date") if isinstance(item.get("date"), str) else ""
             posts.append(Post(item["type"], title.strip(), _url(item.get("link")), date))
+    socials = []
+    for item in content.get("social_media_list") or ():
+        if not isinstance(item, dict):
+            continue
+        icon = _image_url(item.get("icon"))
+        links = tuple(SocialLink(entry["title"].strip(), _url(entry.get("link")))
+                      for entry in item.get("links") or ()
+                      if isinstance(entry, dict) and isinstance(entry.get("title"), str)
+                      and entry["title"].strip() and _url(entry.get("link")))
+        if icon and links:
+            note = item.get("red_dot_content") if isinstance(item.get("red_dot_content"), str) else ""
+            socials.append(Social(icon, links, note.strip(), item.get("enable_red_dot") is True))
     return HomeContent(background, theme, video, tuple(banners), tuple(posts),
-                       time.time() if now is None else now)
+                       time.time() if now is None else now, tuple(socials))
 
 
 def fetch(*, get=None, proxies=None) -> HomeContent:
@@ -176,6 +206,11 @@ def load(folder=None) -> HomeContent | None:
             posts=tuple(Post(p["type"], p["title"], _url(p.get("link")), p.get("date", ""))
                         for p in data.get("posts", ()) if p.get("type") in POST_TYPES and p.get("title")),
             fetched_at=float(data.get("fetched_at") or 0.0),
+            socials=tuple(
+                Social(_url(s["icon"]), tuple(SocialLink(l["title"], _url(l["link"])) for l in s["links"]
+                                              if _url(l.get("link"))),
+                       s.get("note", ""), s.get("highlight") is True)
+                for s in data.get("socials", ()) if _url(s.get("icon"))),
         )
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return None
@@ -189,7 +224,7 @@ def stale(content: HomeContent | None, now=None) -> bool:
 def image_path(url, folder=None):
     """Where the image for url is cached (whether or not it exists yet)."""
     suffix = os.path.splitext(urlsplit(url).path)[1].lower()
-    if suffix not in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+    if suffix not in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".webm"):
         suffix = ".img"
     name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:32] + suffix
     return os.path.join(folder or cache_dir(), "images", name)
@@ -199,10 +234,10 @@ def _looks_like_image(head):
     return head.startswith(_IMAGE_SIGNATURES) or (head[:4] == b"RIFF" and head[8:12] == b"WEBP")
 
 
-def download_image(url, *, get=None, proxies=None, folder=None) -> str:
-    """Cache the image at url and return its path (reusing a cached copy). Raises ContentError."""
+def _download(url, *, max_bytes, looks_right, what, get=None, proxies=None, folder=None) -> str:
+    """Cache the file at url and return its path (reusing a cached copy). Raises ContentError."""
     if not _url(url):
-        raise ContentError(f"不是有效的图片地址：{url!r}")
+        raise ContentError(f"不是有效的{what}地址：{url!r}")
     target = image_path(url, folder)
     if os.path.isfile(target) and os.path.getsize(target) > 0:
         return target
@@ -221,12 +256,12 @@ def download_image(url, *, get=None, proxies=None, folder=None) -> str:
             with open(temporary, "wb") as stream:
                 for chunk in response.iter_content(64 * 1024):
                     size += len(chunk)
-                    if size > MAX_IMAGE_BYTES:
-                        raise ContentError("图片过大")
+                    if size > max_bytes:
+                        raise ContentError(f"{what}过大")
                     stream.write(chunk)
         with open(temporary, "rb") as stream:
-            if not _looks_like_image(stream.read(16)):
-                raise ContentError("下载的内容不是图片")
+            if not looks_right(stream.read(16)):
+                raise ContentError(f"下载的内容不是{what}")
         os.replace(temporary, target)
     except ContentError:
         _remove(temporary)
@@ -235,6 +270,17 @@ def download_image(url, *, get=None, proxies=None, folder=None) -> str:
         _remove(temporary)
         raise ContentError(str(error)) from error
     return target
+
+
+def download_image(url, *, get=None, proxies=None, folder=None) -> str:
+    return _download(url, max_bytes=MAX_IMAGE_BYTES, looks_right=_looks_like_image, what="图片",
+                     get=get, proxies=proxies, folder=folder)
+
+
+def download_video(url, *, get=None, proxies=None, folder=None) -> str:
+    """The video background (a WebM file, about 4 MB today); only fetched when the user turns it on."""
+    return _download(url, max_bytes=MAX_VIDEO_BYTES, looks_right=lambda head: head.startswith(_WEBM_SIGNATURE),
+                     what="视频", get=get, proxies=proxies, folder=folder)
 
 
 def prune_images(keep_urls, folder=None):
@@ -264,10 +310,12 @@ class Refresh:
     fresh: bool = False
     error: str = ""
     images: dict = field(default_factory=dict)  # url -> cached path
+    video_path: str = ""
 
 
-def refresh(*, force=False, get=None, proxies=None, folder=None) -> Refresh:
-    """Load the cache, fetch new content if it's stale (or forced), cache the images. Never raises."""
+def refresh(*, force=False, video=False, get=None, proxies=None, folder=None) -> Refresh:
+    """Load the cache, fetch new content if it's stale (or forced), cache the images (and the video
+    background when video is True). Never raises."""
     cached = load(folder)
     content, fresh, error = cached, False, ""
     if force or stale(cached):
@@ -279,17 +327,24 @@ def refresh(*, force=False, get=None, proxies=None, folder=None) -> Refresh:
     if content is None:
         return Refresh(None, False, error or "没有可用的内容")
     images = {}
-    for url in (content.background, content.theme, *(banner.image for banner in content.banners)):
+    for url in (content.background, content.theme, *(banner.image for banner in content.banners),
+                *(social.icon for social in content.socials)):
         if not url or url in images:
             continue
         try:
             images[url] = download_image(url, get=get, proxies=proxies, folder=folder)
         except ContentError as failure:
             error = error or f"图片下载失败：{failure}"
+    video_path = ""
+    if video and content.video:
+        try:
+            video_path = download_video(content.video, get=get, proxies=proxies, folder=folder)
+        except ContentError as failure:
+            error = error or f"视频下载失败：{failure}"
     if fresh:
         try:
             save(content, folder)
-            prune_images(images, folder)
+            prune_images([*images, content.video if video_path else ""], folder)
         except OSError as failure:
             error = error or f"无法写入缓存：{failure}"
-    return Refresh(content, fresh, error, images)
+    return Refresh(content, fresh, error, images, video_path)

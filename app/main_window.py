@@ -687,6 +687,9 @@ class MainWindow(FluentWindow):
         self._searchShortcut.activated.connect(self.openSearch)
         self.applySidebarStyle()
         self.stackedWidget.currentChanged.connect(lambda _: self.update())
+        from .home.video import home_video
+        home_video().frameReady.connect(self._homeVideoFrame)
+        self.stackedWidget.currentChanged.connect(lambda _: self.updateHomeVideo())
         if cfg.get_value('startup_page', 'home') == 'overview':
             # Without the slide animation: a pending one would pull the view back if another page opens soon.
             animated = self.stackedWidget.isAnimationEnabled()
@@ -839,6 +842,7 @@ class MainWindow(FluentWindow):
             checkAnnouncement(self)
         if self._evernight.unlocked and not self._evernight.animation_played:
             QTimer.singleShot(0, self._play_evey_animation)
+        self.updateHomeVideo()
 
     def _show_main_window(self):
         """显示主界面，macOS 下确保窗口置顶"""
@@ -1440,6 +1444,31 @@ class MainWindow(FluentWindow):
                 QSystemTrayIcon.Information,
                 2000
             )
+
+    def updateHomeVideo(self):
+        """Play the optional video background only while it can be seen."""
+        from .home.video import home_video
+        from .home.background import custom_path
+        video = home_video()
+        # The official video replaces the official still image only; a custom image always wins.
+        if not cfg.get_value('home_video_background', False) or custom_path():
+            video.stop()
+            return
+        visible = self.isVisible() and not self.isMinimized()
+        video.setActive(visible and self.stackedWidget.currentWidget() is getattr(self, 'launcherInterface', None))
+
+    def _homeVideoFrame(self):
+        if self.stackedWidget.currentWidget() is getattr(self, 'launcherInterface', None):
+            self.update()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.WindowStateChange:
+            self.updateHomeVideo()
+
+    def hideEvent(self, event):
+        super().hideEvent(event)
+        self.updateHomeVideo()
 
     def applySidebarStyle(self):
         """Switch between the icon sidebar and the always-expanded one (also when the setting changes)."""

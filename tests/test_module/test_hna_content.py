@@ -28,6 +28,10 @@ def game_content():
         {"type": "POST_TYPE_ACTIVITY", "title": "活动", "link": "file:///C:/evil", "date": "11/25"},
         {"type": "POST_TYPE_UNKNOWN", "title": "skip"},
         {"type": "POST_TYPE_ANNOUNCE", "title": ""},
+    ], "social_media_list": [
+        {"icon": {"url": "https://cdn.example/help.png"}, "enable_red_dot": True, "red_dot_content": " 测试反馈 ",
+         "links": [{"title": "幸福测试小助手", "link": "https://help.example/"}, {"title": "坏链接", "link": "file:///x"}]},
+        {"icon": {"url": "https://cdn.example/none.png"}, "links": []},
     ]}}
 
 
@@ -52,6 +56,9 @@ def test_parse_keeps_only_this_game_and_safe_links():
     assert [post.title for post in home.posts] == ["「幸福测试」启动器常见问题说明", "活动"]
     assert home.posts_of("POST_TYPE_ACTIVITY")[0].link == ""  # file:// is never opened.
     assert home.fetched_at == 5 and not home.empty
+    assert home.socials == (content.Social("https://cdn.example/help.png",
+                                           (content.SocialLink("幸福测试小助手", "https://help.example/"),),
+                                           "测试反馈", True),)
 
 
 def test_fetch_reports_api_failures():
@@ -120,3 +127,22 @@ def test_fresh_cache_is_not_refetched(tmp_path, monkeypatch):
     get = Mock()
     assert content.refresh(get=get, folder=str(tmp_path)).content is not None
     get.assert_not_called()
+
+
+WEBM = b"\x1a\x45\xdf\xa3" + b"\0" * 32
+
+
+def test_video_is_checked_and_only_fetched_when_asked(tmp_path, monkeypatch):
+    folder = str(tmp_path)
+    path = content.download_video("https://cdn.example/bg.webm", get=image_get(WEBM), folder=folder)
+    assert path.endswith(".webm") and open(path, "rb").read() == WEBM
+    with pytest.raises(content.ContentError, match="不是视频"):
+        content.download_video("https://cdn.example/other.webm", get=image_get(PNG), folder=folder)
+
+    monkeypatch.setattr(content, "download_image", lambda url, **kwargs: "/cache/img")
+    videos = []
+    monkeypatch.setattr(content, "download_video", lambda url, **kwargs: videos.append(url) or "/cache/bg.webm")
+    assert content.refresh(get=api(), folder=str(tmp_path / "a")).video_path == ""
+    assert videos == []
+    assert content.refresh(force=True, video=True, get=api(), folder=str(tmp_path / "a")).video_path == "/cache/bg.webm"
+    assert videos == ["https://cdn.example/bg.webm"]

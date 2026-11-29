@@ -232,8 +232,16 @@ saved accounts.
   the account card becomes an avatar whose switcher opens to its right). Settings → Appearance →
   "Sidebar" can keep M7A's always-expanded 240 px sidebar (`sidebar_style`). The minimum window width
   follows: 1128 px compact, 1320 px expanded.
-- Not done yet: redeem-code reminders, social links, slideshow / video backgrounds, the theme
-  overlay, and a light-theme check of every other page over Mica.
+- Toolbar (top right): refresh, HoYoPlay's social links (official icons tinted to the theme, with the
+  official red dot and note), and a redeem-code button that stays disabled until the official release.
+- HoYoPlay's theme overlay (logo and slogan) is drawn over the Home page area, only with the official
+  background.
+- Video background (opt-in, Settings → Appearance → "Dynamic background", off by default): HoYoPlay's
+  WebM (about 4 MB, 1920×1080) is downloaded only while it's on, decoded by QtMultimedia/FFmpeg and
+  painted in place of the still image at about 30 fps. It plays only while Home is showing and the
+  window is visible, never over a custom image, and falls back to the still image on any error. Glass
+  panels keep the still image's blur. Shipping it adds about 21 MB (S6).
+- Not done yet: background slideshow, and a light-theme check of every other page over Mica.
 
 ### M4 — Download, update, repair
 
@@ -290,7 +298,7 @@ saved accounts.
 | S3 | Gacha endpoint and where the auth key lives (game web cache?) | M5 |
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
-| S6 | QtMultimedia package size for video backgrounds | M3 |
+| S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |
 
 ## Upstream policy
 

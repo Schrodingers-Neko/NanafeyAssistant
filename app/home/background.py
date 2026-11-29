@@ -50,6 +50,9 @@ class HomeBackground(QObject):
         self._source = ""
         self._image = QImage()
         self._sizes = {}
+        self._theme = QImage()
+        self._theme_path = ""
+        self._overlay = None  # (size key, QPixmap)
 
     @property
     def available(self):
@@ -59,10 +62,28 @@ class HomeBackground(QObject):
     def source(self):
         return self._source
 
-    def setOfficial(self, path):
-        """The cached official image (from the content refresh)."""
+    def setOfficial(self, path, theme=""):
+        """The cached official image and its theme overlay (from the content refresh)."""
         self._official = path or ""
+        if (theme or "") != self._theme_path:
+            self._theme_path = theme or ""
+            image = QImage(self._theme_path) if self._theme_path else QImage()
+            self._theme = image if not image.isNull() else QImage()
+            self._overlay = None
+            self.changed.emit()
         self.reload()
+
+    def overlay(self, size: QSize):
+        """The theme overlay cover-scaled to size, only over the official background (a logo and slogan
+        made for that art would look out of place on the user's own image). None otherwise."""
+        if self._theme.isNull() or not self._official or self._source != self._official or size.isEmpty():
+            return None
+        key = (size.width(), size.height())
+        if self._overlay is None or self._overlay[0] != key:
+            crop = self._theme.copy(cover_rect(self._theme.size(), size))
+            scaled = crop.scaled(size, Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            self._overlay = (key, QPixmap.fromImage(scaled))
+        return self._overlay[1]
 
     def reload(self):
         """Pick the custom image when one is set and readable, else the official one."""
@@ -105,10 +126,15 @@ def home_background() -> HomeBackground:
 
 def paint_window_background(painter: QPainter, rect: QRect, *, dark: bool, sidebar_width: int, title_height: int):
     """Paint the background over the whole window, with scrims that keep the sidebar and title readable."""
+    from .video import home_video
+    frame = home_video().frame
     sharp, _ = home_background().pixmaps(rect.size())
-    if sharp is None:
+    if not frame.isNull():
+        painter.drawImage(rect, frame, cover_rect(frame.size(), rect.size()))
+    elif sharp is not None:
+        painter.drawPixmap(rect.topLeft(), sharp)
+    else:
         return False
-    painter.drawPixmap(rect.topLeft(), sharp)
     tint = QColor(0, 0, 0) if dark else QColor(255, 255, 255)
     # The sidebar keeps a soft tint so its text and icons stay readable over any art.
     side = QColor(tint)

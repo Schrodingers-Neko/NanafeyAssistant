@@ -1,9 +1,9 @@
 """Glass panels, the banner carousel and the news list for the Home page."""
-from PySide6.QtCore import QPoint, QRectF, Qt, QTimer, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QPainter, QPainterPath, QPen
+from PySide6.QtCore import QPoint, QRectF, QSize, Qt, QTimer, QUrl
+from PySide6.QtGui import QColor, QDesktopServices, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QVBoxLayout, QWidget
 from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets import SegmentedWidget, TransparentToolButton, isDarkTheme
+from qfluentwidgets import Action, RoundMenu, SegmentedWidget, TransparentToolButton, isDarkTheme, qconfig
 
 from module.hna.content import POST_TYPES
 from module.localization import tr
@@ -302,3 +302,101 @@ class NewsCard(GlassPanel):
         self.empty.setStyleSheet(f"color: {text_color(0.55).name(QColor.NameFormat.HexArgb)}; background: transparent;")
         self.empty.setVisible(not posts)
 
+
+
+def tinted(pixmap, color):
+    """The pixmap's shape in one color: official icons are white, made for a dark launcher bar."""
+    result = QPixmap(pixmap.size())
+    result.setDevicePixelRatio(pixmap.devicePixelRatio())
+    result.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(result)
+    painter.drawPixmap(0, 0, pixmap)
+    painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceIn)
+    painter.fillRect(result.rect(), color)
+    painter.end()
+    return result
+
+
+class SocialButton(TransparentToolButton):
+    """A toolbar button that can carry HoYoPlay's red dot (painted, so it follows the button)."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.highlight = False
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        if self.highlight:
+            painter = QPainter(self)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(QColor("#e81123"))
+            painter.drawEllipse(QRectF(self.width() - 11, 4, 7, 7))
+
+
+class HomeToolbar(GlassPanel):
+    """Fufu-style round toolbar: refresh, the official social links, and redeem codes (placeholder)."""
+
+    BUTTON = 36
+
+    def __init__(self, parent=None):
+        super().__init__(parent, radius=22)
+        self._layout = QVBoxLayout(self)
+        self._layout.setContentsMargins(4, 4, 4, 4)
+        self._layout.setSpacing(4)
+        self.refreshButton = self._button(FIF.SYNC)
+        self.redeemButton = self._button(FIF.TAG)
+        self.redeemButton.setEnabled(False)
+        self._socials = []
+        self._items = ((), {})
+        qconfig.themeChanged.connect(self._retint)
+        self._layout.addWidget(self.refreshButton)
+        self._layout.addWidget(self.redeemButton)
+        self.retranslateUi()
+
+    def _button(self, icon):
+        button = TransparentToolButton(icon, self)
+        button.setFixedSize(self.BUTTON, self.BUTTON)
+        return button
+
+    def retranslateUi(self):
+        self.refreshButton.setToolTip(tr("刷新主页内容"))
+        self.redeemButton.setToolTip(tr("兑换码提醒：游戏正式上线后提供"))
+
+    def _retint(self, *_):
+        self.setSocials(*self._items)
+
+    def setSocials(self, socials, pixmaps):
+        """socials: content.Social items; pixmaps: icon url -> QPixmap (missing icons are skipped)."""
+        self._items = (socials, pixmaps)
+        for button in self._socials:
+            self._layout.removeWidget(button)
+            button.deleteLater()
+        self._socials = []
+        for social in socials:
+            pixmap = pixmaps.get(social.icon)
+            if pixmap is None or pixmap.isNull():
+                continue
+            button = SocialButton(self)
+            button.setFixedSize(self.BUTTON, self.BUTTON)
+            button.setIcon(QIcon(tinted(pixmap, text_color(0.85))))
+            button.setIconSize(QSize(22, 22))
+            button.highlight = social.highlight
+            lines = [link.title for link in social.links]
+            if social.note:
+                lines.append(social.note)
+            button.setToolTip("\n".join(lines))
+            if len(social.links) == 1:
+                button.clicked.connect(lambda checked=False, link=social.links[0].link: open_link(link))
+            else:
+                button.clicked.connect(lambda checked=False, b=button, s=social: self._menu(b, s))
+            # Social links sit between refresh and redeem codes, in the order HoYoPlay lists them.
+            self._layout.insertWidget(1 + len(self._socials), button)
+            self._socials.append(button)
+        self.setFixedSize(self.BUTTON + 8, (2 + len(self._socials)) * (self.BUTTON + 4) + 4)
+
+    def _menu(self, button, social):
+        menu = RoundMenu(parent=self)
+        for link in social.links:
+            menu.addAction(Action(link.title, triggered=lambda checked=False, url=link.link: open_link(url)))
+        menu.exec(button.mapToGlobal(button.rect().bottomLeft()))

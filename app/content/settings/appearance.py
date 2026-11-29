@@ -34,12 +34,29 @@ def build(host):
         host.homeBackgroundCard.setContent(path or tr('游戏官方背景'))
         from app.home.background import home_background
         home_background().reload()
+        if hasattr(host.window, 'updateHomeVideo'):
+            host.window.updateHomeVideo()  # A custom image stops the official video; resetting resumes it.
 
     host.homeBackgroundCard = DualPushSettingCard(
         tr('选择图片'), tr('恢复默认'), FIF.PHOTO, tr('主页背景'),
         cfg.get_value('home_background_path') or tr('游戏官方背景'),
         parent=host.card_parent,
     )
+    host.homeVideoCard = SwitchSettingCard1(
+        FIF.VIDEO, tr('动态背景'),
+        tr('主页播放游戏官方的视频背景（约 4 MB，首次开启时下载），只在显示主页时播放；使用自定义图片时不播放'),
+        'home_video_background',
+        parent=host.card_parent,
+    )
+
+    def video_changed(enabled):
+        window = host.window
+        if enabled and hasattr(window, 'launcherInterface'):
+            window.launcherInterface.refreshContent()  # Downloads the video if it isn't cached yet.
+        if hasattr(window, 'updateHomeVideo'):
+            window.updateHomeVideo()
+
+    host.homeVideoCard.switchButton.checkedChanged.connect(video_changed)
     host.overviewBackgroundCard = DualPushSettingCard(
         tr('选择图片'), tr('恢复默认'), FIF.PHOTO, tr('问候区背景图'),
         background_path(cfg) or tr('星轨背景'),
