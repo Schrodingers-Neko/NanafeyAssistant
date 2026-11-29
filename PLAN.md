@@ -245,12 +245,61 @@ saved accounts.
 
 ### M4 — Download, update, repair
 
-1. **Spike S1 decides the approach.** If Nexus Anima uses Sophon (HoYoPlay branches and builds), port
-   Fufu's `SophonBuildClient`, `ChunkDownloader` and `GameUpdateService` (verify, diff, pre-download)
-   to asyncio with zstandard and protobuf.
-2. **Order:** file verification and repair first (lowest risk), then updates, then pre-download.
-3. **If there's no usable API:** show an "Open official launcher" action and keep the page as a
-   placeholder.
+**What the probes found (2026-11-29).** Nexus Anima's CN beta is a Sophon game, like Fufu's:
+- `getGameBranches` → `main` branch (package id + access key, tag 0.75.0; `pre_download` empty now).
+- `getBuild` (`downloader-api.mihoyo.com/downloader/sophon_chunk/api`) → one `game` manifest:
+  620 files, 16,059 chunks, 17.14 GB installed / 16.76 GB download. No language packs.
+- The manifest downloads unsigned from `autopatchcn-beta.bhyyjl.com/sophon/signed/...`, is zstd
+  compressed, and its checksum is the MD5 of the *decompressed* bytes. It decodes with Fufu's schema
+  (file: name, chunks, type, size, md5; chunk: name, md5, offset, size, decompressed size) plus two
+  chunk fields Fufu ignores (6: a 64-bit hash, 7: a second hash string).
+- **Game plugins sit on top of the base build.** `getGamePlugins` serves `pWnk4DJi2z` v1.0.4
+  (`Patch_CB.zip`, 81 MB) whose validation list (path, md5, size) covers 10 files —
+  `GameAssembly.dll`, `UnityPlayer.dll`, `global-metadata.dat` and others. On the user's install
+  those 8 differ from the Sophon manifest and match the plugin. Verifying against the manifest alone
+  would "repair" a working game back to an older state.
+- The install records its state like HoYoPlay does: `config.ini` `[General] game_version=0.75.0`
+  plus `plugin_<id>_version=` lines, and `pkg_version` (618 JSON lines: remoteName, md5, fileSize,
+  matching the base manifest). The official launcher reads these, so Nanafey must keep them in sync.
+- `getGameChannelSDKs` and `getGameDeprecatedFileConfigs` are empty for now.
+
+**Plan.** Each step lands, with tests, before the next:
+1. **Sophon library (`module/hna/sophon/`, no Qt):** API client (branches, build, plugins; retries,
+   timeouts, proxy setting), manifest decoder (a small wire-format reader for the known schema, so
+   only `zstandard` is a new dependency), local state reader (`config.ini`, `pkg_version`,
+   installed plugin versions). Offline fixtures: a fake manifest, chunks and plugin zip.
+2. **Verify (read-only):** expected state = base manifest overlaid with each installed plugin's
+   validation entries. Size check first (seconds), full MD5 on request (minutes; threaded, cancellable,
+   progress). Result: OK / missing / corrupt files, with what each would cost to fix. First thing to
+   run live on the user's install.
+3. **Repair:** base-build files rebuilt from their chunks (download, check MD5, decompress, assemble
+   in a staging folder, then replace); plugin-covered files restored by re-applying the plugin zip
+   (MD5-checked). Refuses while the game or HNAUnlocker is running; rewrites `pkg_version` and
+   `config.ini` the way HoYoPlay does.
+4. **Update:** when the branch tag is newer than `game_version`: diff old and new manifests, reuse
+   unchanged files and chunks already on disk, download only new chunks, assemble in staging, swap in,
+   then re-apply plugins and write the state files. Disk-space check up front; pause / resume (chunks
+   are cached by name); cancel leaves the old version playable. HoYoPlay's version-to-version patch
+   builds (`getPatchBuild`, hdiff) come later as an optimisation.
+5. **Pre-download:** same flow into the chunk cache when the branch has `pre_download`; applied by
+   step 4 on release day.
+6. **UI:** Home's Start Game turns into "Update" / "Pre-download" when there's work, with progress,
+   speed, time left, pause and cancel in a download panel; Settings → Game gets Verify / Repair,
+   download threads, speed limit and where the chunk cache lives. Clear messages for no space, no
+   network, game running, files in use.
+7. **Unattended:** bring back the `game_update` task (hidden since M2): before a scheduled run it
+   updates if needed, within a time limit, reports through notifications, and never fails the
+   whole run because an update couldn't finish (the game starts on the old version when it still can).
+8. **Fresh install** (choose a folder, download the whole game): after updates work, since the
+   official launcher covers it today.
+
+**Testing reality:** verify and repair can be tried on the real install now. Update can only be tried
+end to end on the next game version, so it is built against recorded manifests and fixtures first.
+
+**Open questions:** whether the official launcher needs anything beyond `config.ini` / `pkg_version`
+to accept Nanafey's work (to be checked by opening it after a repair); what `config.ini`'s
+`plugin_Mm2f2ijJAr_version=1.0.1` belongs to (no longer published); global-server endpoints after
+the official release.
 
 ### M5 — Accounts, check-in, gacha, daily note (mostly placeholders)
 
