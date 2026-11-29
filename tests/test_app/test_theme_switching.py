@@ -139,7 +139,16 @@ def test_overview_refresh_allows_window_to_apply_external_settings(qtbot, tmp_pa
     external = tmp_path / "external.yaml"
     with external.open("w", encoding="utf-8") as stream:
         cfg.yaml.dump(replacement, stream)
-    external.replace(path)
+    # The window's startup readers may still have config.yaml open, and Windows refuses to replace an
+    # open file; the app retries such conflicts too, so the test does the same for a short while.
+    for attempt in range(40):
+        try:
+            external.replace(path)
+            break
+        except PermissionError:
+            if attempt == 39:
+                raise
+            qtbot.wait(50)
     window.homeInterface.model.refresh()  # The overview's debounce fires before the main window's.
     qtbot.waitUntil(lambda: window.settingInterface is not original, timeout=7000)
     assert window.settingInterface.themeCard.comboBox.currentData() == "dark" and isDarkTheme()
