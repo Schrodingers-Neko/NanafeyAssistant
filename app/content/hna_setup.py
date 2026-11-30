@@ -92,6 +92,9 @@ class HnaSetupCard(QObject):
     def finished(self, result, error):
         self.task = None
         self.refresh()
+        home = getattr(self.host.window, "launcherInterface", None)
+        if home is not None:
+            home.refreshLaunchPanel()  # Home's "update available" note goes away (or stays, on failure).
         if error:
             InfoBar.error(tr("HNAUnlocker 安装失败"), error, orient=Qt.Orientation.Vertical, isClosable=True,
                           position=InfoBarPosition.TOP, duration=-1, parent=self.host.window)

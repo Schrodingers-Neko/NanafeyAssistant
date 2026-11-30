@@ -6558,7 +6558,7 @@ msgstr "실행 중, 버전 {version}"
 msgid "正在连接…"
 msgstr "연결 중…"
 
-#: app/home_interface.py:184
+#: app/home_interface.py:202
 msgid "正在启动…"
 msgstr "시작 중…"
 
@@ -12150,19 +12150,19 @@ msgstr "HNAUnlocker 설치 프로그램 다운로드 중: {done:.1f} / {total:.1
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
 msgstr "HNAUnlocker 설치 프로그램 다운로드 중: {done:.1f} MB"
 
-#: app/content/hna_setup.py:96
+#: app/content/hna_setup.py:99
 msgid "HNAUnlocker 安装失败"
 msgstr "HNAUnlocker 설치 실패"
 
-#: app/content/hna_setup.py:99
+#: app/content/hna_setup.py:102
 msgid "HNAUnlocker 已安装"
 msgstr "HNAUnlocker 설치 완료"
 
-#: app/content/hna_setup.py:104
+#: app/content/hna_setup.py:107
 msgid "安装 HNAUnlocker"
 msgstr "HNAUnlocker 설치"
 
-#: app/content/hna_setup.py:105
+#: app/content/hna_setup.py:108
 msgid ""
 "将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
 "\n"
@@ -12172,7 +12172,7 @@ msgstr ""
 "\n"
 "HNAUnlocker는 게임 프로세스를 수정하므로 게임 이용 약관에 위배될 수 있습니다. 설치하는 동안 네트워크 연결을 유지하고 어시스턴트를 닫지 마세요."
 
-#: app/content/hna_setup.py:123
+#: app/content/hna_setup.py:126
 msgid "正在准备安装 HNAUnlocker"
 msgstr "HNAUnlocker 설치를 준비하는 중"
 
@@ -12268,27 +12268,27 @@ msgstr "어시스턴트 개요"
 msgid "暂无内容"
 msgstr "아직 내용이 없습니다"
 
-#: app/home_interface.py:96
+#: app/home_interface.py:114
 msgid "HNAUnlocker 已关闭"
 msgstr "HNAUnlocker 꺼짐"
 
-#: app/home_interface.py:99
+#: app/home_interface.py:117
 msgid "HNAUnlocker 未安装"
 msgstr "HNAUnlocker 미설치"
 
-#: app/home_interface.py:103
+#: app/home_interface.py:121
 msgid "视场角 {fov:+g}°"
 msgstr "시야각 {fov:+g}°"
 
-#: app/home_interface.py:105
+#: app/home_interface.py:123
 msgid "防淡出"
 msgstr "페이드 방지"
 
-#: app/home_interface.py:139
+#: app/home_interface.py:157
 msgid "HNAUnlocker 设置"
 msgstr "HNAUnlocker 설정"
 
-#: app/home_interface.py:147
+#: app/home_interface.py:165
 msgid "开始游戏"
 msgstr "게임 시작"
 
@@ -12296,15 +12296,15 @@ msgstr "게임 시작"
 msgid "刷新主页内容"
 msgstr "홈 콘텐츠 새로고침"
 
-#: app/home_interface.py:291
+#: app/home_interface.py:317
 msgid "正在获取游戏资讯…"
 msgstr "게임 소식을 불러오는 중…"
 
-#: app/home_interface.py:314
+#: app/home_interface.py:340
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr "게임 소식을 불러올 수 없습니다. 네트워크를 확인한 후 오른쪽 위의 새로고침을 누르세요"
 
-#: app/home_interface.py:328
+#: app/home_interface.py:354
 msgid "暂无活动横幅"
 msgstr "현재 배너가 없습니다"
 
@@ -12710,11 +12710,11 @@ msgstr "공식 파일 목록을 가져오는 중"
 msgid "游戏文件"
 msgstr "게임 파일"
 
-#: app/home_interface.py:199
+#: app/home_interface.py:217
 msgid "暂停预下载"
 msgstr "사전 다운로드 일시 중지"
 
-#: app/home_interface.py:200
+#: app/home_interface.py:218
 msgid "预下载 {version}"
 msgstr "{version} 사전 다운로드"
 
@@ -12837,31 +12837,31 @@ msgstr ""
 "도우미가 아닌 방법(예: 공식 런처)으로 게임을 시작하면 HNAUnlocker를 자동으로 연결합니다. 실패하면 같은 게임 세션에서는 "
 "자동으로 다시 시도하지 않습니다. 0.5.0 이상 필요"
 
-#: app/home_interface.py:145
+#: app/home_interface.py:163
 msgid "取消启动"
 msgstr "시작 취소"
 
-#: app/home_interface.py:186
+#: app/home_interface.py:204
 msgid "正在结束…"
 msgstr "종료하는 중…"
 
-#: app/home_interface.py:188
+#: app/home_interface.py:206
 msgid "结束游戏"
 msgstr "게임 종료"
 
-#: app/home_interface.py:212
+#: app/home_interface.py:230
 msgid "正在应用 HNAUnlocker…"
 msgstr "HNAUnlocker 적용 중…"
 
-#: app/home_interface.py:213
+#: app/home_interface.py:231
 msgid "HNAUnlocker 正在附加到游戏"
 msgstr "HNAUnlocker를 게임에 연결하는 중입니다"
 
-#: app/home_interface.py:215
+#: app/home_interface.py:233
 msgid "HNAUnlocker 未应用 · 点击应用"
 msgstr "HNAUnlocker 미적용 · 클릭하여 적용"
 
-#: app/home_interface.py:216
+#: app/home_interface.py:234
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "게임은 실행 중이지만 HNAUnlocker가 연결되어 있지 않습니다"
 
@@ -12876,3 +12876,15 @@ msgstr "실행 중인 게임을 닫습니다. 저장하지 않은 진행 상황�
 #: module/hna/unlocker.py:61
 msgid "HNAUnlocker 已失去对游戏的访问，正在尝试还原，暂时不接受新设置"
 msgstr "HNAUnlocker가 게임에 대한 접근을 잃어 변경 사항을 되돌리는 중이며, 지금은 새 설정을 받지 않습니다"
+
+#: app/home_interface.py:245
+msgid "HNAUnlocker 未安装 · 点击安装"
+msgstr "HNAUnlocker 미설치 · 클릭하여 설치"
+
+#: app/home_interface.py:246
+msgid "在设置中安装 HNAUnlocker {version}"
+msgstr "설정에서 HNAUnlocker {version} 설치"
+
+#: app/home_interface.py:250
+msgid "HNAUnlocker {version} 可用，点击前往设置更新"
+msgstr "HNAUnlocker {version}을(를) 사용할 수 있습니다. 클릭하여 설정에서 업데이트"

@@ -15,6 +15,8 @@ tr = game_monitor.tr
 def setup(qtbot, monkeypatch):
     values = {"hnaunlocker_enable": True, "hnaunlocker_auto_attach": True, "start_game_timeout": 10}
     monkeypatch.setattr(game_monitor, "cfg", SimpleNamespace(get_value=lambda key, default=None: values.get(key, default)))
+    import app.home_interface as home
+    monkeypatch.setattr(home, "unlocker_setup_state", lambda config=None: ("", ""))  # Not this PC's install.
     window = QWidget()
     qtbot.addWidget(window)
     scans = {"now": process.Scan(None, False)}
@@ -114,3 +116,33 @@ def test_a_launch_that_never_shows_up_times_out(setup, monkeypatch):
     monitor.launch_started -= 11 * 60
     monitor.poll()
     assert not monitor.launching and setup.bars[-1] == ("warning", tr("游戏没有出现"))
+
+
+def test_home_label_offers_hnaunlocker_install_and_update(setup, monkeypatch):
+    import app.home_interface as home
+    panel = setup.panel
+    monkeypatch.setattr(home, "unlocker_summary", lambda config=None: "HNAUnlocker · 60 FPS")
+    monkeypatch.setattr(home, "unlocker_setup_state", lambda config=None: ("update", "0.5.0"))
+    panel.refresh()
+    assert panel.chipMode == "setup"
+    assert panel.unlockerButton.text() == "HNAUnlocker · 60 FPS · " + tr("可更新到 {version}").format(version="0.5.0")
+    monkeypatch.setattr(home, "unlocker_setup_state", lambda config=None: ("install", "0.5.0"))
+    panel.refresh()
+    assert panel.chipMode == "setup" and panel.unlockerButton.text() == tr("HNAUnlocker 未安装 · 点击安装")
+    monkeypatch.setattr(home, "unlocker_setup_state", lambda config=None: ("", ""))
+    panel.refresh()
+    assert panel.chipMode == "options" and panel.unlockerButton.text() == "HNAUnlocker · 60 FPS"
+
+
+def test_setup_state_follows_the_pinned_release(monkeypatch):
+    import app.home_interface as home
+    from module.hna import setup
+    config = SimpleNamespace(get_value=lambda key, default=None: {"hnaunlocker_enable": True}.get(key, default))
+    monkeypatch.setattr(setup, "status", lambda config: setup.Status(None, None))
+    assert home.unlocker_setup_state(config) == ("install", setup.RELEASE.label)
+    monkeypatch.setattr(setup, "status", lambda config: setup.Status("x.exe", (0, 4, 0)))
+    assert home.unlocker_setup_state(config) == ("update", setup.RELEASE.label)
+    monkeypatch.setattr(setup, "status", lambda config: setup.Status("x.exe", setup.RELEASE.version))
+    assert home.unlocker_setup_state(config) == ("", "")
+    off = SimpleNamespace(get_value=lambda key, default=None: False)
+    assert home.unlocker_setup_state(off) == ("", "")

@@ -90,6 +90,24 @@ class HomeContentLoader(QObject):
         self.loaded.emit(result)
 
 
+def unlocker_setup_state(config=cfg):
+    """("install" | "update" | "", version text) for HNAUnlocker itself: missing, older than the pinned
+    release Nanafey installs, or fine. Nothing to offer while HNAUnlocker is turned off."""
+    if not config.get_value("hnaunlocker_enable", True):
+        return "", ""
+    from module.hna import setup
+    try:
+        status = setup.status(config)
+    except Exception as error:
+        log.warning(f"读取 HNAUnlocker 版本失败：{error}")
+        return "", ""
+    if status.path is None:
+        return "install", setup.RELEASE.label
+    if status.update_available or not status.usable:
+        return "update", setup.RELEASE.label
+    return "", ""
+
+
 def unlocker_summary(config=cfg):
     """One line describing what Start Game will apply, e.g. "HNAUnlocker · 120 FPS · 防淡出"."""
     if not config.get_value("hnaunlocker_enable", True):
@@ -162,7 +180,7 @@ class LaunchPanel(GlassPanel):
         self.files = None
         self.monitor = None
         self.mode = "start"          # What the big button does: start, launching, ending, end, update, pause
-        self.chipMode = "options"    # What the HNAUnlocker label does: options (open settings), attach, attaching
+        self.chipMode = "options"    # The HNAUnlocker label: options (its settings), setup (install / update), attach, attaching
         self.refresh()
 
     def showFiles(self, service, monitor=None):
@@ -222,6 +240,14 @@ class LaunchPanel(GlassPanel):
             except Exception as error:
                 log.warning(f"读取 HNAUnlocker 设置失败：{error}")
                 text = "HNAUnlocker"
+            setup_state, version = unlocker_setup_state()
+            if setup_state == "install":
+                self.chipMode, text = "setup", tr("HNAUnlocker 未安装 · 点击安装")
+                self.unlockerButton.setToolTip(tr("在设置中安装 HNAUnlocker {version}").format(version=version))
+            elif setup_state == "update":
+                self.chipMode = "setup"
+                text += " · " + tr("可更新到 {version}").format(version=version)
+                self.unlockerButton.setToolTip(tr("HNAUnlocker {version} 可用，点击前往设置更新").format(version=version))
         self.unlockerButton.setEnabled(self.chipMode != "attaching")
         self.unlockerButton.setText(text)
         self.adjustSize()
@@ -361,6 +387,9 @@ class HomeInterface(QWidget):
     def _unlockerClicked(self):
         if self.launchPanel.chipMode == "attach":
             self.monitor.attach()
+        elif self.launchPanel.chipMode == "setup":
+            from .navigation import navigate
+            navigate(self._window, "setting:hnaunlocker_install")
         elif self.launchPanel.chipMode == "options":
             self._openUnlockerSettings()
 
