@@ -93,3 +93,20 @@ def test_catalog_icon_names_exist():
     for icon in icons:
         family, member = icon.split(".")
         assert member in enums[family].__members__, icon
+
+
+@pytest.mark.parametrize("card_name, key, changed", [("hnaFpsCard", "hnaunlocker_fps", 200), ("hnaFovCard", "hnaunlocker_fov", 45)])
+def test_restore_default_moves_slider_handle(pages, card_name, key, changed):
+    # qfluentwidgets positions the handle from the slider's own valueChanged; a blocked reset left it behind.
+    _, hosts = pages
+    card = getattr(hosts["game"], card_name)
+    card.slider.resize(268, 24)
+    default = card.slider.value()
+    card.slider._adjustHandlePos()
+    default_x = card.slider.handle.x()
+    card.slider.setValue(changed)
+    assert cfg.get_value(key) == changed and card.slider.handle.x() != default_x
+    assert restore_default(find_setting(key), hosts["game"])
+    assert cfg.get_value(key) == default and card.slider.value() == default
+    assert card.slider.handle.x() == default_x
+    assert card.valueLabel.text() == str(default)

@@ -76,8 +76,27 @@ class RangeSettingCard1(SettingCard):
 
     def __onValueChanged(self, value: int):
         """ slider value changed slot """
+        if self._showing:
+            return
         self.setValue(value)
         self.valueChanged.emit(value)
+
+    _showing = False
+
+    def showValue(self, value):
+        """Show a value that is already in the config, e.g. after restoring a default.
+
+        The slider's own valueChanged must fire: qfluentwidgets moves the handle from it, so
+        blocking the slider's signals left the handle at the old position. Only this card's
+        handler is skipped, so nothing is written back and valueChanged is not emitted.
+        """
+        self._showing = True
+        try:
+            self.slider.setValue(int(value))
+        finally:
+            self._showing = False
+        self.valueLabel.setNum(self.slider.value())
+        self.valueLabel.adjustSize()
 
     def setValue(self, value):
         cfg.set_value(self.configname, value)

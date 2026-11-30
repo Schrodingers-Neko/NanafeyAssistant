@@ -125,8 +125,15 @@ def refresh_card(item, host):
         if hasattr(card, "secondaryComboBox"):
             _sync_combo(card.secondaryComboBox, cfg.get_value(item.keys[1]))
     if hasattr(card, "slider"):
-        with QSignalBlocker(card.slider):
-            card.slider.setValue(value)
+        if hasattr(card, "showValue"):
+            # Blocking the slider's signals would also stop qfluentwidgets from moving the handle.
+            card.showValue(value)
+        else:
+            with QSignalBlocker(card.slider):
+                card.slider.setValue(int(value))
+            adjust = getattr(card.slider, "_adjustHandlePos", None)
+            if adjust is not None:
+                adjust()
             card.valueLabel.setNum(card.slider.value())
             card.valueLabel.adjustSize()
     if hasattr(card, "spinBox"):
