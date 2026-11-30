@@ -141,7 +141,7 @@ hits attribution lines; all remaining tests pass.
 1. **Game discovery:** port HNAUnlocker's `GameInstallationDiscovery` (HYP registry keys, the
    launcher's `config.ini` `game_install_path`, uninstall entries, default path) into
    `module/hna/discovery.py`, plus a path-picker settings card.
-2. **Launch through HNAUnlocker:** a Launch card on Home with FPS (10–480), FOV delta (−60 to +60),
+2. **Launch through HNAUnlocker:** a Launch card on Home with FPS (10–240, default 60), FOV delta (−60 to +60),
    anti-fade and exit-with-game. These map to the command-line flags above, and custom game
    arguments go after `--`. Fall back to starting `NexusAnima.exe` directly when the unlocker is
    turned off.

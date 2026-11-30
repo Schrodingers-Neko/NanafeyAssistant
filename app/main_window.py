@@ -600,7 +600,9 @@ class MainWindow(FluentWindow):
         from app.content.account_model import AccountModel
         self.accountModel = AccountModel(self)
         from .home_interface import HomeInterface
+        from .content.hna_live import UnlockerLiveApplier
         self.launcherInterface = HomeInterface(self)
+        self.unlockerLive = UnlockerLiveApplier(self)  # Unlocker setting changes reach the running game.
         self.homeInterface = OverviewInterface(self)
         self.helpInterface = HelpInterface(self)
         self.warpInterface = WarpInterface(self)

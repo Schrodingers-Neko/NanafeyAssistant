@@ -93,7 +93,7 @@ def build(host):
     )
     host.hnaFpsCard = RangeSettingCard1(
         "hnaunlocker_fps",
-        [10, 480],
+        [10, 240],
         FIF.SPEED_HIGH,
         tr("帧率上限"),
         "",

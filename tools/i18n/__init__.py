@@ -262,6 +262,7 @@ TABLE_SOURCES = [
     ("module/workflow/__init__.py", (("STEP_TYPE_LABELS", None), ("CONDITION_TYPE_LABELS", None))),
     ("module/update/version_check.py", (("_CDK_ERROR_MESSAGES", None),)),
     ("module/hna/setup.py", (("_EXIT_MESSAGES", None),)),
+    ("module/hna/unlocker.py", (("EXIT_REASONS", None),)),
     ("app/home/widgets.py", (("TAB_NAMES", None),)),
     # 任务名常量存中文原文（msgid），显示时才 tr()
     ("utils/tasks.py", (("AVAILABLE_TASKS", None), ("CLI_ONLY_TASKS", None), ("UNSUPPORTED_TASK", None))),

@@ -62,9 +62,9 @@ def test_options_are_clamped_and_command_matches_unlocker_cli():
         "hnaunlocker_fps": 9999, "hnaunlocker_fov": "-75", "hnaunlocker_anti_fade": False,
         "hnaunlocker_exit_with_game": True, "hnaunlocker_headless": False}.get(key, default))
     options = unlocker.UnlockerOptions.from_config(config)
-    assert options == unlocker.UnlockerOptions(fps=480, fov=-60.0, anti_fade=False, exit_with_game=True)
+    assert options == unlocker.UnlockerOptions(fps=240, fov=-60.0, anti_fade=False, exit_with_game=True)
     assert unlocker.build_command("HNAUnlocker.exe", GAME, options, ("-popupwindow",)) == [
-        "HNAUnlocker.exe", "--launch", "--game", GAME, "--fps", "480", "--fov", "-60",
+        "HNAUnlocker.exe", "--launch", "--game", GAME, "--fps", "240", "--fov", "-60",
         "--anti-fade", "off", "--exit-with-game", "on", "--minimized", "--", "-popupwindow"]
 
 
@@ -195,3 +195,30 @@ def test_status_report_is_bounded_and_never_raises(tmp_path):
     assert controller.report_unlocker_status(30, sleep=lambda _: None, clock=clock) == "failed"
     assert "游戏会继续运行" in controller.logger.warning.call_args.args[0]
     assert make_controller(None).report_unlocker_status(1) is None
+
+
+def test_live_apply_never_starts_hnaunlocker_and_reports_outcomes():
+    options = unlocker.UnlockerOptions(90, 5.0, False, True)
+    run = Mock()
+    assert unlocker.apply_live("x.exe", options, running=lambda: False, run=run) == ("not_running", None)
+    run.assert_not_called()  # With nothing running, the same command would open a new HNAUnlocker window.
+
+    run = Mock(return_value=SimpleNamespace(returncode=0))
+    assert unlocker.apply_live("x.exe", options, running=lambda: True, run=run,
+                               version_of=lambda _: (0, 4, 0)) == ("applied", 0)
+    assert run.call_args.args[0] == ["x.exe", "--fps", "90", "--fov", "5", "--anti-fade", "off"]
+    assert run.call_args.kwargs["timeout"] == unlocker.LIVE_TIMEOUT
+
+    refused = Mock(return_value=SimpleNamespace(returncode=7))
+    assert unlocker.apply_live("x.exe", options, running=lambda: True, run=refused,
+                               version_of=lambda _: (0, 4, 0)) == ("failed", 7)
+    import subprocess
+    slow = Mock(side_effect=subprocess.TimeoutExpired("x", 15))
+    assert unlocker.apply_live("x.exe", options, running=lambda: True, run=slow,
+                               version_of=lambda _: None)[0] == "timeout"
+    assert unlocker.apply_live("x.exe", options, running=lambda: True, run=Mock(),
+                               version_of=lambda _: (0, 2, 0))[0] == "unsupported"
+
+    def broken():
+        raise OSError("psutil")
+    assert unlocker.apply_live("x.exe", options, running=broken, run=Mock())[0] == "unknown"

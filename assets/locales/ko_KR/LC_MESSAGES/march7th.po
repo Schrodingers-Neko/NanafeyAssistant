@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:680
+#: app/main_window.py:682
 msgid "设置"
 msgstr "설정"
 
@@ -42,11 +42,11 @@ msgstr "업데이트 로그"
 msgid "抽卡记录"
 msgstr "가챠 기록"
 
-#: app/main_window.py:658
+#: app/main_window.py:660
 msgid "工具箱"
 msgstr "도구 상자"
 
-#: app/main_window.py:664
+#: app/main_window.py:666
 msgid "启动游戏"
 msgstr "게임 실행"
 
@@ -882,11 +882,11 @@ msgstr ""
 "이 프로젝트가 마음에 든다면 WeChat으로 커피 한 잔을 후원해주세요☕\n"
 "당신의 후원은 개발 및 유지보수의 원동력이 됩니다🚀"
 
-#: app/main_window.py:724
+#: app/main_window.py:726
 msgid "显示主界面"
 msgstr "메인 화면 표시"
 
-#: app/main_window.py:729
+#: app/main_window.py:731
 msgid "完整运行"
 msgstr "전체 실행"
 
@@ -898,31 +898,31 @@ msgstr "종료"
 msgid "任务正在运行"
 msgstr "임무 실행 중"
 
-#: app/main_window.py:910
+#: app/main_window.py:912
 msgid "请先停止当前任务后再启动新任务"
 msgstr "새 임무를 시작하려면 먼저 현재 임무를 중지하세요"
 
-#: app/main_window.py:1316
+#: app/main_window.py:1318
 msgid "配置已更新"
 msgstr "설정 업데이트됨"
 
-#: app/main_window.py:1317
+#: app/main_window.py:1319
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "설정 파일 변경 감지, 자동 재로드됨"
 
-#: app/main_window.py:1328
+#: app/main_window.py:1330
 msgid "配置加载失败"
 msgstr "설정 로드 실패"
 
-#: app/main_window.py:1556
+#: app/main_window.py:1558
 msgid "启动成功(＾∀＾●)"
 msgstr "시작 성공 (＾∀＾●)"
 
-#: app/main_window.py:1515
+#: app/main_window.py:1517
 msgid "启动失败"
 msgstr "시작 실패"
 
-#: app/main_window.py:1566
+#: app/main_window.py:1568
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "게임 경로 설정 오류 (╥╯﹏╰╥)"
 
@@ -947,7 +947,7 @@ msgstr "다운로드 완료 후 클라우드·붕괴: 스타레일을 자동 시
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "게임 시작 중 (❁´◡`❁)"
 
-#: app/main_window.py:1409
+#: app/main_window.py:1411
 msgid "程序已最小化到托盘"
 msgstr "프로그램이 트레이로 최소화되었습니다"
 
@@ -2712,7 +2712,7 @@ msgstr "명조 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1172
+#: app/main_window.py:1174
 msgid "更新成功"
 msgstr "업데이트 성공"
 
@@ -3894,7 +3894,7 @@ msgstr "여정 하이라이트 알림"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "실행 시 여정 하이라이트 스크린샷 알림 전송"
 
-#: app/main_window.py:659
+#: app/main_window.py:661
 msgid "流程编排"
 msgstr "워크플로우 편집"
 
@@ -4757,11 +4757,11 @@ msgstr "Fate[UBW] 캐릭터 컬래버 워프"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] 광추 컬래버레이션 워프"
 
-#: app/main_window.py:1522
+#: app/main_window.py:1524
 msgid "游戏已在运行"
 msgstr "게임이 이미 실행 중입니다"
 
-#: app/main_window.py:1523
+#: app/main_window.py:1525
 msgid "无需重复启动游戏"
 msgstr "게임을 다시 실행할 필요가 없습니다"
 
@@ -5092,7 +5092,7 @@ msgstr "실행 완료(＾∀＾●)"
 msgid "执行出错"
 msgstr "실행 오류"
 
-#: app/main_window.py:1195
+#: app/main_window.py:1197
 msgid "语言切换失败"
 msgstr "언어 전환 실패"
 
@@ -6034,7 +6034,7 @@ msgstr "다시 연결"
 msgid "隐藏"
 msgstr "숨기기"
 
-#: app/main_window.py:984
+#: app/main_window.py:986
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "주 데스크톱의 작업을 종료한 뒤 분신에 연결해 주세요."
 
@@ -6145,25 +6145,25 @@ msgstr ""
 "데스크톱 분신에서 실행 중인 도우미입니다. 분신 안에서는 항상 포그라운드 모드를 사용하며, 화질과 해상도를 바꾸지 않고 작업 완료 후 "
 "시스템 종료 등의 동작도 실행하지 않습니다"
 
-#: app/main_window.py:1039
+#: app/main_window.py:1041
 msgid "桌面分身（运行中）"
 msgstr "데스크톱 분신(실행 중)"
 
-#: app/main_window.py:897
+#: app/main_window.py:899
 msgid "桌面分身运行中"
 msgstr "데스크톱 분신 실행 중"
 
-#: app/main_window.py:1047
+#: app/main_window.py:1049
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "작업, 예약 실행, 설정은 분신 안의 도우미가 맡고 있습니다. 충돌을 막기 위해 메인 화면은 일시 중지되며, 분신에서 로그아웃하면 "
 "자동으로 복구됩니다."
 
-#: app/main_window.py:898
+#: app/main_window.py:900
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "메인 화면이 일시 중지된 동안에는 작업을 시작할 수 없습니다. 분신 안의 도우미에서 실행해 주세요"
 
-#: app/main_window.py:1048
+#: app/main_window.py:1050
 msgid "打开分身窗口"
 msgstr "분신 창 열기"
 
@@ -8058,7 +8058,7 @@ msgstr "잠시 후 자동으로 다시 시도합니다."
 msgid "相机"
 msgstr "카메라"
 
-#: app/main_window.py:656
+#: app/main_window.py:658
 msgid "运行"
 msgstr "실행"
 
@@ -8230,7 +8230,7 @@ msgstr "설정 저장이 일시 중지되었습니다. 다시 활성화한 후 �
 msgid "操作类型"
 msgstr "동작 유형"
 
-#: app/main_window.py:655
+#: app/main_window.py:657
 msgid "任务"
 msgstr "작업"
 
@@ -9208,7 +9208,7 @@ msgstr "다른 단어로 검색해 보세요: {words}"
 msgid "搜索「{query}」"
 msgstr "‘{query}’ 검색"
 
-#: app/main_window.py:1118
+#: app/main_window.py:1120
 msgid "搜索功能、设置、帮助"
 msgstr "기능, 설정, 도움말 검색"
 
@@ -9220,7 +9220,7 @@ msgstr "설정 검색"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "설정, 작업, 도움말, 도구 검색"
 
-#: app/main_window.py:1119
+#: app/main_window.py:1121
 msgid "搜索（Ctrl+K）"
 msgstr "검색 (Ctrl+K)"
 
@@ -9390,7 +9390,7 @@ msgstr "초기화"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "도우미가 백그라운드에 있어도 전역 단축키로 작업을 중지하거나 일시 정지하고 자동 대화를 전환할 수 있습니다."
 
-#: app/main_window.py:1567
+#: app/main_window.py:1569
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "설정 → 실행 방식 → 게임 경로에서 올바른 게임 실행 파일을 선택하세요."
 
@@ -10766,7 +10766,7 @@ msgstr "계정 처리 중입니다. 잠시 후 다시 시도하세요."
 msgid "正在暂停"
 msgstr "일시 정지 중"
 
-#: app/main_window.py:949
+#: app/main_window.py:951
 msgid "正在查看「{name}」"
 msgstr "{name} 보는 중"
 
@@ -10970,7 +10970,7 @@ msgstr "경고 및 오류"
 msgid "计划未能启动，请查看运行日志"
 msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요."
 
-#: app/main_window.py:1539
+#: app/main_window.py:1541
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
@@ -11351,7 +11351,7 @@ msgstr "개척력 소모, 일일 훈련, 보상 수령, 전쟁의 여운만 지�
 msgid "只有 Windows 通知"
 msgstr "Windows 알림만"
 
-#: app/main_window.py:809
+#: app/main_window.py:811
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "설정 › 고급에서 마법사를 다시 열 수 있습니다."
 
@@ -11513,7 +11513,7 @@ msgstr "모든 작업을 지원합니다. 백그라운드 실행으로 전환하
 msgid "新手"
 msgstr "초보자"
 
-#: app/main_window.py:807
+#: app/main_window.py:809
 msgid "无法保存设置"
 msgstr "설정을 저장할 수 없음"
 
@@ -11521,7 +11521,7 @@ msgstr "설정을 저장할 수 없음"
 msgid "无法保存设置：{error}"
 msgstr "설정을 저장할 수 없습니다: {error}"
 
-#: app/main_window.py:788
+#: app/main_window.py:790
 msgid "无法打开首次配置向导"
 msgstr "초기 설정을 열 수 없음"
 
@@ -12374,3 +12374,71 @@ msgstr "자동(클라이언트 따름)"
 #: app/home/widgets.py:288
 msgid "国际服暂无资讯，显示国服内容"
 msgstr "글로벌 서버 소식이 아직 없어 중국 서버 내용을 표시합니다"
+
+#: app/content/hna_live.py:80
+msgid "已应用到正在运行的游戏"
+msgstr "실행 중인 게임에 적용했습니다"
+
+#: app/content/hna_live.py:84
+msgid "{reason}（退出码 {code}）"
+msgstr "{reason}(종료 코드 {code})"
+
+#: app/content/hna_live.py:86
+msgid "正在运行的 HNAUnlocker 没有回应"
+msgstr "실행 중인 HNAUnlocker가 응답하지 않습니다"
+
+#: app/content/hna_live.py:88
+msgid "无法联系 HNAUnlocker"
+msgstr "HNAUnlocker에 연결할 수 없습니다"
+
+#: app/content/hna_live.py:90
+msgid "新设置未能应用到正在运行的游戏"
+msgstr "새 설정을 실행 중인 게임에 적용하지 못했습니다"
+
+#: app/content/hna_live.py:91
+msgid "设置已保存，下次启动游戏时生效"
+msgstr "설정은 저장되었으며 다음에 게임을 시작할 때 적용됩니다"
+
+#: app/content/hna_live.py:95
+msgid "新设置将在下次启动游戏时生效"
+msgstr "새 설정은 다음에 게임을 시작할 때 적용됩니다"
+
+#: app/content/hna_live.py:95
+msgid "当前 HNAUnlocker 版本不支持运行中修改"
+msgstr "현재 HNAUnlocker 버전은 실행 중 변경을 지원하지 않습니다"
+
+#: module/hna/unlocker.py:57
+msgid "HNAUnlocker 不接受这些启动参数"
+msgstr "HNAUnlocker가 이 옵션을 받아들이지 않았습니다"
+
+#: module/hna/unlocker.py:57
+msgid "HNAUnlocker 发生意外错误"
+msgstr "HNAUnlocker에서 예기치 않은 오류가 발생했습니다"
+
+#: module/hna/unlocker.py:57
+msgid "HNAUnlocker 找不到游戏，或无法启动游戏"
+msgstr "HNAUnlocker가 게임을 찾지 못했거나 시작할 수 없습니다"
+
+#: module/hna/unlocker.py:57
+msgid "HNAUnlocker 连接、修改或恢复游戏失败"
+msgstr "HNAUnlocker가 게임 연결, 수정 또는 복원에 실패했습니다"
+
+#: module/hna/unlocker.py:57
+msgid "HNAUnlocker 需要管理员权限"
+msgstr "HNAUnlocker에는 관리자 권한이 필요합니다"
+
+#: module/hna/unlocker.py:57
+msgid "已打开的 HNAUnlocker 拒绝了这次请求"
+msgstr "열려 있는 HNAUnlocker가 이 요청을 거부했습니다"
+
+#: module/hna/unlocker.py:57
+msgid "当前游戏版本找不到帧率上限，HNAUnlocker 暂不支持"
+msgstr "이 게임 버전에서는 프레임 레이트 상한을 찾을 수 없어 HNAUnlocker가 아직 지원하지 않습니다"
+
+#: module/hna/unlocker.py:57
+msgid "没有正在运行的 HNAUnlocker"
+msgstr "실행 중인 HNAUnlocker가 없습니다"
+
+#: module/hna/unlocker.py:57
+msgid "游戏没有在限定时间内出现或加载完成"
+msgstr "게임이 제한 시간 안에 나타나거나 로드되지 않았습니다"

@@ -12,7 +12,9 @@ from dataclasses import dataclass
 INSTALLED_PATH = os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "HNAUnlocker", "HNAUnlocker.exe")
 # HNAUnlocker's Inno Setup AppId: the installer records the chosen folder under this uninstall key.
 UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{B7F4D8C1-6A2E-4C9B-8F13-4E9A2D5C8B71}_is1"
-FPS_RANGE = (10, 480)
+# HNAUnlocker accepts up to 480; 240 covers high-refresh monitors without settings nobody can use.
+FPS_RANGE = (10, 240)
+DEFAULT_FPS = 60
 FOV_RANGE = (-60.0, 60.0)
 
 
@@ -37,7 +39,7 @@ class UnlockerOptions:
             return min(max(value, low), high)
 
         return cls(
-            fps=number("hnaunlocker_fps", 120, int, *FPS_RANGE),
+            fps=number("hnaunlocker_fps", DEFAULT_FPS, int, *FPS_RANGE),
             fov=number("hnaunlocker_fov", 0.0, float, *FOV_RANGE),
             anti_fade=bool(config.get_value("hnaunlocker_anti_fade", True)),
             exit_with_game=bool(config.get_value("hnaunlocker_exit_with_game", True)),
@@ -214,3 +216,43 @@ def summarize_status(status):
         parts += [p for p in (_feature(status, "fov", "视场角", "°"), _feature(status, "antiFade", "防淡出")) if p]
         return "applied", "、".join(parts)
     return "pending", status.get("message") or state or ""
+
+
+# ── Live changes (HNAUnlocker forwards these to the instance that's running) ────────────────────
+
+LIVE_KEYS = frozenset({"hnaunlocker_fps", "hnaunlocker_fov", "hnaunlocker_anti_fade"})
+LIVE_TIMEOUT = 15  # Seconds to wait for the running instance's answer.
+
+
+def live_command(unlocker, options: UnlockerOptions):
+    """Only the values a running session accepts (window or headless): no --launch, nothing else."""
+    return [unlocker, "--fps", str(options.fps), "--fov", f"{options.fov:g}",
+            "--anti-fade", "on" if options.anti_fade else "off"]
+
+
+def apply_live(unlocker, options: UnlockerOptions, *, running, run=subprocess.run, version_of=file_version):
+    """Send new values to the HNAUnlocker that's running. Returns (status, exit code or None).
+
+    status: "applied", "not_running", "unknown" (can't tell if it runs), "unsupported" (too old),
+    "timeout", "failed" (it answered with an error; see the exit code) or "unreachable" (couldn't run it).
+    Never starts HNAUnlocker: with nothing running the same command would open a new window, so the
+    values simply take effect at the next launch. Never raises.
+    """
+    try:
+        if not running():
+            return "not_running", None
+    except Exception:
+        return "unknown", None
+    if not supports_command_line(unlocker, version_of):
+        return "unsupported", None
+    try:
+        result = run(live_command(unlocker, options), timeout=LIVE_TIMEOUT,
+                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return "timeout", None
+    except OSError:
+        return "unreachable", None
+    if result.returncode == EXIT_OK:
+        return "applied", EXIT_OK
+    return "failed", result.returncode
