@@ -132,6 +132,21 @@ def build(host):
     host.hnaInstallCard = build_hna_setup_card(host)
     from app.content.game_files import build_cards as build_game_file_cards
     host.gameUpdateCard, host.gameVerifyCard = build_game_file_cards(host)
+    host.gameAutoUpdateCard = SwitchSettingCard1(
+        FIF.SYNC,
+        tr("运行任务前自动更新游戏"),
+        tr("计划任务启动游戏前，如果官方有新版本就先更新；没能完成时使用已安装的版本继续运行"),
+        "game_auto_update",
+        parent=host.card_parent,
+    )
+    host.updateGameTimeoutCard = RangeSettingCard1(
+        "update_game_timeout",
+        [1, 24],
+        UiIcon.CLOCK,
+        tr("更新游戏时限（时）"),
+        tr("自动更新超过这个时间就先停下，已下载的部分会保留，下次继续"),
+        parent=host.card_parent,
+    )
     host.launcherPathCard = PushSettingCard(
         tr('修改'),
         FIF.GAME,

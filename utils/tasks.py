@@ -15,8 +15,9 @@
 AVAILABLE_TASKS = {
     "main": "完整运行",
     "routine": "日常",
-    # 更新游戏 / 预下载游戏 return with Nexus Anima download support (PLAN.md, milestone M4).
     "app_update": "更新 Nanafey 小助手",
+    "game_update": "更新游戏",
+    "game_pre_download": "预下载游戏",
     "game": "启动游戏",
     "notify": "测试消息推送",
 }

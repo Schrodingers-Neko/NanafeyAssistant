@@ -6,9 +6,11 @@ task run these on a worker thread and pass `progress` / `cancelled`.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
+from contextlib import contextmanager
 from dataclasses import dataclass, replace
 
 from . import GAME_EXE, servers
@@ -135,6 +137,46 @@ def ensure_idle():
         raise Busy(reason)
 
 
+def _lock_path(folder):
+    from utils import paths
+    key = hashlib.md5(os.path.normcase(os.path.abspath(folder)).encode("utf-8")).hexdigest()[:16]
+    return os.path.join(paths.cache_dir(), "game_files", f"{key}.lock")
+
+
+@contextmanager
+def files_lock(folder, path=None):
+    """Only one update, repair or pre-download per game folder, across the window and scheduled runs.
+
+    Raises Busy("files_busy") when another process (or job) holds it. The OS drops the lock if the
+    holder dies, so a crash never leaves the folder locked.
+    """
+    path = path or _lock_path(folder)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    stream = open(path, "a+b")
+    try:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise Busy("files_busy") from error
+        try:
+            yield
+        finally:
+            try:
+                if os.name == "nt":
+                    stream.seek(0)
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+            except OSError:
+                pass
+    finally:
+        stream.close()
+
+
 def run_verify(folder, remote: Remote, *, full=True, progress=None, cancelled=lambda: False):
     return verify.verify(folder, expected(remote), full=full, progress=progress, cancelled=cancelled)
 
@@ -144,8 +186,9 @@ def run_repair(folder, problems, remote: Remote, *, get=None, progress=None, can
     ensure_idle()
     # Its own part of the cache: clearing it after a repair mustn't throw away a pre-download.
     cache = os.path.join(cache_folder(folder), "repair")
-    result = repair.repair(folder, problems, remote.assets, remote.manifest, remote.plugins,
-                           cache=cache, get=get, progress=progress, cancelled=cancelled)
+    with files_lock(folder):
+        result = repair.repair(folder, problems, remote.assets, remote.manifest, remote.plugins,
+                               cache=cache, get=get, progress=progress, cancelled=cancelled)
     if result.ok:
         shutil.rmtree(cache, ignore_errors=True)
     return result
@@ -154,10 +197,11 @@ def run_repair(folder, problems, remote: Remote, *, get=None, progress=None, can
 def run_update(folder, remote: Remote, *, get=None, progress=None, cancelled=lambda: False):
     """Raises Busy while the game or HNAUnlocker runs."""
     ensure_idle()
-    old_md5, old_assets = installed_records(folder, remote, get=get)
-    return update.update(folder, remote.assets, remote.manifest, remote.plugins, version=remote.version,
-                         old_md5=old_md5, old_assets=old_assets, cache=cache_folder(folder), get=get,
-                         progress=progress, cancelled=cancelled, refuse=repair.refuse_reason)
+    with files_lock(folder):
+        old_md5, old_assets = installed_records(folder, remote, get=get)
+        return update.update(folder, remote.assets, remote.manifest, remote.plugins, version=remote.version,
+                             old_md5=old_md5, old_assets=old_assets, cache=cache_folder(folder), get=get,
+                             progress=progress, cancelled=cancelled, refuse=repair.refuse_reason)
 
 
 def run_predownload(folder, server, pre: api.Branch, installed: Remote, *, get=None, progress=None,
@@ -165,6 +209,7 @@ def run_predownload(folder, server, pre: api.Branch, installed: Remote, *, get=N
     """Download the pre-download build's new chunks into the cache; `installed` is the current build."""
     target = fetch_remote(server, pre, get=get, plugins=False)
     old_md5 = {asset.name: asset.md5 for asset in installed.assets if not asset.is_directory}
-    return update.predownload(folder, target.assets, target.manifest, old_md5=old_md5,
-                              old_assets=installed.assets, cache=cache_folder(folder), get=get,
-                              progress=progress, cancelled=cancelled)
+    with files_lock(folder):
+        return update.predownload(folder, target.assets, target.manifest, old_md5=old_md5,
+                                  old_assets=installed.assets, cache=cache_folder(folder), get=get,
+                                  progress=progress, cancelled=cancelled)

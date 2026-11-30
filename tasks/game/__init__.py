@@ -48,6 +48,8 @@ class GameStartupUnavailable(InputInterrupted, GameRecoveryError):
 def start(headless=None, *, optimize_graphics=True, screen_ready=None):
     task_power_request.acquire(log)
     log.hr("开始运行", 0)
+    from tasks.game.files import update_before_launch
+    update_before_launch(cfg)  # Once per run; never fails the run (PLAN.md, M4 step 7).
     if isinstance(getattr(cfg, "bound_account", None), str):
         pause_ctl.checkpoint()
         prepare_launch(cfg)

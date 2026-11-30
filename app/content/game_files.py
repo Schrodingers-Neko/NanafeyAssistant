@@ -36,6 +36,7 @@ def reason_text(reason):
         "unlocker_running": tr("HNAUnlocker 正在运行，请先关闭它"),
         "no_space": tr("游戏所在的磁盘空间不足"),
         "no_game": tr("未找到游戏，请先在「运行方式」中设置游戏路径"),
+        "files_busy": tr("另一个更新、修复或预下载正在进行（可能是计划任务），请等它完成"),
         "unsafe_path": tr("官方文件列表中有指向游戏文件夹外的路径，已停止"),
         "swap_failed": tr("替换文件时出错（文件可能正被占用），已还原到更新前的状态"),
         "rollback_failed": tr("替换文件时出错，且有文件没能还原。请运行「校验游戏文件」修复"),

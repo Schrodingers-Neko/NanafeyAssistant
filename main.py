@@ -704,10 +704,12 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
         app_update_task.start()
 
     elif action == "game_update":
-        game.update_via_launcher()
+        from tasks.game.files import update_game
+        return update_game(cfg) in ("updated", "up_to_date")
 
     elif action == "game_pre_download":
-        game.pre_download_via_launcher()
+        from tasks.game.files import predownload_game
+        return predownload_game(cfg) in ("done", "none")
 
     elif action == "notify":
         run_notify_action()

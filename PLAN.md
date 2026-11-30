@@ -342,7 +342,22 @@ Start Game becomes "更新游戏" (Update) when there's an update, "暂停" (Pau
 (Resume) after a pause; a small download button appears for a pre-download; a progress line with a bar sits
 above the buttons during any job. Starting the game is refused while an update or repair replaces files,
 and an update asks again right before the swap, so a game started mid-download stops it with nothing
-changed and the downloads kept. Still to do: download threads / speed limit / cache location settings, the unattended `game_update` task (step 7), fresh install (step 8). An
+changed and the downloads kept.
+
+Step 7 is in (2026-11-30): `tasks/game/files.py`. Before a run starts the game (`tasks.game.start`, so
+the full run, the game task, routines and workflows alike), it checks for an update at most once an hour
+(so a recovery restart doesn't check again but each round of a loop does), skips when the game is already
+running, and updates within "Update time limit" (`update_game_timeout`, 1–24 h, default 12). Settings →
+Game → Game files has the switch (`game_auto_update`, default on) and the limit. A failed, busy or
+unfinished update is logged and notified, and the run goes on with the installed version; a stop request
+from the GUI ends the download and then the run as usual. `game_update` and `game_pre_download` are tasks
+again (CLI, schedules, shortcuts), now on the Sophon code instead of HoYoPlay launcher automation; both
+ran from `main.py` on the real install (up to date, nothing to pre-download). A per-folder file lock
+(`game_files.files_lock`, in the cache folder, released by the OS if the holder dies) keeps the window
+and a scheduled run from updating, repairing or pre-downloading the same folder at once. Also fixed: the
+logger had no `exception()`, so the error paths of the HNAUnlocker installer card and the game-files jobs
+would have crashed instead of reporting. Still to do: download threads / speed limit / cache location
+settings, fresh install (step 8). An
 update between two real versions can only be tried on the next game release.
 
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried

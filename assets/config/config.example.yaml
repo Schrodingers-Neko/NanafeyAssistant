@@ -53,7 +53,8 @@ launcher_path: C:\Program Files\Nexus Anima\launcher.exe # 官方启动器安装
 
 update_via_launcher: False # 是否通过启动器更新游戏。暂不支持《崩坏：因缘精灵》，保持 false。
 start_game_timeout: 10 # 启动游戏超时时间（分）。
-update_game_timeout: 12 # 更新游戏超时时间（时）。
+update_game_timeout: 12 # 更新游戏超时时间（时），1 到 24。超时后已下载的部分会保留，下次继续。
+game_auto_update: true # 运行任务前，如果游戏有新版本，是否先自动更新。
 
 # HNAUnlocker：通过它启动游戏，应用帧率、视场角和防角色淡出（独立程序，GPL-3.0）
 game_server: auto # 游戏服务器，可选值："auto"（跟随所选客户端）, "cn"（国服）, "global"（国际服）。决定主页资讯、账号注册表和游戏下载的来源。

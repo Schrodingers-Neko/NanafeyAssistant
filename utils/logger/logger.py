@@ -139,6 +139,10 @@ class Logger(metaclass=SingletonMeta):
         """记录CRITICAL级别的日志."""
         self.logger.critical(message)
 
+    def exception(self, message):
+        """在 except 块中记录 ERROR 级别日志，并附上当前异常的调用栈."""
+        self.logger.error(message, exc_info=True)
+
     def hr(self, title, level: Literal[0, 1, 2] = 0, write=True):
         """
         格式化标题并打印或写入文件.
