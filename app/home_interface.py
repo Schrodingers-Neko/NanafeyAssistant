@@ -207,7 +207,8 @@ class LaunchPanel(GlassPanel):
         elif service.update_available():
             self._big("update", tr("继续更新") if service.paused else tr("更新游戏"), FIF.DOWNLOAD, not kind)
         else:
-            self._big("start", tr("开始游戏"), FIF.PLAY, self.launchEnabled and not service.writing)
+            updating = getattr(self, "updater", None) is not None and self.updater.busy
+            self._big("start", tr("开始游戏"), FIF.PLAY, self.launchEnabled and not service.writing and not updating)
         self.cancelButton.setVisible(launching)
         predownloading = kind == "predownload"
         self.predownloadButton.setVisible(predownloading or service.predownload_available())
@@ -226,7 +227,11 @@ class LaunchPanel(GlassPanel):
 
     def refresh(self):
         monitor = self.monitor
-        if monitor is not None and monitor.attaching:
+        updater = getattr(self, "updater", None)
+        if updater is not None and updater.busy:
+            self.chipMode, text = "attaching", tr("正在更新 HNAUnlocker…")
+            self.unlockerButton.setToolTip(tr("正在把 HNAUnlocker 更新到 Nanafey 附带的版本"))
+        elif monitor is not None and monitor.attaching:
             self.chipMode, text = "attaching", tr("正在应用 HNAUnlocker…")
             self.unlockerButton.setToolTip(tr("HNAUnlocker 正在附加到游戏"))
         elif monitor is not None and monitor.unlocker_missing():
@@ -290,6 +295,9 @@ class HomeInterface(QWidget):
         self.files.changed.connect(self._filesChanged)
         self.monitor = monitor_for(window)
         self.monitor.changed.connect(self._filesChanged)
+        from .content.hna_setup import updater_for
+        self.launchPanel.updater = updater_for(window)
+        self.launchPanel.updater.changed.connect(self._filesChanged)
         self.launchPanel.showFiles(self.files, self.monitor)
         home_background().changed.connect(self._backgroundChanged)
 

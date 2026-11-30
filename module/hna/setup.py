@@ -83,6 +83,29 @@ def status(config) -> Status:
     return Status(path, unlocker.file_version(path) if path else None)
 
 
+def auto_update_block(config, status=None, *, running=None, installed_path=None) -> str:
+    """Why HNAUnlocker can't be updated automatically right now, or "" when it can.
+
+    Automatic updates only bring a copy the user installed through its installer up to the release
+    this Nanafey pins. They never install HNAUnlocker where there was none, never replace a copy the
+    user pointed Nanafey to themselves, and wait while HNAUnlocker runs (the installer can't replace it).
+    "running" is the only reason worth trying again later in the same session.
+    """
+    if not config.get_value("hnaunlocker_enable", True):
+        return "disabled"
+    status = status or globals()["status"](config)
+    if status.path is None:
+        return "not_installed"
+    if status.version is None or tuple(status.version) >= RELEASE.version:
+        return "current"
+    installed = (installed_path or unlocker.installed_path)()
+    if installed is None or os.path.normcase(os.path.abspath(installed)) != os.path.normcase(os.path.abspath(status.path)):
+        return "custom"
+    if (running or is_running)():
+        return "running"
+    return ""
+
+
 def is_running():
     import psutil
     for process in psutil.process_iter(attrs=["name"]):

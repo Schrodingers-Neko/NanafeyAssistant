@@ -605,6 +605,10 @@ class MainWindow(FluentWindow):
         from .content.game_monitor import monitor_for
         self.gameFiles = service_for(self)  # Shared by Home and Settings → Game → Game files.
         self.gameMonitor = monitor_for(self)  # Is the game running (whoever started it); launch, end, attach.
+        from .content.hna_setup import updater_for
+        self.unlockerUpdater = updater_for(self)  # Brings HNAUnlocker up to the pinned release without asking.
+        self.gameMonitor.changed.connect(self.unlockerUpdater.maybe_update)
+        QTimer.singleShot(4000, self.unlockerUpdater.maybe_update)
         QTimer.singleShot(3000, self.gameFiles.maybe_check)
         self.launcherInterface = HomeInterface(self)
         self.unlockerLive = UnlockerLiveApplier(self)  # Unlocker setting changes reach the running game.
@@ -1524,6 +1528,11 @@ class MainWindow(FluentWindow):
 
     def startGame(self):
         if self._desktop_twin_hosting:
+            return
+        updater = getattr(self, 'unlockerUpdater', None)
+        if updater is not None and updater.busy and cfg.get_value("hnaunlocker_enable", True):
+            InfoBar.warning(title=tr('启动失败'), content=tr('正在更新 HNAUnlocker，完成后再启动游戏'),
+                            orient=Qt.Horizontal, position=InfoBarPosition.TOP, duration=5000, parent=self)
             return
         files = getattr(self, 'gameFiles', None)
         if files is not None and files.writing:

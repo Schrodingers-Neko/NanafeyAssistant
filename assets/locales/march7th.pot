@@ -1708,75 +1708,91 @@ msgstr ""
 msgid "帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"
 msgstr ""
 
-#: app/content/hna_setup.py:33
+#: app/content/hna_setup.py:40
 msgid "安装 HNAUnlocker 时发生意外错误：{error}"
 msgstr ""
 
-#: app/content/hna_setup.py:45
+#: app/content/hna_setup.py:52
 msgid "未安装。安装后才能应用帧率、视场角和防淡出"
 msgstr ""
 
-#: app/content/hna_setup.py:45
+#: app/content/hna_setup.py:52
 msgid "安装"
 msgstr ""
 
-#: app/content/hna_setup.py:46
+#: app/content/hna_setup.py:53
 msgid "已安装 {version}：{path}"
 msgstr ""
 
-#: app/content/hna_setup.py:48
+#: app/content/hna_setup.py:55
 msgid "版本过旧，需要更新到 {version} 或以上"
 msgstr ""
 
-#: app/content/hna_setup.py:51
+#: app/content/hna_setup.py:58
 msgid "可更新到 {version}"
 msgstr ""
 
-#: app/content/hna_setup.py:52
+#: app/content/hna_setup.py:59
 msgid "重新安装"
 msgstr ""
 
-#: app/content/hna_setup.py:62
+#: app/content/hna_setup.py:69
 msgid "HNAUnlocker 程序"
 msgstr ""
 
-#: app/content/hna_setup.py:74
-msgid "无法读取 HNAUnlocker 状态"
-msgstr ""
-
-#: app/content/hna_setup.py:84
-msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
+#: app/content/hna_setup.py:79
+msgid "正在自动更新 HNAUnlocker，请稍候"
 msgstr ""
 
 #: app/content/hna_setup.py:86
+msgid "无法读取 HNAUnlocker 状态"
+msgstr ""
+
+#: app/content/hna_setup.py:96
+msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
+msgstr ""
+
+#: app/content/hna_setup.py:98
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
 msgstr ""
 
-#: app/content/hna_setup.py:89
+#: app/content/hna_setup.py:101
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
 msgstr ""
 
-#: app/content/hna_setup.py:99
+#: app/content/hna_setup.py:112
 msgid "HNAUnlocker 安装失败"
 msgstr ""
 
-#: app/content/hna_setup.py:102
+#: app/content/hna_setup.py:115
 msgid "HNAUnlocker 已安装"
 msgstr ""
 
-#: app/content/hna_setup.py:107
+#: app/content/hna_setup.py:120
 msgid "安装 HNAUnlocker"
 msgstr ""
 
-#: app/content/hna_setup.py:108
+#: app/content/hna_setup.py:121
 msgid ""
 "将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
 "\n"
 "HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议。安装期间请保持网络连接，不要关闭助手。"
 msgstr ""
 
-#: app/content/hna_setup.py:126
+#: app/content/hna_setup.py:140
 msgid "正在准备安装 HNAUnlocker"
+msgstr ""
+
+#: app/content/hna_setup.py:200
+msgid "HNAUnlocker 自动更新失败"
+msgstr ""
+
+#: app/content/hna_setup.py:201
+msgid "可在「设置 → 游戏与启动 → HNAUnlocker 程序」中手动更新"
+msgstr ""
+
+#: app/content/hna_setup.py:207
+msgid "HNAUnlocker 已自动更新到 {version}"
 msgstr ""
 
 #: app/content/notify_model.py:51
@@ -3318,51 +3334,59 @@ msgstr ""
 msgid "结束游戏"
 msgstr ""
 
-#: app/home_interface.py:217
+#: app/home_interface.py:218
 msgid "暂停预下载"
 msgstr ""
 
-#: app/home_interface.py:218
+#: app/home_interface.py:219
 msgid "预下载 {version}"
 msgstr ""
 
-#: app/home_interface.py:230
-msgid "正在应用 HNAUnlocker…"
-msgstr ""
-
-#: app/home_interface.py:231
-msgid "HNAUnlocker 正在附加到游戏"
+#: app/home_interface.py:232
+msgid "正在更新 HNAUnlocker…"
 msgstr ""
 
 #: app/home_interface.py:233
+msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
+msgstr ""
+
+#: app/home_interface.py:235
+msgid "正在应用 HNAUnlocker…"
+msgstr ""
+
+#: app/home_interface.py:236
+msgid "HNAUnlocker 正在附加到游戏"
+msgstr ""
+
+#: app/home_interface.py:238
 msgid "HNAUnlocker 未应用 · 点击应用"
 msgstr ""
 
-#: app/home_interface.py:234
+#: app/home_interface.py:239
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr ""
 
-#: app/home_interface.py:245
+#: app/home_interface.py:250
 msgid "HNAUnlocker 未安装 · 点击安装"
 msgstr ""
 
-#: app/home_interface.py:246
+#: app/home_interface.py:251
 msgid "在设置中安装 HNAUnlocker {version}"
 msgstr ""
 
-#: app/home_interface.py:250
+#: app/home_interface.py:255
 msgid "HNAUnlocker {version} 可用，点击前往设置更新"
 msgstr ""
 
-#: app/home_interface.py:317
+#: app/home_interface.py:325
 msgid "正在获取游戏资讯…"
 msgstr ""
 
-#: app/home_interface.py:340
+#: app/home_interface.py:348
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr ""
 
-#: app/home_interface.py:354
+#: app/home_interface.py:362
 msgid "暂无活动横幅"
 msgstr ""
 
@@ -3378,151 +3402,155 @@ msgstr ""
 msgid "检测到新版本：{version}"
 msgstr ""
 
-#: app/main_window.py:669
+#: app/main_window.py:673
 msgid "任务"
 msgstr ""
 
-#: app/main_window.py:670
+#: app/main_window.py:674
 msgid "运行"
 msgstr ""
 
-#: app/main_window.py:672
+#: app/main_window.py:676
 msgid "工具箱"
 msgstr ""
 
-#: app/main_window.py:673
+#: app/main_window.py:677
 msgid "流程编排"
 msgstr ""
 
-#: app/main_window.py:693
+#: app/main_window.py:697
 msgid "设置"
 msgstr ""
 
-#: app/main_window.py:737
+#: app/main_window.py:741
 msgid "显示主界面"
 msgstr ""
 
-#: app/main_window.py:742
+#: app/main_window.py:746
 msgid "完整运行"
 msgstr ""
 
-#: app/main_window.py:747
+#: app/main_window.py:751
 msgid "启动游戏"
 msgstr ""
 
-#: app/main_window.py:806
+#: app/main_window.py:810
 msgid "无法打开首次配置向导"
 msgstr ""
 
-#: app/main_window.py:825
+#: app/main_window.py:829
 msgid "无法保存设置"
 msgstr ""
 
-#: app/main_window.py:827
+#: app/main_window.py:831
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr ""
 
-#: app/main_window.py:916
+#: app/main_window.py:920
 msgid "桌面分身运行中"
 msgstr ""
 
-#: app/main_window.py:917
+#: app/main_window.py:921
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 
-#: app/main_window.py:929
+#: app/main_window.py:933
 msgid "请先停止当前任务后再启动新任务"
 msgstr ""
 
-#: app/main_window.py:968
+#: app/main_window.py:972
 msgid "正在查看「{name}」"
 msgstr ""
 
-#: app/main_window.py:1003
+#: app/main_window.py:1007
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 
-#: app/main_window.py:1056
+#: app/main_window.py:1060
 msgid "桌面分身（运行中）"
 msgstr ""
 
-#: app/main_window.py:1064
+#: app/main_window.py:1068
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 
-#: app/main_window.py:1065
+#: app/main_window.py:1069
 msgid "打开分身窗口"
 msgstr ""
 
-#: app/main_window.py:1135
+#: app/main_window.py:1139
 msgid "搜索功能、设置、帮助"
 msgstr ""
 
-#: app/main_window.py:1136
+#: app/main_window.py:1140
 msgid "搜索（Ctrl+K）"
 msgstr ""
 
-#: app/main_window.py:1190
+#: app/main_window.py:1194
 msgid "更新成功"
 msgstr ""
 
-#: app/main_window.py:1213
+#: app/main_window.py:1217
 msgid "语言切换失败"
 msgstr ""
 
-#: app/main_window.py:1334
+#: app/main_window.py:1338
 msgid "配置已更新"
 msgstr ""
 
-#: app/main_window.py:1335
+#: app/main_window.py:1339
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr ""
 
-#: app/main_window.py:1346
+#: app/main_window.py:1350
 msgid "配置加载失败"
 msgstr ""
 
-#: app/main_window.py:1427
+#: app/main_window.py:1431
 msgid "程序已最小化到托盘"
 msgstr ""
 
-#: app/main_window.py:1530
+#: app/main_window.py:1534
 msgid "启动失败"
 msgstr ""
 
-#: app/main_window.py:1530
+#: app/main_window.py:1534
+msgid "正在更新 HNAUnlocker，完成后再启动游戏"
+msgstr ""
+
+#: app/main_window.py:1539
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 
-#: app/main_window.py:1542
+#: app/main_window.py:1551
 msgid "游戏已在运行"
 msgstr ""
 
-#: app/main_window.py:1543
+#: app/main_window.py:1552
 msgid "无需重复启动游戏"
 msgstr ""
 
-#: app/main_window.py:1559
+#: app/main_window.py:1568
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr ""
 
-#: app/main_window.py:1578
+#: app/main_window.py:1587
 msgid "结束游戏？"
 msgstr ""
 
-#: app/main_window.py:1578
+#: app/main_window.py:1587
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr ""
 
-#: app/main_window.py:1601
+#: app/main_window.py:1610
 msgid "启动成功(＾∀＾●)"
 msgstr ""
 
-#: app/main_window.py:1611
+#: app/main_window.py:1620
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr ""
 
-#: app/main_window.py:1612
+#: app/main_window.py:1621
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 
@@ -6071,39 +6099,39 @@ msgstr ""
 msgid "游戏返回的抽卡记录不完整，请重新打开跃迁记录后重试。"
 msgstr ""
 
-#: module/hna/setup.py:128
+#: module/hna/setup.py:151
 msgid "下载 HNAUnlocker 失败：{error}"
 msgstr ""
 
-#: module/hna/setup.py:131
+#: module/hna/setup.py:154
 msgid "HNAUnlocker 安装程序校验失败，已删除，请重试"
 msgstr ""
 
-#: module/hna/setup.py:141
+#: module/hna/setup.py:164
 msgid "HNAUnlocker 仅支持 Windows"
 msgstr ""
 
-#: module/hna/setup.py:144
+#: module/hna/setup.py:167
 msgid "HNAUnlocker 正在运行，请先关闭 HNAUnlocker（以及通过它启动的游戏）后再安装"
 msgstr ""
 
-#: module/hna/setup.py:162
+#: module/hna/setup.py:185
 msgid "安装 HNAUnlocker 超过 {minutes} 分钟仍未完成，已停止。安装日志：{log}"
 msgstr ""
 
-#: module/hna/setup.py:165
+#: module/hna/setup.py:188
 msgid "无法运行 HNAUnlocker 安装程序：{error}"
 msgstr ""
 
-#: module/hna/setup.py:167
+#: module/hna/setup.py:190
 msgid "安装失败"
 msgstr ""
 
-#: module/hna/setup.py:168
+#: module/hna/setup.py:191
 msgid "{reason}（退出码 {code}）。安装日志：{log}"
 msgstr ""
 
-#: module/hna/setup.py:174
+#: module/hna/setup.py:197
 msgid "安装程序已结束，但没有找到可用的 HNAUnlocker。安装日志：{log}"
 msgstr ""
 

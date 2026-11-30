@@ -152,3 +152,23 @@ def test_pinned_release_matches_published_checksum():
         "https://github.com/Schrodingers-Neko/HNAUnlocker/releases/download/v0.5.0/"
         "HNAUnlocker-0.5.0-win-x64-Setup.exe")
     assert len(setup.RELEASE.sha256) == 64 and setup.RELEASE.version >= unlocker.ATTACH_VERSION
+
+
+def test_automatic_updates_only_bring_an_installed_copy_up_to_the_pin():
+    def config(enabled=True):
+        return SimpleNamespace(get_value=lambda key, default=None: enabled if key == "hnaunlocker_enable" else default)
+
+    installed = "C:/Program Files/HNAUnlocker/HNAUnlocker.exe"
+    old = setup.Status(installed, (0, 4, 0))
+
+    def block(status, *, enabled=True, running=False, path=installed):
+        return setup.auto_update_block(config(enabled), status, running=lambda: running, installed_path=lambda: path)
+
+    assert block(old) == ""
+    assert block(old, running=True) == "running"           # Waits for HNAUnlocker to exit.
+    assert block(old, enabled=False) == "disabled"
+    assert block(setup.Status(None, None)) == "not_installed"  # Never installs it unasked.
+    assert block(setup.Status(installed, setup.RELEASE.version)) == "current"
+    assert block(setup.Status(installed, None)) == "current"    # Unknown version: leave it alone.
+    assert block(setup.Status("D:/Tools/HNAUnlocker.exe", (0, 4, 0))) == "custom"  # The user's own copy.
+    assert block(old, path=None) == "custom"

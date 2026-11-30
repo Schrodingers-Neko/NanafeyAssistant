@@ -222,6 +222,12 @@ saved accounts.
   closes the window, then ends the process after 10 s). The sidebar's Start Game button is gone (Home
   and the tray have it); the tray gained Start / End Game. Tests can't see or touch a real game
   (`process.LIVE` / `attach.ENABLED` off in conftest).
+- HNAUnlocker updates follow Nanafey (2026-11-30). The release stays pinned in `module/hna/setup.py`
+  (no online check). When a new Nanafey pins a newer release, `UnlockerAutoUpdater` installs it on its
+  own a few seconds after start: only over a copy installed through its installer and older than the
+  pin; never a first install, never over a custom `hnaunlocker_path` copy, never while HNAUnlocker
+  runs (it waits until it exits), once per session. Home shows "updating HNAUnlocker…" and Start Game
+  waits; the Settings card and Home's "update to x.y.z" note remain for the cases it skips.
 - Open: account switching (step 6): the client's registry key is known, but it doesn't store a UID
   under the value M7A reads, so account identity can't be verified yet.
 

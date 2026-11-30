@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:693
+#: app/main_window.py:697
 msgid "设置"
 msgstr "設定"
 
@@ -42,11 +42,11 @@ msgstr "更新履歴"
 msgid "抽卡记录"
 msgstr "ガチャ記録"
 
-#: app/main_window.py:672
+#: app/main_window.py:676
 msgid "工具箱"
 msgstr "ツールボックス"
 
-#: app/main_window.py:747
+#: app/main_window.py:751
 msgid "启动游戏"
 msgstr "ゲーム起動"
 
@@ -885,11 +885,11 @@ msgstr ""
 "このプロジェクトが気に入ったら、WeChat で作者にコーヒーをご馳走いただけます ☕\n"
 "皆さまの支援が開発と保守の原動力です 🚀"
 
-#: app/main_window.py:737
+#: app/main_window.py:741
 msgid "显示主界面"
 msgstr "メイン画面を表示"
 
-#: app/main_window.py:742
+#: app/main_window.py:746
 msgid "完整运行"
 msgstr "完全実行"
 
@@ -901,31 +901,31 @@ msgstr "終了"
 msgid "任务正在运行"
 msgstr "タスク実行中"
 
-#: app/main_window.py:929
+#: app/main_window.py:933
 msgid "请先停止当前任务后再启动新任务"
 msgstr "新しいタスクを開始する前に、現在のタスクを停止してください。"
 
-#: app/main_window.py:1334
+#: app/main_window.py:1338
 msgid "配置已更新"
 msgstr "設定を更新しました"
 
-#: app/main_window.py:1335
+#: app/main_window.py:1339
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "設定ファイルの変更を検出し、自動で再読み込みしました。"
 
-#: app/main_window.py:1346
+#: app/main_window.py:1350
 msgid "配置加载失败"
 msgstr "設定の読み込みに失敗しました"
 
-#: app/main_window.py:1601
+#: app/main_window.py:1610
 msgid "启动成功(＾∀＾●)"
 msgstr "起動成功 (＾∀＾●)"
 
-#: app/main_window.py:1530
+#: app/main_window.py:1534
 msgid "启动失败"
 msgstr "起動失敗"
 
-#: app/main_window.py:1611
+#: app/main_window.py:1620
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "ゲームパス設定エラー (╥╯﹏╰╥)"
 
@@ -950,7 +950,7 @@ msgstr "ダウンロード完了後、クラウド・崩壊：スターレイル
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "ゲーム起動中 (❁´◡`❁)"
 
-#: app/main_window.py:1427
+#: app/main_window.py:1431
 msgid "程序已最小化到托盘"
 msgstr "アプリをトレイに最小化しました。"
 
@@ -2727,7 +2727,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1190
+#: app/main_window.py:1194
 msgid "更新成功"
 msgstr "更新しました"
 
@@ -3906,7 +3906,7 @@ msgstr "イベント情報の通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "実行するたびに、イベント情報のスクリーンショット付き通知を送信します"
 
-#: app/main_window.py:673
+#: app/main_window.py:677
 msgid "流程编排"
 msgstr "ワークフロー編成"
 
@@ -4770,11 +4770,11 @@ msgstr "Fate[UBW]キャラクターコラボ跳躍"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光円錐コラボ跳躍"
 
-#: app/main_window.py:1542
+#: app/main_window.py:1551
 msgid "游戏已在运行"
 msgstr "ゲームはすでに起動しています"
 
-#: app/main_window.py:1543
+#: app/main_window.py:1552
 msgid "无需重复启动游戏"
 msgstr "再度ゲームを起動する必要はありません"
 
@@ -5105,7 +5105,7 @@ msgstr "実行完了(＾∀＾●)"
 msgid "执行出错"
 msgstr "実行エラー"
 
-#: app/main_window.py:1213
+#: app/main_window.py:1217
 msgid "语言切换失败"
 msgstr "言語の切り替えに失敗しました"
 
@@ -6048,7 +6048,7 @@ msgstr "再接続"
 msgid "隐藏"
 msgstr "非表示"
 
-#: app/main_window.py:1003
+#: app/main_window.py:1007
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "メインデスクトップのタスクを終了してから分身に接続してください。"
 
@@ -6156,24 +6156,24 @@ msgid "这是运行在桌面分身中的小助手。分身内固定使用前台�
 msgstr ""
 "デスクトップ分身内で実行中のアシスタントです。分身内では常にフォアグラウンドモードを使い、画質や解像度を変更せず、タスク完了後のシャットダウンなども実行しません"
 
-#: app/main_window.py:1056
+#: app/main_window.py:1060
 msgid "桌面分身（运行中）"
 msgstr "デスクトップ分身（実行中）"
 
-#: app/main_window.py:916
+#: app/main_window.py:920
 msgid "桌面分身运行中"
 msgstr "デスクトップ分身を実行中"
 
-#: app/main_window.py:1064
+#: app/main_window.py:1068
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "タスク・定期タスク・設定は分身内のアシスタントに引き継がれました。競合を避けるためメイン画面は一時停止中で、分身からサインアウトすると自動で元に戻ります。"
 
-#: app/main_window.py:917
+#: app/main_window.py:921
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "メイン画面の一時停止中はタスクを開始できません。分身内のアシスタントから実行してください"
 
-#: app/main_window.py:1065
+#: app/main_window.py:1069
 msgid "打开分身窗口"
 msgstr "分身ウィンドウを開く"
 
@@ -8062,7 +8062,7 @@ msgstr "しばらくすると自動で再試行します。"
 msgid "相机"
 msgstr "カメラ"
 
-#: app/main_window.py:670
+#: app/main_window.py:674
 msgid "运行"
 msgstr "実行"
 
@@ -8234,7 +8234,7 @@ msgstr "設定の書き込みは一時停止中です。再開後に保存して
 msgid "操作类型"
 msgstr "操作の種類"
 
-#: app/main_window.py:669
+#: app/main_window.py:673
 msgid "任务"
 msgstr "タスク"
 
@@ -9213,7 +9213,7 @@ msgstr "別の言葉で検索：{words}"
 msgid "搜索「{query}」"
 msgstr "「{query}」の検索結果"
 
-#: app/main_window.py:1135
+#: app/main_window.py:1139
 msgid "搜索功能、设置、帮助"
 msgstr "機能・設定・ヘルプを検索"
 
@@ -9225,7 +9225,7 @@ msgstr "設定を検索"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "設定・タスク・ヘルプ・ツールを検索"
 
-#: app/main_window.py:1136
+#: app/main_window.py:1140
 msgid "搜索（Ctrl+K）"
 msgstr "検索（Ctrl+K）"
 
@@ -9394,7 +9394,7 @@ msgstr "リセット"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "アシスタントがバックグラウンドでも、グローバルホットキーでタスクの停止・一時停止や自動会話の切り替えができます。"
 
-#: app/main_window.py:1612
+#: app/main_window.py:1621
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "「設定 → 実行方法 → ゲームパス」で正しいゲームファイルを選択してください。"
 
@@ -10765,7 +10765,7 @@ msgstr "アカウントの処理中です。しばらくしてからお試しく
 msgid "正在暂停"
 msgstr "一時停止中"
 
-#: app/main_window.py:968
+#: app/main_window.py:972
 msgid "正在查看「{name}」"
 msgstr "「{name}」を表示中"
 
@@ -10969,7 +10969,7 @@ msgstr "警告とエラー"
 msgid "计划未能启动，请查看运行日志"
 msgstr "スケジュールを開始できませんでした。実行ログを確認してください。"
 
-#: app/main_window.py:1559
+#: app/main_window.py:1568
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "このアカウントと同じサーバーのゲームパスを指定してください"
 
@@ -11348,7 +11348,7 @@ msgstr "開拓力消化、デイリー訓練、報酬受け取り、歴戦余韻
 msgid "只有 Windows 通知"
 msgstr "Windows 通知のみ"
 
-#: app/main_window.py:827
+#: app/main_window.py:831
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "「設定 › 詳細設定」からウィザードを開き直せます。"
 
@@ -11510,7 +11510,7 @@ msgstr "全タスクに対応します。バックグラウンド実行に切り
 msgid "新手"
 msgstr "初心者"
 
-#: app/main_window.py:825
+#: app/main_window.py:829
 msgid "无法保存设置"
 msgstr "設定を保存できません"
 
@@ -11518,7 +11518,7 @@ msgstr "設定を保存できません"
 msgid "无法保存设置：{error}"
 msgstr "設定を保存できません：{error}"
 
-#: app/main_window.py:806
+#: app/main_window.py:810
 msgid "无法打开首次配置向导"
 msgstr "初期設定を開けません"
 
@@ -12091,7 +12091,7 @@ msgstr "カメラが低い角度や近距離でもキャラクターを不透明
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr "ゲーム終了時に HNAUnlocker を閉じる"
 
-#: app/content/hna_setup.py:33
+#: app/content/hna_setup.py:40
 msgid "安装 HNAUnlocker 时发生意外错误：{error}"
 msgstr "HNAUnlocker のインストール中に予期しないエラーが発生しました：{error}"
 
@@ -12099,64 +12099,64 @@ msgstr "HNAUnlocker のインストール中に予期しないエラーが発生
 msgid "未知版本"
 msgstr "不明なバージョン"
 
-#: app/content/hna_setup.py:45
+#: app/content/hna_setup.py:52
 msgid "未安装。安装后才能应用帧率、视场角和防淡出"
 msgstr "未インストールです。フレームレート、視野角、フェード防止を適用するにはインストールしてください"
 
-#: app/content/hna_setup.py:45
+#: app/content/hna_setup.py:52
 msgid "安装"
 msgstr "インストール"
 
-#: app/content/hna_setup.py:46
+#: app/content/hna_setup.py:53
 msgid "已安装 {version}：{path}"
 msgstr "インストール済み {version}：{path}"
 
-#: app/content/hna_setup.py:48
+#: app/content/hna_setup.py:55
 msgid "版本过旧，需要更新到 {version} 或以上"
 msgstr "バージョンが古いため、{version} 以降に更新してください"
 
-#: app/content/hna_setup.py:51
+#: app/content/hna_setup.py:58
 msgid "可更新到 {version}"
 msgstr "{version} に更新できます"
 
-#: app/content/hna_setup.py:52
+#: app/content/hna_setup.py:59
 msgid "重新安装"
 msgstr "再インストール"
 
-#: app/content/hna_setup.py:62
+#: app/content/hna_setup.py:69
 msgid "HNAUnlocker 程序"
 msgstr "HNAUnlocker 本体"
 
-#: app/content/hna_setup.py:74
+#: app/content/hna_setup.py:86
 msgid "无法读取 HNAUnlocker 状态"
 msgstr "HNAUnlocker の状態を読み取れません"
 
-#: app/content/hna_setup.py:84
+#: app/content/hna_setup.py:96
 msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
 msgstr ""
 "HNAUnlocker をインストールしています。初回は Microsoft ランタイムのダウンロードが必要な場合があります。しばらくお待ちください"
 
-#: app/content/hna_setup.py:86
+#: app/content/hna_setup.py:98
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
 msgstr "HNAUnlocker のインストーラーをダウンロード中：{done:.1f} / {total:.1f} MB"
 
-#: app/content/hna_setup.py:89
+#: app/content/hna_setup.py:101
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
 msgstr "HNAUnlocker のインストーラーをダウンロード中：{done:.1f} MB"
 
-#: app/content/hna_setup.py:99
+#: app/content/hna_setup.py:112
 msgid "HNAUnlocker 安装失败"
 msgstr "HNAUnlocker のインストールに失敗しました"
 
-#: app/content/hna_setup.py:102
+#: app/content/hna_setup.py:115
 msgid "HNAUnlocker 已安装"
 msgstr "HNAUnlocker をインストールしました"
 
-#: app/content/hna_setup.py:107
+#: app/content/hna_setup.py:120
 msgid "安装 HNAUnlocker"
 msgstr "HNAUnlocker をインストール"
 
-#: app/content/hna_setup.py:108
+#: app/content/hna_setup.py:121
 msgid ""
 "将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
 "\n"
@@ -12166,43 +12166,43 @@ msgstr ""
 "\n"
 "HNAUnlocker はゲームのプロセスを変更するため、ゲームの利用規約に違反する可能性があります。インストール中はネットワークに接続したまま、アシスタントを閉じないでください。"
 
-#: app/content/hna_setup.py:126
+#: app/content/hna_setup.py:140
 msgid "正在准备安装 HNAUnlocker"
 msgstr "HNAUnlocker のインストールを準備しています"
 
-#: module/hna/setup.py:128
+#: module/hna/setup.py:151
 msgid "下载 HNAUnlocker 失败：{error}"
 msgstr "HNAUnlocker のダウンロードに失敗しました：{error}"
 
-#: module/hna/setup.py:131
+#: module/hna/setup.py:154
 msgid "HNAUnlocker 安装程序校验失败，已删除，请重试"
 msgstr "HNAUnlocker のインストーラーの検証に失敗したため削除しました。もう一度お試しください"
 
-#: module/hna/setup.py:141
+#: module/hna/setup.py:164
 msgid "HNAUnlocker 仅支持 Windows"
 msgstr "HNAUnlocker は Windows のみ対応しています"
 
-#: module/hna/setup.py:144
+#: module/hna/setup.py:167
 msgid "HNAUnlocker 正在运行，请先关闭 HNAUnlocker（以及通过它启动的游戏）后再安装"
 msgstr "HNAUnlocker が実行中です。HNAUnlocker（とそれで起動したゲーム）を閉じてからインストールしてください"
 
-#: module/hna/setup.py:162
+#: module/hna/setup.py:185
 msgid "安装 HNAUnlocker 超过 {minutes} 分钟仍未完成，已停止。安装日志：{log}"
 msgstr "HNAUnlocker のインストールが {minutes} 分を超えても完了しなかったため中止しました。インストールログ：{log}"
 
-#: module/hna/setup.py:165
+#: module/hna/setup.py:188
 msgid "无法运行 HNAUnlocker 安装程序：{error}"
 msgstr "HNAUnlocker のインストーラーを実行できません：{error}"
 
-#: module/hna/setup.py:167
+#: module/hna/setup.py:190
 msgid "安装失败"
 msgstr "インストールに失敗しました"
 
-#: module/hna/setup.py:168
+#: module/hna/setup.py:191
 msgid "{reason}（退出码 {code}）。安装日志：{log}"
 msgstr "{reason}（終了コード {code}）。インストールログ：{log}"
 
-#: module/hna/setup.py:174
+#: module/hna/setup.py:197
 msgid "安装程序已结束，但没有找到可用的 HNAUnlocker。安装日志：{log}"
 msgstr "インストーラーは終了しましたが、使用できる HNAUnlocker が見つかりません。インストールログ：{log}"
 
@@ -12289,15 +12289,15 @@ msgstr "ゲーム開始"
 msgid "刷新主页内容"
 msgstr "ホームの内容を更新"
 
-#: app/home_interface.py:317
+#: app/home_interface.py:325
 msgid "正在获取游戏资讯…"
 msgstr "ゲームのお知らせを取得しています…"
 
-#: app/home_interface.py:340
+#: app/home_interface.py:348
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr "ゲームのお知らせを取得できません。ネットワークを確認してから右上の更新をクリックしてください"
 
-#: app/home_interface.py:354
+#: app/home_interface.py:362
 msgid "暂无活动横幅"
 msgstr "現在バナーはありません"
 
@@ -12701,15 +12701,15 @@ msgstr "公式のファイル一覧を取得中"
 msgid "游戏文件"
 msgstr "ゲームファイル"
 
-#: app/home_interface.py:217
+#: app/home_interface.py:218
 msgid "暂停预下载"
 msgstr "事前ダウンロードを一時停止"
 
-#: app/home_interface.py:218
+#: app/home_interface.py:219
 msgid "预下载 {version}"
 msgstr "{version} を事前ダウンロード"
 
-#: app/main_window.py:1530
+#: app/main_window.py:1539
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "ゲームファイルを更新または修復中です。完了してからゲームを起動してください"
 
@@ -12840,27 +12840,27 @@ msgstr "終了中…"
 msgid "结束游戏"
 msgstr "ゲームを終了"
 
-#: app/home_interface.py:230
+#: app/home_interface.py:235
 msgid "正在应用 HNAUnlocker…"
 msgstr "HNAUnlocker を適用中…"
 
-#: app/home_interface.py:231
+#: app/home_interface.py:236
 msgid "HNAUnlocker 正在附加到游戏"
 msgstr "HNAUnlocker をゲームにアタッチしています"
 
-#: app/home_interface.py:233
+#: app/home_interface.py:238
 msgid "HNAUnlocker 未应用 · 点击应用"
 msgstr "HNAUnlocker 未適用 · クリックで適用"
 
-#: app/home_interface.py:234
+#: app/home_interface.py:239
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "ゲームは実行中ですが、HNAUnlocker がアタッチされていません"
 
-#: app/main_window.py:1578
+#: app/main_window.py:1587
 msgid "结束游戏？"
 msgstr "ゲームを終了しますか？"
 
-#: app/main_window.py:1578
+#: app/main_window.py:1587
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "実行中のゲームを閉じます。保存していない進行状況は失われる可能性があります。"
 
@@ -12868,14 +12868,42 @@ msgstr "実行中のゲームを閉じます。保存していない進行状況
 msgid "HNAUnlocker 已失去对游戏的访问，正在尝试还原，暂时不接受新设置"
 msgstr "HNAUnlocker がゲームへのアクセスを失い、変更を元に戻しています。現在は新しい設定を受け付けません"
 
-#: app/home_interface.py:245
+#: app/home_interface.py:250
 msgid "HNAUnlocker 未安装 · 点击安装"
 msgstr "HNAUnlocker 未インストール · クリックでインストール"
 
-#: app/home_interface.py:246
+#: app/home_interface.py:251
 msgid "在设置中安装 HNAUnlocker {version}"
 msgstr "設定で HNAUnlocker {version} をインストール"
 
-#: app/home_interface.py:250
+#: app/home_interface.py:255
 msgid "HNAUnlocker {version} 可用，点击前往设置更新"
 msgstr "HNAUnlocker {version} が利用できます。クリックして設定で更新"
+
+#: app/content/hna_setup.py:79
+msgid "正在自动更新 HNAUnlocker，请稍候"
+msgstr "HNAUnlocker を自動更新しています。しばらくお待ちください"
+
+#: app/content/hna_setup.py:200
+msgid "HNAUnlocker 自动更新失败"
+msgstr "HNAUnlocker の自動更新に失敗しました"
+
+#: app/content/hna_setup.py:201
+msgid "可在「设置 → 游戏与启动 → HNAUnlocker 程序」中手动更新"
+msgstr "「設定 → ゲームと起動 → HNAUnlocker プログラム」で手動更新できます"
+
+#: app/content/hna_setup.py:207
+msgid "HNAUnlocker 已自动更新到 {version}"
+msgstr "HNAUnlocker を {version} に自動更新しました"
+
+#: app/home_interface.py:232
+msgid "正在更新 HNAUnlocker…"
+msgstr "HNAUnlocker を更新中…"
+
+#: app/home_interface.py:233
+msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
+msgstr "HNAUnlocker を Nanafey 同梱のバージョンに更新しています"
+
+#: app/main_window.py:1534
+msgid "正在更新 HNAUnlocker，完成后再启动游戏"
+msgstr "HNAUnlocker を更新中です。完了してからゲームを起動してください"

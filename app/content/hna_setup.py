@@ -9,6 +9,13 @@ from module.localization import tr
 from module.logger import log
 
 
+_installing = [False]  # One HNAUnlocker install at a time, whether the card or the auto-updater runs it.
+
+
+def installing():
+    return _installing[0]
+
+
 class _Signals(QObject):
     progress = Signal(object, object)
     done = Signal(object, str)
@@ -62,10 +69,15 @@ class HnaSetupCard(QObject):
         self.card = PushSettingCard(tr("安装"), FIF.DOWNLOAD, tr("HNAUnlocker 程序"), "", parent=host.card_parent)
         self.card.clicked.connect(self.start)
         self.card.refresh_status = self.refresh
+        updater_for(host.window).changed.connect(self.refresh)  # Shows an automatic update as it runs.
         self.refresh()
 
     def refresh(self):
         if self.task is not None:
+            return
+        if installing():
+            self.card.setContent(tr("正在自动更新 HNAUnlocker，请稍候"))
+            self.card.button.setEnabled(False)
             return
         try:
             text, button = describe(setup.status(cfg))
@@ -91,6 +103,7 @@ class HnaSetupCard(QObject):
     @Slot(object, str)
     def finished(self, result, error):
         self.task = None
+        _installing[0] = False
         self.refresh()
         home = getattr(self.host.window, "launcherInterface", None)
         if home is not None:
@@ -117,8 +130,9 @@ class HnaSetupCard(QObject):
 
     @Slot()
     def start(self):
-        if self.task is not None or not self.confirm():
+        if self.task is not None or installing() or not self.confirm():
             return
+        _installing[0] = True
         self.task = _Install()
         self.task.signals.progress.connect(self.progress)
         self.task.signals.done.connect(self.finished)
@@ -130,3 +144,83 @@ class HnaSetupCard(QObject):
 def build_card(host):
     host.hnaSetup = HnaSetupCard(host)
     return host.hnaSetup.card
+
+
+class UnlockerAutoUpdater(QObject):
+    """Brings an installed HNAUnlocker up to the release this Nanafey pins, without asking.
+
+    Runs a few seconds after start, and again whenever the game monitor reports a change, so an update
+    that had to wait for HNAUnlocker to exit goes ahead once it has. At most one attempt per session:
+    a failure is reported once and the user can still update from Settings.
+    """
+    changed = Signal()
+
+    def __init__(self, window):
+        super().__init__(window)
+        self.window = window
+        self.task = None
+        self.done = False       # Tried (or nothing to do) this session
+
+    @property
+    def busy(self):
+        return self.task is not None
+
+    @Slot()
+    def maybe_update(self):
+        from module.hna import content
+        if self.done or self.task is not None or installing() or not content.NETWORK_ENABLED:
+            return
+        monitor = getattr(self.window, "gameMonitor", None)
+        if monitor is not None and monitor.launching:
+            return  # Not while a launch through HNAUnlocker is starting; the next change retries.
+        try:
+            reason = setup.auto_update_block(cfg)
+        except Exception as error:
+            log.warning(f"检查 HNAUnlocker 是否需要更新失败：{error}")
+            self.done = True
+            return
+        if reason == "running":
+            return  # The installer can't replace a running HNAUnlocker: wait for it to exit.
+        self.done = True
+        if reason:
+            return
+        log.info(f"正在自动将 HNAUnlocker 更新到 {setup.RELEASE.label}")
+        _installing[0] = True
+        self.task = _Install()
+        self.task.signals.done.connect(self.finished)
+        QThreadPool.globalInstance().start(self.task)
+        self.changed.emit()
+        self._refresh_views()
+
+    @Slot(object, str)
+    def finished(self, result, error):
+        self.task = None
+        _installing[0] = False
+        if error:
+            InfoBar.warning(tr("HNAUnlocker 自动更新失败"),
+                            error + "\n" + tr("可在「设置 → 游戏与启动 → HNAUnlocker 程序」中手动更新"),
+                            orient=Qt.Orientation.Vertical, isClosable=True, duration=-1,
+                            position=InfoBarPosition.TOP, parent=self.window)
+        else:
+            version = ".".join(map(str, result.version)) if result.version else setup.RELEASE.label
+            log.info(f"HNAUnlocker 已自动更新到 {version}")
+            InfoBar.success(tr("HNAUnlocker 已自动更新到 {version}").format(version=version), "", duration=4000,
+                            position=InfoBarPosition.TOP, parent=self.window)
+        self.changed.emit()
+        self._refresh_views()
+
+    def _refresh_views(self):
+        home = getattr(self.window, "launcherInterface", None)
+        if home is not None:
+            home.refreshLaunchPanel()
+
+
+def updater_for(window):
+    updater = getattr(window, "unlockerUpdater", None)
+    if not isinstance(updater, UnlockerAutoUpdater):
+        updater = UnlockerAutoUpdater(window)
+        try:
+            window.unlockerUpdater = updater
+        except AttributeError:
+            pass
+    return updater
