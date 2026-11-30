@@ -273,8 +273,9 @@ saved accounts.
 
 **Plan.** Each step lands, with tests, before the next:
 1. **Sophon library (`module/hna/sophon/`, no Qt):** API client (branches, build, plugins; retries,
-   timeouts, proxy setting), manifest decoder (a small wire-format reader for the known schema, so
-   only `zstandard` is a new dependency), local state reader (`config.ini`, `pkg_version`,
+   timeouts, proxy setting), manifest decoder (a small wire-format reader for the known schema, so no
+   protobuf dependency; zstd comes from Python 3.14's `compression.zstd`, or `backports.zstd` that
+   py7zr already installs on 3.12 / 3.13 — no new dependency), local state reader (`config.ini`, `pkg_version`,
    installed plugin versions). Offline fixtures: a fake manifest, chunks and plugin zip.
 2. **Verify (read-only):** expected state = base manifest overlaid with each installed plugin's
    validation entries. Size check first (seconds), full MD5 on request (minutes; threaded, cancellable,
@@ -301,6 +302,13 @@ saved accounts.
 8. **Fresh install** (choose a folder, download the whole game): after updates work, since the
    official launcher covers it today.
 
+**Status (2026-11-30):** steps 1 and 2 are in as a library, without UI yet. `module/hna/sophon/`
+(`api`, `manifest`, `local`, `verify`) reads branches, builds, plugins and manifests for either server,
+builds the expected state (base build + plugin files), and verifies quickly (sizes) or fully (MD5,
+threaded, cancellable). On the user's install both passed: 620/620 files, 17.1 GB, the 8 plugin-patched
+files matching the plugin's checksums. zstd comes from Python itself (`compression.zstd` on 3.14,
+`backports.zstd` via py7zr on 3.12 / 3.13). Next: repair (step 3), then the Settings / Home UI.
+
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried
 end to end on the next game version, so it is built against recorded manifests and fixtures first.
 
@@ -317,7 +325,10 @@ the official release.
 2. **Placeholder pages** reading "Available after the official release" for daily check-in,
    community check-in, the reward calendar, daily note, data center and calculator.
 3. **Gacha log:** re-target M7A's `module/gacha` (records, stats, UIGF export) to Nexus Anima pool
-   types once the endpoint and auth-key location are known (spike S3). Until then, show the page with
+   types once the endpoint and auth-key location are known (spike S3). **2026-11-30:** the beta's history
+   is an in-game screen with no readable link (S3), so 抽卡记录 is a placeholder page
+   (`app/gacha/placeholder.py`, `module.gacha.NEXUS_ANIMA_SUPPORTED = False`) until the official release
+   offers a web history page or an account API. Until then, show the page with
    import/export disabled.
 4. Port anything genshin.py lacks from Fufu's C# (likely Miyoushe community/cloud check-in and the
    device fingerprint).
@@ -352,7 +363,7 @@ the official release.
 |---|---|---|
 | S1 | Is Nexus Anima in HoYoPlay's API (`hyp-connect`): game content, branches, Sophon builds? **Yes (2026-11-28):** the CN beta's standalone HoYoPlay launcher uses `launcher_id=43JGi7muvL`, game `b1Sa67ugM6` (`abc_cn`). `getAllGameBasicInfo` gives a still background, a video and a theme image; `getGameContent` gives banners, posts and social links; `getGameBranches` gives a Sophon `main` branch (tag 0.75.0, chunk download mode); `getGamePackages` is empty. | M3, M4 |
 | S2 | Nexus Anima's registry value names for the login session and graphics settings. **Partly answered:** key `HKCU\Software\miHoYo\ABC` (CN beta), login session `MIHOYOSDK_ADL_PROD_CN_h3123967166`, Unity `Screenmanager *` values for resolution. Still unknown: where the client keeps the logged-in UID. | M2 |
-| S3 | Gacha endpoint and where the auth key lives (game web cache?) | M5 |
+| S3 | Gacha endpoint and where the auth key lives (game web cache?). **Answered for the CN beta (2026-11-30): there is none to recover.** The history screen is drawn by the game, not a web page: opening and scrolling it wrote nothing to `webCaches` (`data_2` unchanged since 26 Nov), started no web view, and the game's only new HTTPS connection was to `abc-log-upload.mihoyo.com` (telemetry); the records come over the game server's UDP connection. Star Rail's method (cached `getGachaLog?authkey=…` in `data_2`, as M7A and Star Rail Station do) can't apply. Revisit at the official release: an official web history page or a Miyoushe/HoYoLAB key for `abc_cn` (`genAuthKey`) would make it possible. | M5 |
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
 | S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |
