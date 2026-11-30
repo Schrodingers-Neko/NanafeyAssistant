@@ -195,8 +195,16 @@ saved accounts.
   window). Once the window is up it waits at most 60 s for the status file and logs what was applied;
   tasks continue either way. Older or unreadable versions get the 0.3.0 window-mode command line.
   Verified on the user's PC (2026-11-28): the game started from Nanafey through headless 0.4.0, with
-  no HNAUnlocker window, and the log reported the applied settings. Not yet used: `--stop` and live FPS / FOV / anti-fade changes
-  from the settings page.
+  no HNAUnlocker window, and the log reported the applied settings. Live FPS / FOV / anti-fade changes
+  from the settings page are sent to the running session (`app/content/hna_live.py`); `--stop` isn't used.
+- Seen 2026-11-30: a headless 0.4.0 session lost access to the game's memory about 2.5 minutes in
+  ("access denied", Win32 error 5, while reading the FPS cap; most likely the game's anti-cheat),
+  couldn't fully restore its anti-fade hook, and quit with exit code 5 (`restore-incomplete`) while the
+  game kept running. It was the first such entry in HNAUnlocker's whole log. Nanafey then sent setting
+  changes nowhere without saying so. Now `UnlockerWatcher` notices a session ending with an error while
+  the game runs and says so at once, and a setting change made while the game runs without HNAUnlocker
+  explains why it can't apply (with HNAUnlocker's own reason). The access loss itself is HNAUnlocker's
+  side; worth reporting to it if it happens again.
 - Open: account switching (step 6): the client's registry key is known, but it doesn't store a UID
   under the value M7A reads, so account identity can't be verified yet.
 

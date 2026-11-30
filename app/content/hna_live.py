@@ -1,8 +1,16 @@
 """Send HNAUnlocker setting changes (FPS, field of view, anti-fade) to the game that's running.
 
 Changes are sent a moment after the last edit, so dragging a slider sends one update. With no
-HNAUnlocker running nothing is sent: the values take effect at the next launch.
+HNAUnlocker running nothing is sent: the values take effect at the next launch. If the game is running
+without HNAUnlocker (say it stopped with an error part-way through), the user is told so, with
+HNAUnlocker's own reason when there is one, instead of the change silently going nowhere.
+
+`UnlockerWatcher` also notices the moment a background HNAUnlocker session ends with an error while the
+game keeps running, so the user learns that FPS / FOV / anti-fade stopped applying without having to
+change a setting first.
 """
+import os
+
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, QTimer, Signal, Slot
 from qfluentwidgets import InfoBar, InfoBarPosition
 
@@ -16,8 +24,16 @@ from .settings_state import config_events
 DELAY_MS = 700
 
 
+WATCH_MS = 10_000
+
+
 class _Signals(QObject):
-    done = Signal(str, object)
+    done = Signal(str, object, object)
+
+
+def _stopped_reason():
+    """HNAUnlocker's reason when its last background session ended with an error, else None."""
+    return unlocker.stopped_reason(unlocker.read_status(unlocker.status_file_path()))
 
 
 class _Apply(QRunnable):
@@ -28,13 +44,16 @@ class _Apply(QRunnable):
 
     def run(self):
         from module.hna.setup import is_running
+        detail = None
         try:
             status, code = unlocker.apply_live(self.path, self.options, running=is_running)
+            if status == "not_running" and unlocker.game_running():
+                status, detail = "game_alone", _stopped_reason()
         except Exception as error:  # apply_live doesn't raise; the worker must still report back.
             log.warning(f"应用 HNAUnlocker 设置失败：{error}")
             status, code = "unreachable", None
         try:
-            self.signals.done.emit(status, code)
+            self.signals.done.emit(status, code, detail)
         except RuntimeError:
             pass  # The window closed meanwhile.
 
@@ -67,8 +86,8 @@ class UnlockerLiveApplier(QObject):
         self.task.signals.done.connect(self.finished)
         QThreadPool.globalInstance().start(self.task)
 
-    @Slot(str, object)
-    def finished(self, status, code):
+    @Slot(str, object, object)
+    def finished(self, status, code, detail=None):
         self.task = None
         if self.pending:
             self.pending = False
@@ -91,7 +110,59 @@ class UnlockerLiveApplier(QObject):
                             detail + "\n" + tr("设置已保存，下次启动游戏时生效"),
                             orient=Qt.Orientation.Vertical, duration=6000,
                             position=InfoBarPosition.TOP, parent=self.window)
+        elif status == "game_alone":
+            log.warning(f"游戏正在运行但 HNAUnlocker 没有运行，新设置无法应用：{detail or '未知原因'}")
+            text = tr("HNAUnlocker 已停止：{reason}").format(reason=detail) if detail else \
+                tr("游戏不是通过 HNAUnlocker 启动的，或 HNAUnlocker 已经退出")
+            InfoBar.warning(tr("HNAUnlocker 没有在运行，新设置无法应用到游戏"),
+                            text + "\n" + tr("设置已保存，下次通过助手启动游戏时生效"),
+                            orient=Qt.Orientation.Vertical, duration=8000,
+                            position=InfoBarPosition.TOP, parent=self.window)
         elif status == "unsupported":
             InfoBar.info(tr("新设置将在下次启动游戏时生效"), tr("当前 HNAUnlocker 版本不支持运行中修改"),
                          duration=4000, position=InfoBarPosition.TOP, parent=self.window)
         # "not_running" / "unknown": nothing to tell; the values apply at the next launch.
+
+
+class UnlockerWatcher(QObject):
+    """Tells the user when a background HNAUnlocker session ends with an error while the game keeps running.
+
+    Every few seconds it only looks at the status file's timestamp; the file is read when it changes,
+    and the process list is checked only for a session that ended badly. Each session is reported once,
+    and a status file left over from before the window opened is never reported.
+    """
+
+    def __init__(self, window, path=None, interval=WATCH_MS):
+        super().__init__(window)
+        self.window = window
+        self.path = path or unlocker.status_file_path()
+        self.seen = self._stamp()
+        self.timer = QTimer(self)
+        self.timer.setInterval(interval)
+        self.timer.timeout.connect(self.poll)
+        self.timer.start()
+
+    def _stamp(self):
+        try:
+            return os.stat(self.path).st_mtime_ns
+        except OSError:
+            return None
+
+    @Slot()
+    def poll(self):
+        stamp = self._stamp()
+        if stamp is None or stamp == self.seen:
+            return
+        status = unlocker.read_status(self.path)
+        if status is None:
+            return  # Half-written: look again next time.
+        self.seen = stamp
+        reason = unlocker.stopped_reason(status)
+        if reason is None or not unlocker.game_running():
+            return
+        log.warning(f"HNAUnlocker 已停止，游戏仍在运行：{reason}（退出码 {status.get('exitCode')}）")
+        InfoBar.warning(tr("HNAUnlocker 已停止，游戏仍在运行"),
+                        tr("原因：{reason}").format(reason=reason) + "\n"
+                        + tr("帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"),
+                        orient=Qt.Orientation.Vertical, isClosable=True, duration=-1,
+                        position=InfoBarPosition.TOP, parent=self.window)

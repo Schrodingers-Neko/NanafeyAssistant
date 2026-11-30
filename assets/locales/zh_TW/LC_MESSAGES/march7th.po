@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:690
+#: app/main_window.py:692
 msgid "设置"
 msgstr "設定"
 
@@ -42,11 +42,11 @@ msgstr "更新日誌"
 msgid "抽卡记录"
 msgstr "抽卡紀錄"
 
-#: app/main_window.py:668
+#: app/main_window.py:670
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:674
+#: app/main_window.py:676
 msgid "启动游戏"
 msgstr "啟動遊戲"
 
@@ -878,11 +878,11 @@ msgstr ""
 "如果喜歡本專案，可以贊助送作者一杯咖啡☕\n"
 "您的支持就是作者開發和維護專案的動力🚀"
 
-#: app/main_window.py:734
+#: app/main_window.py:736
 msgid "显示主界面"
 msgstr "顯示主介面"
 
-#: app/main_window.py:739
+#: app/main_window.py:741
 msgid "完整运行"
 msgstr "完整運行"
 
@@ -894,31 +894,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任務正在運行"
 
-#: app/main_window.py:920
+#: app/main_window.py:922
 msgid "请先停止当前任务后再启动新任务"
 msgstr "請先停止目前任務後再啟動新任務"
 
-#: app/main_window.py:1326
+#: app/main_window.py:1328
 msgid "配置已更新"
 msgstr "設定已更新"
 
-#: app/main_window.py:1327
+#: app/main_window.py:1329
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "偵測到設定檔變化，已自動重新載入"
 
-#: app/main_window.py:1338
+#: app/main_window.py:1340
 msgid "配置加载失败"
 msgstr "設定載入失敗"
 
-#: app/main_window.py:1571
+#: app/main_window.py:1573
 msgid "启动成功(＾∀＾●)"
 msgstr "啟動成功(＾∀＾●)"
 
-#: app/main_window.py:1525
+#: app/main_window.py:1527
 msgid "启动失败"
 msgstr "啟動失敗"
 
-#: app/main_window.py:1581
+#: app/main_window.py:1583
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "遊戲路徑設定錯誤(╥╯﹏╰╥)"
 
@@ -943,7 +943,7 @@ msgstr "下載成功後，將自動啟動雲·星穹鐵道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在啟動遊戲(❁´◡`❁)"
 
-#: app/main_window.py:1419
+#: app/main_window.py:1421
 msgid "程序已最小化到托盘"
 msgstr "程式已縮小至系統匣"
 
@@ -2707,7 +2707,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1182
+#: app/main_window.py:1184
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -3879,7 +3879,7 @@ msgstr "旅程焦點通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次執行時發送帶有旅程焦點截圖的通知"
 
-#: app/main_window.py:669
+#: app/main_window.py:671
 msgid "流程编排"
 msgstr "流程編排"
 
@@ -4740,11 +4740,11 @@ msgstr "Fate[UBW]角色聯動躍遷"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光錐聯動躍遷"
 
-#: app/main_window.py:1537
+#: app/main_window.py:1539
 msgid "游戏已在运行"
 msgstr "遊戲已在運行"
 
-#: app/main_window.py:1538
+#: app/main_window.py:1540
 msgid "无需重复启动游戏"
 msgstr "無需重複啟動遊戲"
 
@@ -5075,7 +5075,7 @@ msgstr "執行完成（＾∀＾●）"
 msgid "执行出错"
 msgstr "執行發生錯誤"
 
-#: app/main_window.py:1205
+#: app/main_window.py:1207
 msgid "语言切换失败"
 msgstr "語言切換失敗"
 
@@ -5995,7 +5995,7 @@ msgstr "重新連線"
 msgid "隐藏"
 msgstr "隱藏"
 
-#: app/main_window.py:994
+#: app/main_window.py:996
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "請先結束主桌面的任務再連線至分身"
 
@@ -6101,23 +6101,23 @@ msgstr "隱藏視窗"
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "這是執行在桌面分身中的小助手。分身內固定使用前景模式，不調整畫質和解析度，也不執行任務完成後的關機等操作"
 
-#: app/main_window.py:1049
+#: app/main_window.py:1051
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（執行中）"
 
-#: app/main_window.py:907
+#: app/main_window.py:909
 msgid "桌面分身运行中"
 msgstr "桌面分身執行中"
 
-#: app/main_window.py:1057
+#: app/main_window.py:1059
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任務、排程和設定已交給分身內的小助手。為避免衝突，主介面暫停操作，登出分身後自動恢復。"
 
-#: app/main_window.py:908
+#: app/main_window.py:910
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主介面暫停期間無法啟動任務，請在分身內的小助手中執行"
 
-#: app/main_window.py:1058
+#: app/main_window.py:1060
 msgid "打开分身窗口"
 msgstr "開啟分身視窗"
 
@@ -7980,7 +7980,7 @@ msgstr "稍後會自動重試。"
 msgid "相机"
 msgstr "相機"
 
-#: app/main_window.py:666
+#: app/main_window.py:668
 msgid "运行"
 msgstr "執行"
 
@@ -8152,7 +8152,7 @@ msgstr "設定寫入已暫停，請在恢復後再儲存。"
 msgid "操作类型"
 msgstr "操作類型"
 
-#: app/main_window.py:665
+#: app/main_window.py:667
 msgid "任务"
 msgstr "任務"
 
@@ -9129,7 +9129,7 @@ msgstr "換個說法試試：{words}"
 msgid "搜索「{query}」"
 msgstr "搜尋「{query}」"
 
-#: app/main_window.py:1128
+#: app/main_window.py:1130
 msgid "搜索功能、设置、帮助"
 msgstr "搜尋功能、設定、幫助"
 
@@ -9141,7 +9141,7 @@ msgstr "搜尋設定"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜尋設定、任務、幫助和工具"
 
-#: app/main_window.py:1129
+#: app/main_window.py:1131
 msgid "搜索（Ctrl+K）"
 msgstr "搜尋（Ctrl+K）"
 
@@ -9310,7 +9310,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "隨時停止、暫停任務或切換自動對話的全域性快捷鍵，小助手在後臺時也能用。"
 
-#: app/main_window.py:1582
+#: app/main_window.py:1584
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "請在「設定 → 執行方式 → 遊戲路徑」中選擇正確的遊戲檔案"
 
@@ -10680,7 +10680,7 @@ msgstr "正在處理帳號操作，請稍後再試"
 msgid "正在暂停"
 msgstr "正在暫停"
 
-#: app/main_window.py:959
+#: app/main_window.py:961
 msgid "正在查看「{name}」"
 msgstr "正在檢視「{name}」"
 
@@ -10884,7 +10884,7 @@ msgstr "警告和錯誤"
 msgid "计划未能启动，请查看运行日志"
 msgstr "計畫未能啟動，請檢視執行日誌"
 
-#: app/main_window.py:1554
+#: app/main_window.py:1556
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "請為這個帳號設定同一伺服器的遊戲路徑"
 
@@ -11263,7 +11263,7 @@ msgstr "僅支援清體力、每日實訓、領取獎勵和歷戰餘響"
 msgid "只有 Windows 通知"
 msgstr "僅 Windows 通知"
 
-#: app/main_window.py:819
+#: app/main_window.py:821
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「設定 › 高階」重新開啟精靈"
 
@@ -11425,7 +11425,7 @@ msgstr "支援全部任務。可在前景執行，也能設為背景執行，同
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:817
+#: app/main_window.py:819
 msgid "无法保存设置"
 msgstr "無法儲存設定"
 
@@ -11433,7 +11433,7 @@ msgstr "無法儲存設定"
 msgid "无法保存设置：{error}"
 msgstr "無法儲存設定：{error}"
 
-#: app/main_window.py:798
+#: app/main_window.py:800
 msgid "无法打开首次配置向导"
 msgstr "無法開啟首次設定精靈"
 
@@ -12272,35 +12272,35 @@ msgstr "自動（跟隨用戶端）"
 msgid "国际服暂无资讯，显示国服内容"
 msgstr "國際服暫無資訊，顯示國服內容"
 
-#: app/content/hna_live.py:80
+#: app/content/hna_live.py:99
 msgid "已应用到正在运行的游戏"
 msgstr "已套用到正在執行的遊戲"
 
-#: app/content/hna_live.py:84
+#: app/content/hna_live.py:103
 msgid "{reason}（退出码 {code}）"
 msgstr "{reason}（結束代碼 {code}）"
 
-#: app/content/hna_live.py:86
+#: app/content/hna_live.py:105
 msgid "正在运行的 HNAUnlocker 没有回应"
 msgstr "正在執行的 HNAUnlocker 沒有回應"
 
-#: app/content/hna_live.py:88
+#: app/content/hna_live.py:107
 msgid "无法联系 HNAUnlocker"
 msgstr "無法聯絡 HNAUnlocker"
 
-#: app/content/hna_live.py:90
+#: app/content/hna_live.py:109
 msgid "新设置未能应用到正在运行的游戏"
 msgstr "新設定未能套用到正在執行的遊戲"
 
-#: app/content/hna_live.py:91
+#: app/content/hna_live.py:110
 msgid "设置已保存，下次启动游戏时生效"
 msgstr "設定已儲存，下次啟動遊戲時生效"
 
-#: app/content/hna_live.py:95
+#: app/content/hna_live.py:122
 msgid "新设置将在下次启动游戏时生效"
 msgstr "新設定將在下次啟動遊戲時生效"
 
-#: app/content/hna_live.py:95
+#: app/content/hna_live.py:122
 msgid "当前 HNAUnlocker 版本不支持运行中修改"
 msgstr "目前的 HNAUnlocker 版本不支援執行中修改"
 
@@ -12608,7 +12608,7 @@ msgstr "暫停預先下載"
 msgid "预下载 {version}"
 msgstr "預先下載 {version}"
 
-#: app/main_window.py:1525
+#: app/main_window.py:1527
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修復遊戲檔案，完成後再啟動遊戲"
 
@@ -12631,3 +12631,31 @@ msgstr "更新遊戲時限（時）"
 #: app/content/settings/game.py:147
 msgid "自动更新超过这个时间就先停下，已下载的部分会保留，下次继续"
 msgstr "自動更新超過這個時間就先停下，已下載的部分會保留，下次繼續"
+
+#: app/content/hna_live.py:115
+msgid "HNAUnlocker 已停止：{reason}"
+msgstr "HNAUnlocker 已停止：{reason}"
+
+#: app/content/hna_live.py:116
+msgid "游戏不是通过 HNAUnlocker 启动的，或 HNAUnlocker 已经退出"
+msgstr "遊戲不是透過 HNAUnlocker 啟動的，或 HNAUnlocker 已經結束"
+
+#: app/content/hna_live.py:117
+msgid "HNAUnlocker 没有在运行，新设置无法应用到游戏"
+msgstr "HNAUnlocker 沒有在執行，新設定無法套用到遊戲"
+
+#: app/content/hna_live.py:118
+msgid "设置已保存，下次通过助手启动游戏时生效"
+msgstr "設定已儲存，下次透過助手啟動遊戲時生效"
+
+#: app/content/hna_live.py:164
+msgid "HNAUnlocker 已停止，游戏仍在运行"
+msgstr "HNAUnlocker 已停止，遊戲仍在執行"
+
+#: app/content/hna_live.py:165
+msgid "原因：{reason}"
+msgstr "原因：{reason}"
+
+#: app/content/hna_live.py:166
+msgid "帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"
+msgstr "幀率上限、視野角和防淡出在重新透過助手啟動遊戲之前不再生效"

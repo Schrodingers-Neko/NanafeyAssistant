@@ -1588,36 +1588,64 @@ msgstr ""
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr ""
 
-#: app/content/hna_live.py:80
+#: app/content/hna_live.py:99
 msgid "已应用到正在运行的游戏"
 msgstr ""
 
-#: app/content/hna_live.py:84
+#: app/content/hna_live.py:103
 msgid "{reason}（退出码 {code}）"
 msgstr ""
 
-#: app/content/hna_live.py:86
+#: app/content/hna_live.py:105
 msgid "正在运行的 HNAUnlocker 没有回应"
 msgstr ""
 
-#: app/content/hna_live.py:88
+#: app/content/hna_live.py:107
 msgid "无法联系 HNAUnlocker"
 msgstr ""
 
-#: app/content/hna_live.py:90
+#: app/content/hna_live.py:109
 msgid "新设置未能应用到正在运行的游戏"
 msgstr ""
 
-#: app/content/hna_live.py:91
+#: app/content/hna_live.py:110
 msgid "设置已保存，下次启动游戏时生效"
 msgstr ""
 
-#: app/content/hna_live.py:95
+#: app/content/hna_live.py:115
+msgid "HNAUnlocker 已停止：{reason}"
+msgstr ""
+
+#: app/content/hna_live.py:116
+msgid "游戏不是通过 HNAUnlocker 启动的，或 HNAUnlocker 已经退出"
+msgstr ""
+
+#: app/content/hna_live.py:117
+msgid "HNAUnlocker 没有在运行，新设置无法应用到游戏"
+msgstr ""
+
+#: app/content/hna_live.py:118
+msgid "设置已保存，下次通过助手启动游戏时生效"
+msgstr ""
+
+#: app/content/hna_live.py:122
 msgid "新设置将在下次启动游戏时生效"
 msgstr ""
 
-#: app/content/hna_live.py:95
+#: app/content/hna_live.py:122
 msgid "当前 HNAUnlocker 版本不支持运行中修改"
+msgstr ""
+
+#: app/content/hna_live.py:164
+msgid "HNAUnlocker 已停止，游戏仍在运行"
+msgstr ""
+
+#: app/content/hna_live.py:165
+msgid "原因：{reason}"
+msgstr ""
+
+#: app/content/hna_live.py:166
+msgid "帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"
 msgstr ""
 
 #: app/content/hna_setup.py:33
@@ -3237,143 +3265,143 @@ msgstr ""
 msgid "检测到新版本：{version}"
 msgstr ""
 
-#: app/main_window.py:665
+#: app/main_window.py:667
 msgid "任务"
 msgstr ""
 
-#: app/main_window.py:666
+#: app/main_window.py:668
 msgid "运行"
 msgstr ""
 
-#: app/main_window.py:668
+#: app/main_window.py:670
 msgid "工具箱"
 msgstr ""
 
-#: app/main_window.py:669
+#: app/main_window.py:671
 msgid "流程编排"
 msgstr ""
 
-#: app/main_window.py:674
+#: app/main_window.py:676
 msgid "启动游戏"
 msgstr ""
 
-#: app/main_window.py:690
+#: app/main_window.py:692
 msgid "设置"
 msgstr ""
 
-#: app/main_window.py:734
+#: app/main_window.py:736
 msgid "显示主界面"
 msgstr ""
 
-#: app/main_window.py:739
+#: app/main_window.py:741
 msgid "完整运行"
 msgstr ""
 
-#: app/main_window.py:798
+#: app/main_window.py:800
 msgid "无法打开首次配置向导"
 msgstr ""
 
-#: app/main_window.py:817
+#: app/main_window.py:819
 msgid "无法保存设置"
 msgstr ""
 
-#: app/main_window.py:819
+#: app/main_window.py:821
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr ""
 
-#: app/main_window.py:907
+#: app/main_window.py:909
 msgid "桌面分身运行中"
 msgstr ""
 
-#: app/main_window.py:908
+#: app/main_window.py:910
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 
-#: app/main_window.py:920
+#: app/main_window.py:922
 msgid "请先停止当前任务后再启动新任务"
 msgstr ""
 
-#: app/main_window.py:959
+#: app/main_window.py:961
 msgid "正在查看「{name}」"
 msgstr ""
 
-#: app/main_window.py:994
+#: app/main_window.py:996
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 
-#: app/main_window.py:1049
+#: app/main_window.py:1051
 msgid "桌面分身（运行中）"
 msgstr ""
 
-#: app/main_window.py:1057
+#: app/main_window.py:1059
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 
-#: app/main_window.py:1058
+#: app/main_window.py:1060
 msgid "打开分身窗口"
 msgstr ""
 
-#: app/main_window.py:1128
+#: app/main_window.py:1130
 msgid "搜索功能、设置、帮助"
 msgstr ""
 
-#: app/main_window.py:1129
+#: app/main_window.py:1131
 msgid "搜索（Ctrl+K）"
 msgstr ""
 
-#: app/main_window.py:1182
+#: app/main_window.py:1184
 msgid "更新成功"
 msgstr ""
 
-#: app/main_window.py:1205
+#: app/main_window.py:1207
 msgid "语言切换失败"
 msgstr ""
 
-#: app/main_window.py:1326
+#: app/main_window.py:1328
 msgid "配置已更新"
 msgstr ""
 
-#: app/main_window.py:1327
+#: app/main_window.py:1329
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr ""
 
-#: app/main_window.py:1338
+#: app/main_window.py:1340
 msgid "配置加载失败"
 msgstr ""
 
-#: app/main_window.py:1419
+#: app/main_window.py:1421
 msgid "程序已最小化到托盘"
 msgstr ""
 
-#: app/main_window.py:1525
+#: app/main_window.py:1527
 msgid "启动失败"
 msgstr ""
 
-#: app/main_window.py:1525
+#: app/main_window.py:1527
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 
-#: app/main_window.py:1537
+#: app/main_window.py:1539
 msgid "游戏已在运行"
 msgstr ""
 
-#: app/main_window.py:1538
+#: app/main_window.py:1540
 msgid "无需重复启动游戏"
 msgstr ""
 
-#: app/main_window.py:1554
+#: app/main_window.py:1556
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr ""
 
-#: app/main_window.py:1571
+#: app/main_window.py:1573
 msgid "启动成功(＾∀＾●)"
 msgstr ""
 
-#: app/main_window.py:1581
+#: app/main_window.py:1583
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr ""
 
-#: app/main_window.py:1582
+#: app/main_window.py:1584
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 

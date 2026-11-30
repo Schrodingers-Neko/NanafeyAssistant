@@ -120,10 +120,8 @@ class LocalGameController(GameControllerBase):
             self.log_info("当前 HNAUnlocker 不支持后台运行（需要 0.4.0 或以上），改为显示 HNAUnlocker 窗口")
             options = replace(options, headless=False)
         if options.headless:
-            from utils import paths
-            folder = os.path.join(paths.cache_dir(), "HNAUnlocker")
-            os.makedirs(folder, exist_ok=True)
-            status_file = os.path.join(folder, "status.json")
+            status_file = unlocker.status_file_path()
+            os.makedirs(os.path.dirname(status_file), exist_ok=True)
             try:
                 os.remove(status_file)  # A snapshot from an earlier session must not be read as this one.
             except OSError:

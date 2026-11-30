@@ -175,6 +175,32 @@ def launch(unlocker, game_path, options: UnlockerOptions, game_arguments=(), pop
 STATUS_FORMAT = 1
 
 
+def status_file_path():
+    """Where background (headless) sessions write their status; each launch starts it afresh."""
+    from utils import paths
+    return os.path.join(paths.cache_dir(), "HNAUnlocker", "status.json")
+
+
+def stopped_reason(status):
+    """Why a finished session ended badly, or None when it's still running or ended normally."""
+    if not isinstance(status, dict) or not status.get("final") or status.get("exitCode") in (None, EXIT_OK):
+        return None
+    error = status.get("error") if isinstance(status.get("error"), dict) else {}
+    return error.get("message") or status.get("message") or exit_reason(status.get("exitCode"))
+
+
+def game_running(process_iter=None):
+    """True when the game's process exists (any session), False when not, None when it can't be told."""
+    from . import GAME_EXE
+    try:
+        if process_iter is None:
+            import psutil
+            process_iter = psutil.process_iter
+        return any((p.info.get("name") or "").lower() == GAME_EXE.lower() for p in process_iter(attrs=["name"]))
+    except Exception:
+        return None
+
+
 def read_status(path):
     """The latest status snapshot as a dict, or None while it's missing, half-written or another format."""
     import json

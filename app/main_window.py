@@ -606,6 +606,8 @@ class MainWindow(FluentWindow):
         QTimer.singleShot(3000, self.gameFiles.maybe_check)
         self.launcherInterface = HomeInterface(self)
         self.unlockerLive = UnlockerLiveApplier(self)  # Unlocker setting changes reach the running game.
+        from .content.hna_live import UnlockerWatcher
+        self.unlockerWatcher = UnlockerWatcher(self)  # Says so when HNAUnlocker stops while the game runs.
         self.homeInterface = OverviewInterface(self)
         self.helpInterface = HelpInterface(self)
         from module.gacha import NEXUS_ANIMA_SUPPORTED
