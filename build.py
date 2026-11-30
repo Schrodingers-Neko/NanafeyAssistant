@@ -35,9 +35,13 @@ def generate_changelog(version: str, output_file: Path) -> None:
     # 推广块用 m7a:hide 标记包裹，GitHub 网页照常展示，应用内更新弹窗整块剥离。
     # 开头标记紧贴上一行行尾、链接保持 "\n\n[...](...)" 形状：
     # 已发布的旧版客户端按 \r\n\r\n 锚点清理推广块，需保持该形状以兼容。
-    final_output = f"""{log_content}<!-- m7a:hide -->
+    # The MirrorChyan download link only applies once Nanafey has its own MirrorChyan resource.
+    from utils import brand
+    final_output = log_content
+    if brand.MIRRORCHYAN_RESOURCE:
+        final_output = f"""{log_content}<!-- m7a:hide -->
 
-[已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel={mirror_channel}&source=m7a-release)
+[已有 Mirror酱 CDK？前往 Mirror酱 高速下载](https://mirrorchyan.com/zh/download?rid={brand.MIRRORCHYAN_RESOURCE}&os=&arch=&channel={mirror_channel}&source=nanafey-release)
 <!-- /m7a:hide -->"""
 
     output_file.write_text(final_output, encoding="utf-8")

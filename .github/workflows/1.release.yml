@@ -1,0 +1,139 @@
+name: Release
+
+# A version tag (v0.1.0-alpha, v0.2.0, ...) builds the Windows package and creates a draft GitHub
+# release to review and publish by hand. Running it by hand (workflow_dispatch) only builds and keeps
+# the package as a workflow artifact, to check a build without releasing anything.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build:
+    name: Build Windows package
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      PYTHONHASHSEED: 0
+      SOURCE_DATE_EPOCH: 315532800
+      PYTHONIOENCODING: utf-8
+      PACKAGE: NanafeyAssistant
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8.1.0
+        with:
+          version: "0.13.0"
+          python-version: "3.14.8"
+          enable-cache: true
+          cache-python: true
+          prune-cache: false
+
+      - name: Install dependencies
+        run: uv sync --group build
+
+      # The updater compares this file with the release tag, so they must match.
+      - name: Check the version matches the tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          $version = (Get-Content .\assets\config\version.txt -Raw).Trim()
+          if ($version -ne "${{ github.ref_name }}") {
+            Write-Host "::error::assets/config/version.txt is '$version' but the tag is '${{ github.ref_name }}'"
+            exit 1
+          }
+
+      - name: Compile translation catalogs
+        run: uv run --no-sync python -m tools.i18n compile
+
+      - name: Prepare OCR resources
+        run: uv run --no-sync python build.py --task ocr
+
+      - name: Build programs
+        run: |
+          $p1 = Start-Process -FilePath "uv" -ArgumentList 'run --no-sync pyinstaller --distpath ".\dist" ".\Nanafey Assistant.spec" -y' -PassThru -NoNewWindow
+          $p2 = Start-Process -FilePath "uv" -ArgumentList 'run --no-sync pyinstaller --distpath ".\dist" ".\Nanafey Launcher.spec" -y' -PassThru -NoNewWindow
+          $p3 = Start-Process -FilePath "uv" -ArgumentList 'run --no-sync pyinstaller --distpath ".\dist\NanafeyAssistant" ".\Nanafey Updater.spec" -y' -PassThru -NoNewWindow
+          $p1.WaitForExit(); $p2.WaitForExit(); $p3.WaitForExit()
+          if ($p1.ExitCode -ne 0 -or $p2.ExitCode -ne 0 -or $p3.ExitCode -ne 0) {
+            Write-Host "::error::Exit codes: Assistant=$($p1.ExitCode) Launcher=$($p2.ExitCode) Updater=$($p3.ExitCode)"
+            exit 1
+          }
+
+      - name: Assemble the package
+        run: |
+          Copy-Item -Path ".\dist\Nanafey Assistant\*" -Destination ".\dist\$env:PACKAGE\" -Recurse -Force
+          Copy-Item -Path ".\dist\Nanafey Launcher\*" -Destination ".\dist\$env:PACKAGE\" -Recurse -Force
+          Copy-Item -Path ".\assets\" -Destination ".\dist\$env:PACKAGE\assets\" -Recurse -Force
+          foreach ($file in "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md") {
+            Copy-Item -Path ".\$file" -Destination ".\dist\$env:PACKAGE\" -Force
+          }
+          # An AI agent opened in the install folder reads this and finds the bundled usage notes.
+          Copy-Item -Path ".\assets\agent\AGENTS.md" -Destination ".\dist\$env:PACKAGE\" -Force
+          foreach ($exe in "Nanafey Launcher.exe", "Nanafey Assistant.exe", "Nanafey Updater.exe") {
+            if (-not (Test-Path ".\dist\$env:PACKAGE\$exe")) { Write-Host "::error::Missing $exe"; exit 1 }
+          }
+
+      # Names the built-in updater looks for: a package with "full" in its name for full installs, and
+      # update.7z for in-place updates. HNAUnlocker isn't bundled (Settings installs the official one),
+      # so both hold the same files for now.
+      - name: Create archives
+        run: |
+          $zip = ".\assets\binary\7za.exe"
+          Rename-Item -Path ".\dist\$env:PACKAGE" -NewName update
+          & $zip a -t7z -mx=7 .\dist\update.7z .\dist\update\
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Rename-Item -Path .\dist\update -NewName "$($env:PACKAGE)_full"
+          & $zip a -tzip ".\dist\$($env:PACKAGE)_full.zip" ".\dist\$($env:PACKAGE)_full\"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $zip a -t7z -mx=9 ".\dist\$($env:PACKAGE)_full.7z" ".\dist\$($env:PACKAGE)_full\"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location .\dist
+          Get-FileHash -Algorithm SHA256 update.7z, "$($env:PACKAGE)_full.zip", "$($env:PACKAGE)_full.7z" |
+            ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) } |
+            Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+          Get-ChildItem update.7z, "*_full.*" | ForEach-Object { "{0,-28} {1,8:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+          Pop-Location
+
+      - name: Keep the package as a workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.PACKAGE }}-${{ github.ref_name }}
+          path: |
+            dist/update.7z
+            dist/${{ env.PACKAGE }}_full.zip
+            dist/${{ env.PACKAGE }}_full.7z
+            dist/SHA256SUMS.txt
+          retention-days: 14
+
+      - name: Write release notes
+        if: startsWith(github.ref, 'refs/tags/')
+        run: uv run --no-sync python build.py --task changelog -v "${{ github.ref_name }}" -o release_notes.md
+
+      # A draft: nothing is public until someone reviews and publishes it on GitHub.
+      - name: Create draft release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Nanafey Assistant ${{ github.ref_name }}
+          body_path: release_notes.md
+          draft: true
+          prerelease: ${{ contains(github.ref_name, '-alpha') || contains(github.ref_name, '-beta') || contains(github.ref_name, '-rc') }}
+          files: |
+            ./dist/${{ env.PACKAGE }}_full.zip
+            ./dist/${{ env.PACKAGE }}_full.7z
+            ./dist/update.7z
+            ./dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
