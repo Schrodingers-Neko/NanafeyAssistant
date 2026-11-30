@@ -235,8 +235,8 @@ def test_default_size_memory_and_navigation(window_size_case, window):
     assert window.height() == window_size_case
     assert window.minimumHeight() == 640
     navigation = window.navigationInterface
-    routes = ('accountsInterface', 'searchBox', 'launcherInterface', 'homeInterface', 'taskInterface', 'logInterface', 'warpInterface',
-              'toolsInterface', 'workflowInterface', 'helpInterface',
+    routes = ('searchBox', 'launcherInterface', 'homeInterface', 'taskInterface', 'logInterface', 'warpInterface',
+              'toolsInterface', 'workflowInterface', 'helpInterface', 'accountsInterface',
               'settingInterface')
     assert tuple(navigation.panel.items) == routes
     rectangles = []

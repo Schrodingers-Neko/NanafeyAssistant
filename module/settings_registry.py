@@ -93,7 +93,6 @@ SETTINGS = (
     _global('closeWindowActionCard', '关闭窗口时', 'appearance', 'window', ('close_window_action',)),
     _global('windowMemoryCard', '窗口记忆', 'appearance', 'window', ('window_memory',)),
     _global('startupPageCard', '启动时打开', 'appearance', 'window', ('startup_page',)),
-    _global('sidebarStyleCard', '侧栏样式', 'appearance', 'window', ('sidebar_style',)),
 
     # 游戏连接
     _global('', '游戏运行位置', 'run_mode', 'header',

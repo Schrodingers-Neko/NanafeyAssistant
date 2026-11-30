@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:697
+#: app/main_window.py:692
 msgid "设置"
 msgstr "設定"
 
@@ -42,11 +42,11 @@ msgstr "更新履歴"
 msgid "抽卡记录"
 msgstr "ガチャ記録"
 
-#: app/main_window.py:676
+#: app/main_window.py:671
 msgid "工具箱"
 msgstr "ツールボックス"
 
-#: app/main_window.py:751
+#: app/main_window.py:746
 msgid "启动游戏"
 msgstr "ゲーム起動"
 
@@ -885,11 +885,11 @@ msgstr ""
 "このプロジェクトが気に入ったら、WeChat で作者にコーヒーをご馳走いただけます ☕\n"
 "皆さまの支援が開発と保守の原動力です 🚀"
 
-#: app/main_window.py:741
+#: app/main_window.py:736
 msgid "显示主界面"
 msgstr "メイン画面を表示"
 
-#: app/main_window.py:746
+#: app/main_window.py:741
 msgid "完整运行"
 msgstr "完全実行"
 
@@ -901,31 +901,31 @@ msgstr "終了"
 msgid "任务正在运行"
 msgstr "タスク実行中"
 
-#: app/main_window.py:933
+#: app/main_window.py:928
 msgid "请先停止当前任务后再启动新任务"
 msgstr "新しいタスクを開始する前に、現在のタスクを停止してください。"
 
-#: app/main_window.py:1338
+#: app/main_window.py:1333
 msgid "配置已更新"
 msgstr "設定を更新しました"
 
-#: app/main_window.py:1339
+#: app/main_window.py:1334
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "設定ファイルの変更を検出し、自動で再読み込みしました。"
 
-#: app/main_window.py:1350
+#: app/main_window.py:1345
 msgid "配置加载失败"
 msgstr "設定の読み込みに失敗しました"
 
-#: app/main_window.py:1610
+#: app/main_window.py:1600
 msgid "启动成功(＾∀＾●)"
 msgstr "起動成功 (＾∀＾●)"
 
-#: app/main_window.py:1534
+#: app/main_window.py:1524
 msgid "启动失败"
 msgstr "起動失敗"
 
-#: app/main_window.py:1620
+#: app/main_window.py:1610
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "ゲームパス設定エラー (╥╯﹏╰╥)"
 
@@ -950,7 +950,7 @@ msgstr "ダウンロード完了後、クラウド・崩壊：スターレイル
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "ゲーム起動中 (❁´◡`❁)"
 
-#: app/main_window.py:1431
+#: app/main_window.py:1426
 msgid "程序已最小化到托盘"
 msgstr "アプリをトレイに最小化しました。"
 
@@ -1285,7 +1285,7 @@ msgstr "ガチャ記録を消去"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "ガチャ記録を消去しますか？この操作は取り消せません。"
 
-#: module/settings_registry.py:156
+#: module/settings_registry.py:155
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "秘技（開拓力消化と逐光の金拾いでのみ有効）"
 
@@ -1297,11 +1297,11 @@ msgstr "マップ"
 msgid "跃迁"
 msgstr "ワープ"
 
-#: module/settings_registry.py:160
+#: module/settings_registry.py:159
 msgid "自动战斗"
 msgstr "オート戦闘"
 
-#: module/settings_registry.py:161
+#: module/settings_registry.py:160
 msgid "停止任务（全局热键，支持后台）"
 msgstr "タスク停止（グローバルホットキー、バックグラウンド対応）"
 
@@ -2727,7 +2727,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1194
+#: app/main_window.py:1189
 msgid "更新成功"
 msgstr "更新しました"
 
@@ -3742,7 +3742,7 @@ msgstr "確認"
 msgid "重返未来 M9A"
 msgstr "リバース：1999 M9A"
 
-#: module/settings_registry.py:159
+#: module/settings_registry.py:158
 msgid "短信"
 msgstr "SMS"
 
@@ -3906,7 +3906,7 @@ msgstr "イベント情報の通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "実行するたびに、イベント情報のスクリーンショット付き通知を送信します"
 
-#: app/main_window.py:677
+#: app/main_window.py:672
 msgid "流程编排"
 msgstr "ワークフロー編成"
 
@@ -4638,7 +4638,7 @@ msgstr "ログを確認して再試行してください"
 msgid "正在解压更新包..."
 msgstr "更新パッケージを展開中..."
 
-#: app/main_window.py:475
+#: app/main_window.py:471
 msgid "检测到新版本：{version}"
 msgstr "新しいバージョンを検出しました: {version}"
 
@@ -4770,11 +4770,11 @@ msgstr "Fate[UBW]キャラクターコラボ跳躍"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光円錐コラボ跳躍"
 
-#: app/main_window.py:1551
+#: app/main_window.py:1541
 msgid "游戏已在运行"
 msgstr "ゲームはすでに起動しています"
 
-#: app/main_window.py:1552
+#: app/main_window.py:1542
 msgid "无需重复启动游戏"
 msgstr "再度ゲームを起動する必要はありません"
 
@@ -5105,7 +5105,7 @@ msgstr "実行完了(＾∀＾●)"
 msgid "执行出错"
 msgstr "実行エラー"
 
-#: app/main_window.py:1217
+#: app/main_window.py:1212
 msgid "语言切换失败"
 msgstr "言語の切り替えに失敗しました"
 
@@ -5262,7 +5262,7 @@ msgstr "{stop} で停止 · {pause} で一時停止"
 msgid "继续任务"
 msgstr "タスク再開"
 
-#: module/settings_registry.py:162
+#: module/settings_registry.py:161
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "タスク一時停止/再開（グローバルホットキー、バックグラウンド対応）"
 
@@ -6012,7 +6012,7 @@ msgstr "未接続"
 msgid "请以管理员身份运行小助手"
 msgstr "アシスタントを管理者として実行してください"
 
-#: app/main_window.py:435
+#: app/main_window.py:431
 msgid "桌面分身"
 msgstr "デスクトップ分身"
 
@@ -6048,7 +6048,7 @@ msgstr "再接続"
 msgid "隐藏"
 msgstr "非表示"
 
-#: app/main_window.py:1007
+#: app/main_window.py:1002
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "メインデスクトップのタスクを終了してから分身に接続してください。"
 
@@ -6151,29 +6151,29 @@ msgstr "サインアウト"
 msgid "隐藏窗口"
 msgstr "ウィンドウを隠す"
 
-#: app/main_window.py:437
+#: app/main_window.py:433
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr ""
 "デスクトップ分身内で実行中のアシスタントです。分身内では常にフォアグラウンドモードを使い、画質や解像度を変更せず、タスク完了後のシャットダウンなども実行しません"
 
-#: app/main_window.py:1060
+#: app/main_window.py:1055
 msgid "桌面分身（运行中）"
 msgstr "デスクトップ分身（実行中）"
 
-#: app/main_window.py:920
+#: app/main_window.py:915
 msgid "桌面分身运行中"
 msgstr "デスクトップ分身を実行中"
 
-#: app/main_window.py:1068
+#: app/main_window.py:1063
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "タスク・定期タスク・設定は分身内のアシスタントに引き継がれました。競合を避けるためメイン画面は一時停止中で、分身からサインアウトすると自動で元に戻ります。"
 
-#: app/main_window.py:921
+#: app/main_window.py:916
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "メイン画面の一時停止中はタスクを開始できません。分身内のアシスタントから実行してください"
 
-#: app/main_window.py:1069
+#: app/main_window.py:1064
 msgid "打开分身窗口"
 msgstr "分身ウィンドウを開く"
 
@@ -6935,7 +6935,7 @@ msgstr "挑戦を{count}回クリア、残りの開拓力は{power}/300"
 msgid "；"
 msgstr "；"
 
-#: module/settings_registry.py:99
+#: module/settings_registry.py:98
 msgid "游戏运行位置"
 msgstr "ゲームの実行先"
 
@@ -7242,15 +7242,15 @@ msgstr "長夜"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "「列車補給」のポップアップから制限時間内にメイン画面に戻れませんでした。ゲーム内で報酬を受け取れたか確認してください。"
 
-#: module/settings_registry.py:153
+#: module/settings_registry.py:152
 msgid "自动识别游戏按键"
 msgstr "ゲームのキー設定を自動検出"
 
-#: module/settings_registry.py:154
+#: module/settings_registry.py:153
 msgid "交互"
 msgstr "インタラクト"
 
-#: module/settings_registry.py:155
+#: module/settings_registry.py:154
 msgid "战斗内角色详情"
 msgstr "戦闘中のキャラクター詳細"
 
@@ -7584,11 +7584,9 @@ msgstr "{name}が完了しませんでした"
 msgid "三星光锥叠加"
 msgstr "星3光円錐の重畳"
 
-#: module/overview/snapshot.py:21
 msgid "下午好，开拓者"
 msgstr "こんにちは、開拓者"
 
-#: module/overview/snapshot.py:19
 msgid "中午好，开拓者"
 msgstr "お昼ですね、開拓者"
 
@@ -7708,7 +7706,6 @@ msgstr "日課の準備"
 msgid "日常领奖"
 msgstr "日課の報酬受取"
 
-#: module/overview/snapshot.py:17
 msgid "早上好，开拓者"
 msgstr "おはようございます、開拓者"
 
@@ -7720,7 +7717,6 @@ msgstr "星の軌跡の背景"
 msgid "显示 Q 版小人"
 msgstr "ミニキャラを表示"
 
-#: module/overview/snapshot.py:22
 msgid "晚上好，开拓者"
 msgstr "こんばんは、開拓者"
 
@@ -8062,7 +8058,7 @@ msgstr "しばらくすると自動で再試行します。"
 msgid "相机"
 msgstr "カメラ"
 
-#: app/main_window.py:674
+#: app/main_window.py:669
 msgid "运行"
 msgstr "実行"
 
@@ -8234,7 +8230,7 @@ msgstr "設定の書き込みは一時停止中です。再開後に保存して
 msgid "操作类型"
 msgstr "操作の種類"
 
-#: app/main_window.py:673
+#: app/main_window.py:668
 msgid "任务"
 msgstr "タスク"
 
@@ -8723,7 +8719,7 @@ msgstr "特殊アイテムの受け取り"
 msgid "用于“回忆一”的队伍配置"
 msgstr "記憶・1で使う編成"
 
-#: module/settings_registry.py:185
+#: module/settings_registry.py:184
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -9213,7 +9209,7 @@ msgstr "別の言葉で検索：{words}"
 msgid "搜索「{query}」"
 msgstr "「{query}」の検索結果"
 
-#: app/main_window.py:1139
+#: app/main_window.py:1134
 msgid "搜索功能、设置、帮助"
 msgstr "機能・設定・ヘルプを検索"
 
@@ -9225,7 +9221,7 @@ msgstr "設定を検索"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "設定・タスク・ヘルプ・ツールを検索"
 
-#: app/main_window.py:1140
+#: app/main_window.py:1135
 msgid "搜索（Ctrl+K）"
 msgstr "検索（Ctrl+K）"
 
@@ -9394,7 +9390,7 @@ msgstr "リセット"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "アシスタントがバックグラウンドでも、グローバルホットキーでタスクの停止・一時停止や自動会話の切り替えができます。"
 
-#: app/main_window.py:1621
+#: app/main_window.py:1611
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "「設定 → 実行方法 → ゲームパス」で正しいゲームファイルを選択してください。"
 
@@ -10599,7 +10595,6 @@ msgstr "保存済みのため、ログインスナップショットを更新し
 msgid "已运行 {time}"
 msgstr "経過：{time}"
 
-#: app/content/account_model.py:276
 msgid "开拓者"
 msgstr "開拓者"
 
@@ -10765,7 +10760,7 @@ msgstr "アカウントの処理中です。しばらくしてからお試しく
 msgid "正在暂停"
 msgstr "一時停止中"
 
-#: app/main_window.py:972
+#: app/main_window.py:967
 msgid "正在查看「{name}」"
 msgstr "「{name}」を表示中"
 
@@ -10969,7 +10964,7 @@ msgstr "警告とエラー"
 msgid "计划未能启动，请查看运行日志"
 msgstr "スケジュールを開始できませんでした。実行ログを確認してください。"
 
-#: app/main_window.py:1568
+#: app/main_window.py:1558
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "このアカウントと同じサーバーのゲームパスを指定してください"
 
@@ -11348,7 +11343,7 @@ msgstr "開拓力消化、デイリー訓練、報酬受け取り、歴戦余韻
 msgid "只有 Windows 通知"
 msgstr "Windows 通知のみ"
 
-#: app/main_window.py:831
+#: app/main_window.py:826
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "「設定 › 詳細設定」からウィザードを開き直せます。"
 
@@ -11510,7 +11505,7 @@ msgstr "全タスクに対応します。バックグラウンド実行に切り
 msgid "新手"
 msgstr "初心者"
 
-#: app/main_window.py:829
+#: app/main_window.py:824
 msgid "无法保存设置"
 msgstr "設定を保存できません"
 
@@ -11518,7 +11513,7 @@ msgstr "設定を保存できません"
 msgid "无法保存设置：{error}"
 msgstr "設定を保存できません：{error}"
 
-#: app/main_window.py:810
+#: app/main_window.py:805
 msgid "无法打开首次配置向导"
 msgstr "初期設定を開けません"
 
@@ -12317,19 +12312,15 @@ msgstr "お知らせ"
 msgid "资讯"
 msgstr "ニュース"
 
-#: app/content/settings/appearance.py:98
 msgid "侧栏样式"
 msgstr "サイドバー"
 
-#: app/content/settings/appearance.py:99
 msgid "紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开"
 msgstr "コンパクトではアイコンのみ表示します。名前はホバーで、☰ で展開します"
 
-#: app/content/settings/appearance.py:100
 msgid "紧凑"
 msgstr "コンパクト"
 
-#: app/content/settings/appearance.py:100
 msgid "常驻展开"
 msgstr "常に展開"
 
@@ -12709,7 +12700,7 @@ msgstr "事前ダウンロードを一時停止"
 msgid "预下载 {version}"
 msgstr "{version} を事前ダウンロード"
 
-#: app/main_window.py:1539
+#: app/main_window.py:1529
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "ゲームファイルを更新または修復中です。完了してからゲームを起動してください"
 
@@ -12856,11 +12847,11 @@ msgstr "HNAUnlocker 未適用 · クリックで適用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "ゲームは実行中ですが、HNAUnlocker がアタッチされていません"
 
-#: app/main_window.py:1587
+#: app/main_window.py:1577
 msgid "结束游戏？"
 msgstr "ゲームを終了しますか？"
 
-#: app/main_window.py:1587
+#: app/main_window.py:1577
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "実行中のゲームを閉じます。保存していない進行状況は失われる可能性があります。"
 
@@ -12904,6 +12895,26 @@ msgstr "HNAUnlocker を更新中…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "HNAUnlocker を Nanafey 同梱のバージョンに更新しています"
 
-#: app/main_window.py:1534
+#: app/main_window.py:1524
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker を更新中です。完了してからゲームを起動してください"
+
+#: app/content/account_model.py:276
+msgid "因缘师"
+msgstr "アニマスター"
+
+#: module/overview/snapshot.py:17
+msgid "早上好，因缘师"
+msgstr "おはようございます、アニマスター"
+
+#: module/overview/snapshot.py:19
+msgid "中午好，因缘师"
+msgstr "お昼ですね、アニマスター"
+
+#: module/overview/snapshot.py:21
+msgid "下午好，因缘师"
+msgstr "こんにちは、アニマスター"
+
+#: module/overview/snapshot.py:22
+msgid "晚上好，因缘师"
+msgstr "こんばんは、アニマスター"

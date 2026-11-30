@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:697
+#: app/main_window.py:692
 msgid "设置"
 msgstr "Settings"
 
@@ -42,11 +42,11 @@ msgstr "Changelog"
 msgid "抽卡记录"
 msgstr "Warp"
 
-#: app/main_window.py:676
+#: app/main_window.py:671
 msgid "工具箱"
 msgstr "Toolbox"
 
-#: app/main_window.py:751
+#: app/main_window.py:746
 msgid "启动游戏"
 msgstr "Launch"
 
@@ -926,11 +926,11 @@ msgstr ""
 "If you like it, consider buying the author a coffee ☕\n"
 "Your support powers development! 🚀"
 
-#: app/main_window.py:741
+#: app/main_window.py:736
 msgid "显示主界面"
 msgstr "Show Main Interface"
 
-#: app/main_window.py:746
+#: app/main_window.py:741
 msgid "完整运行"
 msgstr "Full Run"
 
@@ -942,31 +942,31 @@ msgstr "Exit"
 msgid "任务正在运行"
 msgstr "Task Running"
 
-#: app/main_window.py:933
+#: app/main_window.py:928
 msgid "请先停止当前任务后再启动新任务"
 msgstr "Please stop current task before starting new one"
 
-#: app/main_window.py:1338
+#: app/main_window.py:1333
 msgid "配置已更新"
 msgstr "Config Updated"
 
-#: app/main_window.py:1339
+#: app/main_window.py:1334
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "Config file change detected, reloaded automatically"
 
-#: app/main_window.py:1350
+#: app/main_window.py:1345
 msgid "配置加载失败"
 msgstr "Config Load Failed"
 
-#: app/main_window.py:1610
+#: app/main_window.py:1600
 msgid "启动成功(＾∀＾●)"
 msgstr "Process started (＾∀＾●)"
 
-#: app/main_window.py:1534
+#: app/main_window.py:1524
 msgid "启动失败"
 msgstr "Start Failed"
 
-#: app/main_window.py:1620
+#: app/main_window.py:1610
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "Game path config error (╥╯﹏╰╥)"
 
@@ -991,7 +991,7 @@ msgstr "Will auto start Cloud StarRail after download"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "Launching Game (❁´◡`❁)"
 
-#: app/main_window.py:1431
+#: app/main_window.py:1426
 msgid "程序已最小化到托盘"
 msgstr "Program minimized to tray"
 
@@ -1332,7 +1332,7 @@ msgstr "Clear Warp History"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "Are you sure? This is irreversible."
 
-#: module/settings_registry.py:156
+#: module/settings_registry.py:155
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "Technique (Only for Power/Trotter runs)"
 
@@ -1344,11 +1344,11 @@ msgstr "Map"
 msgid "跃迁"
 msgstr "Warp"
 
-#: module/settings_registry.py:160
+#: module/settings_registry.py:159
 msgid "自动战斗"
 msgstr "Auto-Battle"
 
-#: module/settings_registry.py:161
+#: module/settings_registry.py:160
 msgid "停止任务（全局热键，支持后台）"
 msgstr "Stop Task (Global Hotkey, Background)"
 
@@ -2771,7 +2771,7 @@ msgstr "Wuthering Waves ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1194
+#: app/main_window.py:1189
 msgid "更新成功"
 msgstr "Update Successful"
 
@@ -3810,7 +3810,7 @@ msgstr "Confirm"
 msgid "重返未来 M9A"
 msgstr "1999 M9A"
 
-#: module/settings_registry.py:159
+#: module/settings_registry.py:158
 msgid "短信"
 msgstr "Message"
 
@@ -3990,7 +3990,7 @@ msgstr "Journey Highlights Notification"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "Send notification with Journey Highlights screenshot every run"
 
-#: app/main_window.py:677
+#: app/main_window.py:672
 msgid "流程编排"
 msgstr "Workflow"
 
@@ -4735,7 +4735,7 @@ msgstr "Please check the log and retry"
 msgid "正在解压更新包..."
 msgstr "Extracting update package..."
 
-#: app/main_window.py:475
+#: app/main_window.py:471
 msgid "检测到新版本：{version}"
 msgstr "Update available: {version}"
 
@@ -4871,11 +4871,11 @@ msgstr "Fate[UBW] Character Collab Warp"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] Light Cone Collab Warp"
 
-#: app/main_window.py:1551
+#: app/main_window.py:1541
 msgid "游戏已在运行"
 msgstr "Game Already Running"
 
-#: app/main_window.py:1552
+#: app/main_window.py:1542
 msgid "无需重复启动游戏"
 msgstr "There is no need to launch it again"
 
@@ -5217,7 +5217,7 @@ msgstr "Completed(＾∀＾●)"
 msgid "执行出错"
 msgstr "Execution Failed"
 
-#: app/main_window.py:1217
+#: app/main_window.py:1212
 msgid "语言切换失败"
 msgstr "Failed to switch language"
 
@@ -5377,7 +5377,7 @@ msgstr "Press {stop} to stop · {pause} to pause"
 msgid "继续任务"
 msgstr "Resume Task"
 
-#: module/settings_registry.py:162
+#: module/settings_registry.py:161
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "Pause/Resume Task (Global Hotkey, Background)"
 
@@ -6180,7 +6180,7 @@ msgstr "Disconnected"
 msgid "请以管理员身份运行小助手"
 msgstr "Run the assistant as an administrator"
 
-#: app/main_window.py:435
+#: app/main_window.py:431
 msgid "桌面分身"
 msgstr "Desktop Twin"
 
@@ -6216,7 +6216,7 @@ msgstr "Reconnect"
 msgid "隐藏"
 msgstr "Hide"
 
-#: app/main_window.py:1007
+#: app/main_window.py:1002
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 "Finish the task on the main desktop before connecting to Desktop Twin."
@@ -6337,35 +6337,35 @@ msgstr "Sign Out"
 msgid "隐藏窗口"
 msgstr "Hide Window"
 
-#: app/main_window.py:437
+#: app/main_window.py:433
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr ""
 "This assistant is running inside Desktop Twin. It always uses foreground "
 "mode here, doesn't change graphics or resolution, and skips after-task "
 "actions such as shutdown."
 
-#: app/main_window.py:1060
+#: app/main_window.py:1055
 msgid "桌面分身（运行中）"
 msgstr "Desktop Twin (running)"
 
-#: app/main_window.py:920
+#: app/main_window.py:915
 msgid "桌面分身运行中"
 msgstr "Desktop Twin is running"
 
-#: app/main_window.py:1068
+#: app/main_window.py:1063
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "Tasks, scheduled tasks and settings are now handled by the assistant inside "
 "Desktop Twin. To avoid conflicts, this window is paused until you sign out "
 "of Desktop Twin."
 
-#: app/main_window.py:921
+#: app/main_window.py:916
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 "Tasks can't start here while the main window is paused. Run them from the "
 "assistant inside Desktop Twin."
 
-#: app/main_window.py:1069
+#: app/main_window.py:1064
 msgid "打开分身窗口"
 msgstr "Open Desktop Twin"
 
@@ -7234,7 +7234,7 @@ msgstr ""
 msgid "；"
 msgstr "; "
 
-#: module/settings_registry.py:99
+#: module/settings_registry.py:98
 msgid "游戏运行位置"
 msgstr "Game location"
 
@@ -7570,15 +7570,15 @@ msgstr ""
 "Timed out waiting for the Express Supply pop-up to close and the main screen"
 " to return. Check in-game whether you received the reward."
 
-#: module/settings_registry.py:153
+#: module/settings_registry.py:152
 msgid "自动识别游戏按键"
 msgstr "Detect game keybinds automatically"
 
-#: module/settings_registry.py:154
+#: module/settings_registry.py:153
 msgid "交互"
 msgstr "Interact"
 
-#: module/settings_registry.py:155
+#: module/settings_registry.py:154
 msgid "战斗内角色详情"
 msgstr "In-battle character details"
 
@@ -7943,11 +7943,9 @@ msgstr "{name} did not finish"
 msgid "三星光锥叠加"
 msgstr "Superimpose 3-star Light Cones"
 
-#: module/overview/snapshot.py:21
 msgid "下午好，开拓者"
 msgstr "Good afternoon, Trailblazer"
 
-#: module/overview/snapshot.py:19
 msgid "中午好，开拓者"
 msgstr "Good afternoon, Trailblazer"
 
@@ -8067,7 +8065,6 @@ msgstr "Daily preparation"
 msgid "日常领奖"
 msgstr "Claim daily rewards"
 
-#: module/overview/snapshot.py:17
 msgid "早上好，开拓者"
 msgstr "Good morning, Trailblazer"
 
@@ -8079,7 +8076,6 @@ msgstr "Star trail background"
 msgid "显示 Q 版小人"
 msgstr "Show chibi mascot"
 
-#: module/overview/snapshot.py:22
 msgid "晚上好，开拓者"
 msgstr "Good evening, Trailblazer"
 
@@ -8429,7 +8425,7 @@ msgstr "Trying again shortly."
 msgid "相机"
 msgstr "Camera"
 
-#: app/main_window.py:674
+#: app/main_window.py:669
 msgid "运行"
 msgstr "Run"
 
@@ -8601,7 +8597,7 @@ msgstr "Saving settings is paused. Try again after it resumes."
 msgid "操作类型"
 msgstr "Action Type"
 
-#: app/main_window.py:673
+#: app/main_window.py:668
 msgid "任务"
 msgstr "Task"
 
@@ -9104,7 +9100,7 @@ msgstr "Special item collection"
 msgid "用于“回忆一”的队伍配置"
 msgstr "Team for Memory Stage 1"
 
-#: module/settings_registry.py:185
+#: module/settings_registry.py:184
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -9614,7 +9610,7 @@ msgstr "Try another term: {words}"
 msgid "搜索「{query}」"
 msgstr "Search for “{query}”"
 
-#: app/main_window.py:1139
+#: app/main_window.py:1134
 msgid "搜索功能、设置、帮助"
 msgstr "Search features, settings, and help"
 
@@ -9626,7 +9622,7 @@ msgstr "Search settings"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "Search settings, tasks, help, and tools"
 
-#: app/main_window.py:1140
+#: app/main_window.py:1135
 msgid "搜索（Ctrl+K）"
 msgstr "Search (Ctrl+K)"
 
@@ -9811,7 +9807,7 @@ msgstr ""
 "Global hotkeys let you stop or pause tasks and toggle auto-dialogue, even "
 "while the assistant is in the background."
 
-#: app/main_window.py:1621
+#: app/main_window.py:1611
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 "Select the correct game executable under Settings → Run Mode → Game Path."
@@ -11066,7 +11062,6 @@ msgstr "Already saved. Its login snapshot will be updated."
 msgid "已运行 {time}"
 msgstr "Elapsed: {time}"
 
-#: app/content/account_model.py:276
 msgid "开拓者"
 msgstr "Trailblazer"
 
@@ -11237,7 +11232,7 @@ msgstr "An account operation is in progress. Try again shortly."
 msgid "正在暂停"
 msgstr "Pausing"
 
-#: app/main_window.py:972
+#: app/main_window.py:967
 msgid "正在查看「{name}」"
 msgstr "Viewing {name}"
 
@@ -11447,7 +11442,7 @@ msgstr "Warnings and errors"
 msgid "计划未能启动，请查看运行日志"
 msgstr "Schedule could not start. See the run log."
 
-#: app/main_window.py:1568
+#: app/main_window.py:1558
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "Choose a game path for this account’s server"
 
@@ -11854,7 +11849,7 @@ msgstr ""
 msgid "只有 Windows 通知"
 msgstr "Windows only"
 
-#: app/main_window.py:831
+#: app/main_window.py:826
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "Reopen the wizard in Settings › Advanced."
 
@@ -12033,7 +12028,7 @@ msgstr ""
 msgid "新手"
 msgstr "Beginner"
 
-#: app/main_window.py:829
+#: app/main_window.py:824
 msgid "无法保存设置"
 msgstr "Couldn’t save settings"
 
@@ -12041,7 +12036,7 @@ msgstr "Couldn’t save settings"
 msgid "无法保存设置：{error}"
 msgstr "Couldn’t save settings: {error}"
 
-#: app/main_window.py:810
+#: app/main_window.py:805
 msgid "无法打开首次配置向导"
 msgstr "Couldn’t open setup"
 
@@ -12899,20 +12894,16 @@ msgstr "Announcements"
 msgid "资讯"
 msgstr "News"
 
-#: app/content/settings/appearance.py:98
 msgid "侧栏样式"
 msgstr "Sidebar"
 
-#: app/content/settings/appearance.py:99
 msgid "紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开"
 msgstr ""
 "The compact sidebar shows only icons: hover for names, click ☰ to expand"
 
-#: app/content/settings/appearance.py:100
 msgid "紧凑"
 msgstr "Compact"
 
-#: app/content/settings/appearance.py:100
 msgid "常驻展开"
 msgstr "Always expanded"
 
@@ -13312,7 +13303,7 @@ msgstr "Pause the pre-download"
 msgid "预下载 {version}"
 msgstr "Pre-download {version}"
 
-#: app/main_window.py:1539
+#: app/main_window.py:1529
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 "Game files are being updated or repaired. Start the game when that's done"
@@ -13475,11 +13466,11 @@ msgstr "HNAUnlocker not applied · Click to apply"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "The game is running, but HNAUnlocker isn't attached to it"
 
-#: app/main_window.py:1587
+#: app/main_window.py:1577
 msgid "结束游戏？"
 msgstr "End the game?"
 
-#: app/main_window.py:1587
+#: app/main_window.py:1577
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "The running game will be closed. Unsaved progress may be lost."
 
@@ -13526,6 +13517,26 @@ msgstr "Updating HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "Updating HNAUnlocker to the version that comes with Nanafey"
 
-#: app/main_window.py:1534
+#: app/main_window.py:1524
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker is being updated. Start the game when that's done"
+
+#: app/content/account_model.py:276
+msgid "因缘师"
+msgstr "Animaster"
+
+#: module/overview/snapshot.py:17
+msgid "早上好，因缘师"
+msgstr "Good morning, Animaster"
+
+#: module/overview/snapshot.py:19
+msgid "中午好，因缘师"
+msgstr "Good afternoon, Animaster"
+
+#: module/overview/snapshot.py:21
+msgid "下午好，因缘师"
+msgstr "Good afternoon, Animaster"
+
+#: module/overview/snapshot.py:22
+msgid "晚上好，因缘师"
+msgstr "Good evening, Animaster"

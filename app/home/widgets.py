@@ -46,9 +46,11 @@ class GlassPanel(QWidget):
         path = self._path()
         painter.setClipPath(path)
         window = self.window()
-        _, blurred = home_background().pixmaps(window.size())
+        from .background import art_rect
+        area = art_rect(window)
+        _, blurred = home_background().pixmaps(area.size())
         if blurred is not None:
-            offset = self.mapTo(window, QPoint(0, 0))
+            offset = self.mapTo(window, QPoint(0, 0)) - area.topLeft()
             painter.drawPixmap(QPoint(-offset.x(), -offset.y()), blurred)
         dark = isDarkTheme()
         tint = QColor(16, 16, 20) if dark else QColor(255, 255, 255)

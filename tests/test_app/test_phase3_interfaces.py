@@ -169,27 +169,21 @@ def test_sidebar_search_text_is_never_cut(window):
 
 def test_default_window_size_matches_config():
     from ruamel.yaml import YAML
-    from app.main_window import DEFAULT_WINDOW_HEIGHT, MIN_WINDOW_WIDTH
+    from app.main_window import DEFAULT_WINDOW_HEIGHT, DEFAULT_WINDOW_WIDTH, MIN_WINDOW_WIDTH
     example = YAML(typ="safe").load(Path(cfg.example_path))
-    assert (example["window_width"], example["window_height"]) == (MIN_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
+    assert (example["window_width"], example["window_height"]) == (DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
+    assert MIN_WINDOW_WIDTH <= DEFAULT_WINDOW_WIDTH
 
 
-def test_sidebar_is_icons_by_default_and_can_stay_expanded(window, qtbot):
+def test_sidebar_is_always_icons_without_a_menu_button(window, qtbot):
     from qfluentwidgets.components.navigation.navigation_panel import NavigationDisplayMode
     from app import main_window as module
     panel = window.navigationInterface.panel
     assert panel.displayMode == NavigationDisplayMode.COMPACT
     assert window.navigationInterface.width() == module.SIDEBAR_COMPACT_WIDTH
-    compact_minimum = window.minimumWidth()
-
-    cfg.config["sidebar_style"] = "expanded"
-    window.applySidebarStyle()
-    qtbot.waitUntil(lambda: panel.displayMode == NavigationDisplayMode.EXPAND)
-    assert window.minimumWidth() >= compact_minimum  # The page keeps the same room for its cards.
-
-    cfg.config["sidebar_style"] = "compact"
-    window.applySidebarStyle()
-    qtbot.waitUntil(lambda: panel.displayMode == NavigationDisplayMode.COMPACT)
-    assert window.minimumWidth() == compact_minimum
+    assert not panel.menuButton.isVisible()
+    window.resize(2400, window.height())  # A wide window doesn't expand it either.
+    qtbot.wait(50)
+    assert panel.displayMode == NavigationDisplayMode.COMPACT
     # The account card and search shrink to an avatar and an icon, and still open their popups.
     assert window.accountNavCard.isCompacted and window.searchBox.isCompacted

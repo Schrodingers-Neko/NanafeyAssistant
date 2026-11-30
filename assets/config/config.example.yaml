@@ -177,7 +177,6 @@ close_window_action: ask # 关闭窗口时的行为，可选值："ask"（询问
 # 窗口记忆设置
 window_memory: size # 记忆窗口大小和位置，可选值："size"（记忆窗口大小）, "position"（记忆窗口位置）, "size_and_position"（记忆窗口大小和位置）, "none"（都不记忆）
 startup_page: home # 启动时打开的页面，可选值："home"（主页）, "overview"（助手总览）
-sidebar_style: compact # 侧栏样式，可选值："compact"（图标侧栏，☰ 展开）, "expanded"（常驻展开）
 home_background_path: "" # 主页背景图片路径；留空时使用游戏官方背景。
 home_video_background: false # 主页是否播放游戏官方的动态（视频）背景；仅在显示主页时播放。
 

@@ -10,7 +10,7 @@ GRADIENTS = (("#d6739f", "#6f93dc"), ("#7c6be0", "#4fb3c6"), ("#e08a3c", "#d9546
 
 
 def initial(name):
-    """「开拓者 · 主号」取「主」，没有分隔点就取第一个字。"""
+    """「因缘师 · 主号」取「主」，没有分隔点就取第一个字。"""
     name = (name or "").strip()
     tail = name.replace("・", "·").rsplit("·", 1)[-1].strip() or name
     return tail[:1].upper() or "?"

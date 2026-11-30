@@ -92,16 +92,6 @@ def build(host):
         texts={tr('主页'): 'home', tr('助手总览'): 'overview'},
         parent=host.card_parent,
     )
-    host.sidebarStyleCard = ComboBoxSettingCard2(
-        "sidebar_style",
-        FIF.MENU,
-        tr('侧栏样式'),
-        tr('紧凑侧栏只显示图标，悬停查看名称，点击 ☰ 展开'),
-        texts={tr('紧凑'): 'compact', tr('常驻展开'): 'expanded'},
-        parent=host.card_parent,
-    )
-    host.sidebarStyleCard.comboBox.currentIndexChanged.connect(
-        lambda _: getattr(host.window, 'applySidebarStyle', lambda: None)())
     host.languageCard = ComboBoxSettingCardLanguage(
         "ui_language",
         FIF.LANGUAGE,

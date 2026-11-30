@@ -196,23 +196,19 @@ class EasterEggClickFilter(QObject):
         return super().eventFilter(obj, event)
 
 
-# 所有设置卡和任务卡都能完整显示的最小窗口尺寸（侧栏展开时）。
-MIN_WINDOW_WIDTH = 1320
+# 所有设置卡和任务卡都能完整显示的最小窗口尺寸（含 48px 的图标侧栏），以及首次打开时的默认宽度。
+MIN_WINDOW_WIDTH = 1128
+DEFAULT_WINDOW_WIDTH = 1320
 MIN_WINDOW_HEIGHT = 640
-SIDEBAR_EXPANDED_WIDTH = 240
 SIDEBAR_COMPACT_WIDTH = 48
-# A compact sidebar opens as an overlay at any window width (it never pushes the page aside).
-_OVERLAY_ONLY = 1 << 20
+TITLE_LOGO_SIZE = 22
+TITLE_TEXT_GAP = 12  # From the sidebar's right edge to the title text
+# The sidebar never expands: Fufu-style icons only, names on hover, no ☰ button.
+_NEVER_EXPAND = 1 << 20
 
 
-def sidebar_compact(config=None):
-    """Fufu-style icon sidebar unless the user chose to keep it expanded (sidebar_style)."""
-    return (config or cfg).get_value('sidebar_style', 'compact') != 'expanded'
-
-
-def minimum_window_width(compact):
-    """The cards need the same room either way; a compact sidebar leaves more of it to the page."""
-    return MIN_WINDOW_WIDTH - (SIDEBAR_EXPANDED_WIDTH - SIDEBAR_COMPACT_WIDTH if compact else 0)
+def minimum_window_width():
+    return MIN_WINDOW_WIDTH
 DEFAULT_WINDOW_HEIGHT = 758
 
 
@@ -340,10 +336,10 @@ class MainWindow(FluentWindow):
         # self.setWindowFlags(Qt.WindowCloseButtonHint)
         # self.setWindowFlags(Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint)
 
-        # 设置最小尺寸：侧栏常驻展开后，这是所有设置卡和任务卡都能完整显示的最小宽度。
+        # 设置最小尺寸：这是所有设置卡和任务卡都能完整显示的最小宽度。
         # 屏幕比它还窄时（如 1080p 屏幕 150% 缩放）以屏幕为准，卡片说明会省略显示，按钮不会溢出。
         available = QApplication.primaryScreen().availableGeometry()
-        min_width = min(minimum_window_width(sidebar_compact()), available.width())
+        min_width = min(minimum_window_width(), available.width())
         min_height = min(MIN_WINDOW_HEIGHT, available.height())
         self.setMinimumWidth(min_width)
         self.setMinimumHeight(min_height)
@@ -359,11 +355,19 @@ class MainWindow(FluentWindow):
         else:
             self.resize(min_width, min_height)
 
-        # 标题栏从窗口最左边开始，给图标留出和侧栏一致的左边距。
-        self.titleBar.hBoxLayout.setContentsMargins(14, 0, 0, 0)
+        # 图标居中放在侧栏那一列的顶端（像 Fufu）。标题文字从侧栏右边开始，只在主页以外的页面显示：
+        # 主页的画面顶到窗口顶部，标题浮在画上不好看。系统任务栏仍用 setWindowTitle 的标题。
+        layout = self.titleBar.hBoxLayout
+        layout.setContentsMargins((SIDEBAR_COMPACT_WIDTH - TITLE_LOGO_SIZE) // 2, 0, 0, 0)
+        self.titleBar.iconLabel.setFixedSize(TITLE_LOGO_SIZE, TITLE_LOGO_SIZE)
+        icon_right = (SIDEBAR_COMPACT_WIDTH - TITLE_LOGO_SIZE) // 2 + TITLE_LOGO_SIZE
+        gap = SIDEBAR_COMPACT_WIDTH + TITLE_TEXT_GAP - icon_right - 2 * layout.spacing()
+        layout.insertSpacing(layout.indexOf(self.titleBar.iconLabel) + 1, max(0, gap))
+        self.windowIconChanged.connect(self._showTitleLogo)  # After Fluent's own 18 px copy.
         easter_egg_click = EasterEggClickFilter(self.titleBar.iconLabel)
         easter_egg_click.clicked.connect(self._on_logo_clicked)
         set_application_icon(self, application_icon_path(), 'Nanafey Assistant')
+        self._showTitleLogo()
         self.setWindowTitle("Nanafey Assistant")
         # 分离系统窗口标题与应用内标题栏文本
         self._refreshWindowTitleBar()
@@ -459,6 +463,16 @@ class MainWindow(FluentWindow):
             layout.insertWidget(max(0, layout.count() - 1), badge, 0, Qt.AlignmentFlag.AlignVCenter)
         self.updateVersionBadge = badge
         return badge
+
+    def _showTitleForPage(self):
+        """The title text shows on every page but Home, where the art runs up behind the title bar."""
+        home = getattr(self, 'launcherInterface', None)
+        on_home = home is not None and self.stackedWidget.currentWidget() is home
+        self.titleBar.titleLabel.setVisible(not on_home)
+
+    def _showTitleLogo(self, *_):
+        label = self.titleBar.iconLabel
+        label.setPixmap(self.windowIcon().pixmap(QSize(TITLE_LOGO_SIZE, TITLE_LOGO_SIZE)))
 
     def _refreshWindowTitleBar(self):
         if hasattr(self, 'titleBar') and hasattr(self.titleBar, 'setTitle'):
@@ -656,15 +670,9 @@ class MainWindow(FluentWindow):
     def initNavigation(self):
         navigation = self.navigationInterface
         navigation.setReturnButtonVisible(False)
-        # 默认是 Fufu 式的图标侧栏：悬停显示名称，☰ 按钮以浮层展开完整侧栏；设置里可改为常驻展开。
+        # Fufu 式的图标侧栏：只显示图标，悬停显示名称，不能展开（没有 ☰ 按钮）。
         # 标题栏占满窗口宽度，侧栏从标题栏下方开始。
-        navigation.setExpandWidth(SIDEBAR_EXPANDED_WIDTH)
         navigation.panel.vBoxLayout.insertSpacing(0, 42)
-        from .accounts.nav_card import AccountNavCard
-        self.accountNavCard = AccountNavCard(self)
-        navigation.addWidget("accountsInterface", self.accountNavCard,
-                             lambda: self.openAccountSwitcher(self.accountNavCard), NavigationItemPosition.TOP)
-        self.accountModel.changed.connect(self._refreshAccountNavigation)
         self.searchBox = NavigationSearchBox(self)
         navigation.addWidget('searchBox', self.searchBox, self.openSearch, NavigationItemPosition.TOP)
         # Home is transparent: the window paints the background art behind it (app/home/background.py).
@@ -687,6 +695,12 @@ class MainWindow(FluentWindow):
         #     self._on_config_file_changed,
         #     NavigationItemPosition.BOTTOM)
 
+        # The account avatar sits at the bottom, just above Settings.
+        from .accounts.nav_card import AccountNavCard
+        self.accountNavCard = AccountNavCard(self)
+        navigation.addWidget("accountsInterface", self.accountNavCard,
+                             lambda: self.openAccountSwitcher(self.accountNavCard), NavigationItemPosition.BOTTOM)
+        self.accountModel.changed.connect(self._refreshAccountNavigation)
         self.stackedWidget.addWidget(self.accountsInterface)
         self._refreshAccountNavigation()
 
@@ -704,6 +718,8 @@ class MainWindow(FluentWindow):
         self._searchShortcut.activated.connect(self.openSearch)
         self.applySidebarStyle()
         self.stackedWidget.currentChanged.connect(lambda _: self.update())
+        self.stackedWidget.currentChanged.connect(lambda _: self._showTitleForPage())
+        self._showTitleForPage()
         from .home.video import home_video
         home_video().frameReady.connect(self._homeVideoFrame)
         self.stackedWidget.currentChanged.connect(lambda _: self.updateHomeVideo())
@@ -1494,19 +1510,14 @@ class MainWindow(FluentWindow):
         self.updateHomeVideo()
 
     def applySidebarStyle(self):
-        """Switch between the icon sidebar and the always-expanded one (also when the setting changes)."""
+        """The sidebar is always the icon one: no ☰ button, never expanded, names shown on hover."""
         navigation = self.navigationInterface
-        compact = sidebar_compact()
-        if compact:
-            navigation.setMinimumExpandWidth(_OVERLAY_ONLY)
-            navigation.setMenuButtonVisible(True)
-            navigation.setCollapsible(True)
-            navigation.panel.collapse()
-        else:
-            navigation.setMenuButtonVisible(False)
-            navigation.setCollapsible(False)  # Expands it and keeps it expanded.
+        navigation.setMinimumExpandWidth(_NEVER_EXPAND)
+        navigation.setMenuButtonVisible(False)
+        navigation.setCollapsible(True)
+        navigation.panel.collapse()
         available = QApplication.primaryScreen().availableGeometry()
-        self.setMinimumWidth(min(minimum_window_width(compact), available.width()))
+        self.setMinimumWidth(min(minimum_window_width(), available.width()))
         self.update()
 
     def paintEvent(self, event):
@@ -1514,11 +1525,10 @@ class MainWindow(FluentWindow):
         home = getattr(self, 'launcherInterface', None)
         if home is None or self.stackedWidget.currentWidget() is not home:
             return
-        from .home.background import paint_window_background
+        from .home.background import art_rect, paint_window_background
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        paint_window_background(painter, self.rect(), dark=isDarkTheme(),
-                                sidebar_width=self.navigationInterface.width(), title_height=self.titleBar.height())
+        paint_window_background(painter, art_rect(self), dark=isDarkTheme(), title_height=self.titleBar.height())
 
     def _setStartGameEnabled(self, enabled):
         """Home's button is disabled while a launch is being prepared."""

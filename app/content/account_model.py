@@ -273,8 +273,8 @@ class AccountModel(QObject):
         else:
             a = self._logged
         if not a:
-            return 0, tr("开拓者"), tr("未保存账号"), ""
-        return a.color, a.name or tr("开拓者"), f"{server_text(a.server)} · UID {a.masked}", ""
+            return 0, tr("因缘师"), tr("未保存账号"), ""
+        return a.color, a.name or tr("因缘师"), f"{server_text(a.server)} · UID {a.masked}", ""
 
     def diffs(self, uid):
         from module.task_catalog import BY_ID

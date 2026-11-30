@@ -124,8 +124,19 @@ def home_background() -> HomeBackground:
     return _instance
 
 
-def paint_window_background(painter: QPainter, rect: QRect, *, dark: bool, sidebar_width: int, title_height: int):
-    """Paint the background over the whole window, with scrims that keep the sidebar and title readable."""
+def art_rect(window) -> QRect:
+    """Where Home's art goes: right of the sidebar, from the very top of the window to the bottom.
+
+    The sidebar column stays unpainted, so it shows the same Mica (or plain window colour) as on every
+    other page. The glass panels use the same rectangle to line their blurred copy up with the art.
+    """
+    navigation = getattr(window, "navigationInterface", None)
+    left = navigation.width() if navigation is not None else 0
+    return QRect(left, 0, max(0, window.width() - left), window.height())
+
+
+def paint_window_background(painter: QPainter, rect: QRect, *, dark: bool, title_height: int):
+    """Paint the art (or the video frame) into rect, with a soft fade at the top for the window buttons."""
     from .video import home_video
     frame = home_video().frame
     sharp, _ = home_background().pixmaps(rect.size())
@@ -136,10 +147,6 @@ def paint_window_background(painter: QPainter, rect: QRect, *, dark: bool, sideb
     else:
         return False
     tint = QColor(0, 0, 0) if dark else QColor(255, 255, 255)
-    # The sidebar keeps a soft tint so its text and icons stay readable over any art.
-    side = QColor(tint)
-    side.setAlphaF(0.42 if dark else 0.55)
-    painter.fillRect(QRect(rect.left(), rect.top(), sidebar_width, rect.height()), side)
     top = QLinearGradient(QPoint(0, rect.top()), QPoint(0, rect.top() + title_height * 2))
     start = QColor(tint)
     start.setAlphaF(0.35 if dark else 0.45)

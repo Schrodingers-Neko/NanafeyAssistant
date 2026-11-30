@@ -14,12 +14,12 @@ PHASE_NAMES = {"prepare": "准备", "launch": "启动游戏", "execute": "执行
 
 def time_greeting(hour):
     if 5 <= hour < 11:
-        return tr("早上好，开拓者")
+        return tr("早上好，因缘师")
     if 11 <= hour < 14:
-        return tr("中午好，开拓者")
+        return tr("中午好，因缘师")
     if 14 <= hour < 18:
-        return tr("下午好，开拓者")
-    return tr("晚上好，开拓者")
+        return tr("下午好，因缘师")
+    return tr("晚上好，因缘师")
 
 
 def make_greeting(now, live, setup, history, rows, daily, refresh_hour=4):
