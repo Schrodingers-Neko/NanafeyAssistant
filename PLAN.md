@@ -312,7 +312,29 @@ rebuilt from their chunks (8 threads, chunk cache reused on retry, MD5 per chunk
 plugin files from the MD5-checked plugin package, each swapped in by one rename from a staging folder;
 refuses while the game or HNAUnlocker runs and when disk space is short; a failure or cancel leaves the
 remaining files as they were. Tried against the real CDN into a scratch folder: D3D12Core.dll (3 chunks)
-and level0 (plugin) came out byte-identical to the installed copies. Next: the Settings / Home UI.
+and level0 (plugin) came out byte-identical to the installed copies.
+
+Steps 4 and 5 and the Settings half of step 6 are in too (2026-11-30). `sophon/update.py` plans the
+update (files kept when their size matches and the installed build's record says they're already right;
+plugin files and unrecorded files are hashed), produces every other file in `.nanafey-update` (each chunk
+taken from inside a local file when it's there, then the cache, then the CDN), checks it all, then swaps
+the files and `config.ini` (game_version, plugin versions; other lines kept) in by rename, rolling back if
+a rename fails. Files the old build had and the new one doesn't are removed; files it never had are left
+alone. `pkg_version` turned out to be a file of the build, so it's downloaded rather than written. Pause =
+cancel: chunks stay in `<game>/.nanafey-chunks` and the next run reuses them; the cache is cleared after a
+successful update (repair uses its own sub-folder so it can't clear a pre-download). Pre-download fills the
+same cache with the chunks that neither the cache nor the installed files have. The installed build's
+records come from its manifest when the server still serves that tag, else from `pkg_version` (then no
+chunk reuse from inside files). HoYoPlay's own `chunk/` folder in the game folder is left alone.
+`module/hna/game_files.py` joins this to the settings (game folder, server, status) and refuses to touch
+files while the game or HNAUnlocker runs. Settings → Game → "Game files" has "Game version" (check /
+update / pre-download, with progress, speed and pause) and "Verify game files" (full MD5 verify, then
+repair). Real-CDN trial into a scratch folder: a damaged D3D12Core.dll was rebuilt downloading only its one
+damaged chunk (the other two came from the local file), a missing file was fetched, an unchanged one kept,
+`config.ini` updated; all byte-identical to the install. In the real window: up to date at 0.75.0, 620/620
+files verified. Still to do: Home's Start Game turning into Update / Pre-download, download threads / speed
+limit / cache location settings, the unattended `game_update` task (step 7), fresh install (step 8). An
+update between two real versions can only be tried on the next game release.
 
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried
 end to end on the next game version, so it is built against recorded manifests and fixtures first.

@@ -54,7 +54,7 @@ def refuse_reason(game_process="NexusAnima.exe"):
     return ""
 
 
-def _md5_file(path):
+def md5_file(path):
     digest = hashlib.md5()
     with open(path, "rb") as stream:
         for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
@@ -102,40 +102,51 @@ def _fetch(get, url, check, cancelled):
     raise SophonError(str(last))
 
 
-def _chunk_bytes(chunk, manifest: BuildManifest, cache, get, cancelled, progress):
-    """The decompressed chunk, from the cache when it's there and still valid."""
-    cached = os.path.join(cache, chunk.name)
-
-    def decompressed(raw):
-        try:
-            data = zstd_decompress(raw) if manifest.chunk_compressed else raw
-        except Exception as error:
-            raise SophonError(f"chunk {chunk.name} is damaged") from error
-        if hashlib.md5(data).hexdigest() != chunk.md5:
-            raise SophonError(f"chunk {chunk.name} checksum mismatch")
-        return data
-
+def _decompressed(chunk, manifest: BuildManifest, raw):
+    """The chunk's bytes once they decompress and match its MD5. Raises SophonError."""
     try:
-        with open(cached, "rb") as stream:
-            data = decompressed(stream.read())
-        progress.add(chunk.size)
-        return data
-    except Exception:  # Not cached, unreadable, or damaged: download it again.
-        pass
+        data = zstd_decompress(raw) if manifest.chunk_compressed else raw
+    except Exception as error:
+        raise SophonError(f"chunk {chunk.name} is damaged") from error
+    if hashlib.md5(data).hexdigest() != chunk.md5:
+        raise SophonError(f"chunk {chunk.name} checksum mismatch")
+    return data
+
+
+def cached_chunk(chunk, manifest: BuildManifest, cache):
+    """The decompressed chunk from the cache, or None when it isn't there or isn't valid."""
+    try:
+        with open(os.path.join(cache, chunk.name), "rb") as stream:
+            return _decompressed(chunk, manifest, stream.read())
+    except Exception:  # Not cached, unreadable, or damaged: the caller downloads it again.
+        return None
+
+
+def download_chunk(chunk, manifest: BuildManifest, cache, get, cancelled):
+    """Download the chunk, keep it in the cache, and return it decompressed. Raises SophonError."""
     checked = {}
 
     def check(raw):
-        checked["data"] = decompressed(raw)
+        checked["data"] = _decompressed(chunk, manifest, raw)
 
     raw = _fetch(get, manifest.chunk_url(chunk.name), check, cancelled)
+    cached = os.path.join(cache, chunk.name)
     try:
         with open(cached + ".part", "wb") as stream:
             stream.write(raw)
         os.replace(cached + ".part", cached)
     except OSError:
         pass  # The cache only saves a later download; a write failure isn't fatal.
-    progress.add(chunk.size)
     return checked["data"]
+
+
+def _chunk_bytes(chunk, manifest: BuildManifest, cache, get, cancelled, progress):
+    """The decompressed chunk, from the cache when it's there and still valid."""
+    data = cached_chunk(chunk, manifest, cache)
+    if data is None:
+        data = download_chunk(chunk, manifest, cache, get, cancelled)
+    progress.add(chunk.size)
+    return data
 
 
 def _build_from_chunks(asset: Asset, target, manifest, cache, get, cancelled, progress, workers):
@@ -152,13 +163,13 @@ def _build_from_chunks(asset: Asset, target, manifest, cache, get, cancelled, pr
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for _ in pool.map(write, asset.chunks):
             pass
-    if _md5_file(target) != asset.md5:
+    if md5_file(target) != asset.md5:
         raise SophonError("assembled file checksum mismatch")
 
 
-def _plugin_package(plugin: Plugin, cache, get, cancelled):
+def plugin_package(plugin: Plugin, cache, get, cancelled):
     path = os.path.join(cache, f"plugin-{plugin.plugin_id}-{plugin.version}.zip")
-    if os.path.isfile(path) and (not plugin.md5 or _md5_file(path) == plugin.md5):
+    if os.path.isfile(path) and (not plugin.md5 or md5_file(path) == plugin.md5):
         return path
 
     def check(data):
@@ -172,10 +183,10 @@ def _plugin_package(plugin: Plugin, cache, get, cancelled):
     return path
 
 
-def _extract_plugin_file(package, member, expected, target):
+def extract_plugin_file(package, member, expected, target):
     with zipfile.ZipFile(package) as archive, archive.open(member) as source, open(target, "wb") as stream:
         shutil.copyfileobj(source, stream, 4 * 1024 * 1024)
-    if expected.md5 and _md5_file(target) != expected.md5:
+    if expected.md5 and md5_file(target) != expected.md5:
         raise SophonError("extracted file checksum mismatch")
 
 
@@ -224,8 +235,8 @@ def repair(folder, problems: list[Problem], assets: tuple[Asset, ...], manifest:
                     if plugin is None:
                         result.failed[problem.path] = "plugin_unavailable"
                         continue
-                    package = _plugin_package(plugin, cache, get, cancelled)
-                    _extract_plugin_file(package, problem.path, problem.expected, staged)
+                    package = plugin_package(plugin, cache, get, cancelled)
+                    extract_plugin_file(package, problem.path, problem.expected, staged)
                 os.makedirs(os.path.dirname(final), exist_ok=True)
                 os.replace(staged, final)  # The only change to the game folder, one file at a time.
                 result.repaired.append(problem.path)

@@ -26,6 +26,7 @@ PAGES = (
     )),
     Page("game", "游戏与启动", "setting", "FIF.GAME", "", (
         Group("launch", "启动游戏"),
+        Group("files", "游戏文件"),
         Group("optimization", "游戏优化"),
         Group("keys", "游戏内按键"),
     )),

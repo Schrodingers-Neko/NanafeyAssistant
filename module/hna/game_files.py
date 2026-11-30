@@ -1,0 +1,169 @@
+"""The selected client's files: check for updates, verify, repair, update and pre-download (PLAN.md, M4).
+
+Joins the Sophon library to the app's settings: which folder (`game_path`), which server
+(`game_server`), and what the installed version was built from. No Qt; the UI and the unattended
+task run these on a worker thread and pass `progress` / `cancelled`.
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+from dataclasses import dataclass, replace
+
+from . import GAME_EXE, servers
+from .sophon import api, local, manifest, repair, update, verify
+
+CACHE = ".nanafey-chunks"
+
+
+class Busy(RuntimeError):
+    """The game or HNAUnlocker is running, so files can't be replaced now. args[0] is the reason code."""
+
+
+def game_folder(config) -> str | None:
+    """The folder of the selected client, or None when no client is set or it isn't there."""
+    path = config.get_value("game_path") or ""
+    if os.path.basename(path).lower() != GAME_EXE.lower() or not os.path.isfile(path):
+        return None
+    return os.path.dirname(path)
+
+
+def cache_folder(folder):
+    """Downloaded chunks wait here, on the game's own drive, until an update or repair has used them."""
+    return os.path.join(folder, CACHE)
+
+
+def version_key(tag):
+    """Sortable form of "0.75.0"; tags that aren't dotted numbers sort lowest."""
+    return tuple(int(part) for part in tag.split(".")) if re.fullmatch(r"\d+(\.\d+)*", tag or "") else ()
+
+
+@dataclass(frozen=True)
+class Remote:
+    """One build of the game as the server describes it."""
+    server: servers.Server
+    branch: api.Branch
+    build: api.Build
+    manifest: api.BuildManifest
+    assets: tuple
+    plugins: tuple
+
+    @property
+    def version(self):
+        return self.build.tag
+
+
+@dataclass(frozen=True)
+class Status:
+    folder: str
+    server: servers.Server
+    installed: str
+    latest: str
+    predownload: str = ""
+    outdated_plugins: tuple = ()
+
+    @property
+    def update_available(self):
+        if not self.latest:
+            return False
+        if self.installed != self.latest:
+            return version_key(self.latest) > version_key(self.installed) or not version_key(self.installed)
+        return bool(self.outdated_plugins)
+
+    @property
+    def predownload_available(self):
+        return bool(self.predownload) and version_key(self.predownload) > version_key(self.installed)
+
+
+def fetch_remote(server, branch, *, get=None, plugins=True) -> Remote:
+    """The build on `branch` with its decoded manifest (and the current plugins). Raises SophonError."""
+    build = api.get_build(server, branch, get=get)
+    game = build.manifest("game") or build.manifests[0]
+    try:
+        assets = manifest.parse(api.download_manifest(game, get=get))
+    except manifest.ManifestError as error:
+        raise api.SophonError(f"manifest couldn't be read: {error}") from error
+    return Remote(server, branch, build, game, assets, api.get_plugins(server, get=get) if plugins else ())
+
+
+def check(config, *, get=None):
+    """(Status, Remote of the latest build, pre-download Branch or None). Raises SophonError.
+
+    Returns (None, None, None) when no client is selected.
+    """
+    folder = game_folder(config)
+    if folder is None:
+        return None, None, None
+    server = servers.resolve(config)
+    main, pre = api.get_branches(server, get=get)
+    if main is None:
+        raise api.SophonError("getGameBranches: no main branch")
+    remote = fetch_remote(server, main, get=get)
+    state = local.read_state(folder)
+    outdated = tuple(plugin.plugin_id for plugin in remote.plugins if state.plugins.get(plugin.plugin_id) != plugin.version)
+    status = Status(folder, server, state.version, remote.version, pre.tag if pre else "", outdated)
+    return status, remote, pre
+
+
+def installed_records(folder, remote: Remote, *, get=None):
+    """(old_md5, old_assets) for the installed build: its manifest when the server still has it,
+    else the install's own pkg_version (which has no chunk layout, so nothing is reused from inside files).
+    """
+    state = local.read_state(folder)
+    if state.version == remote.version:
+        assets = remote.assets
+    else:
+        try:
+            old = fetch_remote(remote.server, replace(remote.branch, tag=state.version), get=get, plugins=False)
+            assets = old.assets if state.version and old.version == state.version else ()
+        except api.SophonError:
+            assets = ()
+    if assets:
+        return {asset.name: asset.md5 for asset in assets if not asset.is_directory}, assets
+    return {path: md5 for path, (md5, _size) in state.pkg_version.items()}, ()
+
+
+def expected(remote: Remote) -> dict:
+    return local.expected_files(remote.assets, remote.plugins)
+
+
+def ensure_idle():
+    reason = repair.refuse_reason()
+    if reason:
+        raise Busy(reason)
+
+
+def run_verify(folder, remote: Remote, *, full=True, progress=None, cancelled=lambda: False):
+    return verify.verify(folder, expected(remote), full=full, progress=progress, cancelled=cancelled)
+
+
+def run_repair(folder, problems, remote: Remote, *, get=None, progress=None, cancelled=lambda: False):
+    """Raises Busy while the game or HNAUnlocker runs."""
+    ensure_idle()
+    # Its own part of the cache: clearing it after a repair mustn't throw away a pre-download.
+    cache = os.path.join(cache_folder(folder), "repair")
+    result = repair.repair(folder, problems, remote.assets, remote.manifest, remote.plugins,
+                           cache=cache, get=get, progress=progress, cancelled=cancelled)
+    if result.ok:
+        shutil.rmtree(cache, ignore_errors=True)
+    return result
+
+
+def run_update(folder, remote: Remote, *, get=None, progress=None, cancelled=lambda: False):
+    """Raises Busy while the game or HNAUnlocker runs."""
+    ensure_idle()
+    old_md5, old_assets = installed_records(folder, remote, get=get)
+    return update.update(folder, remote.assets, remote.manifest, remote.plugins, version=remote.version,
+                         old_md5=old_md5, old_assets=old_assets, cache=cache_folder(folder), get=get,
+                         progress=progress, cancelled=cancelled)
+
+
+def run_predownload(folder, server, pre: api.Branch, installed: Remote, *, get=None, progress=None,
+                    cancelled=lambda: False):
+    """Download the pre-download build's new chunks into the cache; `installed` is the current build."""
+    target = fetch_remote(server, pre, get=get, plugins=False)
+    old_md5 = {asset.name: asset.md5 for asset in installed.assets if not asset.is_directory}
+    return update.predownload(folder, target.assets, target.manifest, old_md5=old_md5,
+                              old_assets=installed.assets, cache=cache_folder(folder), get=get,
+                              progress=progress, cancelled=cancelled)

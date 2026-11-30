@@ -130,6 +130,8 @@ def build(host):
     )
     from app.content.hna_setup import build_card as build_hna_setup_card
     host.hnaInstallCard = build_hna_setup_card(host)
+    from app.content.game_files import build_cards as build_game_file_cards
+    host.gameUpdateCard, host.gameVerifyCard = build_game_file_cards(host)
     host.launcherPathCard = PushSettingCard(
         tr('修改'),
         FIF.GAME,
@@ -184,6 +186,7 @@ def build(host):
         refresh_game_optimization_options()
         refresh_unlocker_options()
         host.hnaInstallCard.refresh_status()
+        host.gameFiles.refresh()  # The game path may have changed.
         host.gameServerCard.setContent(server_note())  # The game path may have changed.
         host.refresh_detected_keys(host.auto_detect_game_hotkeys_enableCard.switchButton.isChecked())
 
