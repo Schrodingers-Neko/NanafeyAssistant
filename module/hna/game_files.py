@@ -88,9 +88,9 @@ def fetch_remote(server, branch, *, get=None, plugins=True) -> Remote:
 
 
 def check(config, *, get=None):
-    """(Status, Remote of the latest build, pre-download Branch or None). Raises SophonError.
+    """(Status, main Branch, pre-download Branch or None), without downloading the manifest.
 
-    Returns (None, None, None) when no client is selected.
+    Raises SophonError. Returns (None, None, None) when no client is selected.
     """
     folder = game_folder(config)
     if folder is None:
@@ -99,11 +99,12 @@ def check(config, *, get=None):
     main, pre = api.get_branches(server, get=get)
     if main is None:
         raise api.SophonError("getGameBranches: no main branch")
-    remote = fetch_remote(server, main, get=get)
+    latest = main.tag or api.get_build(server, main, get=get).tag
+    plugins = api.get_plugins(server, get=get)
     state = local.read_state(folder)
-    outdated = tuple(plugin.plugin_id for plugin in remote.plugins if state.plugins.get(plugin.plugin_id) != plugin.version)
-    status = Status(folder, server, state.version, remote.version, pre.tag if pre else "", outdated)
-    return status, remote, pre
+    outdated = tuple(plugin.plugin_id for plugin in plugins if state.plugins.get(plugin.plugin_id) != plugin.version)
+    status = Status(folder, server, state.version, latest, pre.tag if pre else "", outdated)
+    return status, main, pre
 
 
 def installed_records(folder, remote: Remote, *, get=None):
@@ -156,7 +157,7 @@ def run_update(folder, remote: Remote, *, get=None, progress=None, cancelled=lam
     old_md5, old_assets = installed_records(folder, remote, get=get)
     return update.update(folder, remote.assets, remote.manifest, remote.plugins, version=remote.version,
                          old_md5=old_md5, old_assets=old_assets, cache=cache_folder(folder), get=get,
-                         progress=progress, cancelled=cancelled)
+                         progress=progress, cancelled=cancelled, refuse=repair.refuse_reason)
 
 
 def run_predownload(folder, server, pre: api.Branch, installed: Remote, *, get=None, progress=None,

@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:687
+#: app/main_window.py:690
 msgid "设置"
 msgstr "設定"
 
@@ -42,11 +42,11 @@ msgstr "更新履歴"
 msgid "抽卡记录"
 msgstr "ガチャ記録"
 
-#: app/main_window.py:665
+#: app/main_window.py:668
 msgid "工具箱"
 msgstr "ツールボックス"
 
-#: app/main_window.py:671
+#: app/main_window.py:674
 msgid "启动游戏"
 msgstr "ゲーム起動"
 
@@ -806,7 +806,7 @@ msgstr "コミュニティに参加"
 msgid "QQ群"
 msgstr "QQ グループ"
 
-#: app/content/game_files.py:98
+#: app/content/game_files.py:404
 msgid "检查更新"
 msgstr "更新を確認"
 
@@ -885,11 +885,11 @@ msgstr ""
 "このプロジェクトが気に入ったら、WeChat で作者にコーヒーをご馳走いただけます ☕\n"
 "皆さまの支援が開発と保守の原動力です 🚀"
 
-#: app/main_window.py:731
+#: app/main_window.py:734
 msgid "显示主界面"
 msgstr "メイン画面を表示"
 
-#: app/main_window.py:736
+#: app/main_window.py:739
 msgid "完整运行"
 msgstr "完全実行"
 
@@ -901,31 +901,31 @@ msgstr "終了"
 msgid "任务正在运行"
 msgstr "タスク実行中"
 
-#: app/main_window.py:917
+#: app/main_window.py:920
 msgid "请先停止当前任务后再启动新任务"
 msgstr "新しいタスクを開始する前に、現在のタスクを停止してください。"
 
-#: app/main_window.py:1323
+#: app/main_window.py:1326
 msgid "配置已更新"
 msgstr "設定を更新しました"
 
-#: app/main_window.py:1324
+#: app/main_window.py:1327
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "設定ファイルの変更を検出し、自動で再読み込みしました。"
 
-#: app/main_window.py:1335
+#: app/main_window.py:1338
 msgid "配置加载失败"
 msgstr "設定の読み込みに失敗しました"
 
-#: app/main_window.py:1563
+#: app/main_window.py:1571
 msgid "启动成功(＾∀＾●)"
 msgstr "起動成功 (＾∀＾●)"
 
-#: app/main_window.py:1522
+#: app/main_window.py:1525
 msgid "启动失败"
 msgstr "起動失敗"
 
-#: app/main_window.py:1573
+#: app/main_window.py:1581
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "ゲームパス設定エラー (╥╯﹏╰╥)"
 
@@ -950,7 +950,7 @@ msgstr "ダウンロード完了後、クラウド・崩壊：スターレイル
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "ゲーム起動中 (❁´◡`❁)"
 
-#: app/main_window.py:1416
+#: app/main_window.py:1419
 msgid "程序已最小化到托盘"
 msgstr "アプリをトレイに最小化しました。"
 
@@ -1790,7 +1790,7 @@ msgstr "虚構叙事"
 msgid "请确认是否已打开游戏抽卡记录"
 msgstr "ゲーム内のガチャ記録を開いているか確認してください"
 
-#: app/content/game_files.py:315
+#: app/content/game_files.py:309
 msgid "更新游戏"
 msgstr "ゲームを更新"
 
@@ -2726,7 +2726,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1179
+#: app/main_window.py:1182
 msgid "更新成功"
 msgstr "更新しました"
 
@@ -3905,7 +3905,7 @@ msgstr "イベント情報の通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "実行するたびに、イベント情報のスクリーンショット付き通知を送信します"
 
-#: app/main_window.py:666
+#: app/main_window.py:669
 msgid "流程编排"
 msgstr "ワークフロー編成"
 
@@ -4518,7 +4518,7 @@ msgstr "すでに最新バージョンです"
 msgid "Mirror酱 API 请求失败"
 msgstr "Mirror API リクエスト失敗"
 
-#: app/content/game_files.py:324
+#: app/content/game_files.py:319
 msgid "正在准备更新"
 msgstr "更新を準備中"
 
@@ -4769,11 +4769,11 @@ msgstr "Fate[UBW]キャラクターコラボ跳躍"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光円錐コラボ跳躍"
 
-#: app/main_window.py:1529
+#: app/main_window.py:1537
 msgid "游戏已在运行"
 msgstr "ゲームはすでに起動しています"
 
-#: app/main_window.py:1530
+#: app/main_window.py:1538
 msgid "无需重复启动游戏"
 msgstr "再度ゲームを起動する必要はありません"
 
@@ -5104,7 +5104,7 @@ msgstr "実行完了(＾∀＾●)"
 msgid "执行出错"
 msgstr "実行エラー"
 
-#: app/main_window.py:1202
+#: app/main_window.py:1205
 msgid "语言切换失败"
 msgstr "言語の切り替えに失敗しました"
 
@@ -6047,7 +6047,7 @@ msgstr "再接続"
 msgid "隐藏"
 msgstr "非表示"
 
-#: app/main_window.py:991
+#: app/main_window.py:994
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "メインデスクトップのタスクを終了してから分身に接続してください。"
 
@@ -6155,24 +6155,24 @@ msgid "这是运行在桌面分身中的小助手。分身内固定使用前台�
 msgstr ""
 "デスクトップ分身内で実行中のアシスタントです。分身内では常にフォアグラウンドモードを使い、画質や解像度を変更せず、タスク完了後のシャットダウンなども実行しません"
 
-#: app/main_window.py:1046
+#: app/main_window.py:1049
 msgid "桌面分身（运行中）"
 msgstr "デスクトップ分身（実行中）"
 
-#: app/main_window.py:904
+#: app/main_window.py:907
 msgid "桌面分身运行中"
 msgstr "デスクトップ分身を実行中"
 
-#: app/main_window.py:1054
+#: app/main_window.py:1057
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "タスク・定期タスク・設定は分身内のアシスタントに引き継がれました。競合を避けるためメイン画面は一時停止中で、分身からサインアウトすると自動で元に戻ります。"
 
-#: app/main_window.py:905
+#: app/main_window.py:908
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "メイン画面の一時停止中はタスクを開始できません。分身内のアシスタントから実行してください"
 
-#: app/main_window.py:1055
+#: app/main_window.py:1058
 msgid "打开分身窗口"
 msgstr "分身ウィンドウを開く"
 
@@ -7722,7 +7722,7 @@ msgstr "ミニキャラを表示"
 msgid "晚上好，开拓者"
 msgstr "こんばんは、開拓者"
 
-#: app/content/game_files.py:324
+#: app/content/game_files.py:422
 msgid "暂停"
 msgstr "一時停止"
 
@@ -8060,7 +8060,7 @@ msgstr "しばらくすると自動で再試行します。"
 msgid "相机"
 msgstr "カメラ"
 
-#: app/main_window.py:663
+#: app/main_window.py:666
 msgid "运行"
 msgstr "実行"
 
@@ -8232,7 +8232,7 @@ msgstr "設定の書き込みは一時停止中です。再開後に保存して
 msgid "操作类型"
 msgstr "操作の種類"
 
-#: app/main_window.py:662
+#: app/main_window.py:665
 msgid "任务"
 msgstr "タスク"
 
@@ -9211,7 +9211,7 @@ msgstr "別の言葉で検索：{words}"
 msgid "搜索「{query}」"
 msgstr "「{query}」の検索結果"
 
-#: app/main_window.py:1125
+#: app/main_window.py:1128
 msgid "搜索功能、设置、帮助"
 msgstr "機能・設定・ヘルプを検索"
 
@@ -9223,7 +9223,7 @@ msgstr "設定を検索"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "設定・タスク・ヘルプ・ツールを検索"
 
-#: app/main_window.py:1126
+#: app/main_window.py:1129
 msgid "搜索（Ctrl+K）"
 msgstr "検索（Ctrl+K）"
 
@@ -9392,7 +9392,7 @@ msgstr "リセット"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "アシスタントがバックグラウンドでも、グローバルホットキーでタスクの停止・一時停止や自動会話の切り替えができます。"
 
-#: app/main_window.py:1574
+#: app/main_window.py:1582
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "「設定 → 実行方法 → ゲームパス」で正しいゲームファイルを選択してください。"
 
@@ -10763,7 +10763,7 @@ msgstr "アカウントの処理中です。しばらくしてからお試しく
 msgid "正在暂停"
 msgstr "一時停止中"
 
-#: app/main_window.py:956
+#: app/main_window.py:959
 msgid "正在查看「{name}」"
 msgstr "「{name}」を表示中"
 
@@ -10967,7 +10967,7 @@ msgstr "警告とエラー"
 msgid "计划未能启动，请查看运行日志"
 msgstr "スケジュールを開始できませんでした。実行ログを確認してください。"
 
-#: app/main_window.py:1546
+#: app/main_window.py:1554
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "このアカウントと同じサーバーのゲームパスを指定してください"
 
@@ -11346,7 +11346,7 @@ msgstr "開拓力消化、デイリー訓練、報酬受け取り、歴戦余韻
 msgid "只有 Windows 通知"
 msgstr "Windows 通知のみ"
 
-#: app/main_window.py:816
+#: app/main_window.py:819
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "「設定 › 詳細設定」からウィザードを開き直せます。"
 
@@ -11508,7 +11508,7 @@ msgstr "全タスクに対応します。バックグラウンド実行に切り
 msgid "新手"
 msgstr "初心者"
 
-#: app/main_window.py:814
+#: app/main_window.py:817
 msgid "无法保存设置"
 msgstr "設定を保存できません"
 
@@ -11516,7 +11516,7 @@ msgstr "設定を保存できません"
 msgid "无法保存设置：{error}"
 msgstr "設定を保存できません：{error}"
 
-#: app/main_window.py:795
+#: app/main_window.py:798
 msgid "无法打开首次配置向导"
 msgstr "初期設定を開けません"
 
@@ -12093,7 +12093,7 @@ msgstr "ゲーム終了時に HNAUnlocker を閉じる"
 msgid "安装 HNAUnlocker 时发生意外错误：{error}"
 msgstr "HNAUnlocker のインストール中に予期しないエラーが発生しました：{error}"
 
-#: app/content/game_files.py:143
+#: app/content/game_files.py:376
 msgid "未知版本"
 msgstr "不明なバージョン"
 
@@ -12259,27 +12259,27 @@ msgstr "アシスタント概要"
 msgid "暂无内容"
 msgstr "まだ内容がありません"
 
-#: app/home_interface.py:95
+#: app/home_interface.py:96
 msgid "HNAUnlocker 已关闭"
 msgstr "HNAUnlocker はオフです"
 
-#: app/home_interface.py:98
+#: app/home_interface.py:99
 msgid "HNAUnlocker 未安装"
 msgstr "HNAUnlocker は未インストールです"
 
-#: app/home_interface.py:102
+#: app/home_interface.py:103
 msgid "视场角 {fov:+g}°"
 msgstr "視野角 {fov:+g}°"
 
-#: app/home_interface.py:104
+#: app/home_interface.py:105
 msgid "防淡出"
 msgstr "フェード防止"
 
-#: app/home_interface.py:117
+#: app/home_interface.py:137
 msgid "HNAUnlocker 设置"
 msgstr "HNAUnlocker の設定"
 
-#: app/home_interface.py:118
+#: app/home_interface.py:141
 msgid "开始游戏"
 msgstr "ゲーム開始"
 
@@ -12287,15 +12287,15 @@ msgstr "ゲーム開始"
 msgid "刷新主页内容"
 msgstr "ホームの内容を更新"
 
-#: app/home_interface.py:191
+#: app/home_interface.py:254
 msgid "正在获取游戏资讯…"
 msgstr "ゲームのお知らせを取得しています…"
 
-#: app/home_interface.py:214
+#: app/home_interface.py:277
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr "ゲームのお知らせを取得できません。ネットワークを確認してから右上の更新をクリックしてください"
 
-#: app/home_interface.py:228
+#: app/home_interface.py:291
 msgid "暂无活动横幅"
 msgstr "現在バナーはありません"
 
@@ -12451,215 +12451,215 @@ msgstr ""
 "正式版でウェブの履歴ページまたは米遊社の API が提供されたら、ここでゲームからの履歴更新、天井の集計、UIGF "
 "形式のインポートとエクスポートに対応します。"
 
-#: app/content/game_files.py:22
+#: app/content/game_files.py:28
 msgid "{size:.2f} GB"
 msgstr "{size:.2f} GB"
 
-#: app/content/game_files.py:23
+#: app/content/game_files.py:29
 msgid "{size:.1f} MB"
 msgstr "{size:.1f} MB"
 
-#: app/content/game_files.py:29
+#: app/content/game_files.py:35
 msgid "游戏正在运行，请先关闭游戏"
 msgstr "ゲームが実行中です。先にゲームを終了してください"
 
-#: app/content/game_files.py:30
+#: app/content/game_files.py:36
 msgid "HNAUnlocker 正在运行，请先关闭它"
 msgstr "HNAUnlocker が実行中です。先に終了してください"
 
-#: app/content/game_files.py:31
+#: app/content/game_files.py:37
 msgid "游戏所在的磁盘空间不足"
 msgstr "ゲームのあるドライブの空き容量が不足しています"
 
-#: app/content/game_files.py:32
+#: app/content/game_files.py:38
 msgid "未找到游戏，请先在「运行方式」中设置游戏路径"
 msgstr "ゲームが見つかりません。先に「実行方式」でゲームのパスを設定してください"
 
-#: app/content/game_files.py:33
+#: app/content/game_files.py:39
 msgid "官方文件列表中有指向游戏文件夹外的路径，已停止"
 msgstr "公式のファイル一覧にゲームフォルダー外を指すパスがあるため、中止しました"
 
-#: app/content/game_files.py:34
+#: app/content/game_files.py:40
 msgid "替换文件时出错（文件可能正被占用），已还原到更新前的状态"
 msgstr "ファイルの置き換えに失敗しました（使用中の可能性があります）。更新前の状態に戻しました"
 
-#: app/content/game_files.py:35
+#: app/content/game_files.py:41
 msgid "替换文件时出错，且有文件没能还原。请运行「校验游戏文件」修复"
 msgstr "ファイルの置き換えに失敗し、一部のファイルを元に戻せませんでした。「ゲームファイルの検証」で修復してください"
 
-#: app/content/game_files.py:36
+#: app/content/game_files.py:42
 msgid "官方文件列表中没有这个文件"
 msgstr "公式のファイル一覧にこのファイルがありません"
 
-#: app/content/game_files.py:37
+#: app/content/game_files.py:43
 msgid "官方没有提供这个文件所需的补丁"
 msgstr "このファイルに必要な公式パッチが提供されていません"
 
-#: app/content/game_files.py:64
+#: app/content/game_files.py:70
 msgid "无法连接官方服务器，请检查网络后重试（{error}）"
 msgstr "公式サーバーに接続できません。ネットワークを確認して再試行してください（{error}）"
 
-#: app/content/game_files.py:67
+#: app/content/game_files.py:73
 msgid "发生意外错误：{error}"
 msgstr "予期しないエラーが発生しました：{error}"
 
-#: app/content/game_files.py:98
+#: app/content/game_files.py:404
 msgid "游戏版本"
 msgstr "ゲームのバージョン"
 
-#: app/content/game_files.py:99
+#: app/content/game_files.py:405
 msgid "校验"
 msgstr "検証"
 
-#: app/content/game_files.py:99
+#: app/content/game_files.py:405
 msgid "校验游戏文件"
 msgstr "ゲームファイルの検証"
 
-#: app/content/game_files.py:121
+#: app/content/game_files.py:448
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr "ゲームファイルの欠落や破損を確認し、公式サーバーから修復します"
 
-#: app/content/game_files.py:127
+#: app/content/game_files.py:444
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr "{count} 個のファイルが欠落または破損しています。修復には最大 {size} のダウンロードが必要です"
 
-#: app/content/game_files.py:129
+#: app/content/game_files.py:355
 msgid "修复"
 msgstr "修復"
 
-#: app/content/game_files.py:137
+#: app/content/game_files.py:370
 msgid "检查官方服务器上是否有新版本"
 msgstr "公式サーバーに新しいバージョンがあるか確認します"
 
-#: app/content/game_files.py:140
+#: app/content/game_files.py:373
 msgid "{version} 有补丁更新"
 msgstr "{version} にパッチ更新があります"
 
-#: app/content/game_files.py:142
+#: app/content/game_files.py:375
 msgid "可从 {installed} 更新到 {latest}"
 msgstr "{installed} から {latest} に更新できます"
 
-#: app/content/game_files.py:145
+#: app/content/game_files.py:378
 msgid "已暂停，已下载的部分会保留"
 msgstr "一時停止中。ダウンロード済みの分は保持されます"
 
-#: app/content/game_files.py:147
+#: app/content/game_files.py:380
 msgid "已是最新版本 {version}"
 msgstr "最新バージョンです（{version}）"
 
-#: app/content/game_files.py:149
+#: app/content/game_files.py:382
 msgid "可预下载 {version}"
 msgstr "{version} を事前ダウンロードできます"
 
-#: app/content/game_files.py:155
+#: app/content/game_files.py:431
 msgid "继续更新"
 msgstr "更新を再開"
 
-#: app/content/game_files.py:157
+#: app/content/game_files.py:433
 msgid "预下载"
 msgstr "事前ダウンロード"
 
-#: app/content/game_files.py:199
+#: app/content/game_files.py:183
 msgid "正在检查本地文件：{done} / {total}"
 msgstr "ローカルファイルを確認中：{done} / {total}"
 
-#: app/content/game_files.py:202
+#: app/content/game_files.py:186
 msgid "正在替换文件，请不要关闭助手"
 msgstr "ファイルを置き換えています。アシスタントを閉じないでください"
 
-#: app/content/game_files.py:204
+#: app/content/game_files.py:188
 msgid "正在下载：{done} / {total}"
 msgstr "ダウンロード中：{done} / {total}"
 
-#: app/content/game_files.py:207
+#: app/content/game_files.py:191
 msgid "{speed}/s"
 msgstr "{speed}/s"
 
-#: app/content/game_files.py:210
+#: app/content/game_files.py:193
 msgid "还需约 {minutes} 分钟"
 msgstr "残り約 {minutes} 分"
 
-#: app/content/game_files.py:214
+#: app/content/game_files.py:197
 msgid "正在校验：{done} / {total}"
 msgstr "検証中：{done} / {total}"
 
-#: app/content/game_files.py:218
+#: app/content/game_files.py:197
 msgid "正在修复：已下载 {done} / {total}"
 msgstr "修復中：{done} / {total} ダウンロード済み"
 
-#: app/content/game_files.py:226
+#: app/content/game_files.py:210
 msgid "检查更新失败"
 msgstr "更新を確認できませんでした"
 
-#: app/content/game_files.py:226
+#: app/content/game_files.py:210
 msgid "更新未完成"
 msgstr "更新は完了しませんでした"
 
-#: app/content/game_files.py:226
+#: app/content/game_files.py:210
 msgid "预下载未完成"
 msgstr "事前ダウンロードは完了しませんでした"
 
-#: app/content/game_files.py:227
+#: app/content/game_files.py:211
 msgid "校验未完成"
 msgstr "検証は完了しませんでした"
 
-#: app/content/game_files.py:227
+#: app/content/game_files.py:211
 msgid "修复未完成"
 msgstr "修復は完了しませんでした"
 
-#: app/content/game_files.py:239
+#: app/content/game_files.py:227
 msgid "游戏已更新到 {version}"
 msgstr "ゲームを {version} に更新しました"
 
-#: app/content/game_files.py:250
+#: app/content/game_files.py:235
 msgid "游戏仍是原来的版本，可以正常启动"
 msgstr "ゲームは以前のバージョンのままで、通常どおり起動できます"
 
-#: app/content/game_files.py:253
+#: app/content/game_files.py:238
 msgid "{path}：{reason}"
 msgstr "{path}：{reason}"
 
-#: app/content/game_files.py:254
+#: app/content/game_files.py:239
 msgid "游戏仍是原来的版本，可以正常启动；已下载的部分会保留"
 msgstr "ゲームは以前のバージョンのままで、通常どおり起動できます。ダウンロード済みの分は保持されます"
 
-#: app/content/game_files.py:259
+#: app/content/game_files.py:243
 msgid "{version} 已预下载完成，正式更新时只需替换文件"
 msgstr "{version} の事前ダウンロードが完了しました。正式更新時はファイルの置き換えだけです"
 
-#: app/content/game_files.py:264
+#: app/content/game_files.py:248
 msgid "有 {count} 个数据块下载失败，请稍后重试"
 msgstr "{count} 個のデータブロックのダウンロードに失敗しました。しばらくしてから再試行してください"
 
-#: app/content/game_files.py:271
+#: app/content/game_files.py:255
 msgid "请先更新游戏"
 msgstr "先にゲームを更新してください"
 
-#: app/content/game_files.py:272
+#: app/content/game_files.py:256
 msgid "游戏版本不是最新的 {version}，更新后再校验"
 msgstr "ゲームが最新バージョン（{version}）ではありません。更新してから検証してください"
 
-#: app/content/game_files.py:279
+#: app/content/game_files.py:262
 msgid "全部 {count} 个文件正常"
 msgstr "{count} 個のファイルはすべて正常です"
 
-#: app/content/game_files.py:282
+#: app/content/game_files.py:265
 msgid "发现 {count} 个文件缺失或损坏"
 msgstr "{count} 個のファイルが欠落または破損しています"
 
-#: app/content/game_files.py:289
+#: app/content/game_files.py:271
 msgid "已修复 {count} 个文件"
 msgstr "{count} 個のファイルを修復しました"
 
-#: app/content/game_files.py:293
+#: app/content/game_files.py:275
 msgid "有 {count} 个文件没能修复"
 msgstr "{count} 個のファイルを修復できませんでした"
 
-#: app/content/game_files.py:301
+#: app/content/game_files.py:288
 msgid "正在检查更新"
 msgstr "更新を確認中"
 
-#: app/content/game_files.py:316
+#: app/content/game_files.py:310
 msgid ""
 "将从官方服务器下载 {version} 的新文件，全部下载并校验后再替换，期间可以暂停。\n"
 "\n"
@@ -12673,11 +12673,11 @@ msgstr ""
 msgid "正在准备预下载"
 msgstr "事前ダウンロードを準備中"
 
-#: app/content/game_files.py:339
+#: app/content/game_files.py:351
 msgid "修复游戏文件"
 msgstr "ゲームファイルの修復"
 
-#: app/content/game_files.py:340
+#: app/content/game_files.py:352
 msgid ""
 "将从官方服务器重新下载 {count} 个缺失或损坏的文件（最多 {size}），校验无误后替换。\n"
 "\n"
@@ -12687,14 +12687,26 @@ msgstr ""
 "\n"
 "修復中はゲームや HNAUnlocker を起動しないでください。"
 
-#: app/content/game_files.py:349
+#: app/content/game_files.py:361
 msgid "正在准备修复"
 msgstr "修復を準備中"
 
-#: app/content/game_files.py:361
+#: app/content/game_files.py:345
 msgid "正在获取官方文件列表"
 msgstr "公式のファイル一覧を取得中"
 
 #: module/content_pages.py:29
 msgid "游戏文件"
 msgstr "ゲームファイル"
+
+#: app/home_interface.py:184
+msgid "暂停预下载"
+msgstr "事前ダウンロードを一時停止"
+
+#: app/home_interface.py:185
+msgid "预下载 {version}"
+msgstr "{version} を事前ダウンロード"
+
+#: app/main_window.py:1525
+msgid "正在更新或修复游戏文件，完成后再启动游戏"
+msgstr "ゲームファイルを更新または修復中です。完了してからゲームを起動してください"

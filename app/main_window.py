@@ -601,6 +601,9 @@ class MainWindow(FluentWindow):
         self.accountModel = AccountModel(self)
         from .home_interface import HomeInterface
         from .content.hna_live import UnlockerLiveApplier
+        from .content.game_files import service_for
+        self.gameFiles = service_for(self)  # Shared by Home and Settings → Game → Game files.
+        QTimer.singleShot(3000, self.gameFiles.maybe_check)
         self.launcherInterface = HomeInterface(self)
         self.unlockerLive = UnlockerLiveApplier(self)  # Unlocker setting changes reach the running game.
         self.homeInterface = OverviewInterface(self)
@@ -1516,6 +1519,11 @@ class MainWindow(FluentWindow):
 
     def startGame(self):
         if self._desktop_twin_hosting:
+            return
+        files = getattr(self, 'gameFiles', None)
+        if files is not None and files.writing:
+            InfoBar.warning(title=tr('启动失败'), content=tr('正在更新或修复游戏文件，完成后再启动游戏'),
+                            orient=Qt.Horizontal, position=InfoBarPosition.TOP, duration=5000, parent=self)
             return
         connection = display_connection(cfg)
         if connection.error:

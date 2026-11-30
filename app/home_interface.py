@@ -8,9 +8,10 @@ import os
 
 from PySide6.QtCore import QObject, QRunnable, QSize, QThreadPool, QTimer, Signal, Slot
 from PySide6.QtGui import QPainter, QPixmap
-from PySide6.QtWidgets import QHBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
+from qfluentwidgets import CaptionLabel, ProgressBar, PrimaryPushButton, TransparentPushButton, TransparentToolButton
 from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets import PrimaryPushButton, TransparentPushButton, setCustomStyleSheet
+from qfluentwidgets import setCustomStyleSheet
 
 from module.config import cfg
 from module.hna import content as hoyoplay
@@ -106,15 +107,37 @@ def unlocker_summary(config=cfg):
 
 
 class LaunchPanel(GlassPanel):
-    """Bottom-right: what HNAUnlocker will apply, and the big Start Game button."""
+    """Bottom-right: what HNAUnlocker will apply, and the big Start Game button.
+
+    When the game has an update the big button updates it instead (and pauses it while it runs); a
+    pre-download gets its own small button. Progress of any game-files job shows above the buttons.
+    """
 
     def __init__(self, parent=None):
         super().__init__(parent, radius=30)
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(14, 8, 8, 8)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(14, 8, 8, 8)
+        outer.setSpacing(6)
+        self.progressRow = QWidget(self)
+        progress = QVBoxLayout(self.progressRow)
+        progress.setContentsMargins(4, 6, 10, 0)
+        progress.setSpacing(4)
+        self.progressLabel = CaptionLabel(self.progressRow)
+        self.progressBar = ProgressBar(self.progressRow)
+        self.progressBar.setRange(0, 1000)
+        progress.addWidget(self.progressLabel)
+        progress.addWidget(self.progressBar)
+        self.progressRow.hide()
+        outer.addWidget(self.progressRow)
+        layout = QHBoxLayout()
+        layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(10)
+        outer.addLayout(layout)
         self.unlockerButton = TransparentPushButton(self)
         self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+        self.predownloadButton = TransparentToolButton(FIF.DOWNLOAD, self)
+        self.predownloadButton.setFixedSize(QSize(40, 40))
+        self.predownloadButton.hide()
         self.startButton = PrimaryPushButton(FIF.PLAY, tr("开始游戏"), self)
         self.startButton.setFixedSize(QSize(180, 44))
         self.startButton.setIconSize(QSize(18, 18))
@@ -126,8 +149,41 @@ class LaunchPanel(GlassPanel):
         pill = "PrimaryPushButton { border-radius: 22px; }"
         setCustomStyleSheet(self.startButton, pill, pill)
         layout.addWidget(self.unlockerButton)
+        layout.addWidget(self.predownloadButton)
         layout.addWidget(self.startButton)
+        self.launchEnabled = True
+        self.files = None
         self.refresh()
+
+    def showFiles(self, service):
+        """Show the game-files state: Update / Pause on the big button, pre-download, progress."""
+        self.files = service
+        kind = service.kind
+        running = kind in ("update", "predownload", "verify", "repair")
+        self.progressRow.setVisible(running)
+        if running:
+            self.progressLabel.setText(service.progress_text)
+            self.progressBar.setValue(round((service.fraction or 0) * 1000))
+        if kind == "update":
+            self.startButton.setText(tr("暂停"))
+            self.startButton.setIcon(FIF.PAUSE)
+            self.startButton.setEnabled(service.stoppable)
+        elif service.update_available():
+            self.startButton.setText(tr("继续更新") if service.paused else tr("更新游戏"))
+            self.startButton.setIcon(FIF.DOWNLOAD)
+            self.startButton.setEnabled(not kind)
+        else:
+            self.startButton.setText(tr("开始游戏"))
+            self.startButton.setIcon(FIF.PLAY)
+            self.startButton.setEnabled(self.launchEnabled and not service.writing)
+        predownloading = kind == "predownload"
+        self.predownloadButton.setVisible(predownloading or service.predownload_available())
+        self.predownloadButton.setIcon(FIF.PAUSE if predownloading else FIF.DOWNLOAD)
+        self.predownloadButton.setEnabled(service.stoppable if predownloading else not kind)
+        if service.status is not None and service.status.predownload:
+            self.predownloadButton.setToolTip(tr("暂停预下载") if predownloading else
+                                              tr("预下载 {version}").format(version=service.status.predownload))
+        self.adjustSize()
 
     def refresh(self):
         try:
@@ -141,6 +197,8 @@ class LaunchPanel(GlassPanel):
     def retranslateUi(self):
         self.startButton.setText(tr("开始游戏"))
         self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+        if self.files is not None:
+            self.showFiles(self.files)
         self.refresh()
 
 
@@ -163,8 +221,13 @@ class HomeInterface(QWidget):
         self.loader = HomeContentLoader(self)
         self.loader.loaded.connect(self._loaded)
         self.refreshButton.clicked.connect(lambda: self.refreshContent(force=True))
-        self.launchPanel.startButton.clicked.connect(self._startGame)
+        self.launchPanel.startButton.clicked.connect(self._startClicked)
+        self.launchPanel.predownloadButton.clicked.connect(self._predownloadClicked)
         self.launchPanel.unlockerButton.clicked.connect(self._openUnlockerSettings)
+        from .content.game_files import service_for
+        self.files = service_for(window)
+        self.files.changed.connect(self._filesChanged)
+        self.launchPanel.showFiles(self.files)
         home_background().changed.connect(self._backgroundChanged)
 
         self._source = None
@@ -237,10 +300,26 @@ class HomeInterface(QWidget):
     # ── Actions ─────────────────────────────────────────────────────────────
 
     def setStartEnabled(self, enabled):
-        self.launchPanel.startButton.setEnabled(enabled)
+        self.launchPanel.launchEnabled = enabled
+        self.launchPanel.showFiles(self.files)
 
-    def _startGame(self):
-        self._window.startGame()
+    def _filesChanged(self):
+        self.launchPanel.showFiles(self.files)
+        self._place()
+
+    def _startClicked(self):
+        if self.files.kind == "update":
+            self.files.stop()
+        elif self.files.update_available():
+            self.files.update()
+        else:
+            self._window.startGame()
+
+    def _predownloadClicked(self):
+        if self.files.kind == "predownload":
+            self.files.stop()
+        else:
+            self.files.predownload()
 
     def _openUnlockerSettings(self):
         from .navigation import navigate
@@ -284,6 +363,8 @@ class HomeInterface(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
+        self.files.sync()
+        self.files.maybe_check()
         self.launchPanel.refresh()
         self._place()
         if content_source() != self._source:

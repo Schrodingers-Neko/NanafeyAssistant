@@ -46,7 +46,7 @@ class UpdateResult:
     updated: list = field(default_factory=list)
     removed: list = field(default_factory=list)
     failed: dict = field(default_factory=dict)     # path -> reason
-    error: str = ""                                # "no_space", "unsafe_path", "swap_failed", "rollback_failed"
+    error: str = ""         # "no_space", "unsafe_path", "swap_failed", "rollback_failed", or refuse()'s reason
     cancelled: bool = False
 
     @property
@@ -310,12 +310,13 @@ def _swap(folder, staging, pairs, remove):
 
 def update(folder, assets: tuple[Asset, ...], manifest: BuildManifest, plugins: tuple[Plugin, ...] = (), *,
            version, old_md5=None, old_assets=(), cache, get=None, workers=8, progress=None,
-           cancelled=_never, free_space=shutil.disk_usage, clear_cache=True) -> UpdateResult:
+           cancelled=_never, free_space=shutil.disk_usage, clear_cache=True, refuse=lambda: "") -> UpdateResult:
     """Bring the game folder to `version`. Never raises for a file or the network: see the result.
 
     progress(stage, done, total, downloaded) with stage "check" (hashing files), "download"
     (producing files; done/total are their bytes, downloaded the compressed bytes fetched so far) and
-    "apply" (swapping in, not cancellable).
+    "apply" (swapping in, not cancellable). refuse() is asked again right before the swap: a reason
+    (say the game was started meanwhile) stops there, with the folder unchanged and the downloads kept.
     """
     if get is None:
         import requests
@@ -355,6 +356,10 @@ def update(folder, assets: tuple[Asset, ...], manifest: BuildManifest, plugins: 
             stream.write(config)
         if cancelled():
             raise RepairCancelled()
+        reason = refuse()
+        if reason:
+            result.error = reason
+            return result
 
         if progress is not None:
             progress("apply", 0, 1, counter.downloaded)

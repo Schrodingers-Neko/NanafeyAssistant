@@ -332,8 +332,17 @@ update / pre-download, with progress, speed and pause) and "Verify game files" (
 repair). Real-CDN trial into a scratch folder: a damaged D3D12Core.dll was rebuilt downloading only its one
 damaged chunk (the other two came from the local file), a missing file was fetched, an unchanged one kept,
 `config.ini` updated; all byte-identical to the install. In the real window: up to date at 0.75.0, 620/620
-files verified. Still to do: Home's Start Game turning into Update / Pre-download, download threads / speed
-limit / cache location settings, the unattended `game_update` task (step 7), fresh install (step 8). An
+files verified.
+
+Home's half of step 6 is in as well (2026-11-30): one `GameFilesService` per window
+(`app/content/game_files.py`) runs every game-files job, so Home and Settings always agree and only one
+job runs. It checks for updates quietly 3 seconds after start and again when Home is shown if the last
+check is over an hour old (branches and plugins only; the manifest is fetched when a job needs it). Home's
+Start Game becomes "更新游戏" (Update) when there's an update, "暂停" (Pause) while it runs and "继续更新"
+(Resume) after a pause; a small download button appears for a pre-download; a progress line with a bar sits
+above the buttons during any job. Starting the game is refused while an update or repair replaces files,
+and an update asks again right before the swap, so a game started mid-download stops it with nothing
+changed and the downloads kept. Still to do: download threads / speed limit / cache location settings, the unattended `game_update` task (step 7), fresh install (step 8). An
 update between two real versions can only be tried on the next game release.
 
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried

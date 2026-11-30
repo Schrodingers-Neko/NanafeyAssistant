@@ -237,3 +237,13 @@ def test_game_folder_needs_the_game_exe(tmp_path):
     assert game_files.game_folder(config) is None
     exe.write_bytes(b"")
     assert game_files.game_folder(config) == str(tmp_path)
+
+
+def test_a_game_started_during_the_download_stops_the_update_before_the_swap(tmp_path):
+    game, old, new, _contents, old_md5 = installed(tmp_path)
+    before = snapshot(game)
+    cache = tmp_path / "cache"
+    result = update.update(str(game), new, BUILD, (), version="1.1.0", old_md5=old_md5, old_assets=old,
+                           cache=str(cache), get=server(), refuse=lambda: "game_running")
+    assert result.error == "game_running" and not result.updated
+    assert snapshot(game) == before and (cache / "b2").is_file()  # Downloads are kept for the next try.
