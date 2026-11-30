@@ -33,7 +33,8 @@ class _Signals(QObject):
 
 def _stopped_reason():
     """HNAUnlocker's reason when its last background session ended with an error, else None."""
-    return unlocker.stopped_reason(unlocker.read_status(unlocker.status_file_path()))
+    trouble = unlocker.trouble(unlocker.read_status(unlocker.status_file_path()))
+    return trouble[1] if trouble else None
 
 
 class _Apply(QRunnable):
@@ -118,6 +119,13 @@ class UnlockerLiveApplier(QObject):
                             text + "\n" + tr("设置已保存，下次通过助手启动游戏时生效"),
                             orient=Qt.Orientation.Vertical, duration=8000,
                             position=InfoBarPosition.TOP, parent=self.window)
+        elif status == "degraded":
+            log.warning("HNAUnlocker 已失去对游戏的访问，正在尝试还原，新设置未应用")
+            InfoBar.warning(tr("新设置未能应用到正在运行的游戏"),
+                            tr("HNAUnlocker 已失去对游戏的访问，正在尝试还原") + "\n"
+                            + tr("设置已保存，下次通过助手启动游戏时生效"),
+                            orient=Qt.Orientation.Vertical, duration=8000,
+                            position=InfoBarPosition.TOP, parent=self.window)
         elif status == "unsupported":
             InfoBar.info(tr("新设置将在下次启动游戏时生效"), tr("当前 HNAUnlocker 版本不支持运行中修改"),
                          duration=4000, position=InfoBarPosition.TOP, parent=self.window)
@@ -137,6 +145,7 @@ class UnlockerWatcher(QObject):
         self.window = window
         self.path = path or unlocker.status_file_path()
         self.seen = self._stamp()
+        self.reported = set()
         self.timer = QTimer(self)
         self.timer.setInterval(interval)
         self.timer.timeout.connect(self.poll)
@@ -157,12 +166,26 @@ class UnlockerWatcher(QObject):
         if status is None:
             return  # Half-written: look again next time.
         self.seen = stamp
-        reason = unlocker.stopped_reason(status)
-        if reason is None or not unlocker.game_running():
+        trouble = unlocker.trouble(status)
+        if trouble is None:
             return
-        log.warning(f"HNAUnlocker 已停止，游戏仍在运行：{reason}（退出码 {status.get('exitCode')}）")
-        InfoBar.warning(tr("HNAUnlocker 已停止，游戏仍在运行"),
-                        tr("原因：{reason}").format(reason=reason) + "\n"
-                        + tr("帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"),
+        kind, reason = trouble
+        key = (status.get("pid"), status.get("gamePid"), kind)
+        if key in self.reported or not unlocker.game_running():
+            return  # One message per session and kind; nothing to say once the game is gone too.
+        self.reported.add(key)
+        if kind == "degraded":
+            log.warning(f"HNAUnlocker 已失去对游戏的访问，正在尝试还原：{reason}")
+            title = tr("HNAUnlocker 已失去对游戏的访问")
+            note = tr("它正在尝试还原所做的修改；在此期间不接受新设置")
+        else:
+            log.warning(f"HNAUnlocker 已停止，游戏仍在运行：{reason}（退出码 {status.get('exitCode')}）")
+            title = tr("HNAUnlocker 已停止，游戏仍在运行")
+            note = tr("帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效")
+        InfoBar.warning(title, tr("原因：{reason}").format(reason=reason) + "\n" + note,
                         orient=Qt.Orientation.Vertical, isClosable=True, duration=-1,
                         position=InfoBarPosition.TOP, parent=self.window)
+
+    def skip_current(self):
+        """Don't report what the status file says now (the caller already told the user)."""
+        self.seen = self._stamp()

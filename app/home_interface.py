@@ -107,10 +107,12 @@ def unlocker_summary(config=cfg):
 
 
 class LaunchPanel(GlassPanel):
-    """Bottom-right: what HNAUnlocker will apply, and the big Start Game button.
+    """Bottom-right: what HNAUnlocker will apply, and the big button, like Fufu's.
 
-    When the game has an update the big button updates it instead (and pauses it while it runs); a
+    The big button follows the game: Start Game; "Launching…" with a cancel button next to it; End Game
+    while the game runs (whoever started it). An update turns it into Update (Pause while it runs); a
     pre-download gets its own small button. Progress of any game-files job shows above the buttons.
+    The HNAUnlocker label turns into "apply to the game" when the game runs without HNAUnlocker.
     """
 
     def __init__(self, parent=None):
@@ -138,6 +140,10 @@ class LaunchPanel(GlassPanel):
         self.predownloadButton = TransparentToolButton(FIF.DOWNLOAD, self)
         self.predownloadButton.setFixedSize(QSize(40, 40))
         self.predownloadButton.hide()
+        self.cancelButton = TransparentToolButton(FIF.CLOSE, self)
+        self.cancelButton.setFixedSize(QSize(40, 40))
+        self.cancelButton.setToolTip(tr("取消启动"))
+        self.cancelButton.hide()
         self.startButton = PrimaryPushButton(FIF.PLAY, tr("开始游戏"), self)
         self.startButton.setFixedSize(QSize(180, 44))
         self.startButton.setIconSize(QSize(18, 18))
@@ -150,32 +156,41 @@ class LaunchPanel(GlassPanel):
         setCustomStyleSheet(self.startButton, pill, pill)
         layout.addWidget(self.unlockerButton)
         layout.addWidget(self.predownloadButton)
+        layout.addWidget(self.cancelButton)
         layout.addWidget(self.startButton)
         self.launchEnabled = True
         self.files = None
+        self.monitor = None
+        self.mode = "start"          # What the big button does: start, launching, ending, end, update, pause
+        self.chipMode = "options"    # What the HNAUnlocker label does: options (open settings), attach, attaching
         self.refresh()
 
-    def showFiles(self, service):
-        """Show the game-files state: Update / Pause on the big button, pre-download, progress."""
+    def showFiles(self, service, monitor=None):
+        """Show the game and game-files state on the big button, the extra buttons and the progress line."""
         self.files = service
+        if monitor is not None:
+            self.monitor = monitor
+        monitor = self.monitor
         kind = service.kind
         running = kind in ("update", "predownload", "verify", "repair")
         self.progressRow.setVisible(running)
         if running:
             self.progressLabel.setText(service.progress_text)
             self.progressBar.setValue(round((service.fraction or 0) * 1000))
+        launching = monitor is not None and monitor.launching
         if kind == "update":
-            self.startButton.setText(tr("暂停"))
-            self.startButton.setIcon(FIF.PAUSE)
-            self.startButton.setEnabled(service.stoppable)
+            self._big("pause", tr("暂停"), FIF.PAUSE, service.stoppable)
+        elif launching:
+            self._big("launching", tr("正在启动…"), FIF.PLAY, False)
+        elif monitor is not None and monitor.ending:
+            self._big("ending", tr("正在结束…"), FIF.POWER_BUTTON, False)
+        elif monitor is not None and monitor.running:
+            self._big("end", tr("结束游戏"), FIF.POWER_BUTTON, not service.writing)
         elif service.update_available():
-            self.startButton.setText(tr("继续更新") if service.paused else tr("更新游戏"))
-            self.startButton.setIcon(FIF.DOWNLOAD)
-            self.startButton.setEnabled(not kind)
+            self._big("update", tr("继续更新") if service.paused else tr("更新游戏"), FIF.DOWNLOAD, not kind)
         else:
-            self.startButton.setText(tr("开始游戏"))
-            self.startButton.setIcon(FIF.PLAY)
-            self.startButton.setEnabled(self.launchEnabled and not service.writing)
+            self._big("start", tr("开始游戏"), FIF.PLAY, self.launchEnabled and not service.writing)
+        self.cancelButton.setVisible(launching)
         predownloading = kind == "predownload"
         self.predownloadButton.setVisible(predownloading or service.predownload_available())
         self.predownloadButton.setIcon(FIF.PAUSE if predownloading else FIF.DOWNLOAD)
@@ -183,20 +198,38 @@ class LaunchPanel(GlassPanel):
         if service.status is not None and service.status.predownload:
             self.predownloadButton.setToolTip(tr("暂停预下载") if predownloading else
                                               tr("预下载 {version}").format(version=service.status.predownload))
-        self.adjustSize()
+        self.refresh()
+
+    def _big(self, mode, text, icon, enabled):
+        self.mode = mode
+        self.startButton.setText(text)
+        self.startButton.setIcon(icon)
+        self.startButton.setEnabled(enabled)
 
     def refresh(self):
-        try:
-            text = unlocker_summary()
-        except Exception as error:
-            log.warning(f"读取 HNAUnlocker 设置失败：{error}")
-            text = "HNAUnlocker"
+        monitor = self.monitor
+        if monitor is not None and monitor.attaching:
+            self.chipMode, text = "attaching", tr("正在应用 HNAUnlocker…")
+            self.unlockerButton.setToolTip(tr("HNAUnlocker 正在附加到游戏"))
+        elif monitor is not None and monitor.unlocker_missing():
+            self.chipMode, text = "attach", tr("HNAUnlocker 未应用 · 点击应用")
+            self.unlockerButton.setToolTip(tr("游戏正在运行，但 HNAUnlocker 没有附加到游戏"))
+        else:
+            self.chipMode = "options"
+            self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+            try:
+                text = unlocker_summary()
+            except Exception as error:
+                log.warning(f"读取 HNAUnlocker 设置失败：{error}")
+                text = "HNAUnlocker"
+        self.unlockerButton.setEnabled(self.chipMode != "attaching")
         self.unlockerButton.setText(text)
         self.adjustSize()
 
     def retranslateUi(self):
         self.startButton.setText(tr("开始游戏"))
         self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+        self.cancelButton.setToolTip(tr("取消启动"))
         if self.files is not None:
             self.showFiles(self.files)
         self.refresh()
@@ -223,11 +256,15 @@ class HomeInterface(QWidget):
         self.refreshButton.clicked.connect(lambda: self.refreshContent(force=True))
         self.launchPanel.startButton.clicked.connect(self._startClicked)
         self.launchPanel.predownloadButton.clicked.connect(self._predownloadClicked)
-        self.launchPanel.unlockerButton.clicked.connect(self._openUnlockerSettings)
+        self.launchPanel.cancelButton.clicked.connect(self._cancelClicked)
+        self.launchPanel.unlockerButton.clicked.connect(self._unlockerClicked)
         from .content.game_files import service_for
+        from .content.game_monitor import monitor_for
         self.files = service_for(window)
         self.files.changed.connect(self._filesChanged)
-        self.launchPanel.showFiles(self.files)
+        self.monitor = monitor_for(window)
+        self.monitor.changed.connect(self._filesChanged)
+        self.launchPanel.showFiles(self.files, self.monitor)
         home_background().changed.connect(self._backgroundChanged)
 
         self._source = None
@@ -308,12 +345,24 @@ class HomeInterface(QWidget):
         self._place()
 
     def _startClicked(self):
-        if self.files.kind == "update":
+        mode = self.launchPanel.mode
+        if mode == "pause":
             self.files.stop()
-        elif self.files.update_available():
+        elif mode == "end":
+            self._window.endGame()
+        elif mode == "update":
             self.files.update()
-        else:
+        elif mode == "start":
             self._window.startGame()
+
+    def _cancelClicked(self):
+        self.monitor.cancel_launch()
+
+    def _unlockerClicked(self):
+        if self.launchPanel.chipMode == "attach":
+            self.monitor.attach()
+        elif self.launchPanel.chipMode == "options":
+            self._openUnlockerSettings()
 
     def _predownloadClicked(self):
         if self.files.kind == "predownload":

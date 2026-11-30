@@ -149,6 +149,6 @@ def test_registered_install_folder_is_used(tmp_path):
 
 def test_pinned_release_matches_published_checksum():
     assert setup.RELEASE.url == (
-        "https://github.com/Schrodingers-Neko/HNAUnlocker/releases/download/v0.4.0/"
-        "HNAUnlocker-0.4.0-win-x64-Setup.exe")
-    assert len(setup.RELEASE.sha256) == 64 and setup.RELEASE.version >= unlocker.HEADLESS_VERSION
+        "https://github.com/Schrodingers-Neko/HNAUnlocker/releases/download/v0.5.0/"
+        "HNAUnlocker-0.5.0-win-x64-Setup.exe")
+    assert len(setup.RELEASE.sha256) == 64 and setup.RELEASE.version >= unlocker.ATTACH_VERSION

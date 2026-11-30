@@ -23,6 +23,12 @@ brand.MIRRORCHYAN_RESOURCE = "NanafeyAssistant"
 from module.hna import content as _home_content  # noqa: E402
 
 _home_content.NETWORK_ENABLED = False
+# Nothing in the tests may attach HNAUnlocker to (or end) a real game that happens to be running.
+from module.hna import attach as _attach  # noqa: E402
+from module.hna import process as _game_process  # noqa: E402
+
+_attach.ENABLED = False
+_game_process.LIVE = False
 
 
 @pytest.hookimpl(trylast=True)

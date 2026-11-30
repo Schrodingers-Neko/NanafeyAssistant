@@ -205,6 +205,23 @@ saved accounts.
   the game runs and says so at once, and a setting change made while the game runs without HNAUnlocker
   explains why it can't apply (with HNAUnlocker's own reason). The access loss itself is HNAUnlocker's
   side; worth reporting to it if it happens again.
+- HNAUnlocker 0.5.0 (2026-11-30, from `docs/hnaunlocker-handoff-access-lost.md`): reopens access once if
+  it's lost, a non-final `degraded` state while patches remain (exit code 10 for forwarded changes),
+  status format 2 (`leftover`, `adopted`, `restoreComplete`, structured errors), and a real `--attach`
+  that takes over its own leftover patches and forwards a second request instead of refusing it.
+  Nanafey pins 0.5.0, reads formats 1 and 2, reports `degraded` as well as stopped sessions, and
+  attaches to a running game (`module/hna/attach.py`, 0.5.0+ only): automatically once per game
+  process when the game runs without HNAUnlocker (`hnaunlocker_auto_attach`, default on), never for a
+  game process an earlier session already handled (its status file names the PID), and from Home's
+  "HNAUnlocker not applied · click to apply". Scheduled runs that find the game open attach under the
+  same rule. Not yet tried against the real game.
+- Game state on Home (2026-11-30): `GameMonitor` (`app/content/game_monitor.py`) checks the process
+  list every 3 seconds, so a game opened before Nanafey or by the official launcher is seen. Home's big
+  button follows it like Fufu's: Start Game → "Launching…" with a cancel button (stops the HNAUnlocker
+  session and the game if it appeared; times out after the start-game timeout) → End Game (asks first;
+  closes the window, then ends the process after 10 s). The sidebar's Start Game button is gone (Home
+  and the tray have it); the tray gained Start / End Game. Tests can't see or touch a real game
+  (`process.LIVE` / `attach.ENABLED` off in conftest).
 - Open: account switching (step 6): the client's registry key is known, but it doesn't store a UID
   under the value M7A reads, so account identity can't be verified yet.
 

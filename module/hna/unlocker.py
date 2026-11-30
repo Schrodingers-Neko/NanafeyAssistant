@@ -51,9 +51,13 @@ class UnlockerOptions:
 MIN_VERSION = (0, 3, 0)
 # First release with --headless, --status-file, --timeout, --stop and stable exit codes.
 HEADLESS_VERSION = (0, 4, 0)
+# First release that attaches to a running game properly: takes over its own leftover patches, forwards
+# a second session's values instead of refusing them, reopens access once if it's lost, and has the
+# "degraded" state (capabilities: attach-running-game, adopt-leftover-patches, degraded-state).
+ATTACH_VERSION = (0, 5, 0)
 
 # HNAUnlocker's stable exit codes (README "Exit codes"); new codes are only ever added.
-EXIT_OK, EXIT_REFUSED = 0, 7
+EXIT_OK, EXIT_REFUSED, EXIT_DEGRADED = 0, 7, 10
 EXIT_REASONS = {
     1: "HNAUnlocker 发生意外错误",
     2: "HNAUnlocker 不接受这些启动参数",
@@ -64,6 +68,7 @@ EXIT_REASONS = {
     7: "已打开的 HNAUnlocker 拒绝了这次请求",
     8: "HNAUnlocker 需要管理员权限",
     9: "没有正在运行的 HNAUnlocker",
+    10: "HNAUnlocker 已失去对游戏的访问，正在尝试还原，暂时不接受新设置",
 }
 
 
@@ -94,6 +99,12 @@ def supports_headless(path, version_of=file_version):
     """True only for a readable version that has headless mode: an unknown build gets the 0.3.0 command line."""
     version = version_of(path)
     return version is not None and tuple(version) >= HEADLESS_VERSION
+
+
+def supports_attach(path, version_of=file_version):
+    """True for 0.5.0+, which attaches to a running game safely (see ATTACH_VERSION)."""
+    version = version_of(path)
+    return version is not None and tuple(version) >= ATTACH_VERSION
 
 
 def registered_path(read_location=None):
@@ -138,13 +149,14 @@ def resolve_path(config):
 
 
 def build_command(unlocker, game_path, options: UnlockerOptions, game_arguments=(), *,
-                  status_file=None, timeout=None):
+                  status_file=None, timeout=None, attach=False):
     """The command line for HNAUnlocker. With options.headless (0.4.0+) there's no window or tray icon,
-    it always exits with the game (so --exit-with-game is left out), and it reports to status_file."""
+    it always exits with the game (so --exit-with-game is left out), and it reports to status_file.
+    attach: patch the game that's already running from game_path instead of starting it (0.5.0+)."""
     command = [unlocker]
     if options.headless:
         command.append("--headless")
-    command += ["--launch", "--game", game_path,
+    command += ["--attach" if attach else "--launch", "--game", game_path,
                 "--fps", str(options.fps),
                 "--fov", f"{options.fov:g}",
                 "--anti-fade", "on" if options.anti_fade else "off"]
@@ -170,9 +182,13 @@ def launch(unlocker, game_path, options: UnlockerOptions, game_arguments=(), pop
                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-# ── Status file (format 1, written by headless HNAUnlocker 0.4.0+) ───────────
+# ── Status file (written by headless HNAUnlocker: format 1 by 0.4.0, format 2 by 0.5.0+) ─────
+# Format 2 adds the non-final "degraded" state (patches still in the game, restore being retried),
+# `leftover` / `adopted` lists, `restoreComplete`, and a structured error (code, cause, win32, ...).
 
-STATUS_FORMAT = 1
+STATUS_FORMAT = 2
+STATUS_FORMATS = (1, 2)
+FEATURE_NAMES = {"frameCap": "帧率上限", "fov": "视场角", "antiFade": "防淡出"}
 
 
 def status_file_path():
@@ -209,9 +225,38 @@ def read_status(path):
             status = json.load(stream)
     except (OSError, ValueError):
         return None
-    if not isinstance(status, dict) or status.get("format") != STATUS_FORMAT or status.get("app") != "HNAUnlocker":
+    if not isinstance(status, dict) or status.get("format") not in STATUS_FORMATS or status.get("app") != "HNAUnlocker":
         return None
     return status
+
+
+def leftover_text(status):
+    """"防淡出、视场角" for the patches a session couldn't remove from the running game, or ""."""
+    leftover = status.get("leftover") if isinstance(status, dict) else None
+    if not isinstance(leftover, list):
+        return ""
+    return "、".join(FEATURE_NAMES.get(name, str(name)) for name in leftover)
+
+
+def trouble(status):
+    """("degraded" | "stopped", reason) when a session is in trouble, else None.
+
+    "degraded": it lost access to the game and is retrying the restore; its patches may still be in the
+    game. "stopped": it ended with an error (final, non-zero exit).
+    """
+    if not isinstance(status, dict):
+        return None
+    error = status.get("error") if isinstance(status.get("error"), dict) else {}
+    reason = error.get("message") or status.get("message") or ""
+    leftover = leftover_text(status)
+    if leftover:
+        reason += f"（仍留在游戏中：{leftover}）"
+    if status.get("state") == "degraded" and not status.get("final"):
+        return "degraded", reason or exit_reason(EXIT_DEGRADED)
+    stopped = stopped_reason(status)
+    if stopped is None:
+        return None
+    return "stopped", (stopped + (f"（仍留在游戏中：{leftover}）" if leftover else ""))
 
 
 def _feature(status, name, label, unit=""):
@@ -281,4 +326,6 @@ def apply_live(unlocker, options: UnlockerOptions, *, running, run=subprocess.ru
         return "unreachable", None
     if result.returncode == EXIT_OK:
         return "applied", EXIT_OK
+    if result.returncode == EXIT_DEGRADED:
+        return "degraded", EXIT_DEGRADED
     return "failed", result.returncode

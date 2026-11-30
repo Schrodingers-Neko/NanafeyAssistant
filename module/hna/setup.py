@@ -40,11 +40,11 @@ class Release:
 
 # Bump together with the command-line features Nanafey relies on. Values from the release's SHA256SUMS.txt.
 RELEASE = Release(
-    version=(0, 4, 0),
-    tag="v0.4.0",
-    name="HNAUnlocker-0.4.0-win-x64-Setup.exe",
-    size=36049041,
-    sha256="fde4b4b7f75b3e67fab7d16a2c1a73bc5d6ebc07920aeb9064517e3ca7861017",
+    version=(0, 5, 0),
+    tag="v0.5.0",
+    name="HNAUnlocker-0.5.0-win-x64-Setup.exe",
+    size=36060292,
+    sha256="5666e0fb26c8ec0a778052b2a09589d6a6541a585043cd32aa50d03c8ee8942b",
 )
 
 # The installer may also download and install the .NET 8 and Windows App runtimes on a fresh PC.

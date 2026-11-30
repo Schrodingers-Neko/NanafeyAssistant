@@ -8,7 +8,7 @@ from .common.accent import MARCH7TH_PINK, EVERNIGHT_RED, set_accent_color
 
 from qfluentwidgets import NavigationItemPosition, FluentWindow, SplashScreen, isDarkTheme, setThemeColor, themeColor, qconfig
 from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets import InfoBar, InfoBarIcon, InfoBarPosition, PrimaryPushButton, SystemTrayMenu, ToolTipFilter, ToolTipPosition
+from qfluentwidgets import InfoBar, InfoBarIcon, InfoBarPosition, MessageBox, PrimaryPushButton, SystemTrayMenu, ToolTipFilter, ToolTipPosition
 from app.tools.game_starter import GameStartStatus, GameLaunchThread
 
 from .overview_interface import OverviewInterface
@@ -602,7 +602,9 @@ class MainWindow(FluentWindow):
         from .home_interface import HomeInterface
         from .content.hna_live import UnlockerLiveApplier
         from .content.game_files import service_for
+        from .content.game_monitor import monitor_for
         self.gameFiles = service_for(self)  # Shared by Home and Settings → Game → Game files.
+        self.gameMonitor = monitor_for(self)  # Is the game running (whoever started it); launch, end, attach.
         QTimer.singleShot(3000, self.gameFiles.maybe_check)
         self.launcherInterface = HomeInterface(self)
         self.unlockerLive = UnlockerLiveApplier(self)  # Unlocker setting changes reach the running game.
@@ -673,8 +675,7 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.helpInterface, FIF.BOOK_SHELF, tr('帮助'))
         # self.addSubInterface(self.changelogInterface, FIF.UPDATE, '更新日志')
 
-        navigation.addItem('startGameButton', FIF.PLAY, tr('启动游戏'), self.startGame, selectable=False,
-                           position=NavigationItemPosition.BOTTOM)
+        # Start Game lives on Home (and the tray): a sidebar button would only duplicate it.
 
         # self.navigationInterface.addWidget(
         #     'refreshButton',
@@ -741,6 +742,11 @@ class MainWindow(FluentWindow):
         run_action = QAction(tr('完整运行'), self)
         run_action.triggered.connect(self.startFullTask)
         tray_menu.addAction(run_action)
+
+        # 启动 / 结束游戏（文字随游戏是否在运行而变）
+        self._tray_game_action = QAction(tr('启动游戏'), self)
+        self._tray_game_action.triggered.connect(self._trayGameAction)
+        tray_menu.addAction(self._tray_game_action)
 
         if sys.platform == "win32" and not in_desktop_twin():
             self._desktop_twin_tray_action = QAction(tr("桌面分身"), self)
@@ -900,6 +906,7 @@ class MainWindow(FluentWindow):
     def _on_tray_menu_about_to_show(self):
         """托盘菜单即将显示时激活窗口，解决 Windows 上点击外部区域无法关闭菜单的问题"""
         self.activateWindow()
+        self._refreshTrayGameAction()
 
     def _onStartTask(self, command):
         """处理任务启动信号"""
@@ -1005,11 +1012,9 @@ class MainWindow(FluentWindow):
         for page in (self.homeInterface, self.taskInterface, self.settingInterface, self.workflowInterface,
                      self.warpInterface, self.logInterface, self.accountsInterface):
             page.setDisabled(active)
-        start_game = self.navigationInterface.widget('startGameButton')
-        if start_game is not None:
-            start_game.setDisabled(active)
-        for action in self._tray_actions[1:3]:
-            action.setDisabled(active)
+        for action in (*self._tray_actions[1:3], getattr(self, '_tray_game_action', None)):
+            if action is not None:
+                action.setDisabled(active)
         # 页面整体变灰时要说明原因，并给出回到分身窗口的入口
         notice = self._ensureDesktopTwinNotice() if active else self._desktop_twin_notice
         if notice is not None:
@@ -1123,7 +1128,7 @@ class MainWindow(FluentWindow):
             'launcherInterface': tr('主页'), 'homeInterface': tr('助手总览'), 'taskInterface': tr('任务'), 'helpInterface': tr('帮助'),
             'warpInterface': tr('抽卡记录'), 'toolsInterface': tr('工具箱'),
             'workflowInterface': tr('流程编排'), 'logInterface': tr('运行'), 'accountsInterface': tr('账号'),
-            'settingInterface': tr('设置'), 'startGameButton': tr('启动游戏'),
+            'settingInterface': tr('设置'),
         }
         for route, text in labels.items():
             self.navigationInterface.widget(route).setText(text)
@@ -1135,6 +1140,7 @@ class MainWindow(FluentWindow):
         self.accountsInterface.retranslateUi()
         for action, text in zip(self._tray_actions, [tr('显示主界面'), tr('完整运行'), tr('设置'), tr('退出')]):
             action.setText(text)
+        self._refreshTrayGameAction()
         self._refreshDesktopTwinIndicators()
         self._refreshWindowTitleBar()
 
@@ -1511,10 +1517,7 @@ class MainWindow(FluentWindow):
                                 sidebar_width=self.navigationInterface.width(), title_height=self.titleBar.height())
 
     def _setStartGameEnabled(self, enabled):
-        """The sidebar's Start Game item and Home's button start the same launch, so they switch together."""
-        button = self.navigationInterface.widget('startGameButton')
-        if button:
-            button.setEnabled(enabled)
+        """Home's button is disabled while a launch is being prepared."""
         home = getattr(self, 'launcherInterface', None)
         if home is not None:
             home.setStartEnabled(enabled)
@@ -1565,9 +1568,34 @@ class MainWindow(FluentWindow):
                 return
         self.game_launch_thread = GameLaunchThread(game, cfg)
         self.game_launch_thread.finished_signal.connect(self.on_game_launched)
+        self.gameMonitor.begin_launch(game)
         self.game_launch_thread.start()
 
+    def endGame(self):
+        """Home's End Game (and the tray's): ask first, then close the game, by force if it won't close."""
+        if self._desktop_twin_hosting or not self.gameMonitor.running:
+            return
+        box = MessageBox(tr("结束游戏？"), tr("将关闭正在运行的游戏，未保存的进度可能会丢失。"), self)
+        box.yesButton.setText(tr("结束游戏"))
+        box.cancelButton.setText(tr("取消"))
+        if box.exec():
+            self.gameMonitor.end_game()
+
+    def _refreshTrayGameAction(self):
+        action, monitor = getattr(self, '_tray_game_action', None), getattr(self, 'gameMonitor', None)
+        if action is not None:
+            action.setText(tr('结束游戏') if monitor is not None and monitor.running else tr('启动游戏'))
+
+    def _trayGameAction(self):
+        if self.gameMonitor.running:
+            self._show_main_window()
+            self.endGame()
+        else:
+            self.startGame()
+
     def on_game_launched(self, result):
+        if result != GameStartStatus.SUCCESS:
+            self.gameMonitor.launch_failed()
         if result == GameStartStatus.SUCCESS:
             InfoBar.success(
                 title=tr('启动成功(＾∀＾●)'),

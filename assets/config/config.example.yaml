@@ -65,6 +65,7 @@ hnaunlocker_fov: 0 # 视场角增量，-60 到 60（度）。
 hnaunlocker_anti_fade: true # 是否防止低角度和近距离时角色淡出。
 hnaunlocker_exit_with_game: true # 游戏退出后是否关闭 HNAUnlocker（仅窗口模式；后台运行时总是随游戏退出）。
 hnaunlocker_headless: true # HNAUnlocker 0.4.0 及以上是否在后台运行，不显示窗口和托盘图标。
+hnaunlocker_auto_attach: true # 游戏不是由助手启动时（例如通过官方启动器），是否自动让 HNAUnlocker 附加到游戏（需要 0.5.0 或以上）。
 
 # 平台设置（开发中，普通用户不要修改）
 ui_profile: pc_1080 # UI 形态，仅支持 pc_1080。

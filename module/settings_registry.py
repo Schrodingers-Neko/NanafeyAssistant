@@ -109,6 +109,8 @@ SETTINGS = (
     _global('hnaFovCard', '视场角增量（度）', 'game', 'launch', ('hnaunlocker_fov',)),
     _global('hnaAntiFadeCard', '防止角色淡出', 'game', 'launch', ('hnaunlocker_anti_fade',)),
     _global('hnaHeadlessCard', '在后台运行 HNAUnlocker', 'game', 'launch', ('hnaunlocker_headless',)),
+    _global('hnaAutoAttachCard', '自动附加到已打开的游戏', 'game', 'launch', ('hnaunlocker_auto_attach',),
+        keywords=('附加', 'attach', '官方启动器')),
     _global('hnaExitWithGameCard', '游戏退出后关闭 HNAUnlocker', 'game', 'launch', ('hnaunlocker_exit_with_game',)),
     _global('hnaInstallCard', 'HNAUnlocker 程序', 'game', 'launch', link_id='hnaunlocker_install',
         keywords=('安装', '更新', 'install', 'update')),

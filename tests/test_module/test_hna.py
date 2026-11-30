@@ -128,7 +128,7 @@ def test_status_file_is_read_tolerantly_and_summarized(tmp_path):
     assert unlocker.read_status(str(path)) is None
     path.write_text('{"format": 1, "app": "HNA', encoding="utf-8")  # Half-written.
     assert unlocker.read_status(str(path)) is None
-    write_status(path, format=2)
+    write_status(path, format=3)  # A format this version doesn't know.
     assert unlocker.read_status(str(path)) is None
 
     write_status(path, state="applied", fps={"requested": 144, "applied": 144},
@@ -140,6 +140,28 @@ def test_status_file_is_read_tolerantly_and_summarized(tmp_path):
     assert unlocker.summarize_status(unlocker.read_status(str(path))) == ("failed", "old")
     write_status(path, state="stopped", final=True, exitCode=4)
     assert unlocker.summarize_status(unlocker.read_status(str(path)))[0] == "failed"
+
+
+def test_format_2_trouble_states(tmp_path):
+    path = tmp_path / "status.json"
+    write_status(path, format=2, state="degraded", final=False, exitCode=None, leftover=["antiFade"],
+                 error={"code": "access-lost", "cause": "handle-access-lost", "message": "lost"})
+    assert unlocker.trouble(unlocker.read_status(str(path))) == ("degraded", "lost（仍留在游戏中：防淡出）")
+    write_status(path, format=2, state="error", final=True, exitCode=5, restoreComplete=True,
+                 error={"code": "access-lost", "message": "gone"})
+    assert unlocker.trouble(unlocker.read_status(str(path))) == ("stopped", "gone")
+    write_status(path, format=2, state="stopped", final=True, exitCode=0)
+    assert unlocker.trouble(unlocker.read_status(str(path))) is None
+    assert unlocker.trouble(None) is None
+
+
+def test_attach_command_and_version_gate():
+    options = unlocker.UnlockerOptions(60, 0.0, True, True, headless=True)
+    command = unlocker.build_command("H.exe", "G.exe", options, status_file="s", timeout=120, attach=True)
+    assert command[:4] == ["H.exe", "--headless", "--attach", "--game"] and "--launch" not in command
+    assert unlocker.supports_attach("H.exe", lambda path: (0, 5, 0))
+    assert not unlocker.supports_attach("H.exe", lambda path: (0, 4, 0))
+    assert not unlocker.supports_attach("H.exe", lambda path: None)
 
 
 def make_controller(session):

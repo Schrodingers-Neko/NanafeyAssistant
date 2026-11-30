@@ -54,6 +54,7 @@ class LocalGameController(GameControllerBase):
         if self.is_game_running():
             self.launched_new_process = False
             self.log_info("游戏已运行，复用现有游戏窗口")
+            self._attach_if_needed()
             return True
 
         from utils.windows_session import process_session_id
@@ -75,11 +76,36 @@ class LocalGameController(GameControllerBase):
         if WindowsInputApi().process_running(self.process_name, session_id=process_session_id()):
             self.launched_new_process = False
             self.log_info("游戏进程已在运行，等待游戏窗口就绪")
+            self._attach_if_needed()
             return True
 
         if self._launch_with_unlocker():
             return True
         return self._start_directly()
+
+    def _attach_if_needed(self) -> None:
+        """A run found the game already open (e.g. from the official launcher): apply HNAUnlocker to it,
+        under the same once-per-game-process rule as the window. Never raises."""
+        try:
+            from module.hna import attach, process
+            scan = process.scan()
+            if not attach.should_auto_attach(self._config, scan):
+                return
+            self.log_info("游戏已打开但没有 HNAUnlocker，正在让 HNAUnlocker 附加到游戏")
+            result = attach.attach(self._config, scan.game_pid, wait=60)
+        except Exception as error:
+            self.log_warning(f"让 HNAUnlocker 附加到游戏时出错：{error}；任务继续进行")
+            return
+        if result.outcome == "applied":
+            self.log_info(f"HNAUnlocker 已附加到游戏：{result.text}")
+        elif result.outcome == "pending":
+            self.log_info("HNAUnlocker 已附加，仍在等待游戏加载；任务继续进行")
+        elif result.outcome == "unsupported":
+            self.log_info("当前 HNAUnlocker 版本不支持附加到已打开的游戏（需要 0.5.0 或以上），本次不应用帧率等设置")
+        elif result.outcome == "not_installed":
+            self.log_info("未安装 HNAUnlocker，本次不应用帧率、视场角和防淡出")
+        elif result.outcome == "failed":
+            self.log_warning(f"HNAUnlocker 未能附加到游戏：{result.text}；任务继续进行")
 
     def _start_directly(self) -> bool:
         game_folder = self.game_path.rpartition('\\')[0]

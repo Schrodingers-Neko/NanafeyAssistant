@@ -121,6 +121,13 @@ def build(host):
         "hnaunlocker_headless",
         parent=host.card_parent,
     )
+    host.hnaAutoAttachCard = SwitchSettingCard1(
+        FIF.LINK,
+        tr("自动附加到已打开的游戏"),
+        tr("游戏不是由助手启动时（例如通过官方启动器），自动让 HNAUnlocker 附加到游戏；同一次游戏中失败后不再自动重试。需要 0.5.0 或以上"),
+        "hnaunlocker_auto_attach",
+        parent=host.card_parent,
+    )
     host.hnaExitWithGameCard = SwitchSettingCard1(
         FIF.POWER_BUTTON,
         tr("游戏退出后关闭 HNAUnlocker"),
@@ -207,5 +214,6 @@ def build(host):
 
     host.refresh_options = refresh_options
     return host.finish("game", (
-        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard', 'hnaHeadlessCard', 'hnaExitWithGameCard')),
+        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard', 'hnaHeadlessCard', 'hnaAutoAttachCard',
+                             'hnaExitWithGameCard')),
     ))
