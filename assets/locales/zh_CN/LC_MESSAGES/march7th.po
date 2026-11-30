@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:682
+#: app/main_window.py:687
 msgid "设置"
 msgstr "设置"
 
@@ -42,11 +42,11 @@ msgstr "更新日志"
 msgid "抽卡记录"
 msgstr "抽卡记录"
 
-#: app/main_window.py:660
+#: app/main_window.py:665
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:666
+#: app/main_window.py:671
 msgid "启动游戏"
 msgstr "启动游戏"
 
@@ -878,11 +878,11 @@ msgstr ""
 "如果喜欢本项目，可以微信赞赏送作者一杯咖啡☕\n"
 "您的支持就是作者开发和维护项目的动力🚀"
 
-#: app/main_window.py:726
+#: app/main_window.py:731
 msgid "显示主界面"
 msgstr "显示主界面"
 
-#: app/main_window.py:731
+#: app/main_window.py:736
 msgid "完整运行"
 msgstr "完整运行"
 
@@ -894,31 +894,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任务正在运行"
 
-#: app/main_window.py:912
+#: app/main_window.py:917
 msgid "请先停止当前任务后再启动新任务"
 msgstr "请先停止当前任务后再启动新任务"
 
-#: app/main_window.py:1318
+#: app/main_window.py:1323
 msgid "配置已更新"
 msgstr "配置已更新"
 
-#: app/main_window.py:1319
+#: app/main_window.py:1324
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "检测到配置文件变化，已自动重新加载"
 
-#: app/main_window.py:1330
+#: app/main_window.py:1335
 msgid "配置加载失败"
 msgstr "配置加载失败"
 
-#: app/main_window.py:1558
+#: app/main_window.py:1563
 msgid "启动成功(＾∀＾●)"
 msgstr "启动成功(＾∀＾●)"
 
-#: app/main_window.py:1517
+#: app/main_window.py:1522
 msgid "启动失败"
 msgstr "启动失败"
 
-#: app/main_window.py:1568
+#: app/main_window.py:1573
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "游戏路径配置错误(╥╯﹏╰╥)"
 
@@ -943,7 +943,7 @@ msgstr "下载成功后，将自动启动云·星穹铁道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在启动游戏(❁´◡`❁)"
 
-#: app/main_window.py:1411
+#: app/main_window.py:1416
 msgid "程序已最小化到托盘"
 msgstr "程序已最小化到托盘"
 
@@ -2705,7 +2705,7 @@ msgstr "鸣潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1174
+#: app/main_window.py:1179
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -3877,7 +3877,7 @@ msgstr "活动热点通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次运行时发送带有活动热点截图的通知"
 
-#: app/main_window.py:661
+#: app/main_window.py:666
 msgid "流程编排"
 msgstr "流程编排"
 
@@ -4738,11 +4738,11 @@ msgstr "Fate[UBW]角色联动跃迁"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光锥联动跃迁"
 
-#: app/main_window.py:1524
+#: app/main_window.py:1529
 msgid "游戏已在运行"
 msgstr "游戏已在运行"
 
-#: app/main_window.py:1525
+#: app/main_window.py:1530
 msgid "无需重复启动游戏"
 msgstr "无需重复启动游戏"
 
@@ -5073,7 +5073,7 @@ msgstr "执行完成(＾∀＾●)"
 msgid "执行出错"
 msgstr "执行出错"
 
-#: app/main_window.py:1197
+#: app/main_window.py:1202
 msgid "语言切换失败"
 msgstr "语言切换失败"
 
@@ -5993,7 +5993,7 @@ msgstr "重新连接"
 msgid "隐藏"
 msgstr "隐藏"
 
-#: app/main_window.py:986
+#: app/main_window.py:991
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "请先结束主桌面的任务再连接分身"
 
@@ -6099,23 +6099,23 @@ msgstr "隐藏窗口"
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 
-#: app/main_window.py:1041
+#: app/main_window.py:1046
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（运行中）"
 
-#: app/main_window.py:899
+#: app/main_window.py:904
 msgid "桌面分身运行中"
 msgstr "桌面分身运行中"
 
-#: app/main_window.py:1049
+#: app/main_window.py:1054
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 
-#: app/main_window.py:900
+#: app/main_window.py:905
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 
-#: app/main_window.py:1050
+#: app/main_window.py:1055
 msgid "打开分身窗口"
 msgstr "打开分身窗口"
 
@@ -7978,7 +7978,7 @@ msgstr "稍后会自动重试。"
 msgid "相机"
 msgstr "相机"
 
-#: app/main_window.py:658
+#: app/main_window.py:663
 msgid "运行"
 msgstr "运行"
 
@@ -8150,7 +8150,7 @@ msgstr "配置写入已暂停，请恢复后再保存。"
 msgid "操作类型"
 msgstr "操作类型"
 
-#: app/main_window.py:657
+#: app/main_window.py:662
 msgid "任务"
 msgstr "任务"
 
@@ -9127,7 +9127,7 @@ msgstr "换个说法试试：{words}"
 msgid "搜索「{query}」"
 msgstr "搜索「{query}」"
 
-#: app/main_window.py:1120
+#: app/main_window.py:1125
 msgid "搜索功能、设置、帮助"
 msgstr "搜索功能、设置、帮助"
 
@@ -9139,7 +9139,7 @@ msgstr "搜索设置"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜索设置、任务、帮助和工具"
 
-#: app/main_window.py:1121
+#: app/main_window.py:1126
 msgid "搜索（Ctrl+K）"
 msgstr "搜索（Ctrl+K）"
 
@@ -9308,7 +9308,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 
-#: app/main_window.py:1569
+#: app/main_window.py:1574
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 
@@ -10678,7 +10678,7 @@ msgstr "正在处理账号操作，请稍后再试"
 msgid "正在暂停"
 msgstr "正在暂停"
 
-#: app/main_window.py:951
+#: app/main_window.py:956
 msgid "正在查看「{name}」"
 msgstr "正在查看「{name}」"
 
@@ -10882,7 +10882,7 @@ msgstr "警告和错误"
 msgid "计划未能启动，请查看运行日志"
 msgstr "计划未能启动，请查看运行日志"
 
-#: app/main_window.py:1541
+#: app/main_window.py:1546
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "请为这个账号设置同一服务器的游戏路径"
 
@@ -11261,7 +11261,7 @@ msgstr "只支持清体力、每日实训、领取奖励和历战余响"
 msgid "只有 Windows 通知"
 msgstr "只有 Windows 通知"
 
-#: app/main_window.py:811
+#: app/main_window.py:816
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「设置 › 高级」重新打开向导"
 
@@ -11423,7 +11423,7 @@ msgstr "支持全部任务，可以在前台运行，也可以设成后台运行
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:809
+#: app/main_window.py:814
 msgid "无法保存设置"
 msgstr "无法保存设置"
 
@@ -11431,7 +11431,7 @@ msgstr "无法保存设置"
 msgid "无法保存设置：{error}"
 msgstr "无法保存设置：{error}"
 
-#: app/main_window.py:790
+#: app/main_window.py:795
 msgid "无法打开首次配置向导"
 msgstr "无法打开首次配置向导"
 
@@ -12337,3 +12337,15 @@ msgstr "没有正在运行的 HNAUnlocker"
 #: module/hna/unlocker.py:57
 msgid "游戏没有在限定时间内出现或加载完成"
 msgstr "游戏没有在限定时间内出现或加载完成"
+
+#: app/gacha/placeholder.py:54
+msgid "游戏正式上线后提供"
+msgstr "游戏正式上线后提供"
+
+#: app/gacha/placeholder.py:55
+msgid "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法像星穹铁道那样从游戏更新记录。"
+msgstr "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法像星穹铁道那样从游戏更新记录。"
+
+#: app/gacha/placeholder.py:56
+msgid "正式版提供网页记录或米游社接口后，这里会支持从游戏更新记录、统计保底，以及 UIGF 格式导入和导出。"
+msgstr "正式版提供网页记录或米游社接口后，这里会支持从游戏更新记录、统计保底，以及 UIGF 格式导入和导出。"

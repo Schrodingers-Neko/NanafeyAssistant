@@ -335,11 +335,13 @@ def test_persistent_pages_keep_models_workers_tabs_and_user_state(window, qtbot,
     window.switchTo(help_page)
     assert help_page.showDocument('Background', '窗口状态变化')
     qtbot.waitUntil(lambda: help_page.toc.current() == '窗口状态变化')
+    from module.gacha import NEXUS_ANIMA_SUPPORTED
     warp = window.warpInterface
-    updater = warp.updater
-    worker = object()
-    monkeypatch.setattr(updater, '_task', worker)
-    monkeypatch.setattr(type(updater), '_last_successful_link', 'fixture-link')
+    if NEXUS_ANIMA_SUPPORTED:
+        updater = warp.updater
+        worker = object()
+        monkeypatch.setattr(updater, '_task', worker)
+        monkeypatch.setattr(type(updater), '_last_successful_link', 'fixture-link')
     window.switchTo(workflow)
     switch_language(qtbot, window, 'en_US')
     assert window.stackedWidget.currentWidget() is workflow
@@ -360,10 +362,15 @@ def test_persistent_pages_keep_models_workers_tabs_and_user_state(window, qtbot,
     window.switchTo(help_page)
     qtbot.waitUntil(lambda: help_page.toc.current() == 'window-state-changes'
                     and help_page.currentPage().currentAnchor() == 'window-state-changes')
-    assert window.warpInterface is warp and warp.store is window.gachaStore
-    assert warp.updater is window.gachaUpdater is updater and updater._task is worker
-    assert updater.last_link == 'fixture-link'
-    assert not warp.updateButton.isEnabled() and warp.copyAction.isEnabled()
+    assert window.warpInterface is warp
+    if NEXUS_ANIMA_SUPPORTED:
+        assert warp.store is window.gachaStore
+        assert warp.updater is window.gachaUpdater is updater and updater._task is worker
+        assert updater.last_link == 'fixture-link'
+        assert not warp.updateButton.isEnabled() and warp.copyAction.isEnabled()
+    else:
+        # Nexus Anima has no readable gacha history yet (PLAN.md S3): the placeholder page retranslates.
+        assert warp.heading.text() == localization.tr("游戏正式上线后提供")
     assert tools.gameScreenshotCard.contentLabel.text() == localization.tr('检查程序获取的图像是否正确，支持OCR识别文字（可用于自行排查异常）')
     cfg.set_value.assert_called_once_with('ui_language', 'en_US')
     cfg.set_values.assert_not_called()

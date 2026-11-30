@@ -2747,6 +2747,18 @@ msgstr ""
 msgid "导入 UIGF / SRGF 文件"
 msgstr ""
 
+#: app/gacha/placeholder.py:54
+msgid "游戏正式上线后提供"
+msgstr ""
+
+#: app/gacha/placeholder.py:55
+msgid "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法像星穹铁道那样从游戏更新记录。"
+msgstr ""
+
+#: app/gacha/placeholder.py:56
+msgid "正式版提供网页记录或米游社接口后，这里会支持从游戏更新记录、统计保底，以及 UIGF 格式导入和导出。"
+msgstr ""
+
 #: app/help/blocks.py:87
 msgid "图片：{name}"
 msgstr ""
@@ -2943,139 +2955,139 @@ msgstr ""
 msgid "检测到新版本：{version}"
 msgstr ""
 
-#: app/main_window.py:657
+#: app/main_window.py:662
 msgid "任务"
 msgstr ""
 
-#: app/main_window.py:658
+#: app/main_window.py:663
 msgid "运行"
 msgstr ""
 
-#: app/main_window.py:660
+#: app/main_window.py:665
 msgid "工具箱"
 msgstr ""
 
-#: app/main_window.py:661
+#: app/main_window.py:666
 msgid "流程编排"
 msgstr ""
 
-#: app/main_window.py:666
+#: app/main_window.py:671
 msgid "启动游戏"
 msgstr ""
 
-#: app/main_window.py:682
+#: app/main_window.py:687
 msgid "设置"
 msgstr ""
 
-#: app/main_window.py:726
+#: app/main_window.py:731
 msgid "显示主界面"
 msgstr ""
 
-#: app/main_window.py:731
+#: app/main_window.py:736
 msgid "完整运行"
 msgstr ""
 
-#: app/main_window.py:790
+#: app/main_window.py:795
 msgid "无法打开首次配置向导"
 msgstr ""
 
-#: app/main_window.py:809
+#: app/main_window.py:814
 msgid "无法保存设置"
 msgstr ""
 
-#: app/main_window.py:811
+#: app/main_window.py:816
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr ""
 
-#: app/main_window.py:899
+#: app/main_window.py:904
 msgid "桌面分身运行中"
 msgstr ""
 
-#: app/main_window.py:900
+#: app/main_window.py:905
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 
-#: app/main_window.py:912
+#: app/main_window.py:917
 msgid "请先停止当前任务后再启动新任务"
 msgstr ""
 
-#: app/main_window.py:951
+#: app/main_window.py:956
 msgid "正在查看「{name}」"
 msgstr ""
 
-#: app/main_window.py:986
+#: app/main_window.py:991
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 
-#: app/main_window.py:1041
+#: app/main_window.py:1046
 msgid "桌面分身（运行中）"
 msgstr ""
 
-#: app/main_window.py:1049
+#: app/main_window.py:1054
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 
-#: app/main_window.py:1050
+#: app/main_window.py:1055
 msgid "打开分身窗口"
 msgstr ""
 
-#: app/main_window.py:1120
+#: app/main_window.py:1125
 msgid "搜索功能、设置、帮助"
 msgstr ""
 
-#: app/main_window.py:1121
+#: app/main_window.py:1126
 msgid "搜索（Ctrl+K）"
 msgstr ""
 
-#: app/main_window.py:1174
+#: app/main_window.py:1179
 msgid "更新成功"
 msgstr ""
 
-#: app/main_window.py:1197
+#: app/main_window.py:1202
 msgid "语言切换失败"
 msgstr ""
 
-#: app/main_window.py:1318
+#: app/main_window.py:1323
 msgid "配置已更新"
 msgstr ""
 
-#: app/main_window.py:1319
+#: app/main_window.py:1324
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr ""
 
-#: app/main_window.py:1330
+#: app/main_window.py:1335
 msgid "配置加载失败"
 msgstr ""
 
-#: app/main_window.py:1411
+#: app/main_window.py:1416
 msgid "程序已最小化到托盘"
 msgstr ""
 
-#: app/main_window.py:1517
+#: app/main_window.py:1522
 msgid "启动失败"
 msgstr ""
 
-#: app/main_window.py:1524
+#: app/main_window.py:1529
 msgid "游戏已在运行"
 msgstr ""
 
-#: app/main_window.py:1525
+#: app/main_window.py:1530
 msgid "无需重复启动游戏"
 msgstr ""
 
-#: app/main_window.py:1541
+#: app/main_window.py:1546
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr ""
 
-#: app/main_window.py:1558
+#: app/main_window.py:1563
 msgid "启动成功(＾∀＾●)"
 msgstr ""
 
-#: app/main_window.py:1568
+#: app/main_window.py:1573
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr ""
 
-#: app/main_window.py:1569
+#: app/main_window.py:1574
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 

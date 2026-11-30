@@ -75,7 +75,9 @@ def test_tray_opens_current_settings_and_twin_disables_new_pages(window, monkeyp
     try:
         assert all(not w.isEnabled() for w in (window.settingInterface, window.taskInterface,
                                                 window.accountsInterface, window.warpInterface))
-        assert not window.warpInterface.transferButton.isEnabled()
+        from module.gacha import NEXUS_ANIMA_SUPPORTED
+        if NEXUS_ANIMA_SUPPORTED:  # Otherwise 抽卡记录 is a placeholder without import/export buttons.
+            assert not window.warpInterface.transferButton.isEnabled()
         assert not action.isEnabled() and window._desktop_twin_notice.isVisible()
     finally:
         window.setDesktopTwinHosting(False)

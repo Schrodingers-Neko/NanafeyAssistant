@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:682
+#: app/main_window.py:687
 msgid "设置"
 msgstr "Settings"
 
@@ -42,11 +42,11 @@ msgstr "Changelog"
 msgid "抽卡记录"
 msgstr "Warp"
 
-#: app/main_window.py:660
+#: app/main_window.py:665
 msgid "工具箱"
 msgstr "Toolbox"
 
-#: app/main_window.py:666
+#: app/main_window.py:671
 msgid "启动游戏"
 msgstr "Launch"
 
@@ -926,11 +926,11 @@ msgstr ""
 "If you like it, consider buying the author a coffee ☕\n"
 "Your support powers development! 🚀"
 
-#: app/main_window.py:726
+#: app/main_window.py:731
 msgid "显示主界面"
 msgstr "Show Main Interface"
 
-#: app/main_window.py:731
+#: app/main_window.py:736
 msgid "完整运行"
 msgstr "Full Run"
 
@@ -942,31 +942,31 @@ msgstr "Exit"
 msgid "任务正在运行"
 msgstr "Task Running"
 
-#: app/main_window.py:912
+#: app/main_window.py:917
 msgid "请先停止当前任务后再启动新任务"
 msgstr "Please stop current task before starting new one"
 
-#: app/main_window.py:1318
+#: app/main_window.py:1323
 msgid "配置已更新"
 msgstr "Config Updated"
 
-#: app/main_window.py:1319
+#: app/main_window.py:1324
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "Config file change detected, reloaded automatically"
 
-#: app/main_window.py:1330
+#: app/main_window.py:1335
 msgid "配置加载失败"
 msgstr "Config Load Failed"
 
-#: app/main_window.py:1558
+#: app/main_window.py:1563
 msgid "启动成功(＾∀＾●)"
 msgstr "Process started (＾∀＾●)"
 
-#: app/main_window.py:1517
+#: app/main_window.py:1522
 msgid "启动失败"
 msgstr "Start Failed"
 
-#: app/main_window.py:1568
+#: app/main_window.py:1573
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "Game path config error (╥╯﹏╰╥)"
 
@@ -991,7 +991,7 @@ msgstr "Will auto start Cloud StarRail after download"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "Launching Game (❁´◡`❁)"
 
-#: app/main_window.py:1411
+#: app/main_window.py:1416
 msgid "程序已最小化到托盘"
 msgstr "Program minimized to tray"
 
@@ -2769,7 +2769,7 @@ msgstr "Wuthering Waves ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1174
+#: app/main_window.py:1179
 msgid "更新成功"
 msgstr "Update Successful"
 
@@ -3988,7 +3988,7 @@ msgstr "Journey Highlights Notification"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "Send notification with Journey Highlights screenshot every run"
 
-#: app/main_window.py:661
+#: app/main_window.py:666
 msgid "流程编排"
 msgstr "Workflow"
 
@@ -4869,11 +4869,11 @@ msgstr "Fate[UBW] Character Collab Warp"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] Light Cone Collab Warp"
 
-#: app/main_window.py:1524
+#: app/main_window.py:1529
 msgid "游戏已在运行"
 msgstr "Game Already Running"
 
-#: app/main_window.py:1525
+#: app/main_window.py:1530
 msgid "无需重复启动游戏"
 msgstr "There is no need to launch it again"
 
@@ -5215,7 +5215,7 @@ msgstr "Completed(＾∀＾●)"
 msgid "执行出错"
 msgstr "Execution Failed"
 
-#: app/main_window.py:1197
+#: app/main_window.py:1202
 msgid "语言切换失败"
 msgstr "Failed to switch language"
 
@@ -6214,7 +6214,7 @@ msgstr "Reconnect"
 msgid "隐藏"
 msgstr "Hide"
 
-#: app/main_window.py:986
+#: app/main_window.py:991
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 "Finish the task on the main desktop before connecting to Desktop Twin."
@@ -6342,28 +6342,28 @@ msgstr ""
 "mode here, doesn't change graphics or resolution, and skips after-task "
 "actions such as shutdown."
 
-#: app/main_window.py:1041
+#: app/main_window.py:1046
 msgid "桌面分身（运行中）"
 msgstr "Desktop Twin (running)"
 
-#: app/main_window.py:899
+#: app/main_window.py:904
 msgid "桌面分身运行中"
 msgstr "Desktop Twin is running"
 
-#: app/main_window.py:1049
+#: app/main_window.py:1054
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "Tasks, scheduled tasks and settings are now handled by the assistant inside "
 "Desktop Twin. To avoid conflicts, this window is paused until you sign out "
 "of Desktop Twin."
 
-#: app/main_window.py:900
+#: app/main_window.py:905
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 "Tasks can't start here while the main window is paused. Run them from the "
 "assistant inside Desktop Twin."
 
-#: app/main_window.py:1050
+#: app/main_window.py:1055
 msgid "打开分身窗口"
 msgstr "Open Desktop Twin"
 
@@ -8426,7 +8426,7 @@ msgstr "Trying again shortly."
 msgid "相机"
 msgstr "Camera"
 
-#: app/main_window.py:658
+#: app/main_window.py:663
 msgid "运行"
 msgstr "Run"
 
@@ -8598,7 +8598,7 @@ msgstr "Saving settings is paused. Try again after it resumes."
 msgid "操作类型"
 msgstr "Action Type"
 
-#: app/main_window.py:657
+#: app/main_window.py:662
 msgid "任务"
 msgstr "Task"
 
@@ -9611,7 +9611,7 @@ msgstr "Try another term: {words}"
 msgid "搜索「{query}」"
 msgstr "Search for “{query}”"
 
-#: app/main_window.py:1120
+#: app/main_window.py:1125
 msgid "搜索功能、设置、帮助"
 msgstr "Search features, settings, and help"
 
@@ -9623,7 +9623,7 @@ msgstr "Search settings"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "Search settings, tasks, help, and tools"
 
-#: app/main_window.py:1121
+#: app/main_window.py:1126
 msgid "搜索（Ctrl+K）"
 msgstr "Search (Ctrl+K)"
 
@@ -9808,7 +9808,7 @@ msgstr ""
 "Global hotkeys let you stop or pause tasks and toggle auto-dialogue, even "
 "while the assistant is in the background."
 
-#: app/main_window.py:1569
+#: app/main_window.py:1574
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 "Select the correct game executable under Settings → Run Mode → Game Path."
@@ -11234,7 +11234,7 @@ msgstr "An account operation is in progress. Try again shortly."
 msgid "正在暂停"
 msgstr "Pausing"
 
-#: app/main_window.py:951
+#: app/main_window.py:956
 msgid "正在查看「{name}」"
 msgstr "Viewing {name}"
 
@@ -11444,7 +11444,7 @@ msgstr "Warnings and errors"
 msgid "计划未能启动，请查看运行日志"
 msgstr "Schedule could not start. See the run log."
 
-#: app/main_window.py:1541
+#: app/main_window.py:1546
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "Choose a game path for this account’s server"
 
@@ -11851,7 +11851,7 @@ msgstr ""
 msgid "只有 Windows 通知"
 msgstr "Windows only"
 
-#: app/main_window.py:811
+#: app/main_window.py:816
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "Reopen the wizard in Settings › Advanced."
 
@@ -12030,7 +12030,7 @@ msgstr ""
 msgid "新手"
 msgstr "Beginner"
 
-#: app/main_window.py:809
+#: app/main_window.py:814
 msgid "无法保存设置"
 msgstr "Couldn’t save settings"
 
@@ -12038,7 +12038,7 @@ msgstr "Couldn’t save settings"
 msgid "无法保存设置：{error}"
 msgstr "Couldn’t save settings: {error}"
 
-#: app/main_window.py:790
+#: app/main_window.py:795
 msgid "无法打开首次配置向导"
 msgstr "Couldn’t open setup"
 
@@ -13019,3 +13019,21 @@ msgstr "HNAUnlocker isn't running"
 #: module/hna/unlocker.py:57
 msgid "游戏没有在限定时间内出现或加载完成"
 msgstr "The game didn't appear or finish loading in time"
+
+#: app/gacha/placeholder.py:54
+msgid "游戏正式上线后提供"
+msgstr "Available after the official release"
+
+#: app/gacha/placeholder.py:55
+msgid "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法像星穹铁道那样从游戏更新记录。"
+msgstr ""
+"In the test version, gacha history is shown inside the game itself, with no "
+"web link that can be read, so records can't be updated from the game the way"
+" they are for Star Rail yet."
+
+#: app/gacha/placeholder.py:56
+msgid "正式版提供网页记录或米游社接口后，这里会支持从游戏更新记录、统计保底，以及 UIGF 格式导入和导出。"
+msgstr ""
+"Once the official release offers a web history page or a Miyoushe API, this "
+"page will update records from the game, track pity, and import and export "
+"UIGF files."

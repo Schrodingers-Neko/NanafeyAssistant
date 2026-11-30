@@ -605,7 +605,12 @@ class MainWindow(FluentWindow):
         self.unlockerLive = UnlockerLiveApplier(self)  # Unlocker setting changes reach the running game.
         self.homeInterface = OverviewInterface(self)
         self.helpInterface = HelpInterface(self)
-        self.warpInterface = WarpInterface(self)
+        from module.gacha import NEXUS_ANIMA_SUPPORTED
+        if NEXUS_ANIMA_SUPPORTED:
+            self.warpInterface = WarpInterface(self)
+        else:
+            from .gacha.placeholder import GachaPlaceholder
+            self.warpInterface = GachaPlaceholder(self)
         self.toolsInterface = ToolsInterface(self)
         self.workflowInterface = WorkflowInterface(self)
         self.runController = RunController(self)

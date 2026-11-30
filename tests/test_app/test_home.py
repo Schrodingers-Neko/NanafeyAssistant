@@ -215,3 +215,14 @@ def test_home_switches_source_and_drops_late_results(home, tmp_path, monkeypatch
     late.source = (servers.CN, "zh-cn")
     page._loaded(late)
     assert page.newsCard.rows[0]._full == "Global news"  # The old server's answer isn't shown.
+
+
+def test_gacha_page_is_a_placeholder_until_history_can_be_read(qtbot):
+    from module.gacha import NEXUS_ANIMA_SUPPORTED
+    from app.gacha.placeholder import GachaPlaceholder
+    assert not NEXUS_ANIMA_SUPPORTED  # PLAN.md S3: the beta's history is an in-game screen.
+    page = GachaPlaceholder()
+    qtbot.addWidget(page)
+    page.show()
+    assert page.objectName() == "warpInterface"  # Same route: links and search keep working.
+    assert "UIGF" in page.planned.text() and not page.mascot.pixmap().isNull()
