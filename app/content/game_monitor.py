@@ -225,7 +225,8 @@ class GameMonitor(QObject):
 
 def monitor_for(window):
     monitor = getattr(window, "gameMonitor", None)
-    if not isinstance(monitor, GameMonitor):
+    from shiboken6 import isValid
+    if not isinstance(monitor, GameMonitor) or not isValid(monitor):  # Qt may have deleted it.
         monitor = GameMonitor(window)
         try:
             window.gameMonitor = monitor

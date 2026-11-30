@@ -387,7 +387,8 @@ class GameFilesService(QObject):
 def service_for(window):
     """The window's service, created on first use (Settings can be built before or without one)."""
     service = getattr(window, "gameFiles", None)
-    if not isinstance(service, GameFilesService):
+    from shiboken6 import isValid
+    if not isinstance(service, GameFilesService) or not isValid(service):  # Qt may have deleted it.
         service = GameFilesService(window)
         try:
             window.gameFiles = service

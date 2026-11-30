@@ -69,7 +69,9 @@ class HnaSetupCard(QObject):
         self.card = PushSettingCard(tr("安装"), FIF.DOWNLOAD, tr("HNAUnlocker 程序"), "", parent=host.card_parent)
         self.card.clicked.connect(self.start)
         self.card.refresh_status = self.refresh
-        updater_for(host.window).changed.connect(self.refresh)  # Shows an automatic update as it runs.
+        # Shows an automatic update as it runs. Kept here: without a window the updater is only ours.
+        self.updater = updater_for(host.window)
+        self.updater.changed.connect(self.refresh)
         self.refresh()
 
     def refresh(self):
@@ -217,7 +219,8 @@ class UnlockerAutoUpdater(QObject):
 
 def updater_for(window):
     updater = getattr(window, "unlockerUpdater", None)
-    if not isinstance(updater, UnlockerAutoUpdater):
+    from shiboken6 import isValid
+    if not isinstance(updater, UnlockerAutoUpdater) or not isValid(updater):  # Qt may have deleted it.
         updater = UnlockerAutoUpdater(window)
         try:
             window.unlockerUpdater = updater
