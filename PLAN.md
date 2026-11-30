@@ -307,7 +307,12 @@ saved accounts.
 builds the expected state (base build + plugin files), and verifies quickly (sizes) or fully (MD5,
 threaded, cancellable). On the user's install both passed: 620/620 files, 17.1 GB, the 8 plugin-patched
 files matching the plugin's checksums. zstd comes from Python itself (`compression.zstd` on 3.14,
-`backports.zstd` via py7zr on 3.12 / 3.13). Next: repair (step 3), then the Settings / Home UI.
+`backports.zstd` via py7zr on 3.12 / 3.13). Step 3 (repair, `sophon/repair.py`) is in too: base files
+rebuilt from their chunks (8 threads, chunk cache reused on retry, MD5 per chunk and per finished file),
+plugin files from the MD5-checked plugin package, each swapped in by one rename from a staging folder;
+refuses while the game or HNAUnlocker runs and when disk space is short; a failure or cancel leaves the
+remaining files as they were. Tried against the real CDN into a scratch folder: D3D12Core.dll (3 chunks)
+and level0 (plugin) came out byte-identical to the installed copies. Next: the Settings / Home UI.
 
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried
 end to end on the next game version, so it is built against recorded manifests and fixtures first.
