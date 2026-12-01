@@ -509,6 +509,9 @@ the official release.
       login and password), shown only when switching matters; with one account it lives in 更多设置. The
       list's "没有登录快照" pill appears only when rotation needs it. Existing game-login-only accounts keep
       working and get a "关联米游社" prompt instead of a warning.
+      **Done (2026-12-01).** "Switching matters" = rotation is on or there are two or more accounts
+      (`AccountsInterface.switching()`); otherwise the login rows sit in 更多设置, the header has no switch
+      button, and neither the list nor the switcher warns about a missing or expired saved login.
    2. **HoYoLAB sign-in (spike S8, then build).** Find out what HoYoLAB offers a desktop app: a HoYoLAB-app QR
       flow if there is one (best: no password through Nanafey), else Fufu's password login
       (`appLoginByPassword`, RSA-encrypted, with the email code HoYoverse asks for on new devices) and its

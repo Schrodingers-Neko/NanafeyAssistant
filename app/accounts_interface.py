@@ -33,12 +33,14 @@ class AccountsInterface(QWidget):
         self.subtitleLabel = secondary(BodyLabel(self))
         self.addButton = DropDownPushButton(FluentIcon.ADD, "", self)
         self.addMenu = RoundMenu(parent=self)
-        self.addActions = [Action(FluentIcon.GAME, "", triggered=lambda: self.addAccount()),
-                           Action(FluentIcon.FOLDER, "", triggered=lambda: self.addFromClient()),
-                           Action(FluentIcon.QRCODE, "", triggered=lambda: self.signInPassport())]
+        # Miyoushe first (PLAN.md, M5 step 1): the sign-in finds the characters; importing the game's
+        # login is the other way in.
+        self.addActions = [Action(FluentIcon.QRCODE, "", triggered=lambda: self.signInPassport()),
+                           Action(FluentIcon.GAME, "", triggered=lambda: self.addAccount()),
+                           Action(FluentIcon.FOLDER, "", triggered=lambda: self.addFromClient())]
         self.addMenu.addAction(self.addActions[0])
-        self.addMenu.addAction(self.addActions[1])
         self.addMenu.addSeparator()
+        self.addMenu.addAction(self.addActions[1])
         self.addMenu.addAction(self.addActions[2])
         self.addButton.setMenu(self.addMenu)
         self.moreButton = TransparentToolButton(FluentIcon.MORE, self)
@@ -116,11 +118,13 @@ class AccountsInterface(QWidget):
         header.folderClicked.connect(lambda: self.model.open_folder(self._selected))
         header.deleteClicked.connect(self.deleteAccount)
         header.miyousheClicked.connect(self._openLinkMenu)
-        login.saveClicked.connect(self.saveLogin)
-        login.credentialsClicked.connect(self.editCredentials)
-        login.clearCredentialsClicked.connect(
-            lambda: self._run(tr("账号密码"), self.model.clear_credentials, self._selected))
-        login.autoLoginToggled.connect(lambda on: self._run(tr("自动填写"), self.model.set_auto_login, self._selected, on))
+        for rows in (login.loginRows, more.loginRows):
+            rows.saveClicked.connect(self.saveLogin)
+            rows.credentialsClicked.connect(self.editCredentials)
+            rows.clearCredentialsClicked.connect(
+                lambda: self._run(tr("账号密码"), self.model.clear_credentials, self._selected))
+            rows.autoLoginToggled.connect(
+                lambda on: self._run(tr("自动填写"), self.model.set_auto_login, self._selected, on))
         more.pathClicked.connect(self.choosePath)
         more.pathCleared.connect(lambda: self._run(tr("游戏客户端"), self.model.set_game_path, self._selected, ""))
         more.hourChanged.connect(lambda hour: self._run(tr("刷新时间"), self.model.set_refresh_hour, self._selected, hour))
@@ -131,12 +135,12 @@ class AccountsInterface(QWidget):
 
     def _setTexts(self):
         self.titleLabel.setText(tr("账号"))
-        self.subtitleLabel.setText(tr("每个账号有自己的登录和任务方案"))
+        self.subtitleLabel.setText(tr("每个角色有自己的任务方案，多个账号可以轮流运行"))
         self.addButton.setText(tr("添加"))
         self.runAllButton.setText(tr("轮流运行全部"))
         self.moreButton.setToolTip(tr("更多"))
-        for action, text in zip(self.addActions, (tr("从当前游戏登录导入"), tr("从另一个游戏客户端导入…"),
-                                                  tr("扫码登录米游社"))):
+        for action, text in zip(self.addActions, (tr("扫码登录米游社"), tr("从当前游戏登录导入"),
+                                                  tr("从另一个游戏客户端导入…"))):
             action.setText(text)
 
     def _openMoreMenu(self):
@@ -169,16 +173,21 @@ class AccountsInterface(QWidget):
         self.model.refresh()
         self.refresh()
 
+    def switching(self):
+        """Is there anything to switch between? Rotation is on, or there are two or more accounts. Only
+        then do saved game logins matter enough to show (PLAN.md, M5 step 1)."""
+        return self.model.active() or len(self.model.accounts()) >= 2
+
     def _rowStatus(self, info):
         """The list's pill: problems, a run in progress, and the account signed in to the game. "Not run
         today" and the like aren't worth a pill on every row."""
         if self.model.active() and info.status.kind in ("running", "failed", "partial", "expired", "no_login",
                                                         "need_path"):
             return info.status.kind, info.status.text
-        if info.login == "expired":
+        if self.switching() and info.login == "expired":
             return "expired", tr("登录已过期")
-        if info.login == "missing":
-            return "no_login", tr("没有登录快照")
+        if self.switching() and info.login == "missing":
+            return "no_login", tr("没有保存游戏登录")
         if info.logged_in:
             return "login", tr("游戏当前登录")
         return "idle", ""
@@ -231,7 +240,7 @@ class AccountsInterface(QWidget):
         active = self.model.active()
         self.detail.setAccount(info, active=active, current=uid == self.model.current(), busy=self.model.busy(),
                                diffs=self.model.diffs(uid) if active else (), default_hour=self.model.default_hour(),
-                               signed_in=bool(self.passports.passports()))
+                               signed_in=bool(self.passports.passports()), switching=self.switching())
         return True
 
     def info(self):
@@ -367,10 +376,14 @@ class AccountsInterface(QWidget):
     def addRole(self, uid, server, name=""):
         """Save a character Miyoushe found as an account; its game login is saved later, in the game."""
         if self._run(tr("添加账号"), self.model.add_role, uid, server, name):
-            InfoBar.success(tr("已添加账号"), tr("在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"),
-                            duration=6000, parent=self.window_)
             self.refresh()
             self.showAccount(uid)
+            if self.switching():
+                # Only now does its game login matter: to switch the client to it.
+                InfoBar.success(tr("已添加账号"), tr("要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"),
+                                duration=6000, parent=self.window_)
+            else:
+                InfoBar.success(tr("已添加账号"), tr("可以在「任务」页为它设置任务"), duration=4000, parent=self.window_)
 
     def _openLinkMenu(self, position):
         """The profile card's Miyoushe chip: pick which sign-in this account shows, or none."""

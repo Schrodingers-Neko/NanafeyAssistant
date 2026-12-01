@@ -1055,7 +1055,7 @@ msgstr "Detailed"
 msgid "游戏路径"
 msgstr "Game Path"
 
-#: app/accounts/detail.py:272
+#: app/accounts/detail.py:282
 msgid "修改"
 msgstr "Modify"
 
@@ -3798,7 +3798,7 @@ msgstr "Name:"
 msgid "添加卡片"
 msgstr "Add Card"
 
-#: app/accounts/detail.py:361
+#: app/accounts/detail.py:395
 msgid "恢复默认"
 msgstr "Restore Defaults"
 
@@ -4106,7 +4106,7 @@ msgstr "Version"
 msgid "使用说明"
 msgstr "Usage"
 
-#: app/accounts/detail.py:264
+#: app/accounts/detail.py:274
 msgid "保存"
 msgstr "Save"
 
@@ -4516,7 +4516,7 @@ msgstr "Workflow Description"
 msgid "结果"
 msgstr "Result"
 
-#: app/accounts/detail.py:456
+#: app/accounts/detail.py:490
 msgid "失败"
 msgstr "Failed"
 
@@ -4524,7 +4524,7 @@ msgstr "Failed"
 msgid "条件"
 msgstr "Condition"
 
-#: app/accounts/detail.py:456
+#: app/accounts/detail.py:490
 msgid "成功"
 msgstr "Success"
 
@@ -7361,7 +7361,7 @@ msgstr ""
 "This will clear the game’s login information and settings such as graphics "
 "quality and resolution. Continue?"
 
-#: app/accounts_interface.py:296
+#: app/accounts_interface.py:305
 msgid "游戏登录信息和设置已清除"
 msgstr "Game login information and settings cleared"
 
@@ -8018,7 +8018,7 @@ msgstr "Divergent Universe run quota"
 msgid "差分宇宙积分奖励"
 msgstr "Divergent Universe point rewards"
 
-#: app/accounts/detail.py:457
+#: app/accounts/detail.py:491
 msgid "已停止"
 msgstr "Stopped"
 
@@ -10615,7 +10615,7 @@ msgstr ""
 msgid "{count} 个账号"
 msgstr "Accounts: {count}"
 
-#: app/accounts/detail.py:477
+#: app/accounts/detail.py:511
 msgid "{day} 日"
 msgstr "Day {day}"
 
@@ -10689,7 +10689,7 @@ msgstr "Last: {detail}"
 msgid "下次定时：{time} {name}"
 msgstr "Next: {time} {name}"
 
-#: app/accounts/detail.py:214
+#: app/accounts/detail.py:216
 msgid "不参与轮流"
 msgstr "Outside rotation"
 
@@ -10729,11 +10729,11 @@ msgstr "No run today"
 msgid "今日部分完成"
 msgstr "Partly done today"
 
-#: app/accounts_interface.py:138
+#: app/accounts_interface.py:143
 msgid "从另一个游戏客户端导入…"
 msgstr "Import from another client…"
 
-#: app/accounts/empty.py:127
+#: app/accounts_interface.py:142
 msgid "从当前游戏登录导入"
 msgstr "Import current login"
 
@@ -10741,7 +10741,7 @@ msgstr "Import current login"
 msgid "任务或账号操作正在运行，请稍后再试"
 msgstr "A task or account operation is in progress. Try again shortly."
 
-#: app/accounts/detail.py:521
+#: app/accounts/detail.py:555
 msgid "任务方案"
 msgstr "Task plan"
 
@@ -10759,7 +10759,7 @@ msgstr "Wait for the task to finish before changing rotation."
 msgid "任务运行时，日志会显示在这里"
 msgstr "The log appears here during a run"
 
-#: app/accounts/detail.py:201
+#: app/accounts/detail.py:202
 msgid "任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"
 msgstr ""
 "Show and edit this account in Tasks and Overview. If the game is closed, "
@@ -10771,7 +10771,7 @@ msgstr ""
 "Deletes the login snapshot, saved password, independent plan and progress. "
 "The game account, Warp history and run history are kept."
 
-#: app/accounts/detail.py:267
+#: app/accounts/detail.py:277
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr "Encrypted on this PC. Only the current Windows user can decrypt it."
 
@@ -10781,11 +10781,11 @@ msgstr ""
 "Windows encrypts this on this PC for the current user. Autofill carries a "
 "risk. Enter any verification code yourself."
 
-#: app/accounts/detail.py:356
+#: app/accounts/detail.py:390
 msgid "使用「运行方式」里设置的游戏路径"
 msgstr "Use the game path from Run mode"
 
-#: app/accounts/detail.py:522
+#: app/accounts/detail.py:556
 msgid "使用哪套任务设置"
 msgstr "Choose the task settings to use"
 
@@ -10805,7 +10805,7 @@ msgstr "Rename"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "Stop the rotation. Use the arrow to skip only this account."
 
-#: app/accounts_interface.py:272
+#: app/accounts_interface.py:281
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "Add at least one account before enabling rotation"
 
@@ -10825,11 +10825,11 @@ msgstr "All accounts"
 msgid "全部账号轮流"
 msgstr "All accounts in rotation"
 
-#: app/accounts/detail.py:525
+#: app/accounts/detail.py:559
 msgid "共享方案"
 msgstr "Shared plan"
 
-#: app/accounts/detail.py:407
+#: app/accounts/detail.py:441
 msgid "共享方案：{value}"
 msgstr "Shared plan: {value}"
 
@@ -10841,7 +10841,7 @@ msgstr "Shared plan: {value}. Hover over the card to restore it."
 msgid "关闭助手"
 msgstr "Close assistant"
 
-#: app/accounts/detail.py:364
+#: app/accounts/detail.py:398
 msgid "其他服务器的刷新时间换算成本机时间后可能不同"
 msgstr "Other servers may reset at a different local time"
 
@@ -10853,11 +10853,11 @@ msgstr "Continue with {name}"
 msgid "切换到「{name}」继续，最后{action}"
 msgstr "Continue with {name}, then {action}"
 
-#: app/accounts/detail.py:199
+#: app/accounts/detail.py:200
 msgid "切换到此账号"
 msgstr "Switch to this account"
 
-#: app/accounts/detail.py:204
+#: app/accounts/detail.py:205
 msgid "切换登录"
 msgstr "Switch login"
 
@@ -10872,11 +10872,11 @@ msgstr "Switching logins requires the Windows local client"
 msgid "切换要查看和编辑的账号"
 msgstr "Choose an account to view and edit"
 
-#: app/accounts/editing.py:39
+#: app/accounts/detail.py:299
 msgid "切换账号"
 msgstr "Switch account"
 
-#: app/accounts/detail.py:260
+#: app/accounts/detail.py:270
 msgid "切换账号时写回游戏的登录信息 · 上次保存于{time}"
 msgstr "Restored when switching accounts · Last saved {time}"
 
@@ -10896,22 +10896,22 @@ msgstr "Delete schedule"
 msgid "删除账号"
 msgstr "Delete account"
 
-#: app/accounts/detail.py:218
+#: app/accounts/detail.py:220
 msgid "删除账号…"
 msgstr "Delete account…"
 
-#: app/accounts_interface.py:126
+#: app/accounts_interface.py:130
 msgid "刷新时间"
 msgstr "Reset time"
 
 msgid "助燃券连续挑战"
 msgstr "Repeat with Fuel Vouchers"
 
-#: app/accounts/detail.py:214
+#: app/accounts/detail.py:216
 msgid "参与轮流"
 msgstr "Include in rotation"
 
-#: app/accounts/detail.py:208
+#: app/accounts/detail.py:210
 msgid "只运行此账号"
 msgstr "Run this account"
 
@@ -10946,7 +10946,7 @@ msgstr ""
 "Sign in to the next account and add it here. Enable rotation when all "
 "accounts are saved."
 
-#: app/accounts/detail.py:272
+#: app/accounts/detail.py:282
 msgid "填写账号密码"
 msgstr "Enter login details"
 
@@ -11013,7 +11013,7 @@ msgstr "Password"
 msgid "差分宇宙队伍类型"
 msgstr "Divergent Universe team type"
 
-#: app/accounts/detail.py:268
+#: app/accounts/detail.py:278
 msgid "已保存"
 msgstr "Saved"
 
@@ -11028,7 +11028,7 @@ msgstr "Now viewing this account. Its login will switch on the next run."
 msgid "已切换登录"
 msgstr "Login switched"
 
-#: app/accounts_interface.py:331
+#: app/accounts_interface.py:340
 msgid "已加密保存"
 msgstr "Saved and encrypted"
 
@@ -11062,7 +11062,7 @@ msgstr "Trailblazer name"
 msgid "当前没有可轮流运行的账号"
 msgstr "No accounts available for rotation"
 
-#: app/accounts/detail.py:204
+#: app/accounts/detail.py:205
 msgid "当前登录"
 msgstr "Signed in"
 
@@ -11082,7 +11082,7 @@ msgstr "Pending"
 msgid "恢复"
 msgstr "Restore"
 
-#: app/accounts/detail.py:408
+#: app/accounts/detail.py:442
 msgid "恢复共享"
 msgstr "Restore shared"
 
@@ -11098,7 +11098,7 @@ msgstr "Enable account rotation?"
 msgid "打开日志文件"
 msgstr "Open log file"
 
-#: app/accounts/detail.py:216
+#: app/accounts/detail.py:218
 msgid "打开账号文件夹"
 msgstr "Open account folder"
 
@@ -11111,7 +11111,7 @@ msgstr ""
 "Save logins to switch without signing in again. Save two or more for "
 "rotation. Local client only."
 
-#: app/accounts/detail.py:206
+#: app/accounts/detail.py:207
 msgid "把这个账号的登录信息写回游戏，需要先退出游戏"
 msgstr "Close the game before restoring this account’s login"
 
@@ -11139,7 +11139,7 @@ msgstr "Selected account unavailable. This schedule will be skipped."
 msgid "推送通知"
 msgstr "Push notification"
 
-#: app/accounts_interface.py:247
+#: app/accounts_interface.py:256
 msgid "操作没有完成，详情见日志"
 msgstr "Operation incomplete. See the log for details."
 
@@ -11151,7 +11151,7 @@ msgstr "Finishing"
 msgid "无法读写账号文件或登录信息：{error}"
 msgstr "Could not access account files or login data: {error}"
 
-#: app/accounts/detail.py:259
+#: app/accounts/detail.py:269
 msgid "时间未知"
 msgstr "Unknown time"
 
@@ -11159,11 +11159,11 @@ msgstr "Unknown time"
 msgid "昨天"
 msgstr "Yesterday"
 
-#: app/accounts_interface.py:137
+#: app/accounts_interface.py:141
 msgid "更多"
 msgstr "More"
 
-#: app/accounts/detail.py:518
+#: app/accounts/detail.py:552
 msgid "最近 7 天"
 msgstr "Last 7 days"
 
@@ -11200,7 +11200,7 @@ msgid "桌面分身中账号页只读，请在主桌面管理账号"
 msgstr ""
 "Accounts are read-only in Desktop Twin. Manage them on the main desktop."
 
-#: app/accounts/detail.py:199
+#: app/accounts/detail.py:200
 msgid "正在使用"
 msgstr "In use"
 
@@ -11251,7 +11251,7 @@ msgstr "Each account has its own login and plan. Run them in order."
 msgid "没有任务在运行"
 msgstr "No task running"
 
-#: app/accounts/detail.py:457
+#: app/accounts/detail.py:491
 msgid "没有完整运行"
 msgstr "No full runs"
 
@@ -11267,7 +11267,7 @@ msgstr "No login detected"
 msgid "没有检测到账号登录"
 msgstr "No signed-in account found"
 
-#: app/accounts/switcher.py:243
+#: module/accounts/reasons.py:5
 msgid "没有登录快照"
 msgstr "No login snapshot"
 
@@ -11287,15 +11287,15 @@ msgstr "Add account"
 msgid "清除"
 msgstr "Clear"
 
-#: app/accounts/detail.py:248
+#: app/accounts/detail.py:259
 msgid "清除保存的密码"
 msgstr "Clear saved password"
 
-#: app/accounts_interface.py:296
+#: app/accounts_interface.py:305
 msgid "清除游戏登录信息"
 msgstr "Clear game login"
 
-#: app/accounts_interface.py:146
+#: app/accounts_interface.py:150
 msgid "清除游戏登录信息…"
 msgstr "Clear game login…"
 
@@ -11307,7 +11307,7 @@ msgstr "Clear game login?"
 msgid "游戏仍在运行"
 msgstr "Game still running"
 
-#: app/accounts/detail.py:359
+#: app/accounts/detail.py:393
 msgid "游戏客户端"
 msgstr "Game client"
 
@@ -11319,23 +11319,23 @@ msgstr "Account signed in to the game"
 msgid "游戏或任务仍在运行，请结束后再切换登录"
 msgstr "Close the game or finish the task before switching logins."
 
-#: app/accounts/detail.py:364
+#: app/accounts/detail.py:398
 msgid "游戏每日刷新时间"
 msgstr "Daily reset time"
 
-#: app/accounts/detail.py:263
+#: app/accounts_interface.py:331
 msgid "游戏登录快照"
 msgstr "Game login snapshot"
 
-#: app/accounts/detail.py:518
+#: app/accounts/detail.py:552
 msgid "点击某天查看当次运行"
 msgstr "Select a day to view its run"
 
-#: app/accounts/detail.py:526
+#: app/accounts/detail.py:560
 msgid "独立方案"
 msgstr "Independent plan"
 
-#: app/accounts/detail.py:523
+#: app/accounts/detail.py:557
 msgid "独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"
 msgstr ""
 "An independent plan inherits shared settings. It saves only your changes and"
@@ -11345,7 +11345,6 @@ msgstr ""
 msgid "用时 {time}"
 msgstr "Took {time}"
 
-#: app/accounts/detail.py:253
 msgid "登录"
 msgstr "Login"
 
@@ -11353,11 +11352,11 @@ msgstr "Login"
 msgid "登录信息写入失败"
 msgstr "Could not write login data"
 
-#: app/accounts_interface.py:282
+#: app/accounts_interface.py:291
 msgid "登录已保存"
 msgstr "Login saved"
 
-#: app/accounts/detail.py:257
+#: app/accounts/detail.py:267
 msgid "登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。"
 msgstr ""
 "Login expired. Sign in again, wait until your character appears, then select"
@@ -11375,7 +11374,7 @@ msgstr "Signed-in UID does not match the selected account"
 msgid "登录过期"
 msgstr "Login expired"
 
-#: app/accounts/detail.py:266
+#: app/accounts/detail.py:276
 msgid "登录过期时自动填写账号密码"
 msgstr "Autofill login when it expires"
 
@@ -11406,11 +11405,11 @@ msgstr "Resuming: {task}"
 msgid "编辑定时计划"
 msgstr "Edit schedule"
 
-#: app/accounts/detail.py:549
+#: app/accounts/detail.py:583
 msgid "编辑此账号的任务"
 msgstr "Edit account tasks"
 
-#: app/accounts_interface.py:123
+#: app/accounts_interface.py:127
 msgid "自动填写"
 msgstr "Autofill"
 
@@ -11446,7 +11445,7 @@ msgstr ""
 msgid "请在账号页的任务方案里恢复"
 msgstr "Restore this in the account’s task plan"
 
-#: app/accounts_interface.py:67
+#: app/accounts_interface.py:69
 msgid "调整顺序"
 msgstr "Reorder"
 
@@ -11470,7 +11469,7 @@ msgstr "Account and client servers differ"
 msgid "账号和密码都需要填写"
 msgstr "Enter both the account and password"
 
-#: app/accounts_interface.py:122
+#: app/accounts_interface.py:125
 msgid "账号密码"
 msgstr "Login details"
 
@@ -11478,7 +11477,7 @@ msgstr "Login details"
 msgid "账号密码自动填写"
 msgstr "Login autofill"
 
-#: app/accounts_interface.py:344
+#: app/accounts_interface.py:353
 msgid "账号已删除"
 msgstr "Account deleted"
 
@@ -11506,7 +11505,7 @@ msgstr "Timeout"
 msgid "超时 {minutes} 分钟"
 msgstr "Timeout: {minutes} min"
 
-#: app/accounts/detail.py:367
+#: app/accounts/detail.py:401
 msgid "跟随设置（{hour}:00）"
 msgstr "Use settings ({hour}:00)"
 
@@ -11514,7 +11513,7 @@ msgstr "Use settings ({hour}:00)"
 msgid "跳过当前账号"
 msgstr "Skip current account"
 
-#: app/accounts_interface.py:136
+#: app/accounts_interface.py:140
 msgid "轮流运行全部"
 msgstr "Run all accounts"
 
@@ -11526,11 +11525,11 @@ msgstr "Rotation could not finish cleanly"
 msgid "轮流运行进程已退出"
 msgstr "Rotation process exited"
 
-#: app/accounts/switcher.py:232
+#: app/accounts/switcher.py:234
 msgid "轮流运行：关"
 msgstr "Rotation off"
 
-#: app/accounts/switcher.py:232
+#: app/accounts/switcher.py:234
 msgid "轮流运行：开"
 msgstr "Rotation on"
 
@@ -11555,13 +11554,12 @@ msgstr "Run process exited"
 msgid "还有 {count} 项"
 msgstr "{count} more"
 
-#: app/accounts/detail.py:255
 msgid "还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。"
 msgstr ""
 "No login saved. Sign in to this account and select Save once your character "
 "appears."
 
-#: app/accounts/switcher.py:197
+#: app/accounts/switcher.py:198
 msgid "还没有保存账号"
 msgstr "No saved accounts"
 
@@ -11569,7 +11567,7 @@ msgstr "No saved accounts"
 msgid "还没有启用的计划"
 msgstr "No active schedules"
 
-#: app/accounts/detail.py:544
+#: app/accounts/detail.py:578
 msgid "还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。"
 msgstr "No differences yet. Changes made in Tasks apply only to this account."
 
@@ -11585,13 +11583,13 @@ msgstr "No run history yet"
 msgid "这个账号改过，和共享方案不同"
 msgstr "Changed for this account"
 
-#: app/accounts/detail.py:358
+#: app/accounts/detail.py:392
 msgid "这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。"
 msgstr ""
 "This account uses {server}, a different server from the client in Run mode. "
 "Select its client separately."
 
-#: app/accounts/detail.py:542
+#: app/accounts/detail.py:576
 msgid "这个账号有 {count} 项独立设置，切回独立方案后会恢复。"
 msgstr ""
 "This account has {count} overrides. Switching back to its independent plan "
@@ -11610,23 +11608,23 @@ msgstr ""
 msgid "退出游戏"
 msgstr "Exit game"
 
-#: app/accounts/detail.py:363
+#: app/accounts/detail.py:397
 msgid "选择…"
 msgstr "Choose…"
 
-#: app/accounts_interface.py:286
+#: app/accounts_interface.py:295
 msgid "选择游戏客户端"
 msgstr "Choose game client"
 
-#: app/accounts/detail.py:456
+#: app/accounts/detail.py:490
 msgid "部分完成"
 msgstr "Partially completed"
 
-#: app/accounts/detail.py:264
+#: app/accounts/detail.py:274
 msgid "重新保存"
 msgstr "Save again"
 
-#: app/accounts/detail.py:247
+#: app/accounts/detail.py:258
 msgid "重新填写…"
 msgstr "Re-enter…"
 
@@ -11654,7 +11652,7 @@ msgstr "Complete the first-run confirmation first"
 msgid "需要设置游戏路径"
 msgstr "Game path required"
 
-#: app/accounts/detail.py:268
+#: app/accounts/detail.py:278
 msgid "需要重新保存"
 msgstr "Save again on this PC"
 
@@ -11662,7 +11660,7 @@ msgstr "Save again on this PC"
 msgid "（{index} / {total}）"
 msgstr "({index}/{total})"
 
-#: app/accounts/detail.py:262
+#: app/accounts/detail.py:272
 msgid "，运行结束后自动更新"
 msgstr ". Updates after each run."
 
@@ -13572,7 +13570,7 @@ msgstr ""
 "Shows your Miyoushe avatar and nickname. A game account is linked when its "
 "UID matches a character here"
 
-#: app/accounts/empty.py:145
+#: app/accounts/empty.py:134
 msgid "再登录一个"
 msgstr "Add another"
 
@@ -13633,13 +13631,13 @@ msgstr "Signed in, but the profile couldn't be loaded: {error}"
 msgid "已登录「{name}」"
 msgstr "Signed in as “{name}”"
 
-#: app/accounts_interface.py:410
+#: app/accounts_interface.py:423
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr ""
 "The Miyoushe sign-in has expired. Scan the QR code on the Accounts page to "
 "sign in again"
 
-#: app/accounts_interface.py:412
+#: app/accounts_interface.py:425
 msgid "刷新米游社资料失败：{error}"
 msgstr "Couldn't refresh the Miyoushe profile: {error}"
 
@@ -13659,7 +13657,7 @@ msgstr "Profile not loaded, press refresh on the right to try again"
 msgid "无法保存登录：{error}"
 msgstr "Couldn't save the sign-in: {error}"
 
-#: app/accounts_interface.py:352
+#: app/accounts_interface.py:361
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr "Signed in, loading your avatar, nickname and characters"
 
@@ -13687,65 +13685,59 @@ msgstr "Not signed in to Miyoushe"
 msgid "关联"
 msgstr "Link"
 
-#: app/accounts/detail.py:349
+#: app/accounts/detail.py:376
 msgid "更多设置"
 msgstr "More settings"
 
-#: app/accounts/detail.py:351
+#: app/accounts/detail.py:382
 msgid "单独的游戏客户端"
 msgstr "Own game client"
 
-#: app/accounts/detail.py:351
+#: app/accounts/detail.py:382
 msgid "默认游戏客户端"
 msgstr "Default game client"
 
-#: app/accounts/detail.py:352
+#: app/accounts/detail.py:383
 msgid "{client} · 每日刷新时间 {hour}:00"
 msgstr "{client} · daily reset {hour}:00"
 
-#: app/accounts/empty.py:122
 msgid "两种方式都可以，之后也能再补上另一种"
 msgstr "Either way works, and you can add the other one later"
 
-#: app/accounts/empty.py:125
 msgid "先添加你的账号"
 msgstr "Add your account first"
 
-#: app/accounts/empty.py:128
 msgid "先启动游戏、登录并进入游戏，再回到这里保存它的登录。多账号轮流需要每个账号都保存一次。"
 msgstr ""
 "Start the game, sign in and enter the game, then come back here to save its "
 "login. Rotating accounts needs each account saved once."
 
-#: app/accounts/empty.py:129
 msgid "导入当前登录"
 msgstr "Import current login"
 
-#: app/accounts/empty.py:130
+#: app/accounts/empty.py:120
 msgid "推荐"
 msgstr "Recommended"
 
-#: app/accounts/empty.py:137
+#: app/accounts/empty.py:127
 msgid "扫码登录米游社"
 msgstr "Sign in to Miyoushe with QR code"
 
-#: app/accounts/empty.py:138
 msgid "用米游社 App 扫码。显示你的头像和昵称，自动找到你在《崩坏：因缘精灵》的角色，一键添加为账号。"
 msgstr ""
 "Scan with the Miyoushe app. Shows your avatar and nickname, finds your "
 "Honkai: Nexus Anima characters and adds them as accounts in one click."
 
-#: app/accounts/empty.py:141
+#: app/accounts/empty.py:131
 msgid "已登录米游社"
 msgstr "Signed in to Miyoushe"
 
-#: app/accounts/empty.py:143
 msgid "找到下面的角色，点「添加」保存为账号。之后在游戏里登录它，再保存它的登录。"
 msgstr ""
 "Found the characters below. Press Add to save one as an account, then sign "
 "in to it in the game and save its login."
 
-#: app/accounts/empty.py:144
+#: app/accounts/empty.py:133
 msgid "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
 msgstr ""
 "No Honkai: Nexus Anima character found. Try another Miyoushe account, or "
@@ -13801,31 +13793,29 @@ msgstr ""
 "Sign in to Miyoushe to show your avatar and find your Honkai: Nexus Anima "
 "characters"
 
-#: app/accounts/switcher.py:181
 msgid "登录已过期，需要在游戏里重新登录后保存"
 msgstr "Login expired: sign in again in the game, then save it"
 
-#: app/accounts/switcher.py:183
 msgid "还没有保存这个账号的游戏登录"
 msgstr "This account's game login isn't saved yet"
 
-#: app/accounts/switcher.py:185
+#: app/accounts/switcher.py:186
 msgid "游戏当前登录的账号，还没有保存"
 msgstr "Signed in to the game, not saved yet"
 
-#: app/accounts/switcher.py:187
+#: app/accounts/switcher.py:188
 msgid "米游社登录已失效，请在账号页重新扫码"
 msgstr "Miyoushe signed out: scan the QR code again on the Accounts page"
 
-#: app/accounts/switcher.py:192
+#: app/accounts/switcher.py:193
 msgid "米游社 · 还没有保存游戏账号"
 msgstr "Miyoushe · no game account saved yet"
 
-#: app/accounts/switcher.py:229
+#: app/accounts/switcher.py:231
 msgid "米游社找到的角色"
 msgstr "Found on Miyoushe"
 
-#: app/accounts/switcher.py:243
+#: app/accounts/switcher.py:245
 msgid "登录已过期"
 msgstr "Login expired"
 
@@ -13833,45 +13823,43 @@ msgstr "Login expired"
 msgid "显示头像，找到角色"
 msgstr "Shows your avatar, finds characters"
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:277
 msgid "管理账号"
 msgstr "Manage accounts"
 
-#: app/accounts_interface.py:134
 msgid "每个账号有自己的登录和任务方案"
 msgstr "Each account has its own login and task plan"
 
-#: app/accounts_interface.py:183
+#: app/accounts_interface.py:192
 msgid "游戏当前登录"
 msgstr "Signed in to game"
 
-#: app/accounts_interface.py:370
+#: app/accounts_interface.py:383
 msgid "已添加账号"
 msgstr "Account added"
 
-#: app/accounts_interface.py:370
 msgid "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
 msgstr ""
 "Sign in to this account in the game and enter it, then come back and press "
 "Save to save its login"
 
-#: app/accounts_interface.py:387
+#: app/accounts_interface.py:400
 msgid "关联到「{name}」"
 msgstr "Link to “{name}”"
 
-#: app/accounts_interface.py:393
+#: app/accounts_interface.py:406
 msgid "按 UID 自动关联"
 msgstr "Link automatically by UID"
 
-#: app/accounts_interface.py:397
+#: app/accounts_interface.py:410
 msgid "不关联"
 msgstr "Don't link"
 
-#: app/accounts_interface.py:402
+#: app/accounts_interface.py:415
 msgid "扫码登录另一个米游社账号"
 msgstr "Sign in to another Miyoushe account"
 
-#: app/accounts_interface.py:406
+#: app/accounts_interface.py:419
 msgid "米游社关联"
 msgstr "Miyoushe link"
 
@@ -14161,3 +14149,86 @@ msgstr "Browse the screenshots the hotkey saved"
 #: module/content_pages.py:29
 msgid "随游戏启动"
 msgstr "Start with the game"
+
+#: app/accounts/detail.py:265
+msgid "切换到这个账号时需要。在游戏里登录这个账号，完全进入游戏后点「保存」。"
+msgstr ""
+"Needed to switch to this account. Sign in to it in the game, enter the game "
+"fully, then press Save."
+
+#: app/accounts/detail.py:273
+msgid "保存的游戏登录"
+msgstr "Saved game login"
+
+#: app/accounts/empty.py:112
+msgid "登录后会显示你的头像和昵称，并找到你在《崩坏：因缘精灵》的角色，一键添加为账号"
+msgstr ""
+"Shows your avatar and nickname and finds your Honkai: Nexus Anima "
+"characters, each added as an account in one click"
+
+#: app/accounts/empty.py:115
+msgid "先登录米游社"
+msgstr "Sign in to Miyoushe first"
+
+#: app/accounts/empty.py:117
+msgid "不用米游社？"
+msgstr "Don't use Miyoushe?"
+
+#: app/accounts/empty.py:118
+msgid "从游戏当前的登录导入"
+msgstr "Import the game's current login"
+
+#: app/accounts/empty.py:119
+msgid "国际服的 HoYoLAB 登录即将支持，现在可以先从游戏导入"
+msgstr ""
+"HoYoLAB sign-in for the global server is coming; for now, import from the "
+"game"
+
+#: app/accounts/empty.py:128
+msgid "用米游社 App 扫描二维码，并在手机上确认登录。"
+msgstr ""
+"Scan the QR code with the Miyoushe app and confirm the sign-in on your "
+"phone."
+
+#: app/accounts/empty.py:132
+msgid "点「添加」把角色保存为账号。"
+msgstr "Press Add to save a character as an account."
+
+#: app/accounts/switcher.py:140
+msgid "不用米游社？从游戏导入"
+msgstr "No Miyoushe? Import from the game"
+
+#: app/accounts/switcher.py:182
+msgid "保存的游戏登录已过期，需要在游戏里重新登录后保存"
+msgstr ""
+"The saved game login has expired: sign in again in the game, then save it"
+
+#: app/accounts/switcher.py:184
+msgid "还没有保存这个账号的游戏登录，切换前需要保存"
+msgstr "This account's game login isn't saved yet; save it before switching"
+
+#: app/accounts/switcher.py:246
+msgid "没有保存游戏登录"
+msgstr "Game login not saved"
+
+#: app/accounts/switcher.py:274
+msgid "从游戏导入账号"
+msgstr "Import an account from the game"
+
+#: app/accounts/switcher.py:274
+msgid "导入游戏当前的登录"
+msgstr "Import the current login"
+
+#: app/accounts_interface.py:138
+msgid "每个角色有自己的任务方案，多个账号可以轮流运行"
+msgstr "Each character has its own task plan; several accounts can take turns"
+
+#: app/accounts_interface.py:383
+msgid "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
+msgstr ""
+"To switch to this account, sign in to it in the game once, then save its "
+"game login under Switch account"
+
+#: app/accounts_interface.py:386
+msgid "可以在「任务」页为它设置任务"
+msgstr "You can set its tasks on the Tasks page"

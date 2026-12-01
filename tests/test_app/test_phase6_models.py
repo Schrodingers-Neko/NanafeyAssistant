@@ -515,3 +515,50 @@ def test_switcher_without_accounts_offers_both_ways_in(host, qtbot, monkeypatch)
     switcher.profile.signInButton.click()
     switcher.profile.importButton.click()
     assert asked == ["sign in", "import"]
+
+
+def test_one_account_keeps_its_game_login_out_of_the_way(host, qtbot):
+    from app import accounts_interface
+    from module.accounts.files import write_yaml
+    store = host.accountModel.store
+    store.delete(B)
+    write_yaml(store.index_path, {"enabled": False, "current": A, "accounts": [{"name": "虚构甲", "uid": A}]})
+    store.path(A, "login.reg").unlink()  # Not even a saved game login: fine with one account.
+    host.accountModel.refresh()
+    page = accounts_interface.AccountsInterface(host)
+    page.refresh()
+    detail = page.detail
+    assert not page.switching()
+    assert detail.login.isHidden() and not detail.more.loginRows.isHidden()
+    assert detail.header.switchButton.isHidden()
+    assert page._rowStatus(next(iter(host.accountModel.accounts()))) == ("login", "游戏当前登录")
+    assert "保存的游戏登录" in detail.more.summaryLabel.text()
+
+
+def test_two_accounts_bring_the_switching_card_forward(host, qtbot):
+    from app import accounts_interface
+    host.accountModel.store.path(B, "login.reg").unlink()
+    host.accountModel.refresh()
+    page = accounts_interface.AccountsInterface(host)
+    page.refresh()
+    page.showAccount(B)
+    detail = page.detail
+    assert page.switching() and not detail.login.isHidden() and detail.more.loginRows.isHidden()
+    assert detail.login.titleLabel.text() == "切换账号"
+    assert not detail.header.switchButton.isHidden()
+
+
+def test_the_empty_page_leads_with_the_miyoushe_sign_in(host, qtbot, monkeypatch):
+    from app import accounts_interface
+    from app.overview.widgets import LinkButton
+    from module.accounts.files import write_yaml
+    for uid in (A, B):
+        host.accountModel.store.delete(uid)
+    write_yaml(host.accountModel.store.index_path, {"enabled": False, "current": None, "accounts": []})
+    host.accountModel.refresh()
+    page = accounts_interface.AccountsInterface(host)
+    page.refresh()
+    empty = page.empty
+    assert page.stack.currentWidget() is empty
+    assert empty.cardTitle.text() == "扫码登录米游社" and isinstance(empty.addButton, LinkButton)
+    assert page.addActions[0].text() == "扫码登录米游社"

@@ -180,8 +180,9 @@ class HeaderCard(SimpleCardWidget):
         self.setLayout(top)
         top.setContentsMargins(20, 18, 16, 18)
 
-    def setAccount(self, info, *, active, current, busy, signed_in=False):
-        """active：多账号生效；current：正在使用的账号；busy：有任务在运行；signed_in：有米游社登录。"""
+    def setAccount(self, info, *, active, current, busy, signed_in=False, switching=True):
+        """active：多账号生效；current：正在使用的账号；busy：有任务在运行；signed_in：有米游社登录；
+        switching：有其他账号可以切换（只有一个账号时不显示切换按钮）。"""
         self._active, self._rotate = active, info.rotate
         link = linked(info.uid, info.server)
         self.avatar.setAccount(info.color, info.name, pixmap=link.photo if link else None, badge=link is not None)
@@ -204,6 +205,7 @@ class HeaderCard(SimpleCardWidget):
             self.switchButton.setText(tr("当前登录") if info.logged_in else tr("切换登录"))
             self.switchButton.setEnabled(not info.logged_in and info.login != "missing")
             self.switchButton.setToolTip(tr("把这个账号的登录信息写回游戏，需要先退出游戏"))
+        self.switchButton.setVisible(active or switching)
         self.runButton.setVisible(active)
         self.runButton.setText(tr("只运行此账号"))
         self.runButton.setEnabled(not busy)
@@ -219,7 +221,10 @@ class HeaderCard(SimpleCardWidget):
         popup_menu(self, menu, self.moreButton.mapToGlobal(self.moreButton.rect().bottomLeft()))
 
 
-class LoginGroup(Group):
+class LoginRows(QWidget):
+    """The saved game login (written back to switch the client to this account) and the saved password
+    (typed in when that login has expired). Shown in the 切换账号 card when switching matters, else inside
+    更多设置 (PLAN.md, M5 step 1: Miyoushe first, the game login as an optional switching aid)."""
     saveClicked = Signal()
     credentialsClicked = Signal()
     clearCredentialsClicked = Signal()
@@ -227,11 +232,17 @@ class LoginGroup(Group):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.snapshotRow = self.addRow(Row(self.card))
+        rows = QVBoxLayout(self)
+        rows.setContentsMargins(0, 0, 0, 0)
+        rows.setSpacing(0)
+        self.snapshotRow = Row(self)
+        rows.addWidget(self.snapshotRow)
+        rows.addWidget(Divider(self))
         self.saveButton = self.snapshotRow.addTrailing(PushButton(self))
         self.saveButton.setIcon(FluentIcon.SYNC)
         self.saveButton.clicked.connect(self.saveClicked)
-        self.credentialsRow = self.addRow(Row(self.card))
+        self.credentialsRow = Row(self)
+        rows.addWidget(self.credentialsRow)
         self.credentialsPill = self.credentialsRow.addTrailing(Pill(self))
         self.credentialsButton = self.credentialsRow.addTrailing(LinkButton("", self, size=13))
         self.credentialsButton.clicked.connect(self._openCredentials)
@@ -250,9 +261,8 @@ class LoginGroup(Group):
 
     def setAccount(self, info, *, active, now=None):
         now = now or datetime.now()
-        self.titleLabel.setText(tr("登录"))
         if info.login == "missing":
-            text = tr("还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。")
+            text = tr("切换到这个账号时需要。在游戏里登录这个账号，完全进入游戏后点「保存」。")
         elif info.login == "expired":
             text = tr("登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。")
         else:
@@ -260,7 +270,7 @@ class LoginGroup(Group):
             text = tr("切换账号时写回游戏的登录信息 · 上次保存于{time}").format(time=saved)
             if active:
                 text += tr("，运行结束后自动更新")
-        self.snapshotRow.setTexts(tr("游戏登录快照"), text)
+        self.snapshotRow.setTexts(tr("保存的游戏登录"), text)
         self.saveButton.setText(tr("保存") if info.login == "missing" else tr("重新保存"))
         self._saved = info.credentials == "saved"
         self.credentialsRow.setTexts(tr("登录过期时自动填写账号密码"),
@@ -275,6 +285,19 @@ class LoginGroup(Group):
         self.autoSwitch.blockSignals(False)
         self.autoSwitch.setVisible(self._saved)
         self.autoSwitch.setAccessibleName(tr("登录过期时自动填写账号密码"))
+
+
+class LoginGroup(Group):
+    """「切换账号」: the login rows in their own card, for when there's more than one account to switch."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.loginRows = LoginRows(self.card)
+        self.rows.addWidget(self.loginRows)
+
+    def setAccount(self, info, *, active, now=None):
+        self.titleLabel.setText(tr("切换账号"))
+        self.loginRows.setAccount(info, active=active, now=now)
 
 
 class _ClickArea(QWidget):
@@ -318,6 +341,10 @@ class MoreGroup(SimpleCardWidget):
         rows = QVBoxLayout(self.body)
         rows.setContentsMargins(0, 0, 0, 0)
         rows.setSpacing(0)
+        self.loginDivider = Divider(self.body)
+        self.loginRows = LoginRows(self.body)   # Here while there's nothing to switch between.
+        rows.addWidget(self.loginDivider)
+        rows.addWidget(self.loginRows)
         self.clientRow = Row(self.body)
         self.clearPathButton = self.clientRow.addTrailing(LinkButton("", self, size=13))
         self.clearPathButton.clicked.connect(self.pathCleared)
@@ -345,11 +372,18 @@ class MoreGroup(SimpleCardWidget):
         if index >= 0:
             self.hourChanged.emit(self.hourCombo.itemData(index))
 
-    def setAccount(self, info, *, default_hour):
+    def setAccount(self, info, *, default_hour, switching=False, active=False):
         self.titleLabel.setText(tr("更多设置"))
+        self.loginDivider.setVisible(not switching)
+        self.loginRows.setVisible(not switching)
+        if not switching:
+            self.loginRows.setAccount(info, active=active)
         hour = default_hour if info.refresh_hour is None else info.refresh_hour
         client = tr("单独的游戏客户端") if info.game_path else tr("默认游戏客户端")
-        self.summaryLabel.setText(tr("{client} · 每日刷新时间 {hour}:00").format(client=client, hour=hour))
+        summary = tr("{client} · 每日刷新时间 {hour}:00").format(client=client, hour=hour)
+        if not switching:
+            summary = tr("保存的游戏登录") + " · " + summary
+        self.summaryLabel.setText(summary)
         if info.status.kind == "need_path":
             self.setExpanded(True)  # This account can't run until its client is chosen.
         own = bool(info.game_path)
@@ -572,14 +606,20 @@ class AccountDetail(ScrollArea):
             layout.addWidget(widget)
         layout.addStretch(1)
 
-    def setAccount(self, info, *, active, current, busy, diffs, default_hour, signed_in=False):
-        self.header.setAccount(info, active=active, current=current, busy=busy, signed_in=signed_in)
+    def setAccount(self, info, *, active, current, busy, diffs, default_hour, signed_in=False, switching=None):
+        """switching: there's more than one account to switch between (or rotation is on), so the saved
+        game login gets its own 切换账号 card; otherwise it waits in 更多设置."""
+        switching = active if switching is None else switching
+        self.header.setAccount(info, active=active, current=current, busy=busy, signed_in=signed_in,
+                               switching=switching)
         failed = active and info.status.kind in ("failed", "partial") and bool(info.status.reason)
         self.problem.setKind("error" if info.status.kind == "failed" else "warning")
         self.problem.setText(info.status.reason if failed else "")
         self.problem.setVisible(bool(failed))
-        self.login.setAccount(info, active=active)
-        self.more.setAccount(info, default_hour=default_hour)
+        self.login.setVisible(switching)
+        if switching:
+            self.login.setAccount(info, active=active)
+        self.more.setAccount(info, default_hour=default_hour, switching=switching, active=active)
         self.plan.setVisible(active)
         if active:
             self.plan.setAccount(info, diffs)

@@ -137,7 +137,7 @@ class Profile(QWidget):
         self.signInButton = PrimaryPushButton(FluentIcon.QRCODE, tr("扫码登录米游社"), self)
         self.signInButton.clicked.connect(self.signInClicked)
         style_primary(self.signInButton)
-        self.importButton = PushButton(FluentIcon.GAME, tr("从当前游戏登录导入"), self)
+        self.importButton = PushButton(FluentIcon.GAME, tr("不用米游社？从游戏导入"), self)
         self.importButton.clicked.connect(self.importClicked)
         self.noteLabel = secondary(CaptionLabel(tr("登录米游社后显示你的头像，并自动找到你在《崩坏：因缘精灵》的角色"), self))
         self.noteLabel.setWordWrap(True)
@@ -159,8 +159,9 @@ class Profile(QWidget):
         self.stateLabel.setStyleSheet(f"color: {style.status_line(kind).name()};" if text else "")
         self.stateLabel.setVisible(bool(text))
 
-    def setAccount(self, account, passports):
-        """account：AccountInfo、游戏当前登录的 Login，或 None。"""
+    def setAccount(self, account, passports, switching=True):
+        """account：AccountInfo、游戏当前登录的 Login，或 None。switching：有其他账号可以切换，
+        这时才提醒没保存的游戏登录。"""
         primary = passports.primary() if passports is not None else None
         self.guest.hide()
         self._setState("")
@@ -177,10 +178,10 @@ class Profile(QWidget):
                 self.miyousheLabel.setText(tr("米游社 · {name}").format(name=link.nickname or tr("米游社用户")))
             else:
                 self.miyousheLabel.setText(tr("未关联米游社") if primary is not None else tr("未登录米游社"))
-            if getattr(account, "login", "") == "expired":
-                self._setState(tr("登录已过期，需要在游戏里重新登录后保存"))
-            elif getattr(account, "login", "") == "missing":
-                self._setState(tr("还没有保存这个账号的游戏登录"), "warning")
+            if switching and getattr(account, "login", "") == "expired":
+                self._setState(tr("保存的游戏登录已过期，需要在游戏里重新登录后保存"))
+            elif switching and getattr(account, "login", "") == "missing":
+                self._setState(tr("还没有保存这个账号的游戏登录，切换前需要保存"), "warning")
             elif not getattr(account, "saved", True):
                 self._setState(tr("游戏当前登录的账号，还没有保存"), "warning")
             elif link is not None and link.expired:
@@ -211,8 +212,9 @@ class AccountSwitcher(FlyoutViewBase):
         active = model.active()
         infos = model.accounts()
         account = model.shown()
+        switching = active or len(infos) >= 2
         self.profile = Profile(self)
-        self.profile.setAccount(account, passports)
+        self.profile.setAccount(account, passports, switching)
         self.profile.signInClicked.connect(lambda: self._emit(self.signInClicked))
         self.profile.importClicked.connect(lambda: self._emit(self.addClicked))
         layout = QVBoxLayout(self)
@@ -240,7 +242,8 @@ class AccountSwitcher(FlyoutViewBase):
             for info in others:
                 kind = info.status.kind if active else ("expired" if info.login == "expired" else
                                                          "no_login" if info.login == "missing" else "idle")
-                text = info.status.text if active else {"expired": tr("登录已过期"), "no_login": tr("没有登录快照")}.get(kind, "")
+                text = info.status.text if active else {"expired": tr("登录已过期"),
+                                                        "no_login": tr("没有保存游戏登录")}.get(kind, "")
                 row = _Row(rows, info=info, status=(kind, text) if kind in PROBLEMS else None)
                 row.clicked.connect(lambda _=False, uid=info.uid: self._emit(self.accountClicked, uid))
                 column.addWidget(row)
@@ -264,13 +267,13 @@ class AccountSwitcher(FlyoutViewBase):
                 layout.addWidget(rows)
         if account is not None or (passports is not None and passports.primary() is not None):
             layout.addWidget(Divider(self))
-            add = _Row(self, text=tr("添加账号"), hint=tr("从当前游戏登录导入"), icon=FluentIcon.ADD)
-            add.clicked.connect(lambda: self._emit(self.addClicked))
-            layout.addWidget(add)
             if passports is not None and passports.primary() is None:
                 sign_in = _Row(self, text=tr("扫码登录米游社"), hint=tr("显示头像，找到角色"), icon=FluentIcon.QRCODE)
                 sign_in.clicked.connect(lambda: self._emit(self.signInClicked))
                 layout.addWidget(sign_in)
+            add = _Row(self, text=tr("从游戏导入账号"), hint=tr("导入游戏当前的登录"), icon=FluentIcon.GAME)
+            add.clicked.connect(lambda: self._emit(self.addClicked))
+            layout.addWidget(add)
             manage = _Row(self, text=tr("管理账号"), icon=FluentIcon.PEOPLE)
             manage.clicked.connect(lambda: self._emit(self.manageClicked))
             layout.addWidget(manage)
