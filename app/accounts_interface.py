@@ -5,6 +5,7 @@ from qfluentwidgets import (Action, BodyLabel, DropDownPushButton, FluentIcon, I
                             TitleLabel, qconfig)
 
 from app.content.account_model import AccountModel
+from app.content.passport_model import model_for
 from module.localization import tr
 from module.logger import log
 from .accounts.detail import AccountDetail
@@ -12,6 +13,7 @@ from .accounts.dialogs import (AddAccountDialog, ClearLoginDialog, CredentialsDi
                                RenameDialog)
 from .accounts.empty import EmptyAccounts
 from .accounts.panel import AccountPanel
+from .accounts.passport_card import PassportCard
 from .pages.common import NoticeStrip, refresh_on_restore, secondary, shared, style_primary
 
 PANEL_WIDTH = 356
@@ -78,6 +80,17 @@ class AccountsInterface(QWidget):
         noticeRow.setContentsMargins(0, 0, 12, 0)
         noticeRow.addWidget(self.notice)
         layout.addLayout(noticeRow)
+        self.passports = model_for(parent)
+        self.passportCard = PassportCard(self.passports, self)
+        self.passportCard.signInClicked.connect(self.signInPassport)
+        self.passportCard.refreshClicked.connect(self.passports.refresh)
+        self.passportCard.signOutClicked.connect(self.signOutPassport)
+        self.passports.changed.connect(self._passportsChanged)
+        self.passports.failed.connect(self._passportFailed)
+        passportRow = QHBoxLayout()
+        passportRow.setContentsMargins(0, 0, 12, 0)
+        passportRow.addWidget(self.passportCard)
+        layout.addLayout(passportRow)
         layout.addWidget(self.stack, 1)
         self.model.changed.connect(self._modelChanged)
         self.model.operationFinished.connect(self._operationFinished)
@@ -121,12 +134,14 @@ class AccountsInterface(QWidget):
 
     def retranslateUi(self):
         self._setTexts()
+        self.passportCard.render()
         self.empty.retranslateUi()
         self.panel.retranslateUi()
         self.refresh()
 
     def _restyle(self, *_):
         style_primary(self.runAllButton)
+        style_primary(self.passportCard.signInButton)
         if self.isVisible():
             self.refresh()
         self.update()
@@ -300,6 +315,34 @@ class AccountsInterface(QWidget):
         info = self.info()
         if info is not None and DeleteDialog(info.name, self.window_).exec():
             self._run(tr("删除账号"), self.model.delete, info.uid, success=tr("账号已删除"))
+
+    # ---------- 米游社 ----------
+
+    def signInPassport(self):
+        from .accounts.passport_dialog import PassportSignInDialog
+        dialog = PassportSignInDialog(self.passports, self.window_)
+        dialog.signedIn.connect(lambda passport: InfoBar.success(
+            tr("米游社"), tr("已登录「{name}」").format(name=passport.nickname or passport.stuid),
+            duration=3000, parent=self.window_))
+        dialog.exec()
+
+    def signOutPassport(self, pid):
+        from .accounts.dialogs import SignOutPassportDialog
+        passport = next((p for p in self.passports.passports() if p.id == pid), None)
+        if passport is not None and SignOutPassportDialog(passport.nickname, self.window_).exec():
+            self.passports.sign_out(pid)
+
+    def _passportsChanged(self):
+        self.panel.list.viewport().update()
+        if self._selected is not None and self.isVisible():
+            self.showAccount(self._selected)
+
+    def _passportFailed(self, message):
+        if message == "expired":
+            InfoBar.warning(tr("米游社"), tr("米游社登录已失效，请在账号页重新扫码登录"), duration=6000, parent=self.window_)
+        else:
+            InfoBar.error(tr("米游社"), tr("刷新米游社资料失败：{error}").format(error=message), duration=5000,
+                          parent=self.window_)
 
     def editPlan(self):
         info = self.info()

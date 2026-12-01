@@ -1,0 +1,155 @@
+"""Miyoushe sign-in UI (PLAN.md, M5 step 1): the QR dialog, the Accounts page card and avatar linking.
+
+Everything talks to a fake Miyoushe; nothing here reaches the network or the real userdata.
+"""
+import pytest
+from PySide6.QtGui import QColor, QPixmap
+from PySide6.QtWidgets import QWidget
+
+from app.accounts import avatar, passport_dialog
+from app.accounts.passport_card import PassportCard
+from app.accounts.passport_dialog import PassportSignInDialog
+from app.content.passport_model import PassportModel
+from module.hoyo import client, store
+from module.hoyo.client import Role, Tokens
+
+TOKENS = Tokens("10001", "mid1", "v2_stoken", "ctoken", "ltoken")
+ROLE = Role("abc_cn", "prod_cb301_cn", "123456789", "因缘师", 38, "幸福测试1服")
+
+
+class Server:
+    """Answers by URL (a list answers in turn, its last answer repeating); records the URLs asked."""
+
+    def __init__(self, answers):
+        self.answers, self.asked = answers, []
+
+    def __call__(self, method, url, headers, params=None, body=None):
+        self.asked.append(url)
+        answer = self.answers[url]
+        if isinstance(answer, list):
+            answer = answer.pop(0) if len(answer) > 1 else answer[0]
+        return 200, answer, {}
+
+
+def ok(data):
+    return {"retcode": 0, "message": "OK", "data": data}
+
+
+SIGNED_IN = {
+    client.COOKIE_TOKEN_BY_STOKEN: ok({"uid": "10001", "cookie_token": "ctoken"}),
+    client.LTOKEN_BY_STOKEN: ok({"ltoken": "ltoken"}),
+    client.USER_FULL_INFO: ok({"user_info": {"uid": "10001", "nickname": "测试昵称", "avatar_url": "https://a/1.png"}}),
+    client.GAME_ROLES: ok({"list": [{"game_biz": "abc_cn", "region": "prod_cb301_cn", "game_uid": "123456789",
+                                     "nickname": "因缘师", "level": 38, "region_name": "幸福测试1服"}]}),
+}
+
+
+@pytest.fixture
+def passports(tmp_path):
+    return store.PassportStore(tmp_path, protect=lambda data: b"sealed:" + data[::-1],
+                               unprotect=lambda data: data[len(b"sealed:"):][::-1])
+
+
+@pytest.fixture
+def parent(qtbot):
+    widget = QWidget()
+    widget.resize(900, 700)
+    qtbot.addWidget(widget)
+    return widget
+
+
+def test_scanning_the_qr_code_saves_the_sign_in_and_links_the_game_account(qtbot, passports, parent, monkeypatch):
+    monkeypatch.setattr(passport_dialog, "POLL_MS", 20)
+    server = Server({
+        client.APP_QR_CREATE: ok({"url": "https://user.mihoyo.com/qr?ticket=t1", "ticket": "t1"}),
+        client.APP_QR_QUERY: [ok({"status": "Created"}), ok({"status": "Scanned"}),
+                              ok({"status": "Confirmed", "user_info": {"aid": "10001", "mid": "mid1"},
+                                  "tokens": [{"token_type": 1, "token": "v2_stoken"}]})],
+        **SIGNED_IN,
+    })
+    model = PassportModel(store=passports, send=server)
+    dialog = PassportSignInDialog(model, parent, send=server)
+    signed = []
+    dialog.signedIn.connect(signed.append)
+    qtbot.waitUntil(lambda: not dialog.qrLabel.pixmap().isNull(), timeout=3000)
+    qtbot.waitUntil(lambda: bool(signed), timeout=5000)
+    assert signed[0].nickname == "测试昵称"
+    [saved] = model.passports()
+    assert model.game_roles(saved) == (ROLE,)
+    assert model.for_account("123456789", "cn") == saved and model.for_account("987654321", "cn") is None
+    assert model.for_account("123456789", "global") is None
+    assert passports.tokens(saved.id) == TOKENS
+    assert "v2_stoken" not in (passports.root / "passports.yaml").read_text(encoding="utf-8")
+
+
+def test_an_expired_code_is_replaced_then_the_user_is_asked(qtbot, passports, parent, monkeypatch):
+    monkeypatch.setattr(passport_dialog, "POLL_MS", 10)
+    server = Server({
+        client.APP_QR_CREATE: ok({"url": "https://user.mihoyo.com/qr?ticket=t1", "ticket": "t1"}),
+        client.APP_QR_QUERY: {"retcode": -3501, "message": "expired"},
+    })
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=server), parent, send=server)
+    qtbot.waitUntil(lambda: not dialog.yesButton.isHidden(), timeout=5000)
+    assert server.asked.count(client.APP_QR_CREATE) == 1 + passport_dialog.MAX_REFRESH
+    assert dialog.statusLabel.text() == "二维码已过期"
+    dialog.reject()
+
+
+def test_a_failed_qr_request_says_so_and_offers_a_retry(qtbot, passports, parent):
+    server = Server({client.APP_QR_CREATE: {"retcode": -1, "message": "系统繁忙"}})
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=server), parent, send=server)
+    qtbot.waitUntil(lambda: not dialog.yesButton.isHidden(), timeout=3000)
+    assert dialog.statusLabel.text().startswith("无法获取二维码")
+    assert not dialog.validate()  # "Get a new QR code" keeps the dialog open.
+    dialog.reject()
+
+
+def test_the_card_lists_sign_ins_with_their_role_and_signs_out(qtbot, passports):
+    passports.save("cn", TOKENS, client.Profile("10001", "测试昵称", ""), [ROLE])
+    model = PassportModel(store=passports)
+    card = PassportCard(model)
+    qtbot.addWidget(card)
+    [row] = card.rows
+    assert row.nameLabel.text() == "测试昵称"
+    assert "幸福测试1服" in row.lineLabel.text() and "Lv.38" in row.lineLabel.text()
+    assert "1•••789" in row.lineLabel.text() and "123456789" not in row.lineLabel.text()
+    assert card.signInButton.isHidden() and not card.addButton.isHidden()
+    model.sign_out("cn_10001")
+    assert card.rows == [] and not card.signInButton.isHidden() and card.addButton.isHidden()
+    assert passports.tokens("cn_10001") is None
+
+
+def test_a_sign_in_miyoushe_no_longer_accepts_is_marked_expired(qtbot, passports):
+    passports.save("cn", TOKENS, client.Profile("10001", "测试昵称", ""), [ROLE])
+    refused = {"retcode": -100, "message": "登录失效"}
+    server = Server({client.COOKIE_TOKEN_BY_STOKEN: refused, client.LTOKEN_BY_STOKEN: refused,
+                     client.WEB_QR_CREATE: refused})
+    model = PassportModel(store=passports, send=server)
+    card = PassportCard(model)
+    qtbot.addWidget(card)
+    with qtbot.waitSignal(model.failed, timeout=3000) as failed:
+        model.refresh("cn_10001")
+    assert failed.args == ["expired"]
+    assert model.passports()[0].status == "expired"
+    assert card.rows[0].lineLabel.text() == "登录已失效，请重新扫码登录"
+    assert not card.rows[0].refreshButton.isEnabled()
+
+
+def test_linked_accounts_paint_the_miyoushe_avatar(qtbot, passports, monkeypatch):
+    passports.save("cn", TOKENS, client.Profile("10001", "测试昵称", "https://a/1.png"), [ROLE])
+    model = PassportModel(store=passports)
+    photo = QPixmap(8, 8)
+    photo.fill(QColor("red"))
+    model._pixmaps["cn_10001"] = photo
+    monkeypatch.setattr(avatar, "_photo_source", None)
+    avatar.set_photo_source(lambda uid, server: model.avatar(model.for_account(uid, server)))
+    assert avatar.photo_for("123456789", "cn") is photo
+    assert avatar.photo_for("987654321", "cn") is None and avatar.photo_for("", "cn") is None
+    image = QPixmap(40, 40)
+    image.fill(QColor("white"))
+    from PySide6.QtGui import QPainter
+    painter = QPainter(image)
+    avatar.paint_avatar(painter, image.rect(), 0, "测试昵称", pixmap=photo)
+    painter.end()
+    assert image.toImage().pixelColor(20, 20) == QColor("red")
+    assert image.toImage().pixelColor(1, 1) == QColor("white")  # Clipped to a circle.

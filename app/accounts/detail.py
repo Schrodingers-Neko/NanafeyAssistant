@@ -148,7 +148,8 @@ class HeaderCard(SimpleCardWidget):
     def setAccount(self, info, *, active, current, busy):
         """active：多账号生效；current：界面正在查看和编辑的账号；busy：有任务在运行。"""
         self._active, self._rotate = active, info.rotate
-        self.avatar.setAccount(info.color, info.name)
+        from .avatar import photo_for
+        self.avatar.setAccount(info.color, info.name, pixmap=photo_for(info.uid, info.server))
         self.nameLabel.setFullText(info.name)
         self.lineLabel.setFullText(account_line(info))
         self.planPill.setPill(tr("任务方案：独立") if info.plan == "independent" else tr("任务方案：共享"),

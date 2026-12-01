@@ -92,14 +92,14 @@ def test_expired_qr_and_errors_never_echo_secrets():
 
 def test_profile_roles_and_ticket():
     server = Server({
-        client.USER_FULL_INFO: ok({"user_info": {"uid": "10001", "nickname": "七七", "avatar_url": "https://a/1.png",
+        client.USER_FULL_INFO: ok({"user_info": {"uid": "10001", "nickname": "测试昵称", "avatar_url": "https://a/1.png",
                                                  "pendant": "https://a/p.png", "ip_region": "上海"}}),
         client.GAME_ROLES: ok({"list": [{"game_biz": "abc_cn", "region": "abc_cn01", "game_uid": "123456789",
                                          "nickname": "因缘师", "level": 12, "region_name": "官服"},
                                         {"game_biz": "hk4e_cn", "region": "cn_gf01", "game_uid": "", "nickname": "x"}]}),
         client.AUTH_TICKET_BY_GAME_BIZ: ok({"ticket": "ticket1"}),
     })
-    assert client.profile(TOKENS, send=server).nickname == "七七"
+    assert client.profile(TOKENS, send=server).nickname == "测试昵称"
     found = client.roles(TOKENS, send=server)
     assert [role.game_biz for role in found] == ["abc_cn"] and found[0].level == 12  # Empty UIDs dropped.
     assert client.auth_ticket(TOKENS, "abc_cn", send=server) == "ticket1"
@@ -115,14 +115,14 @@ def test_store_keeps_secrets_encrypted_and_listing_safe(tmp_path):
     device = passports.device()
     assert passports.device() == device and len(device.device_id) == 32
     role = client.Role("abc_cn", "abc_cn01", "123456789", "因缘师", 12)
-    saved = passports.save("cn", TOKENS, client.Profile("10001", "七七", "https://a/1.png"), [role])
-    assert saved.id == "cn_10001" and saved.nickname == "七七" and saved.roles_for("abc_cn") == (role,)
+    saved = passports.save("cn", TOKENS, client.Profile("10001", "测试昵称", "https://a/1.png"), [role])
+    assert saved.id == "cn_10001" and saved.nickname == "测试昵称" and saved.roles_for("abc_cn") == (role,)
     assert passports.tokens("cn_10001") == TOKENS
     assert b"v2_stoken" not in (tmp_path / "passports" / "cn_10001.bin").read_bytes()
     assert "v2_stoken" not in (tmp_path / "passports.yaml").read_text(encoding="utf-8")
     passports.mark_expired("cn_10001")
     assert passports.get("cn_10001").status == "expired"
-    assert passports.save("cn", TOKENS).status == "ok" and passports.get("cn_10001").nickname == "七七"
+    assert passports.save("cn", TOKENS).status == "ok" and passports.get("cn_10001").nickname == "测试昵称"
     passports.remove("cn_10001")
     assert passports.list() == () and passports.tokens("cn_10001") is None
     assert passports.tokens("../x") is None  # Anything but "<server>_<digits>" is never read.

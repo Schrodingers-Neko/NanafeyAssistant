@@ -6,7 +6,7 @@ from qfluentwidgets import SmoothScrollDelegate
 
 from app.pages import style
 from module.localization import tr
-from .avatar import paint_avatar
+from .avatar import paint_avatar, photo_for
 
 ROW_HEIGHT = 56
 UID_ROLE = Qt.ItemDataRole.UserRole
@@ -89,7 +89,8 @@ class AccountDelegate(QStyledItemDelegate):
             painter.drawText(circle, Qt.AlignmentFlag.AlignCenter, str(index.row() + 1) if info.rotate else "–")
             x += 32
         faded = view.movable and not info.rotate
-        paint_avatar(painter, QRectF(x, center - 17, 34, 34), info.color, info.name, faded=faded)
+        paint_avatar(painter, QRectF(x, center - 17, 34, 34), info.color, info.name, faded=faded,
+                     pixmap=photo_for(info.uid, info.server))
         x += 46
         right = rect.right() - 14
         kind, text = view.statusOf(info)

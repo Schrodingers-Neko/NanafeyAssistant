@@ -8,7 +8,7 @@ from app.pages import style
 from app.pages.common import Divider, secondary
 from module.localization import tr
 from .account_list import STATUS, account_line
-from .avatar import paint_avatar
+from .avatar import paint_avatar, photo_for
 
 WIDTH = 332
 MAX_ROWS = 7
@@ -61,7 +61,8 @@ class _Row(QAbstractButton):
                              Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
                              painter.fontMetrics().elidedText(self._hint, Qt.TextElideMode.ElideRight, int(space)))
             return
-        paint_avatar(painter, QRectF(10, center - 17, 34, 34), self.info.color, self.info.name)
+        paint_avatar(painter, QRectF(10, center - 17, 34, 34), self.info.color, self.info.name,
+                     pixmap=photo_for(self.info.uid, self.info.server))
         left, right = 56.0, rect.right() - (38 if self._checked else 12)
         width = int(right - left)
         painter.setFont(style.strong(13))

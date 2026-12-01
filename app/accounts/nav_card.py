@@ -16,6 +16,7 @@ class AccountNavCard(NavigationWidget):
         super().__init__(isSelectable=False, parent=parent)
         self._color, self._name, self._line = 0, "", ""
         self._kind = ""
+        self._pixmap = None
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setText("")
 
@@ -25,9 +26,10 @@ class AccountNavCard(NavigationWidget):
             self.setFixedSize(self.EXPAND_WIDTH, HEIGHT)
         self.update()
 
-    def setAccount(self, color, name, line, kind=""):
-        """kind 为 error、warning 时第二行用对应的颜色。"""
+    def setAccount(self, color, name, line, kind="", pixmap=None):
+        """kind 为 error、warning 时第二行用对应的颜色；pixmap 是关联的米游社头像。"""
         self._color, self._name, self._line, self._kind = color, name, line, kind
+        self._pixmap = pixmap
         self.setAccessibleName(f"{name} {line}".strip())
         self.setToolTip(f"{name}\n{line}" if line else name)
         self.update()
@@ -49,7 +51,8 @@ class AccountNavCard(NavigationWidget):
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
         dark = isDarkTheme()
         if self.isCompacted:
-            paint_avatar(painter, QRectF(self.rect()).adjusted(6, 4, -6, -4), self._color, self._name)
+            paint_avatar(painter, QRectF(self.rect()).adjusted(6, 4, -6, -4), self._color, self._name,
+                         pixmap=self._pixmap)
             return
         rect = QRectF(4, 1, self.width() - 8, self.height() - 2)
         painter.setPen(QPen(QColor(255, 255, 255, 22) if dark else QColor(0, 0, 0, 26), 1))
@@ -61,7 +64,8 @@ class AccountNavCard(NavigationWidget):
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(style.link())
             painter.drawRoundedRect(QRectF(rect.left(), center - 9, 3, 18), 1.5, 1.5)
-        paint_avatar(painter, QRectF(rect.left() + 9, center - 16, 32, 32), self._color, self._name)
+        paint_avatar(painter, QRectF(rect.left() + 9, center - 16, 32, 32), self._color, self._name,
+                     pixmap=self._pixmap)
         left = rect.left() + 51
         right = rect.right() - 26
         align = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter

@@ -261,6 +261,10 @@ class AccountModel(QObject):
         return Login(uid, masked_uid(uid), gameaccount.server_for_path(path) or "cn", row.get("name", ""),
                      bool(row), row.get("color", min(range(6), key=colors.count)))
 
+    def shown(self):
+        """The account the sidebar card is about: the one being edited, else the one signed in to the game."""
+        return self.editing() or self._logged
+
     def card(self):
         from app.accounts.account_list import server_text
         backend = configured_backend(self.config)

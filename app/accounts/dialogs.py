@@ -174,3 +174,10 @@ class ClearLoginDialog(AccountDialog):
         super().__init__(tr("清除游戏登录信息？"), tr("清除"), parent, pose=Mascot.BOX)
         self.setText(tr("这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"))
         self.cancelButton.setFocus()
+
+
+class SignOutPassportDialog(AccountDialog):
+    def __init__(self, name, parent):
+        super().__init__(tr("退出米游社「{name}」？").format(name=name or tr("米游社")), tr("退出登录"), parent, pose=Mascot.BOX)
+        self.setText(tr("会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"))
+        self.cancelButton.setFocus()

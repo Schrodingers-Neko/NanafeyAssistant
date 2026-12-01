@@ -429,6 +429,10 @@ class MainWindow(FluentWindow):
     def initInterface(self):
         from app.content.account_model import AccountModel
         self.accountModel = AccountModel(self)
+        from .content.passport_model import model_for
+        self.passportModel = model_for(self)  # Miyoushe sign-ins: avatars, nicknames, linked game accounts.
+        from .accounts.avatar import set_photo_source
+        set_photo_source(self._accountPhoto)
         from .home_interface import HomeInterface
         from .content.hna_live import UnlockerLiveApplier
         from .content.game_files import service_for
@@ -517,6 +521,7 @@ class MainWindow(FluentWindow):
         navigation.addWidget("accountsInterface", self.accountNavCard,
                              lambda: self.openAccountSwitcher(self.accountNavCard), NavigationItemPosition.BOTTOM)
         self.accountModel.changed.connect(self._refreshAccountNavigation)
+        self.passportModel.changed.connect(self._refreshAccountNavigation)
         self.stackedWidget.addWidget(self.accountsInterface)
         self._refreshAccountNavigation()
 
@@ -779,8 +784,23 @@ class MainWindow(FluentWindow):
         from tasks.base.tasks import start_task
         start_task("main")
 
+    def _accountPhoto(self, uid, server):
+        from shiboken6 import isValid
+        model = self.passportModel
+        return model.avatar(model.for_account(uid, server)) if isValid(model) else None
+
     def _refreshAccountNavigation(self):
-        self.accountNavCard.setAccount(*self.accountModel.card())
+        color, name, line, kind = self.accountModel.card()
+        account = self.accountModel.shown()
+        if account is not None:
+            pixmap = self._accountPhoto(account.uid, account.server)
+        else:
+            # No game account saved yet: show who's signed in to Miyoushe instead of the placeholder.
+            passport = self.passportModel.primary()
+            pixmap = self.passportModel.avatar(passport)
+            if passport is not None and passport.nickname:
+                name = passport.nickname
+        self.accountNavCard.setAccount(color, name, line, kind, pixmap)
 
     def _accountBindingChanged(self):
         self.taskInterface.rebuild(account_changed=True)
