@@ -561,4 +561,4 @@ def test_the_empty_page_leads_with_the_miyoushe_sign_in(host, qtbot, monkeypatch
     empty = page.empty
     assert page.stack.currentWidget() is empty
     assert empty.cardTitle.text() == "扫码登录米游社" and isinstance(empty.addButton, LinkButton)
-    assert page.addActions[0].text() == "扫码登录米游社"
+    assert page.addActions[0].text() == "登录米游社（国服）" and page.addActions[1].text() == "登录 HoYoLAB（国际服）"

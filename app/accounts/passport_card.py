@@ -117,8 +117,8 @@ class PassportSection(QWidget):
             row.deleteLater()
         self.rows = []
         passports = self.model.passports()
-        self.titleLabel.setText(tr("米游社登录"))
-        self.signInButton.setText(tr("扫码登录"))
+        self.titleLabel.setText(tr("米游社 / HoYoLAB 登录"))
+        self.signInButton.setText(tr("登录"))
         self.hintLabel.setText(tr("登录后显示头像和昵称，并按 UID 找到你的角色"))
         self.hintLabel.setVisible(not passports)
         for passport in passports:

@@ -71,7 +71,7 @@ def test_scanning_the_qr_code_saves_the_sign_in_and_links_the_game_account(qtbot
     dialog = PassportSignInDialog(model, parent, send=server)
     signed = []
     dialog.signedIn.connect(signed.append)
-    qtbot.waitUntil(lambda: not dialog.qrLabel.pixmap().isNull(), timeout=3000)
+    qtbot.waitUntil(lambda: not dialog.qrPage.qrLabel.pixmap().isNull(), timeout=3000)
     qtbot.waitUntil(lambda: bool(signed), timeout=5000)
     # The dialog is done once the sign-in is saved; the profile and roles load afterwards.
     assert signed[0].id == "cn_10001" and not signed[0].nickname
@@ -92,18 +92,21 @@ def test_an_expired_code_is_replaced_then_the_user_is_asked(qtbot, passports, pa
         client.APP_QR_QUERY: {"retcode": -3501, "message": "expired"},
     })
     dialog = PassportSignInDialog(PassportModel(store=passports, send=server), parent, send=server)
-    qtbot.waitUntil(lambda: not dialog.yesButton.isHidden(), timeout=5000)
+    qtbot.waitUntil(lambda: not dialog.qrPage.retryButton.isHidden(), timeout=5000)
     assert server.asked.count(client.APP_QR_CREATE) == 1 + passport_dialog.MAX_REFRESH
-    assert dialog.statusLabel.text() == "二维码已过期"
+    assert dialog.qrPage.statusLabel.text() == "二维码已过期"
     dialog.reject()
 
 
 def test_a_failed_qr_request_says_so_and_offers_a_retry(qtbot, passports, parent):
     server = Server({client.APP_QR_CREATE: {"retcode": -1, "message": "系统繁忙"}})
     dialog = PassportSignInDialog(PassportModel(store=passports, send=server), parent, send=server)
-    qtbot.waitUntil(lambda: not dialog.yesButton.isHidden(), timeout=3000)
-    assert dialog.statusLabel.text().startswith("无法获取二维码")
-    assert not dialog.validate()  # "Get a new QR code" keeps the dialog open.
+    qtbot.waitUntil(lambda: not dialog.qrPage.retryButton.isHidden(), timeout=3000)
+    assert dialog.qrPage.statusLabel.text().startswith("无法获取二维码")
+    asked = server.asked.count(client.APP_QR_CREATE)
+    dialog.qrPage.retryButton.click()  # Asks for a new code.
+    qtbot.waitUntil(lambda: server.asked.count(client.APP_QR_CREATE) == asked + 1, timeout=3000)
+    assert not dialog.validate()  # The dialog's own button does nothing on this page.
     dialog.reject()
 
 
@@ -218,3 +221,41 @@ def test_a_network_failure_twice_is_reported_and_left_to_retry(qtbot, passports,
     assert card.rows[0].nameLabel.text() == "米游社用户"
     assert "资料没有读取成功" in card.rows[0].lineLabel.text() and card.rows[0].refreshButton.isEnabled()
     assert model.passports()[0].status == "ok"  # A network problem isn't a sign-out.
+
+
+def test_the_dialog_switches_servers_and_methods_and_pauses_the_qr_code(qtbot, passports, parent):
+    server = Server({client.APP_QR_CREATE: ok({"url": "https://user.mihoyo.com/qr?ticket=t1", "ticket": "t1"}),
+                     client.APP_QR_QUERY: ok({"status": "Created"})})
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=server), parent, send=server)
+    qtbot.waitUntil(lambda: dialog.qrPage.timer.isActive(), timeout=3000)
+    dialog.serverTabs.setCurrentItem("global")
+    assert dialog.stack.currentWidget() is dialog.hoyolabPage and dialog.methodTabs.isHidden()
+    assert not dialog.qrPage.timer.isActive()  # No polling for a page that isn't shown.
+    dialog.serverTabs.setCurrentItem("cn")
+    dialog.methodTabs.setCurrentItem("sms")
+    assert dialog.stack.currentWidget() is dialog.smsPage
+    dialog.methodTabs.setCurrentItem("qr")
+    assert dialog.stack.currentWidget() is dialog.qrPage and dialog.qrPage.timer.isActive()
+    dialog.reject()
+    assert not dialog.qrPage.timer.isActive()
+
+
+def test_the_captcha_flow_opens_the_browser_and_returns_the_answer(qtbot):
+    import json
+    import urllib.request
+    opened = []
+    flow = passport_dialog.CaptchaFlow(open_url=opened.append)
+    raw = json.dumps({"session_id": "s1", "data": {"gt": "g", "challenge": "c", "success": 1}})
+    answers = []
+    flow.finished.connect(answers.append)
+    assert flow.start(raw) and opened and opened[0].startswith("http://127.0.0.1:")
+    body = json.dumps({"geetest_challenge": "c", "geetest_validate": "v", "geetest_seccode": "v|jordan"}).encode()
+    urllib.request.urlopen(urllib.request.Request(opened[0] + "result", body,
+                                                  {"Content-Type": "application/json"}), timeout=5)
+    qtbot.waitUntil(lambda: bool(answers), timeout=5000)
+    assert answers[0].startswith("s1;")
+    assert not flow.start("not a captcha header")
+    flow.start(raw)
+    flow.cancel()
+    qtbot.waitUntil(lambda: len(answers) == 2, timeout=5000)
+    assert answers[1] is None

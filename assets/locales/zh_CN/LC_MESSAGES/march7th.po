@@ -1116,7 +1116,7 @@ msgstr "暂无已使用兑换码"
 msgid "已使用兑换码"
 msgstr "已使用兑换码"
 
-#: app/accounts/passport_dialog.py:161
+#: app/accounts/passport_dialog.py:305
 msgid "关闭"
 msgstr "关闭"
 
@@ -6971,7 +6971,7 @@ msgstr "星神★阿哈·群星乐透"
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 
-#: app/accounts_interface.py:305
+#: app/accounts_interface.py:308
 msgid "游戏登录信息和设置已清除"
 msgstr "游戏登录信息和设置已清除"
 
@@ -10187,11 +10187,11 @@ msgstr "今日未运行"
 msgid "今日部分完成"
 msgstr "今日部分完成"
 
-#: app/accounts_interface.py:143
+#: app/accounts_interface.py:146
 msgid "从另一个游戏客户端导入…"
 msgstr "从另一个游戏客户端导入…"
 
-#: app/accounts_interface.py:142
+#: app/accounts_interface.py:146
 msgid "从当前游戏登录导入"
 msgstr "从当前游戏登录导入"
 
@@ -10257,7 +10257,7 @@ msgstr "修改备注名"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "停止整轮；箭头里可以只跳过当前账号"
 
-#: app/accounts_interface.py:281
+#: app/accounts_interface.py:284
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "先添加至少一个账号，再打开多账号轮流"
 
@@ -10352,7 +10352,7 @@ msgstr "删除账号"
 msgid "删除账号…"
 msgstr "删除账号…"
 
-#: app/accounts_interface.py:130
+#: app/accounts_interface.py:133
 msgid "刷新时间"
 msgstr "刷新时间"
 
@@ -10477,7 +10477,7 @@ msgstr "已切换查看的账号，下次运行时切换登录"
 msgid "已切换登录"
 msgstr "已切换登录"
 
-#: app/accounts_interface.py:340
+#: app/accounts_interface.py:343
 msgid "已加密保存"
 msgstr "已加密保存"
 
@@ -10584,7 +10584,7 @@ msgstr "指定的账号不可用，计划将跳过"
 msgid "推送通知"
 msgstr "推送通知"
 
-#: app/accounts_interface.py:256
+#: app/accounts_interface.py:259
 msgid "操作没有完成，详情见日志"
 msgstr "操作没有完成，详情见日志"
 
@@ -10604,7 +10604,7 @@ msgstr "时间未知"
 msgid "昨天"
 msgstr "昨天"
 
-#: app/accounts_interface.py:141
+#: app/accounts_interface.py:144
 msgid "更多"
 msgstr "更多"
 
@@ -10733,11 +10733,11 @@ msgstr "清除"
 msgid "清除保存的密码"
 msgstr "清除保存的密码"
 
-#: app/accounts_interface.py:305
+#: app/accounts_interface.py:308
 msgid "清除游戏登录信息"
 msgstr "清除游戏登录信息"
 
-#: app/accounts_interface.py:150
+#: app/accounts_interface.py:153
 msgid "清除游戏登录信息…"
 msgstr "清除游戏登录信息…"
 
@@ -10765,7 +10765,7 @@ msgstr "游戏或任务仍在运行，请结束后再切换登录"
 msgid "游戏每日刷新时间"
 msgstr "游戏每日刷新时间"
 
-#: app/accounts_interface.py:331
+#: app/accounts_interface.py:334
 msgid "游戏登录快照"
 msgstr "游戏登录快照"
 
@@ -10785,6 +10785,7 @@ msgstr "独立方案从共享方案复制而来，只记录与共享方案不同
 msgid "用时 {time}"
 msgstr "用时 {time}"
 
+#: app/accounts/passport_card.py:121
 msgid "登录"
 msgstr "登录"
 
@@ -10792,7 +10793,7 @@ msgstr "登录"
 msgid "登录信息写入失败"
 msgstr "登录信息写入失败"
 
-#: app/accounts_interface.py:291
+#: app/accounts_interface.py:294
 msgid "登录已保存"
 msgstr "登录已保存"
 
@@ -10847,7 +10848,7 @@ msgstr "编辑定时计划"
 msgid "编辑此账号的任务"
 msgstr "编辑此账号的任务"
 
-#: app/accounts_interface.py:127
+#: app/accounts_interface.py:130
 msgid "自动填写"
 msgstr "自动填写"
 
@@ -10879,7 +10880,7 @@ msgstr "请先完全进入游戏（看到角色）再添加。否则读到的是
 msgid "请在账号页的任务方案里恢复"
 msgstr "请在账号页的任务方案里恢复"
 
-#: app/accounts_interface.py:69
+#: app/accounts_interface.py:72
 msgid "调整顺序"
 msgstr "调整顺序"
 
@@ -10903,7 +10904,7 @@ msgstr "账号和客户端服务器不符"
 msgid "账号和密码都需要填写"
 msgstr "账号和密码都需要填写"
 
-#: app/accounts_interface.py:125
+#: app/accounts_interface.py:128
 msgid "账号密码"
 msgstr "账号密码"
 
@@ -10911,7 +10912,7 @@ msgstr "账号密码"
 msgid "账号密码自动填写"
 msgstr "账号密码自动填写"
 
-#: app/accounts_interface.py:353
+#: app/accounts_interface.py:356
 msgid "账号已删除"
 msgstr "账号已删除"
 
@@ -10947,7 +10948,7 @@ msgstr "跟随设置（{hour}:00）"
 msgid "跳过当前账号"
 msgstr "跳过当前账号"
 
-#: app/accounts_interface.py:140
+#: app/accounts_interface.py:143
 msgid "轮流运行全部"
 msgstr "轮流运行全部"
 
@@ -11037,7 +11038,7 @@ msgstr "退出游戏"
 msgid "选择…"
 msgstr "选择…"
 
-#: app/accounts_interface.py:295
+#: app/accounts_interface.py:298
 msgid "选择游戏客户端"
 msgstr "选择游戏客户端"
 
@@ -12842,7 +12843,7 @@ msgstr "米游社账号"
 msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
 msgstr "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
 
-#: app/accounts/empty.py:134
+#: app/accounts/empty.py:143
 msgid "再登录一个"
 msgstr "再登录一个"
 
@@ -12853,39 +12854,37 @@ msgstr "扫码登录后显示你的米游社头像和昵称，并按 UID 认出�
 msgid "扫码登录"
 msgstr "扫码登录"
 
-#: app/accounts/passport_dialog.py:66
 msgid "登录米游社"
 msgstr "登录米游社"
 
-#: app/accounts/passport_dialog.py:67
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 msgstr "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 
-#: app/accounts/passport_dialog.py:82
+#: app/accounts/passport_dialog.py:132
 msgid "重新获取二维码"
 msgstr "重新获取二维码"
 
-#: app/accounts/passport_dialog.py:113
+#: app/accounts/passport_dialog.py:168
 msgid "正在获取二维码…"
 msgstr "正在获取二维码…"
 
-#: app/accounts/passport_dialog.py:119
+#: app/accounts/passport_dialog.py:178
 msgid "无法获取二维码：{error}"
 msgstr "无法获取二维码：{error}"
 
-#: app/accounts/passport_dialog.py:124
+#: app/accounts/passport_dialog.py:183
 msgid "请用米游社 App 扫码"
 msgstr "请用米游社 App 扫码"
 
-#: app/accounts/passport_dialog.py:141
+#: app/accounts/passport_dialog.py:200
 msgid "查询扫码状态失败：{error}"
 msgstr "查询扫码状态失败：{error}"
 
-#: app/accounts/passport_dialog.py:145
+#: app/accounts/passport_dialog.py:204
 msgid "已扫码，请在手机上确认登录"
 msgstr "已扫码，请在手机上确认登录"
 
-#: app/accounts/passport_dialog.py:152
+#: app/accounts/passport_dialog.py:211
 msgid "二维码已过期"
 msgstr "二维码已过期"
 
@@ -12898,11 +12897,11 @@ msgstr "登录已保存，但读取资料失败：{error}"
 msgid "已登录「{name}」"
 msgstr "已登录「{name}」"
 
-#: app/accounts_interface.py:423
+#: app/accounts_interface.py:426
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr "米游社登录已失效，请在账号页重新扫码登录"
 
-#: app/accounts_interface.py:425
+#: app/accounts_interface.py:428
 msgid "刷新米游社资料失败：{error}"
 msgstr "刷新米游社资料失败：{error}"
 
@@ -12918,11 +12917,11 @@ msgstr "正在读取米游社资料…"
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "资料没有读取成功，点右侧刷新重试"
 
-#: app/accounts/passport_dialog.py:160
+#: app/accounts/passport_dialog.py:304
 msgid "无法保存登录：{error}"
 msgstr "无法保存登录：{error}"
 
-#: app/accounts_interface.py:361
+#: app/accounts_interface.py:364
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr "已登录，正在读取头像、昵称和角色"
 
@@ -12978,25 +12977,25 @@ msgstr "先启动游戏、登录并进入游戏，再回到这里保存它的登
 msgid "导入当前登录"
 msgstr "导入当前登录"
 
-#: app/accounts/empty.py:120
+#: app/accounts/empty.py:129
 msgid "推荐"
 msgstr "推荐"
 
-#: app/accounts/empty.py:127
+#: app/accounts/empty.py:136
 msgid "扫码登录米游社"
 msgstr "扫码登录米游社"
 
 msgid "用米游社 App 扫码。显示你的头像和昵称，自动找到你在《崩坏：因缘精灵》的角色，一键添加为账号。"
 msgstr "用米游社 App 扫码。显示你的头像和昵称，自动找到你在《崩坏：因缘精灵》的角色，一键添加为账号。"
 
-#: app/accounts/empty.py:131
+#: app/accounts/empty.py:140
 msgid "已登录米游社"
 msgstr "已登录米游社"
 
 msgid "找到下面的角色，点「添加」保存为账号。之后在游戏里登录它，再保存它的登录。"
 msgstr "找到下面的角色，点「添加」保存为账号。之后在游戏里登录它，再保存它的登录。"
 
-#: app/accounts/empty.py:133
+#: app/accounts/empty.py:142
 msgid "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
 msgstr "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
 
@@ -13032,7 +13031,6 @@ msgstr "{count} 个《崩坏：因缘精灵》角色"
 msgid "退出登录…"
 msgstr "退出登录…"
 
-#: app/accounts/passport_card.py:120
 msgid "米游社登录"
 msgstr "米游社登录"
 
@@ -13085,34 +13083,34 @@ msgstr "管理账号"
 msgid "每个账号有自己的登录和任务方案"
 msgstr "每个账号有自己的登录和任务方案"
 
-#: app/accounts_interface.py:192
+#: app/accounts_interface.py:195
 msgid "游戏当前登录"
 msgstr "游戏当前登录"
 
-#: app/accounts_interface.py:383
+#: app/accounts_interface.py:386
 msgid "已添加账号"
 msgstr "已添加账号"
 
 msgid "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
 msgstr "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
 
-#: app/accounts_interface.py:400
+#: app/accounts_interface.py:403
 msgid "关联到「{name}」"
 msgstr "关联到「{name}」"
 
-#: app/accounts_interface.py:406
+#: app/accounts_interface.py:409
 msgid "按 UID 自动关联"
 msgstr "按 UID 自动关联"
 
-#: app/accounts_interface.py:410
+#: app/accounts_interface.py:413
 msgid "不关联"
 msgstr "不关联"
 
-#: app/accounts_interface.py:415
+#: app/accounts_interface.py:418
 msgid "扫码登录另一个米游社账号"
 msgstr "扫码登录另一个米游社账号"
 
-#: app/accounts_interface.py:419
+#: app/accounts_interface.py:422
 msgid "米游社关联"
 msgstr "米游社关联"
 
@@ -13384,31 +13382,30 @@ msgstr "切换到这个账号时需要。在游戏里登录这个账号，完全
 msgid "保存的游戏登录"
 msgstr "保存的游戏登录"
 
-#: app/accounts/empty.py:112
+#: app/accounts/empty.py:120
 msgid "登录后会显示你的头像和昵称，并找到你在《崩坏：因缘精灵》的角色，一键添加为账号"
 msgstr "登录后会显示你的头像和昵称，并找到你在《崩坏：因缘精灵》的角色，一键添加为账号"
 
-#: app/accounts/empty.py:115
+#: app/accounts/empty.py:123
 msgid "先登录米游社"
 msgstr "先登录米游社"
 
-#: app/accounts/empty.py:117
+#: app/accounts/empty.py:125
 msgid "不用米游社？"
 msgstr "不用米游社？"
 
-#: app/accounts/empty.py:118
+#: app/accounts/empty.py:126
 msgid "从游戏当前的登录导入"
 msgstr "从游戏当前的登录导入"
 
-#: app/accounts/empty.py:119
 msgid "国际服的 HoYoLAB 登录即将支持，现在可以先从游戏导入"
 msgstr "国际服的 HoYoLAB 登录即将支持，现在可以先从游戏导入"
 
-#: app/accounts/empty.py:128
+#: app/accounts/empty.py:137
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。"
 msgstr "用米游社 App 扫描二维码，并在手机上确认登录。"
 
-#: app/accounts/empty.py:132
+#: app/accounts/empty.py:141
 msgid "点「添加」把角色保存为账号。"
 msgstr "点「添加」把角色保存为账号。"
 
@@ -13436,14 +13433,66 @@ msgstr "从游戏导入账号"
 msgid "导入游戏当前的登录"
 msgstr "导入游戏当前的登录"
 
-#: app/accounts_interface.py:138
+#: app/accounts_interface.py:141
 msgid "每个角色有自己的任务方案，多个账号可以轮流运行"
 msgstr "每个角色有自己的任务方案，多个账号可以轮流运行"
 
-#: app/accounts_interface.py:383
+#: app/accounts_interface.py:386
 msgid "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
 msgstr "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:389
 msgid "可以在「任务」页为它设置任务"
 msgstr "可以在「任务」页为它设置任务"
+
+#: app/accounts/empty.py:127
+msgid "玩国际服？"
+msgstr "玩国际服？"
+
+#: app/accounts/empty.py:128
+msgid "登录 HoYoLAB"
+msgstr "登录 HoYoLAB"
+
+#: app/accounts/passport_card.py:120
+msgid "米游社 / HoYoLAB 登录"
+msgstr "米游社 / HoYoLAB 登录"
+
+#: app/accounts/passport_dialog.py:242
+msgid "登录米游社 / HoYoLAB"
+msgstr "登录米游社 / HoYoLAB"
+
+#: app/accounts/passport_dialog.py:244
+msgid "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
+msgstr "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
+
+#: app/accounts/passport_dialog.py:248
+msgid "米游社（国服）"
+msgstr "米游社（国服）"
+
+#: app/accounts/passport_dialog.py:249
+msgid "HoYoLAB（国际服）"
+msgstr "HoYoLAB（国际服）"
+
+#: app/accounts/passport_dialog.py:251
+msgid "扫码"
+msgstr "扫码"
+
+#: app/accounts/passport_dialog.py:252
+msgid "短信验证码"
+msgstr "短信验证码"
+
+#: app/accounts/passport_dialog.py:261
+msgid "短信验证码登录即将支持。现在可以先用米游社 App 扫码登录。"
+msgstr "短信验证码登录即将支持。现在可以先用米游社 App 扫码登录。"
+
+#: app/accounts/passport_dialog.py:262
+msgid "HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"
+msgstr "HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"
+
+#: app/accounts_interface.py:145
+msgid "登录米游社（国服）"
+msgstr "登录米游社（国服）"
+
+#: app/accounts_interface.py:145
+msgid "登录 HoYoLAB（国际服）"
+msgstr "登录 HoYoLAB（国际服）"

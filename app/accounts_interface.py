@@ -36,12 +36,14 @@ class AccountsInterface(QWidget):
         # Miyoushe first (PLAN.md, M5 step 1): the sign-in finds the characters; importing the game's
         # login is the other way in.
         self.addActions = [Action(FluentIcon.QRCODE, "", triggered=lambda: self.signInPassport()),
+                           Action(FluentIcon.GLOBE, "", triggered=lambda: self.signInPassport("global")),
                            Action(FluentIcon.GAME, "", triggered=lambda: self.addAccount()),
                            Action(FluentIcon.FOLDER, "", triggered=lambda: self.addFromClient())]
         self.addMenu.addAction(self.addActions[0])
-        self.addMenu.addSeparator()
         self.addMenu.addAction(self.addActions[1])
+        self.addMenu.addSeparator()
         self.addMenu.addAction(self.addActions[2])
+        self.addMenu.addAction(self.addActions[3])
         self.addButton.setMenu(self.addMenu)
         self.moreButton = TransparentToolButton(FluentIcon.MORE, self)
         self.moreButton.setFixedSize(32, 32)
@@ -60,6 +62,7 @@ class AccountsInterface(QWidget):
         self.empty = EmptyAccounts(self)
         self.empty.addClicked.connect(self.addAccount)
         self.empty.signInClicked.connect(self.signInPassport)
+        self.empty.hoyolabClicked.connect(lambda: self.signInPassport("global"))
         self.empty.roleAddClicked.connect(self.addRole)
         self.panel = AccountPanel(self.passports, self)
         self.panel.setFixedWidth(PANEL_WIDTH)
@@ -68,7 +71,7 @@ class AccountsInterface(QWidget):
         self.panel.list.accountSelected.connect(self.showAccount)
         self.panel.list.orderChanged.connect(lambda order: self._run(tr("调整顺序"), self.model.reorder, order))
         self.panel.found.addClicked.connect(self.addRole)
-        self.panel.passports.signInClicked.connect(self.signInPassport)
+        self.panel.passports.signInClicked.connect(lambda: self.signInPassport())
         self.panel.passports.refreshClicked.connect(self.passports.refresh)
         self.panel.passports.signOutClicked.connect(self.signOutPassport)
         self.detail = AccountDetail(self)
@@ -139,8 +142,8 @@ class AccountsInterface(QWidget):
         self.addButton.setText(tr("添加"))
         self.runAllButton.setText(tr("轮流运行全部"))
         self.moreButton.setToolTip(tr("更多"))
-        for action, text in zip(self.addActions, (tr("扫码登录米游社"), tr("从当前游戏登录导入"),
-                                                  tr("从另一个游戏客户端导入…"))):
+        for action, text in zip(self.addActions, (tr("登录米游社（国服）"), tr("登录 HoYoLAB（国际服）"),
+                                                  tr("从当前游戏登录导入"), tr("从另一个游戏客户端导入…"))):
             action.setText(text)
 
     def _openMoreMenu(self):
@@ -354,9 +357,9 @@ class AccountsInterface(QWidget):
 
     # ---------- 米游社 ----------
 
-    def signInPassport(self):
+    def signInPassport(self, server="cn", method="qr"):
         from .accounts.passport_dialog import PassportSignInDialog
-        dialog = PassportSignInDialog(self.passports, self.window_)
+        dialog = PassportSignInDialog(self.passports, self.window_, server=server, method=method)
         dialog.signedIn.connect(lambda _passport: InfoBar.success(
             tr("米游社"), tr("已登录，正在读取头像、昵称和角色"), duration=3000, parent=self.window_))
         dialog.exec()

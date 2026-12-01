@@ -20,6 +20,7 @@ CARD_WIDTH = 520
 class EmptyAccounts(QWidget):
     addClicked = Signal()                     # Import the game's current login
     signInClicked = Signal()
+    hoyolabClicked = Signal()
     roleAddClicked = Signal(str, str, str)    # uid, server, name
 
     def __init__(self, parent=None):
@@ -83,7 +84,14 @@ class EmptyAccounts(QWidget):
         other.addWidget(self.addButton)
         other.addStretch(1)
         self.globalLabel = secondary(CaptionLabel(self))
-        self.globalLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.hoyolabButton = LinkButton("", self, size=13)
+        self.hoyolabButton.clicked.connect(self.hoyolabClicked)
+        hoyolab = QHBoxLayout()
+        hoyolab.setSpacing(6)
+        hoyolab.addStretch(1)
+        hoyolab.addWidget(self.globalLabel)
+        hoyolab.addWidget(self.hoyolabButton)
+        hoyolab.addStretch(1)
         cards = QHBoxLayout()
         cards.addStretch(1)
         cards.addWidget(self.card)
@@ -99,7 +107,7 @@ class EmptyAccounts(QWidget):
         layout.addLayout(cards)
         layout.addSpacing(4)
         layout.addLayout(other)
-        layout.addWidget(self.globalLabel)
+        layout.addLayout(hoyolab)
         layout.addStretch(3)
         qconfig.themeChanged.connect(self.restyle)
         qconfig.themeColorChanged.connect(self.restyle)
@@ -116,7 +124,8 @@ class EmptyAccounts(QWidget):
         self.textLabel.setText(self.introduction())
         self.otherLabel.setText(tr("不用米游社？"))
         self.addButton.setText(tr("从游戏当前的登录导入"))
-        self.globalLabel.setText(tr("国际服的 HoYoLAB 登录即将支持，现在可以先从游戏导入"))
+        self.globalLabel.setText(tr("玩国际服？"))
+        self.hoyolabButton.setText(tr("登录 HoYoLAB"))
         self.pill.setPill(tr("推荐"), "accent")
         self._describe()
 

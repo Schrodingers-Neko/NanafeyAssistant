@@ -1126,7 +1126,7 @@ msgstr "使用済みの交換コードはありません"
 msgid "已使用兑换码"
 msgstr "使用済み交換コード"
 
-#: app/accounts/passport_dialog.py:161
+#: app/accounts/passport_dialog.py:305
 msgid "关闭"
 msgstr "閉じる"
 
@@ -7050,7 +7050,7 @@ msgstr "星神★アッハ・群星ロッタリー"
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr "このゲームのログイン情報と、画質や解像度などの設定が削除されます。続行しますか？"
 
-#: app/accounts_interface.py:305
+#: app/accounts_interface.py:308
 msgid "游戏登录信息和设置已清除"
 msgstr "ゲームのログイン情報と設定を削除しました"
 
@@ -10270,11 +10270,11 @@ msgstr "今日は未実行"
 msgid "今日部分完成"
 msgstr "今日は一部完了"
 
-#: app/accounts_interface.py:143
+#: app/accounts_interface.py:146
 msgid "从另一个游戏客户端导入…"
 msgstr "別のクライアントから取り込む…"
 
-#: app/accounts_interface.py:142
+#: app/accounts_interface.py:146
 msgid "从当前游戏登录导入"
 msgstr "現在のログイン情報を取り込む"
 
@@ -10341,7 +10341,7 @@ msgstr "表示名を変更"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "順次実行をすべて停止します。矢印から現在のアカウントだけをスキップできます。"
 
-#: app/accounts_interface.py:281
+#: app/accounts_interface.py:284
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "アカウントを追加してから順次実行を有効にしてください"
 
@@ -10436,7 +10436,7 @@ msgstr "アカウントを削除"
 msgid "删除账号…"
 msgstr "アカウントを削除…"
 
-#: app/accounts_interface.py:130
+#: app/accounts_interface.py:133
 msgid "刷新时间"
 msgstr "リセット時刻"
 
@@ -10561,7 +10561,7 @@ msgstr "表示するアカウントを変更しました。次の実行時にロ
 msgid "已切换登录"
 msgstr "ログインを切り替えました"
 
-#: app/accounts_interface.py:340
+#: app/accounts_interface.py:343
 msgid "已加密保存"
 msgstr "暗号化して保存済み"
 
@@ -10668,7 +10668,7 @@ msgstr "指定したアカウントを使用できないため、このスケジ
 msgid "推送通知"
 msgstr "プッシュ通知"
 
-#: app/accounts_interface.py:256
+#: app/accounts_interface.py:259
 msgid "操作没有完成，详情见日志"
 msgstr "操作を完了できませんでした。詳細はログを確認してください。"
 
@@ -10688,7 +10688,7 @@ msgstr "時刻不明"
 msgid "昨天"
 msgstr "昨日"
 
-#: app/accounts_interface.py:141
+#: app/accounts_interface.py:144
 msgid "更多"
 msgstr "その他"
 
@@ -10817,11 +10817,11 @@ msgstr "クリア"
 msgid "清除保存的密码"
 msgstr "保存したパスワードを削除"
 
-#: app/accounts_interface.py:305
+#: app/accounts_interface.py:308
 msgid "清除游戏登录信息"
 msgstr "ゲームのログイン情報を消去"
 
-#: app/accounts_interface.py:150
+#: app/accounts_interface.py:153
 msgid "清除游戏登录信息…"
 msgstr "ゲームのログイン情報を消去…"
 
@@ -10849,7 +10849,7 @@ msgstr "ゲームを終了するかタスクの完了を待ってからログイ
 msgid "游戏每日刷新时间"
 msgstr "デイリー更新時刻"
 
-#: app/accounts_interface.py:331
+#: app/accounts_interface.py:334
 msgid "游戏登录快照"
 msgstr "ゲームのログインスナップショット"
 
@@ -10869,6 +10869,7 @@ msgstr "個別プランは共有プランを引き継ぎ、変更した項目だ
 msgid "用时 {time}"
 msgstr "所要時間：{time}"
 
+#: app/accounts/passport_card.py:121
 msgid "登录"
 msgstr "ログイン"
 
@@ -10876,7 +10877,7 @@ msgstr "ログイン"
 msgid "登录信息写入失败"
 msgstr "ログイン情報を書き込めませんでした"
 
-#: app/accounts_interface.py:291
+#: app/accounts_interface.py:294
 msgid "登录已保存"
 msgstr "ログインを保存しました"
 
@@ -10931,7 +10932,7 @@ msgstr "スケジュールを編集"
 msgid "编辑此账号的任务"
 msgstr "このアカウントのタスクを編集"
 
-#: app/accounts_interface.py:127
+#: app/accounts_interface.py:130
 msgid "自动填写"
 msgstr "自動入力"
 
@@ -10963,7 +10964,7 @@ msgstr "キャラクターが表示されてから追加してください。早
 msgid "请在账号页的任务方案里恢复"
 msgstr "アカウントページのタスクプランで共有設定に戻してください"
 
-#: app/accounts_interface.py:69
+#: app/accounts_interface.py:72
 msgid "调整顺序"
 msgstr "並べ替え"
 
@@ -10987,7 +10988,7 @@ msgstr "アカウントとクライアントのサーバーが一致しません
 msgid "账号和密码都需要填写"
 msgstr "アカウントとパスワードを両方入力してください"
 
-#: app/accounts_interface.py:125
+#: app/accounts_interface.py:128
 msgid "账号密码"
 msgstr "アカウントとパスワード"
 
@@ -10995,7 +10996,7 @@ msgstr "アカウントとパスワード"
 msgid "账号密码自动填写"
 msgstr "ログイン自動入力"
 
-#: app/accounts_interface.py:353
+#: app/accounts_interface.py:356
 msgid "账号已删除"
 msgstr "アカウントを削除しました"
 
@@ -11031,7 +11032,7 @@ msgstr "設定に従う（{hour}:00）"
 msgid "跳过当前账号"
 msgstr "現在のアカウントをスキップ"
 
-#: app/accounts_interface.py:140
+#: app/accounts_interface.py:143
 msgid "轮流运行全部"
 msgstr "全アカウントを順次実行"
 
@@ -11121,7 +11122,7 @@ msgstr "ゲームを終了"
 msgid "选择…"
 msgstr "選択…"
 
-#: app/accounts_interface.py:295
+#: app/accounts_interface.py:298
 msgid "选择游戏客户端"
 msgstr "ゲームクライアントを選択"
 
@@ -12945,7 +12946,7 @@ msgstr "米游社アカウント"
 msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
 msgstr "米游社のアイコンとニックネームを表示します。ゲームアカウントの UID がここのキャラクターと一致すると自動で関連付けます"
 
-#: app/accounts/empty.py:134
+#: app/accounts/empty.py:143
 msgid "再登录一个"
 msgstr "別のアカウントでログイン"
 
@@ -12956,41 +12957,39 @@ msgstr "QR コードでログインすると、米游社のアイコンとニッ
 msgid "扫码登录"
 msgstr "QR コードでログイン"
 
-#: app/accounts/passport_dialog.py:66
 msgid "登录米游社"
 msgstr "米游社にログイン"
 
-#: app/accounts/passport_dialog.py:67
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 msgstr ""
 "米游社アプリで QR コードを読み取り、スマホでログインを確認してください。ログイン後、米游社のアイコンとニックネームを表示し、UID "
 "で『崩壊：ネクサスアニマ』のアカウントを認識します。"
 
-#: app/accounts/passport_dialog.py:82
+#: app/accounts/passport_dialog.py:132
 msgid "重新获取二维码"
 msgstr "QR コードを再取得"
 
-#: app/accounts/passport_dialog.py:113
+#: app/accounts/passport_dialog.py:168
 msgid "正在获取二维码…"
 msgstr "QR コードを取得中…"
 
-#: app/accounts/passport_dialog.py:119
+#: app/accounts/passport_dialog.py:178
 msgid "无法获取二维码：{error}"
 msgstr "QR コードを取得できません：{error}"
 
-#: app/accounts/passport_dialog.py:124
+#: app/accounts/passport_dialog.py:183
 msgid "请用米游社 App 扫码"
 msgstr "米游社アプリで読み取ってください"
 
-#: app/accounts/passport_dialog.py:141
+#: app/accounts/passport_dialog.py:200
 msgid "查询扫码状态失败：{error}"
 msgstr "読み取り状態を確認できません：{error}"
 
-#: app/accounts/passport_dialog.py:145
+#: app/accounts/passport_dialog.py:204
 msgid "已扫码，请在手机上确认登录"
 msgstr "読み取りました。スマホでログインを確認してください"
 
-#: app/accounts/passport_dialog.py:152
+#: app/accounts/passport_dialog.py:211
 msgid "二维码已过期"
 msgstr "QR コードの有効期限が切れました"
 
@@ -13003,11 +13002,11 @@ msgstr "ログインは保存しましたが、プロフィールを読み込め
 msgid "已登录「{name}」"
 msgstr "「{name}」でログインしました"
 
-#: app/accounts_interface.py:423
+#: app/accounts_interface.py:426
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr "米游社のログインが無効になりました。アカウントページで QR コードから再ログインしてください"
 
-#: app/accounts_interface.py:425
+#: app/accounts_interface.py:428
 msgid "刷新米游社资料失败：{error}"
 msgstr "米游社のプロフィールを更新できません：{error}"
 
@@ -13023,11 +13022,11 @@ msgstr "米游社のプロフィールを読み込み中…"
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "プロフィールを読み込めませんでした。右の更新ボタンで再試行してください"
 
-#: app/accounts/passport_dialog.py:160
+#: app/accounts/passport_dialog.py:304
 msgid "无法保存登录：{error}"
 msgstr "ログインを保存できません：{error}"
 
-#: app/accounts_interface.py:361
+#: app/accounts_interface.py:364
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr "ログインしました。アイコン、ニックネーム、キャラクターを読み込み中"
 
@@ -13084,11 +13083,11 @@ msgstr ""
 msgid "导入当前登录"
 msgstr "現在のログインを取り込む"
 
-#: app/accounts/empty.py:120
+#: app/accounts/empty.py:129
 msgid "推荐"
 msgstr "おすすめ"
 
-#: app/accounts/empty.py:127
+#: app/accounts/empty.py:136
 msgid "扫码登录米游社"
 msgstr "QR コードで米游社にログイン"
 
@@ -13096,14 +13095,14 @@ msgid "用米游社 App 扫码。显示你的头像和昵称，自动找到你�
 msgstr ""
 "米游社アプリで読み取ります。アイコンとニックネームを表示し、『崩壊：ネクサスアニマ』のキャラクターを見つけてワンクリックでアカウントに追加できます。"
 
-#: app/accounts/empty.py:131
+#: app/accounts/empty.py:140
 msgid "已登录米游社"
 msgstr "米游社にログイン済み"
 
 msgid "找到下面的角色，点「添加」保存为账号。之后在游戏里登录它，再保存它的登录。"
 msgstr "下のキャラクターが見つかりました。「追加」でアカウントとして保存し、ゲームでログインしてからログインを保存してください。"
 
-#: app/accounts/empty.py:133
+#: app/accounts/empty.py:142
 msgid "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
 msgstr "『崩壊：ネクサスアニマ』のキャラクターが見つかりません。別の米游社アカウントを試すか、ゲームの現在のログインを取り込んでください。"
 
@@ -13139,7 +13138,6 @@ msgstr "『崩壊：ネクサスアニマ』キャラ {count} 人"
 msgid "退出登录…"
 msgstr "ログアウト…"
 
-#: app/accounts/passport_card.py:120
 msgid "米游社登录"
 msgstr "米游社ログイン"
 
@@ -13192,34 +13190,34 @@ msgstr "アカウント管理"
 msgid "每个账号有自己的登录和任务方案"
 msgstr "アカウントごとにログインとタスクプランがあります"
 
-#: app/accounts_interface.py:192
+#: app/accounts_interface.py:195
 msgid "游戏当前登录"
 msgstr "ゲームでログイン中"
 
-#: app/accounts_interface.py:383
+#: app/accounts_interface.py:386
 msgid "已添加账号"
 msgstr "アカウントを追加しました"
 
 msgid "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
 msgstr "ゲームでこのアカウントにログインして入ったら、ここに戻って「保存」でログインを保存してください"
 
-#: app/accounts_interface.py:400
+#: app/accounts_interface.py:403
 msgid "关联到「{name}」"
 msgstr "「{name}」に連携"
 
-#: app/accounts_interface.py:406
+#: app/accounts_interface.py:409
 msgid "按 UID 自动关联"
 msgstr "UID で自動連携"
 
-#: app/accounts_interface.py:410
+#: app/accounts_interface.py:413
 msgid "不关联"
 msgstr "連携しない"
 
-#: app/accounts_interface.py:415
+#: app/accounts_interface.py:418
 msgid "扫码登录另一个米游社账号"
 msgstr "別の米游社アカウントにログイン"
 
-#: app/accounts_interface.py:419
+#: app/accounts_interface.py:422
 msgid "米游社关联"
 msgstr "米游社連携"
 
@@ -13491,31 +13489,30 @@ msgstr "このアカウントに切り替えるときに必要です。ゲーム
 msgid "保存的游戏登录"
 msgstr "保存したゲームログイン"
 
-#: app/accounts/empty.py:112
+#: app/accounts/empty.py:120
 msgid "登录后会显示你的头像和昵称，并找到你在《崩坏：因缘精灵》的角色，一键添加为账号"
 msgstr "ログインするとアイコンとニックネームを表示し、『崩壊：ネクサスアニマ』のキャラクターを見つけてワンクリックでアカウントに追加できます"
 
-#: app/accounts/empty.py:115
+#: app/accounts/empty.py:123
 msgid "先登录米游社"
 msgstr "まず米游社にログイン"
 
-#: app/accounts/empty.py:117
+#: app/accounts/empty.py:125
 msgid "不用米游社？"
 msgstr "米游社を使わない場合は"
 
-#: app/accounts/empty.py:118
+#: app/accounts/empty.py:126
 msgid "从游戏当前的登录导入"
 msgstr "ゲームの現在のログインを取り込む"
 
-#: app/accounts/empty.py:119
 msgid "国际服的 HoYoLAB 登录即将支持，现在可以先从游戏导入"
 msgstr "グローバル版の HoYoLAB ログインは近日対応予定です。今はゲームから取り込めます"
 
-#: app/accounts/empty.py:128
+#: app/accounts/empty.py:137
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。"
 msgstr "米游社アプリで QR コードを読み取り、スマホでログインを確認してください。"
 
-#: app/accounts/empty.py:132
+#: app/accounts/empty.py:141
 msgid "点「添加」把角色保存为账号。"
 msgstr "「追加」でキャラクターをアカウントとして保存します。"
 
@@ -13543,14 +13540,70 @@ msgstr "ゲームからアカウントを取り込む"
 msgid "导入游戏当前的登录"
 msgstr "現在のログインを取り込む"
 
-#: app/accounts_interface.py:138
+#: app/accounts_interface.py:141
 msgid "每个角色有自己的任务方案，多个账号可以轮流运行"
 msgstr "キャラクターごとにタスクプランがあり、複数アカウントを交代で実行できます"
 
-#: app/accounts_interface.py:383
+#: app/accounts_interface.py:386
 msgid "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
 msgstr "このアカウントに切り替えるには、ゲームで一度ログインしてから「アカウント切り替え」でゲームログインを保存してください"
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:389
 msgid "可以在「任务」页为它设置任务"
 msgstr "「タスク」ページでタスクを設定できます"
+
+#: app/accounts/empty.py:127
+msgid "玩国际服？"
+msgstr "グローバル版で遊んでいますか？"
+
+#: app/accounts/empty.py:128
+msgid "登录 HoYoLAB"
+msgstr "HoYoLAB にログイン"
+
+#: app/accounts/passport_card.py:120
+msgid "米游社 / HoYoLAB 登录"
+msgstr "米游社 / HoYoLAB ログイン"
+
+#: app/accounts/passport_dialog.py:242
+msgid "登录米游社 / HoYoLAB"
+msgstr "米游社 / HoYoLAB にログイン"
+
+#: app/accounts/passport_dialog.py:244
+msgid "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
+msgstr ""
+"ログインするとアイコンとニックネームを表示し、UID "
+"で『崩壊：ネクサスアニマ』のキャラクターを見つけます。保存するのはログイン情報だけで、パスワードや電話番号は保存しません。"
+
+#: app/accounts/passport_dialog.py:248
+msgid "米游社（国服）"
+msgstr "米游社（中国版）"
+
+#: app/accounts/passport_dialog.py:249
+msgid "HoYoLAB（国际服）"
+msgstr "HoYoLAB（グローバル版）"
+
+#: app/accounts/passport_dialog.py:251
+msgid "扫码"
+msgstr "QR コード"
+
+#: app/accounts/passport_dialog.py:252
+msgid "短信验证码"
+msgstr "SMS 認証コード"
+
+#: app/accounts/passport_dialog.py:261
+msgid "短信验证码登录即将支持。现在可以先用米游社 App 扫码登录。"
+msgstr "SMS 認証コードでのログインは近日対応予定です。今は米游社アプリで QR コードを読み取ってください。"
+
+#: app/accounts/passport_dialog.py:262
+msgid "HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"
+msgstr ""
+"HoYoLAB "
+"ログイン（アカウントとパスワード）は近日対応予定です。グローバル版のキャラクターは『崩壊：ネクサスアニマ』グローバル版のサービス開始後に表示されます。"
+
+#: app/accounts_interface.py:145
+msgid "登录米游社（国服）"
+msgstr "米游社にログイン（中国版）"
+
+#: app/accounts_interface.py:145
+msgid "登录 HoYoLAB（国际服）"
+msgstr "HoYoLAB にログイン（グローバル版）"

@@ -568,6 +568,13 @@ the official release.
       Order: (a) the dialog and the browser captcha page, QR moved into it; (b) Miyoushe SMS, tried live by
       the user with their phone; (c) HoYoLAB password and email code, tried live with a real HoYoLAB account;
       (d) step 3 below; (e) spike S11, then third-party HoYoLAB logins if it pays off.
+      **(a) done (2026-12-01):** `app/accounts/passport_dialog.py` is one dialog with server tabs (米游社 ·
+      国服 / HoYoLAB · 国际服) and method tabs (扫码 / 短信验证码); QR is its own page (polling pauses while
+      another tab shows), the SMS and HoYoLAB tabs say "coming soon" until (b) and (c). `module/hoyo/captcha.py`
+      reads `x-rpc-aigis` (Geetest v3 gt/challenge, or v4 captcha id/risk type), serves the one-shot page
+      on 127.0.0.1 and builds the answer header; `CaptchaFlow` opens it in the user's browser and waits off
+      the GUI thread. Tested with a real local round trip; Geetest v4 and the live captcha not yet tried.
+      The 添加 menu and the empty page offer HoYoLAB beside Miyoushe.
    3. **Keeping sign-ins alive.** Refresh by expiry instead of age (web cookies from the stoken when they
       lapse); "sign in again" once, with a notification, when the stoken itself is refused; SMS-code sign-in
       for Miyoushe as a second way in.

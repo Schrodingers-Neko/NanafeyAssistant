@@ -1172,7 +1172,7 @@ msgstr "No used redemption codes"
 msgid "已使用兑换码"
 msgstr "Used Redemption Codes"
 
-#: app/accounts/passport_dialog.py:161
+#: app/accounts/passport_dialog.py:305
 msgid "关闭"
 msgstr "Close"
 
@@ -7361,7 +7361,7 @@ msgstr ""
 "This will clear the game’s login information and settings such as graphics "
 "quality and resolution. Continue?"
 
-#: app/accounts_interface.py:305
+#: app/accounts_interface.py:308
 msgid "游戏登录信息和设置已清除"
 msgstr "Game login information and settings cleared"
 
@@ -10729,11 +10729,11 @@ msgstr "No run today"
 msgid "今日部分完成"
 msgstr "Partly done today"
 
-#: app/accounts_interface.py:143
+#: app/accounts_interface.py:146
 msgid "从另一个游戏客户端导入…"
 msgstr "Import from another client…"
 
-#: app/accounts_interface.py:142
+#: app/accounts_interface.py:146
 msgid "从当前游戏登录导入"
 msgstr "Import current login"
 
@@ -10805,7 +10805,7 @@ msgstr "Rename"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "Stop the rotation. Use the arrow to skip only this account."
 
-#: app/accounts_interface.py:281
+#: app/accounts_interface.py:284
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "Add at least one account before enabling rotation"
 
@@ -10900,7 +10900,7 @@ msgstr "Delete account"
 msgid "删除账号…"
 msgstr "Delete account…"
 
-#: app/accounts_interface.py:130
+#: app/accounts_interface.py:133
 msgid "刷新时间"
 msgstr "Reset time"
 
@@ -11028,7 +11028,7 @@ msgstr "Now viewing this account. Its login will switch on the next run."
 msgid "已切换登录"
 msgstr "Login switched"
 
-#: app/accounts_interface.py:340
+#: app/accounts_interface.py:343
 msgid "已加密保存"
 msgstr "Saved and encrypted"
 
@@ -11139,7 +11139,7 @@ msgstr "Selected account unavailable. This schedule will be skipped."
 msgid "推送通知"
 msgstr "Push notification"
 
-#: app/accounts_interface.py:256
+#: app/accounts_interface.py:259
 msgid "操作没有完成，详情见日志"
 msgstr "Operation incomplete. See the log for details."
 
@@ -11159,7 +11159,7 @@ msgstr "Unknown time"
 msgid "昨天"
 msgstr "Yesterday"
 
-#: app/accounts_interface.py:141
+#: app/accounts_interface.py:144
 msgid "更多"
 msgstr "More"
 
@@ -11291,11 +11291,11 @@ msgstr "Clear"
 msgid "清除保存的密码"
 msgstr "Clear saved password"
 
-#: app/accounts_interface.py:305
+#: app/accounts_interface.py:308
 msgid "清除游戏登录信息"
 msgstr "Clear game login"
 
-#: app/accounts_interface.py:150
+#: app/accounts_interface.py:153
 msgid "清除游戏登录信息…"
 msgstr "Clear game login…"
 
@@ -11323,7 +11323,7 @@ msgstr "Close the game or finish the task before switching logins."
 msgid "游戏每日刷新时间"
 msgstr "Daily reset time"
 
-#: app/accounts_interface.py:331
+#: app/accounts_interface.py:334
 msgid "游戏登录快照"
 msgstr "Game login snapshot"
 
@@ -11345,6 +11345,7 @@ msgstr ""
 msgid "用时 {time}"
 msgstr "Took {time}"
 
+#: app/accounts/passport_card.py:121
 msgid "登录"
 msgstr "Login"
 
@@ -11352,7 +11353,7 @@ msgstr "Login"
 msgid "登录信息写入失败"
 msgstr "Could not write login data"
 
-#: app/accounts_interface.py:291
+#: app/accounts_interface.py:294
 msgid "登录已保存"
 msgstr "Login saved"
 
@@ -11409,7 +11410,7 @@ msgstr "Edit schedule"
 msgid "编辑此账号的任务"
 msgstr "Edit account tasks"
 
-#: app/accounts_interface.py:127
+#: app/accounts_interface.py:130
 msgid "自动填写"
 msgstr "Autofill"
 
@@ -11445,7 +11446,7 @@ msgstr ""
 msgid "请在账号页的任务方案里恢复"
 msgstr "Restore this in the account’s task plan"
 
-#: app/accounts_interface.py:69
+#: app/accounts_interface.py:72
 msgid "调整顺序"
 msgstr "Reorder"
 
@@ -11469,7 +11470,7 @@ msgstr "Account and client servers differ"
 msgid "账号和密码都需要填写"
 msgstr "Enter both the account and password"
 
-#: app/accounts_interface.py:125
+#: app/accounts_interface.py:128
 msgid "账号密码"
 msgstr "Login details"
 
@@ -11477,7 +11478,7 @@ msgstr "Login details"
 msgid "账号密码自动填写"
 msgstr "Login autofill"
 
-#: app/accounts_interface.py:353
+#: app/accounts_interface.py:356
 msgid "账号已删除"
 msgstr "Account deleted"
 
@@ -11513,7 +11514,7 @@ msgstr "Use settings ({hour}:00)"
 msgid "跳过当前账号"
 msgstr "Skip current account"
 
-#: app/accounts_interface.py:140
+#: app/accounts_interface.py:143
 msgid "轮流运行全部"
 msgstr "Run all accounts"
 
@@ -11612,7 +11613,7 @@ msgstr "Exit game"
 msgid "选择…"
 msgstr "Choose…"
 
-#: app/accounts_interface.py:295
+#: app/accounts_interface.py:298
 msgid "选择游戏客户端"
 msgstr "Choose game client"
 
@@ -13570,7 +13571,7 @@ msgstr ""
 "Shows your Miyoushe avatar and nickname. A game account is linked when its "
 "UID matches a character here"
 
-#: app/accounts/empty.py:134
+#: app/accounts/empty.py:143
 msgid "再登录一个"
 msgstr "Add another"
 
@@ -13583,42 +13584,40 @@ msgstr ""
 msgid "扫码登录"
 msgstr "Sign in with QR code"
 
-#: app/accounts/passport_dialog.py:66
 msgid "登录米游社"
 msgstr "Sign in to Miyoushe"
 
-#: app/accounts/passport_dialog.py:67
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 msgstr ""
 "Scan the QR code with the Miyoushe app and confirm on your phone. Nanafey "
 "then shows your Miyoushe avatar and nickname and recognises your Honkai: "
 "Nexus Anima accounts by UID."
 
-#: app/accounts/passport_dialog.py:82
+#: app/accounts/passport_dialog.py:132
 msgid "重新获取二维码"
 msgstr "Get a new QR code"
 
-#: app/accounts/passport_dialog.py:113
+#: app/accounts/passport_dialog.py:168
 msgid "正在获取二维码…"
 msgstr "Getting a QR code…"
 
-#: app/accounts/passport_dialog.py:119
+#: app/accounts/passport_dialog.py:178
 msgid "无法获取二维码：{error}"
 msgstr "Couldn't get a QR code: {error}"
 
-#: app/accounts/passport_dialog.py:124
+#: app/accounts/passport_dialog.py:183
 msgid "请用米游社 App 扫码"
 msgstr "Scan with the Miyoushe app"
 
-#: app/accounts/passport_dialog.py:141
+#: app/accounts/passport_dialog.py:200
 msgid "查询扫码状态失败：{error}"
 msgstr "Couldn't check the scan: {error}"
 
-#: app/accounts/passport_dialog.py:145
+#: app/accounts/passport_dialog.py:204
 msgid "已扫码，请在手机上确认登录"
 msgstr "Scanned, confirm the sign-in on your phone"
 
-#: app/accounts/passport_dialog.py:152
+#: app/accounts/passport_dialog.py:211
 msgid "二维码已过期"
 msgstr "The QR code has expired"
 
@@ -13631,13 +13630,13 @@ msgstr "Signed in, but the profile couldn't be loaded: {error}"
 msgid "已登录「{name}」"
 msgstr "Signed in as “{name}”"
 
-#: app/accounts_interface.py:423
+#: app/accounts_interface.py:426
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr ""
 "The Miyoushe sign-in has expired. Scan the QR code on the Accounts page to "
 "sign in again"
 
-#: app/accounts_interface.py:425
+#: app/accounts_interface.py:428
 msgid "刷新米游社资料失败：{error}"
 msgstr "Couldn't refresh the Miyoushe profile: {error}"
 
@@ -13653,11 +13652,11 @@ msgstr "Loading your Miyoushe profile…"
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "Profile not loaded, press refresh on the right to try again"
 
-#: app/accounts/passport_dialog.py:160
+#: app/accounts/passport_dialog.py:304
 msgid "无法保存登录：{error}"
 msgstr "Couldn't save the sign-in: {error}"
 
-#: app/accounts_interface.py:361
+#: app/accounts_interface.py:364
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr "Signed in, loading your avatar, nickname and characters"
 
@@ -13715,11 +13714,11 @@ msgstr ""
 msgid "导入当前登录"
 msgstr "Import current login"
 
-#: app/accounts/empty.py:120
+#: app/accounts/empty.py:129
 msgid "推荐"
 msgstr "Recommended"
 
-#: app/accounts/empty.py:127
+#: app/accounts/empty.py:136
 msgid "扫码登录米游社"
 msgstr "Sign in to Miyoushe with QR code"
 
@@ -13728,7 +13727,7 @@ msgstr ""
 "Scan with the Miyoushe app. Shows your avatar and nickname, finds your "
 "Honkai: Nexus Anima characters and adds them as accounts in one click."
 
-#: app/accounts/empty.py:131
+#: app/accounts/empty.py:140
 msgid "已登录米游社"
 msgstr "Signed in to Miyoushe"
 
@@ -13737,7 +13736,7 @@ msgstr ""
 "Found the characters below. Press Add to save one as an account, then sign "
 "in to it in the game and save its login."
 
-#: app/accounts/empty.py:133
+#: app/accounts/empty.py:142
 msgid "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
 msgstr ""
 "No Honkai: Nexus Anima character found. Try another Miyoushe account, or "
@@ -13775,7 +13774,6 @@ msgstr "{count} Honkai: Nexus Anima characters"
 msgid "退出登录…"
 msgstr "Sign out…"
 
-#: app/accounts/passport_card.py:120
 msgid "米游社登录"
 msgstr "Miyoushe sign-ins"
 
@@ -13830,11 +13828,11 @@ msgstr "Manage accounts"
 msgid "每个账号有自己的登录和任务方案"
 msgstr "Each account has its own login and task plan"
 
-#: app/accounts_interface.py:192
+#: app/accounts_interface.py:195
 msgid "游戏当前登录"
 msgstr "Signed in to game"
 
-#: app/accounts_interface.py:383
+#: app/accounts_interface.py:386
 msgid "已添加账号"
 msgstr "Account added"
 
@@ -13843,23 +13841,23 @@ msgstr ""
 "Sign in to this account in the game and enter it, then come back and press "
 "Save to save its login"
 
-#: app/accounts_interface.py:400
+#: app/accounts_interface.py:403
 msgid "关联到「{name}」"
 msgstr "Link to “{name}”"
 
-#: app/accounts_interface.py:406
+#: app/accounts_interface.py:409
 msgid "按 UID 自动关联"
 msgstr "Link automatically by UID"
 
-#: app/accounts_interface.py:410
+#: app/accounts_interface.py:413
 msgid "不关联"
 msgstr "Don't link"
 
-#: app/accounts_interface.py:415
+#: app/accounts_interface.py:418
 msgid "扫码登录另一个米游社账号"
 msgstr "Sign in to another Miyoushe account"
 
-#: app/accounts_interface.py:419
+#: app/accounts_interface.py:422
 msgid "米游社关联"
 msgstr "Miyoushe link"
 
@@ -14160,37 +14158,36 @@ msgstr ""
 msgid "保存的游戏登录"
 msgstr "Saved game login"
 
-#: app/accounts/empty.py:112
+#: app/accounts/empty.py:120
 msgid "登录后会显示你的头像和昵称，并找到你在《崩坏：因缘精灵》的角色，一键添加为账号"
 msgstr ""
 "Shows your avatar and nickname and finds your Honkai: Nexus Anima "
 "characters, each added as an account in one click"
 
-#: app/accounts/empty.py:115
+#: app/accounts/empty.py:123
 msgid "先登录米游社"
 msgstr "Sign in to Miyoushe first"
 
-#: app/accounts/empty.py:117
+#: app/accounts/empty.py:125
 msgid "不用米游社？"
 msgstr "Don't use Miyoushe?"
 
-#: app/accounts/empty.py:118
+#: app/accounts/empty.py:126
 msgid "从游戏当前的登录导入"
 msgstr "Import the game's current login"
 
-#: app/accounts/empty.py:119
 msgid "国际服的 HoYoLAB 登录即将支持，现在可以先从游戏导入"
 msgstr ""
 "HoYoLAB sign-in for the global server is coming; for now, import from the "
 "game"
 
-#: app/accounts/empty.py:128
+#: app/accounts/empty.py:137
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。"
 msgstr ""
 "Scan the QR code with the Miyoushe app and confirm the sign-in on your "
 "phone."
 
-#: app/accounts/empty.py:132
+#: app/accounts/empty.py:141
 msgid "点「添加」把角色保存为账号。"
 msgstr "Press Add to save a character as an account."
 
@@ -14219,16 +14216,75 @@ msgstr "Import an account from the game"
 msgid "导入游戏当前的登录"
 msgstr "Import the current login"
 
-#: app/accounts_interface.py:138
+#: app/accounts_interface.py:141
 msgid "每个角色有自己的任务方案，多个账号可以轮流运行"
 msgstr "Each character has its own task plan; several accounts can take turns"
 
-#: app/accounts_interface.py:383
+#: app/accounts_interface.py:386
 msgid "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
 msgstr ""
 "To switch to this account, sign in to it in the game once, then save its "
 "game login under Switch account"
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:389
 msgid "可以在「任务」页为它设置任务"
 msgstr "You can set its tasks on the Tasks page"
+
+#: app/accounts/empty.py:127
+msgid "玩国际服？"
+msgstr "Playing on the global server?"
+
+#: app/accounts/empty.py:128
+msgid "登录 HoYoLAB"
+msgstr "Sign in to HoYoLAB"
+
+#: app/accounts/passport_card.py:120
+msgid "米游社 / HoYoLAB 登录"
+msgstr "Miyoushe / HoYoLAB sign-ins"
+
+#: app/accounts/passport_dialog.py:242
+msgid "登录米游社 / HoYoLAB"
+msgstr "Sign in to Miyoushe / HoYoLAB"
+
+#: app/accounts/passport_dialog.py:244
+msgid "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
+msgstr ""
+"Shows your avatar and nickname and finds your Honkai: Nexus Anima characters"
+" by UID. Only the sign-in itself is saved, never your password or phone "
+"number."
+
+#: app/accounts/passport_dialog.py:248
+msgid "米游社（国服）"
+msgstr "Miyoushe (China)"
+
+#: app/accounts/passport_dialog.py:249
+msgid "HoYoLAB（国际服）"
+msgstr "HoYoLAB (global)"
+
+#: app/accounts/passport_dialog.py:251
+msgid "扫码"
+msgstr "QR code"
+
+#: app/accounts/passport_dialog.py:252
+msgid "短信验证码"
+msgstr "SMS code"
+
+#: app/accounts/passport_dialog.py:261
+msgid "短信验证码登录即将支持。现在可以先用米游社 App 扫码登录。"
+msgstr ""
+"SMS code sign-in is coming soon. For now, scan the QR code with the Miyoushe"
+" app."
+
+#: app/accounts/passport_dialog.py:262
+msgid "HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"
+msgstr ""
+"HoYoLAB sign-in (account and password) is coming soon. Global-server "
+"characters appear once Honkai: Nexus Anima's global server launches."
+
+#: app/accounts_interface.py:145
+msgid "登录米游社（国服）"
+msgstr "Sign in to Miyoushe (China)"
+
+#: app/accounts_interface.py:145
+msgid "登录 HoYoLAB（国际服）"
+msgstr "Sign in to HoYoLAB (global)"
