@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:532
+#: app/main_window.py:534
 msgid "设置"
 msgstr "설정"
 
@@ -42,11 +42,11 @@ msgstr "업데이트 로그"
 msgid "抽卡记录"
 msgstr "가챠 기록"
 
-#: app/main_window.py:504
+#: app/main_window.py:506
 msgid "工具箱"
 msgstr "도구 상자"
 
-#: app/main_window.py:585
+#: app/main_window.py:587
 msgid "启动游戏"
 msgstr "게임 실행"
 
@@ -110,7 +110,7 @@ msgstr "기타"
 msgid "账号"
 msgstr "계정"
 
-#: module/content_pages.py:61
+#: module/content_pages.py:63
 msgid "关于"
 msgstr "프로그램 정보"
 
@@ -728,7 +728,7 @@ msgstr "오류 알림만 푸시"
 msgid "消息推送格式"
 msgstr "알림 푸시 형식"
 
-#: app/content/settings/game.py:236
+#: app/content/settings/game.py:238
 msgid "启用自动战斗和二倍速检测"
 msgstr "자동 전투 및 2배속 감지 활성화"
 
@@ -763,11 +763,11 @@ msgstr "OpenVINO (CPU)"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime (CPU)"
 
-#: app/content/settings/game.py:215
+#: app/content/settings/game.py:217
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "자동 해상도 변경 및 자동 HDR 끄기 활성화"
 
-#: app/content/settings/game.py:216
+#: app/content/settings/game.py:218
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr "소프트웨어로 게임 시작 시 1920x1080 및 자동 HDR 끄기 적용. 수동 실행 시 영향 없음 (중국/글로벌 서버 지원)"
 
@@ -882,11 +882,11 @@ msgstr ""
 "이 프로젝트가 마음에 든다면 WeChat으로 커피 한 잔을 후원해주세요☕\n"
 "당신의 후원은 개발 및 유지보수의 원동력이 됩니다🚀"
 
-#: app/main_window.py:575
+#: app/main_window.py:577
 msgid "显示主界面"
 msgstr "메인 화면 표시"
 
-#: app/main_window.py:580
+#: app/main_window.py:582
 msgid "完整运行"
 msgstr "전체 실행"
 
@@ -898,31 +898,31 @@ msgstr "종료"
 msgid "任务正在运行"
 msgstr "임무 실행 중"
 
-#: app/main_window.py:765
+#: app/main_window.py:767
 msgid "请先停止当前任务后再启动新任务"
 msgstr "새 임무를 시작하려면 먼저 현재 임무를 중지하세요"
 
-#: app/main_window.py:1208
+#: app/main_window.py:1210
 msgid "配置已更新"
 msgstr "설정 업데이트됨"
 
-#: app/main_window.py:1209
+#: app/main_window.py:1211
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "설정 파일 변경 감지, 자동 재로드됨"
 
-#: app/main_window.py:1220
+#: app/main_window.py:1222
 msgid "配置加载失败"
 msgstr "설정 로드 실패"
 
-#: app/main_window.py:1474
+#: app/main_window.py:1476
 msgid "启动成功(＾∀＾●)"
 msgstr "시작 성공 (＾∀＾●)"
 
-#: app/main_window.py:1398
+#: app/main_window.py:1400
 msgid "启动失败"
 msgstr "시작 실패"
 
-#: app/main_window.py:1484
+#: app/main_window.py:1486
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "게임 경로 설정 오류 (╥╯﹏╰╥)"
 
@@ -947,7 +947,7 @@ msgstr "다운로드 완료 후 클라우드·붕괴: 스타레일을 자동 시
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "게임 시작 중 (❁´◡`❁)"
 
-#: app/main_window.py:1301
+#: app/main_window.py:1303
 msgid "程序已最小化到托盘"
 msgstr "프로그램이 트레이로 최소화되었습니다"
 
@@ -1034,11 +1034,11 @@ msgstr "자동 대화"
 msgid "进入剧情页面后自动开始运行，支持大于等于 1920*1080 的 16:9 分辨率，不支持云·星穹铁道"
 msgstr "스토리 화면 진입 후 자동 실행, 1920*1080 이상 16:9 해상도 지원, 클라우드·붕괴: 스타레일 미지원"
 
-#: app/tools_interface.py:89
+#: app/tools_interface.py:93
 msgid "游戏截图"
 msgstr "게임 스크린샷"
 
-#: app/tools_interface.py:89
+#: app/tools_interface.py:93
 msgid "检查程序获取的图像是否正确，支持OCR识别文字（可用于自行排查异常）"
 msgstr "프로그램이 획득한 이미지가 올바른지 확인, OCR 텍스트 인식 지원 (이상 발생 시 자가 진단용)"
 
@@ -1245,7 +1245,7 @@ msgstr "상시 워프"
 msgid "新手跃迁"
 msgstr "초행길 워프"
 
-#: app/content/game_monitor.py:220
+#: app/content/game_monitor.py:243
 msgid "未知"
 msgstr "알 수 없음"
 
@@ -1281,7 +1281,7 @@ msgstr "가챠 기록 비우기"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "가챠 기록을 비우시겠습니까? 이 작업은 취소할 수 없습니다."
 
-#: module/settings_registry.py:161
+#: module/settings_registry.py:163
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "비술 (개척력 소모 및 버전 행사 일정에만 유효)"
 
@@ -1293,11 +1293,11 @@ msgstr "지도"
 msgid "跃迁"
 msgstr "워프"
 
-#: module/settings_registry.py:165
+#: module/settings_registry.py:167
 msgid "自动战斗"
 msgstr "자동 전투"
 
-#: module/settings_registry.py:166
+#: module/settings_registry.py:168
 msgid "停止任务（全局热键，支持后台）"
 msgstr "임무 중지 (전역 단축키, 백그라운드 지원)"
 
@@ -1308,7 +1308,7 @@ msgstr "단축키 설정"
 msgid "自动登录"
 msgstr "자동 로그인"
 
-#: app/overview/shortcut_dialog.py:27
+#: app/content/screenshots.py:161
 msgid "刷新"
 msgstr "새로고침"
 
@@ -2714,7 +2714,7 @@ msgstr "명조 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1064
+#: app/main_window.py:1066
 msgid "更新成功"
 msgstr "업데이트 성공"
 
@@ -2820,19 +2820,19 @@ msgstr "스크린샷 실패(╥╯﹏╰╥)"
 msgid "无法获取游戏窗口截图，请确认游戏窗口已打开"
 msgstr "게임 창 스크린샷을 가져올 수 없습니다. 게임 창이 열려 있는지 확인해 주세요."
 
-#: app/tools_interface.py:112
+#: app/tools_interface.py:116
 msgid "截图来源"
 msgstr "스크린샷 출처"
 
-#: app/tools_interface.py:112
+#: app/tools_interface.py:116
 msgid "请选择截图方式"
 msgstr "스크린샷 방식을 선택하세요"
 
-#: app/tools_interface.py:89
+#: app/tools_interface.py:93
 msgid "捕获游戏窗口"
 msgstr "게임 창 캡처"
 
-#: app/tools_interface.py:90
+#: app/tools_interface.py:94
 msgid "手动选择图片"
 msgstr "이미지 수동 선택"
 
@@ -3729,7 +3729,7 @@ msgstr "확인"
 msgid "重返未来 M9A"
 msgstr "리버스: 1999 M9A"
 
-#: module/settings_registry.py:164
+#: module/settings_registry.py:166
 msgid "短信"
 msgstr "문자 메시지"
 
@@ -3896,7 +3896,7 @@ msgstr "여정 하이라이트 알림"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "실행 시 여정 하이라이트 스크린샷 알림 전송"
 
-#: app/main_window.py:505
+#: app/main_window.py:507
 msgid "流程编排"
 msgstr "워크플로우 편집"
 
@@ -4759,11 +4759,11 @@ msgstr "Fate[UBW] 캐릭터 컬래버 워프"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] 광추 컬래버레이션 워프"
 
-#: app/main_window.py:1415
+#: app/main_window.py:1417
 msgid "游戏已在运行"
 msgstr "게임이 이미 실행 중입니다"
 
-#: app/main_window.py:1416
+#: app/main_window.py:1418
 msgid "无需重复启动游戏"
 msgstr "게임을 다시 실행할 필요가 없습니다"
 
@@ -5094,7 +5094,7 @@ msgstr "실행 완료(＾∀＾●)"
 msgid "执行出错"
 msgstr "실행 오류"
 
-#: app/main_window.py:1087
+#: app/main_window.py:1089
 msgid "语言切换失败"
 msgstr "언어 전환 실패"
 
@@ -5252,7 +5252,7 @@ msgstr "{stop} 중지 · {pause} 일시 중지"
 msgid "继续任务"
 msgstr "임무 재개"
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:169
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "임무 일시 중지/재개 (전역 단축키, 백그라운드 지원)"
 
@@ -5260,7 +5260,7 @@ msgstr "임무 일시 중지/재개 (전역 단축키, 백그라운드 지원)"
 msgid "按下 {stop} 停止任务"
 msgstr "{stop} 중지"
 
-#: app/help/blocks.py:453
+#: app/content/screenshots.py:251
 msgid "复制"
 msgstr "복사"
 
@@ -5583,7 +5583,7 @@ msgstr ""
 msgid "{error}（详情见日志）"
 msgstr "{error} (자세한 내용은 로그 참조)"
 
-#: app/content/settings/game.py:209
+#: app/content/settings/game.py:211
 msgid "启动器路径"
 msgstr "런처 경로"
 
@@ -5930,18 +5930,18 @@ msgstr ""
 "전체 작업 성공 5초 후 종료하며, 게임 종료와 함께 사용할 수 있습니다.\n"
 "시간 예약 작업이 활성화되어 있거나 후속 동작 대기 중이면 종료하지 않습니다."
 
-#: app/content/settings/game.py:229
+#: app/content/settings/game.py:231
 msgid "启用游戏优化"
 msgstr "게임 최적화 활성화"
 
 msgid "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 msgstr "펼쳐서 자동 전투, 해상도, 임시 그래픽을 설정합니다. 전체 스위치를 꺼도 개별 설정은 유지됩니다"
 
-#: app/content/settings/game.py:222
+#: app/content/settings/game.py:224
 msgid "任务期间自动降低画质"
 msgstr "작업 중 그래픽 품질 일시적으로 낮추기"
 
-#: app/content/settings/game.py:223
+#: app/content/settings/game.py:225
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr ""
 "기본값은 꺼짐입니다. 도우미가 실행한 Windows 로컬 게임에만 적용되며, 복원된 그래픽은 게임을 다시 시작한 후 적용됩니다"
@@ -6020,7 +6020,7 @@ msgstr "데스크톱 분신 로그아웃 시간이 초과되었습니다"
 msgid "会话身份已变化，请在 Windows 中检查分身"
 msgstr "세션 식별 정보가 변경되었습니다. Windows에서 분신을 확인해 주세요."
 
-#: app/tools_interface.py:102
+#: app/tools_interface.py:91
 msgid "打开"
 msgstr "열기"
 
@@ -6036,7 +6036,7 @@ msgstr "다시 연결"
 msgid "隐藏"
 msgstr "숨기기"
 
-#: app/main_window.py:877
+#: app/main_window.py:879
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "주 데스크톱의 작업을 종료한 뒤 분신에 연결해 주세요."
 
@@ -6048,7 +6048,7 @@ msgstr "도우미 실행 중…"
 msgid "等待分身中的小助手启动超时"
 msgstr "분신에서 도우미를 시작하는 시간이 초과되었습니다."
 
-#: app/tools_interface.py:101
+#: app/tools_interface.py:105
 msgid "在独立的 Windows 桌面中运行小助手和游戏"
 msgstr "별도의 Windows 데스크톱에서 도우미와 게임을 실행합니다"
 
@@ -6147,29 +6147,29 @@ msgstr ""
 "데스크톱 분신에서 실행 중인 도우미입니다. 분신 안에서는 항상 포그라운드 모드를 사용하며, 화질과 해상도를 바꾸지 않고 작업 완료 후 "
 "시스템 종료 등의 동작도 실행하지 않습니다"
 
-#: app/main_window.py:930
+#: app/main_window.py:932
 msgid "桌面分身（运行中）"
 msgstr "데스크톱 분신(실행 중)"
 
-#: app/main_window.py:752
+#: app/main_window.py:754
 msgid "桌面分身运行中"
 msgstr "데스크톱 분신 실행 중"
 
-#: app/main_window.py:938
+#: app/main_window.py:940
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "작업, 예약 실행, 설정은 분신 안의 도우미가 맡고 있습니다. 충돌을 막기 위해 메인 화면은 일시 중지되며, 분신에서 로그아웃하면 "
 "자동으로 복구됩니다."
 
-#: app/main_window.py:753
+#: app/main_window.py:755
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "메인 화면이 일시 중지된 동안에는 작업을 시작할 수 없습니다. 분신 안의 도우미에서 실행해 주세요"
 
-#: app/main_window.py:939
+#: app/main_window.py:941
 msgid "打开分身窗口"
 msgstr "분신 창 열기"
 
-#: app/tools_interface.py:101
+#: app/tools_interface.py:105
 msgid "分身正在运行，打开窗口可查看分身画面或注销分身"
 msgstr "분신이 실행 중입니다. 창을 열어 화면을 보거나 로그아웃할 수 있습니다"
 
@@ -6963,11 +6963,11 @@ msgstr "남은 자원을 기본 던전에 사용합니다."
 msgid "游戏连接"
 msgstr "게임 연결"
 
-#: app/content/settings/game.py:230
+#: app/content/settings/game.py:232
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr "자동 전투 감지와 로컬 게임의 해상도 및 그래픽 조정을 제어합니다."
 
-#: app/content/settings/game.py:237
+#: app/content/settings/game.py:239
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr "전투 중 자동 전투와 2배속을 확인하고 필요하면 켭니다."
 
@@ -7238,15 +7238,15 @@ msgstr "긴 밤"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "열차 보급 팝업에서 제한 시간 안에 메인 화면으로 돌아가지 못했습니다. 게임에서 보상을 받았는지 확인하세요."
 
-#: module/settings_registry.py:158
+#: module/settings_registry.py:160
 msgid "自动识别游戏按键"
 msgstr "게임 키 설정 자동 감지"
 
-#: module/settings_registry.py:159
+#: module/settings_registry.py:161
 msgid "交互"
 msgstr "상호작용"
 
-#: module/settings_registry.py:160
+#: module/settings_registry.py:162
 msgid "战斗内角色详情"
 msgstr "전투 중 캐릭터 상세 정보"
 
@@ -7350,11 +7350,11 @@ msgstr "데이터를 userdata 폴더로 옮겼습니다"
 msgid "设置、账号、流程编排和记录现在都保存在这个文件夹里，迁移前的副本在 userdata\\backup。"
 msgstr "설정, 계정, 워크플로 및 기록이 이 폴더에 저장됩니다. 이전 데이터의 백업은 userdata\\backup에 있습니다."
 
-#: app/data_settings.py:34
+#: app/content/screenshots.py:158
 msgid "打开文件夹"
 msgstr "폴더 열기"
 
-#: module/content_pages.py:51
+#: module/content_pages.py:53
 msgid "数据与备份"
 msgstr "데이터 및 백업"
 
@@ -8054,7 +8054,7 @@ msgstr "잠시 후 자동으로 다시 시도합니다."
 msgid "相机"
 msgstr "카메라"
 
-#: app/main_window.py:502
+#: app/main_window.py:504
 msgid "运行"
 msgstr "실행"
 
@@ -8226,7 +8226,7 @@ msgstr "설정 저장이 일시 중지되었습니다. 다시 활성화한 후 �
 msgid "操作类型"
 msgstr "동작 유형"
 
-#: app/main_window.py:501
+#: app/main_window.py:503
 msgid "任务"
 msgstr "작업"
 
@@ -8314,7 +8314,7 @@ msgstr "테마 변경은 기본 창에서 관리합니다"
 msgid "云崩铁是否全屏运行"
 msgstr "클라우드 게임을 전체 화면으로 실행"
 
-#: module/content_pages.py:33
+#: module/content_pages.py:34
 msgid "任务结束后"
 msgstr "작업 종료 후"
 
@@ -8322,7 +8322,7 @@ msgstr "작업 종료 후"
 msgid "保存失败，请稍后重试"
 msgstr "저장하지 못했습니다. 잠시 후 다시 시도하세요"
 
-#: module/content_pages.py:42
+#: module/content_pages.py:43
 msgid "全局热键"
 msgstr "전역 단축키"
 
@@ -8364,7 +8364,7 @@ msgstr "전송하지 못했습니다. 채널 설정을 확인하세요"
 msgid "发送成功"
 msgstr "전송 성공"
 
-#: module/content_pages.py:58
+#: module/content_pages.py:60
 msgid "启动与权限"
 msgstr "시작 및 권한"
 
@@ -8404,15 +8404,15 @@ msgstr "지도 및 파티"
 msgid "处理每月兑换、光锥叠加和遗器清理。"
 msgstr "월간 교환, 광추 중첩, 유물 정리를 수행합니다."
 
-#: module/content_pages.py:53
+#: module/content_pages.py:55
 msgid "备份与恢复"
 msgstr "백업 및 복원"
 
-#: module/content_pages.py:45
+#: module/content_pages.py:47
 msgid "外观"
 msgstr "모양"
 
-#: module/content_pages.py:44
+#: module/content_pages.py:46
 msgid "外观与窗口"
 msgstr "모양 및 창"
 
@@ -8441,7 +8441,7 @@ msgstr "캐릭터 능력치, 광추, 성혼, 스킬, 유물을 내보냅니다."
 msgid "已填写 {count} 个字段"
 msgstr "입력한 항목 {count}개"
 
-#: module/content_pages.py:38
+#: module/content_pages.py:39
 msgid "已添加的渠道"
 msgstr "추가한 채널"
 
@@ -8493,7 +8493,7 @@ msgstr "지정한 요일부터 전쟁의 여운에 도전합니다."
 msgid "按月和其他"
 msgstr "월간 및 기타"
 
-#: module/content_pages.py:39
+#: module/content_pages.py:40
 msgid "推送内容"
 msgstr "알림 내용"
 
@@ -8691,11 +8691,11 @@ msgstr "채널 항목을 함께 검증해야 합니다"
 msgid "游戏与启动"
 msgstr "게임 및 실행"
 
-#: module/content_pages.py:30
+#: module/content_pages.py:31
 msgid "游戏优化"
 msgstr "게임 최적화"
 
-#: module/content_pages.py:31
+#: module/content_pages.py:32
 msgid "游戏内按键"
 msgstr "게임 내 키"
 
@@ -8714,14 +8714,14 @@ msgstr "특수 아이템 수령"
 msgid "用于“回忆一”的队伍配置"
 msgstr "기억 1단계에 사용할 파티"
 
-#: module/settings_registry.py:190
+#: module/settings_registry.py:198
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
 msgid "积分奖励"
 msgstr "점수 보상"
 
-#: module/content_pages.py:46
+#: module/content_pages.py:48
 msgid "窗口"
 msgstr "창"
 
@@ -8861,7 +8861,7 @@ msgstr "필드 파밍을 소스(source) 또는 내장 실행 파일(exe)로 실�
 msgid "问候区自选背景；留空时使用当前主题的星轨"
 msgstr "인사말 배경 이미지입니다. 비워 두면 현재 테마의 별 궤적을 사용합니다"
 
-#: module/content_pages.py:59
+#: module/content_pages.py:61
 msgid "隐私"
 msgstr "개인정보"
 
@@ -8875,7 +8875,7 @@ msgstr "보상 수령"
 msgid "领取项目"
 msgstr "수령할 항목"
 
-#: app/tools_interface.py:86
+#: app/tools_interface.py:88
 msgid "高级"
 msgstr "고급"
 
@@ -9204,7 +9204,7 @@ msgstr "다른 단어로 검색해 보세요: {words}"
 msgid "搜索「{query}」"
 msgstr "‘{query}’ 검색"
 
-#: app/main_window.py:1009
+#: app/main_window.py:1011
 msgid "搜索功能、设置、帮助"
 msgstr "기능, 설정, 도움말 검색"
 
@@ -9216,7 +9216,7 @@ msgstr "설정 검색"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "설정, 작업, 도움말, 도구 검색"
 
-#: app/main_window.py:1010
+#: app/main_window.py:1012
 msgid "搜索（Ctrl+K）"
 msgstr "검색 (Ctrl+K)"
 
@@ -9386,7 +9386,7 @@ msgstr "초기화"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "도우미가 백그라운드에 있어도 전역 단축키로 작업을 중지하거나 일시 정지하고 자동 대화를 전환할 수 있습니다."
 
-#: app/main_window.py:1485
+#: app/main_window.py:1487
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "설정 → 실행 방식 → 게임 경로에서 올바른 게임 실행 파일을 선택하세요."
 
@@ -10952,7 +10952,7 @@ msgstr "경고 및 오류"
 msgid "计划未能启动，请查看运行日志"
 msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요."
 
-#: app/main_window.py:1432
+#: app/main_window.py:1434
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
@@ -11332,7 +11332,7 @@ msgstr "개척력 소모, 일일 훈련, 보상 수령, 전쟁의 여운만 지�
 msgid "只有 Windows 通知"
 msgstr "Windows 알림만"
 
-#: app/main_window.py:665
+#: app/main_window.py:667
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "설정 › 고급에서 마법사를 다시 열 수 있습니다."
 
@@ -11494,7 +11494,7 @@ msgstr "모든 작업을 지원합니다. 백그라운드 실행으로 전환하
 msgid "新手"
 msgstr "초보자"
 
-#: app/main_window.py:663
+#: app/main_window.py:665
 msgid "无法保存设置"
 msgstr "설정을 저장할 수 없음"
 
@@ -11502,7 +11502,7 @@ msgstr "설정을 저장할 수 없음"
 msgid "无法保存设置：{error}"
 msgstr "설정을 저장할 수 없습니다: {error}"
 
-#: app/main_window.py:644
+#: app/main_window.py:646
 msgid "无法打开首次配置向导"
 msgstr "초기 설정을 열 수 없음"
 
@@ -11808,14 +11808,14 @@ msgstr ""
 "게임이 시작되었지만 백그라운드 가상 디스플레이에서 새 프레임이 들어오지 않고 있습니다. 이번 실행 로그를 내보낸 뒤 문제를 신고할 때 "
 "첨부해 주세요."
 
-#: app/tools_interface.py:85
+#: app/tools_interface.py:87
 msgid "不参与完整运行，需要时单独打开"
 msgstr "전체 실행에 포함되지 않습니다. 필요할 때 따로 여세요."
 
 msgid "游戏辅助"
 msgstr "게임 보조"
 
-#: app/tools_interface.py:86
+#: app/tools_interface.py:88
 msgid "排查"
 msgstr "문제 해결"
 
@@ -11828,7 +11828,7 @@ msgstr "단축키 {hotkey}"
 msgid "第三方程序"
 msgstr "외부 프로그램"
 
-#: module/content_pages.py:63
+#: module/content_pages.py:65
 msgid "社区与工具"
 msgstr "커뮤니티 및 도구"
 
@@ -12680,7 +12680,7 @@ msgstr "복구 준비 중"
 msgid "正在获取官方文件列表"
 msgstr "공식 파일 목록을 가져오는 중"
 
-#: module/content_pages.py:29
+#: module/content_pages.py:30
 msgid "游戏文件"
 msgstr "게임 파일"
 
@@ -12692,7 +12692,7 @@ msgstr "사전 다운로드 일시 중지"
 msgid "预下载 {version}"
 msgstr "{version} 사전 다운로드"
 
-#: app/main_window.py:1403
+#: app/main_window.py:1405
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "게임 파일을 업데이트하거나 복구하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -12736,7 +12736,7 @@ msgstr "설정은 저장되었으며 다음에 도우미로 게임을 시작할 
 msgid "HNAUnlocker 已停止，游戏仍在运行"
 msgstr "HNAUnlocker가 중지되었지만 게임은 계속 실행 중입니다"
 
-#: app/content/game_monitor.py:220
+#: app/content/game_monitor.py:243
 msgid "原因：{reason}"
 msgstr "원인: {reason}"
 
@@ -12744,47 +12744,47 @@ msgstr "원인: {reason}"
 msgid "帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"
 msgstr "프레임 상한, 시야각, 페이드 방지는 도우미로 게임을 다시 시작할 때까지 적용되지 않습니다"
 
-#: app/content/game_monitor.py:96
+#: app/content/game_monitor.py:101
 msgid "游戏没有出现"
 msgstr "게임이 나타나지 않았습니다"
 
-#: app/content/game_monitor.py:96
+#: app/content/game_monitor.py:101
 msgid "在启动超时时间内没有发现游戏进程，可以再试一次"
 msgstr "시작 제한 시간 안에 게임 프로세스를 찾지 못했습니다. 다시 시도해 보세요"
 
-#: app/content/game_monitor.py:165
+#: app/content/game_monitor.py:188
 msgid "没能结束游戏"
 msgstr "게임을 종료하지 못했습니다"
 
-#: app/content/game_monitor.py:165
+#: app/content/game_monitor.py:188
 msgid "请手动关闭游戏"
 msgstr "게임을 직접 닫아 주세요"
 
-#: app/content/game_monitor.py:204
+#: app/content/game_monitor.py:227
 msgid "HNAUnlocker 已应用到游戏"
 msgstr "HNAUnlocker를 게임에 적용했습니다"
 
-#: app/content/game_monitor.py:210
+#: app/content/game_monitor.py:233
 msgid "需要更新 HNAUnlocker"
 msgstr "HNAUnlocker를 업데이트해야 합니다"
 
-#: app/content/game_monitor.py:211
+#: app/content/game_monitor.py:234
 msgid "附加到已打开的游戏需要 HNAUnlocker 0.5.0 或以上，可在「设置 → 游戏与启动」中更新"
 msgstr "이미 열린 게임에 적용하려면 HNAUnlocker 0.5.0 이상이 필요합니다. 「설정 → 게임 및 실행」에서 업데이트하세요"
 
-#: app/content/game_monitor.py:215
+#: app/content/game_monitor.py:238
 msgid "未安装 HNAUnlocker"
 msgstr "HNAUnlocker가 설치되어 있지 않습니다"
 
-#: app/content/game_monitor.py:215
+#: app/content/game_monitor.py:238
 msgid "可在「设置 → 游戏与启动」中安装"
 msgstr "「설정 → 게임 및 실행」에서 설치할 수 있습니다"
 
-#: app/content/game_monitor.py:219
+#: app/content/game_monitor.py:242
 msgid "HNAUnlocker 未能应用到游戏"
 msgstr "HNAUnlocker를 게임에 적용하지 못했습니다"
 
-#: app/content/game_monitor.py:221
+#: app/content/game_monitor.py:244
 msgid "可以稍后在主页再试，或重新通过助手启动游戏"
 msgstr "나중에 홈에서 다시 시도하거나 도우미로 게임을 다시 시작하세요"
 
@@ -12839,11 +12839,11 @@ msgstr "HNAUnlocker 미적용 · 클릭하여 적용"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "게임은 실행 중이지만 HNAUnlocker가 연결되어 있지 않습니다"
 
-#: app/main_window.py:1451
+#: app/main_window.py:1453
 msgid "结束游戏？"
 msgstr "게임을 종료할까요?"
 
-#: app/main_window.py:1451
+#: app/main_window.py:1453
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "실행 중인 게임을 닫습니다. 저장하지 않은 진행 상황은 사라질 수 있습니다."
 
@@ -12887,7 +12887,7 @@ msgstr "HNAUnlocker 업데이트 중…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "HNAUnlocker를 Nanafey에 포함된 버전으로 업데이트하는 중입니다"
 
-#: app/main_window.py:1398
+#: app/main_window.py:1400
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker를 업데이트하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -13245,7 +13245,7 @@ msgstr "다른 Miyoushe 계정으로 로그인"
 msgid "米游社关联"
 msgstr "Miyoushe 연결"
 
-#: app/main_window.py:836
+#: app/main_window.py:838
 msgid "正在使用「{name}」"
 msgstr "「{name}」 사용 중"
 
@@ -13265,23 +13265,23 @@ msgstr "게임 폴더의 .nanafey-chunks(기본값). 공간이 부족하면 다�
 msgid "选择下载缓存位置"
 msgstr "다운로드 캐시 위치 선택"
 
-#: app/content/settings/game.py:193
+#: app/content/settings/game.py:195
 msgid "下载线程数"
 msgstr "다운로드 스레드 수"
 
-#: app/content/settings/game.py:194
+#: app/content/settings/game.py:196
 msgid "更新、修复和预下载时同时下载的分块数。网络或硬盘较慢时可以调低"
 msgstr "업데이트·복구·사전 다운로드 시 동시에 받는 청크 수. 네트워크나 디스크가 느리면 낮추세요"
 
-#: app/content/settings/game.py:199
+#: app/content/settings/game.py:201
 msgid "下载限速（MB/s）"
 msgstr "다운로드 속도 제한(MB/s)"
 
-#: app/content/settings/game.py:200
+#: app/content/settings/game.py:202
 msgid "所有下载合计不超过这个速度；0 表示不限速。下一次下载开始时生效"
 msgstr "모든 다운로드 합계가 이 속도를 넘지 않습니다. 0은 제한 없음. 다음 다운로드부터 적용됩니다"
 
-#: app/content/settings/game.py:204
+#: app/content/settings/game.py:206
 msgid "不限速"
 msgstr "제한 없음"
 
@@ -13384,3 +13384,123 @@ msgstr "이 폴더에 다른 파일이 있습니다. 빈 폴더를 선택하거�
 #: app/content/install_dialog.py:104
 msgid "请填写完整的文件夹路径，例如 {example}"
 msgstr "전체 폴더 경로를 입력하세요(예: {example})"
+
+#: app/content/companions_card.py:31
+msgid "找不到这个文件：{path}"
+msgstr "파일을 찾을 수 없습니다: {path}"
+
+#: app/content/companions_card.py:37
+msgid "随游戏关闭"
+msgstr "게임과 함께 종료"
+
+#: app/content/companions_card.py:40
+msgid "游戏退出时关闭这个程序（只关闭由助手启动的那一个）"
+msgstr "게임이 종료되면 이 프로그램을 닫습니다(도우미가 실행한 것만)"
+
+#: app/content/companions_card.py:48
+msgid "移除"
+msgstr "제거"
+
+#: app/content/companions_card.py:66
+msgid "随游戏启动的程序"
+msgstr "게임과 함께 실행할 프로그램"
+
+#: app/content/companions_card.py:67
+msgid "添加程序…"
+msgstr "프로그램 추가…"
+
+#: app/content/companions_card.py:87
+msgid "还没有添加程序。添加后，游戏启动时会自动打开它们，例如录屏、语音或帧率工具"
+msgstr "아직 프로그램이 없습니다. 추가하면 녹화·음성 채팅·프레임 도구 등이 게임 시작 시 자동으로 열립니다"
+
+#: app/content/companions_card.py:92
+msgid "游戏启动时自动打开，已添加 {count} 个，开启 {enabled} 个"
+msgstr "게임 시작 시 자동으로 엽니다: {count}개 추가, {enabled}개 켜짐"
+
+#: app/content/companions_card.py:93
+msgid "游戏启动时自动打开你常用的程序"
+msgstr "게임 시작 시 자주 쓰는 프로그램을 자동으로 엽니다"
+
+#: app/content/companions_card.py:107
+msgid "选择随游戏启动的程序"
+msgstr "게임과 함께 실행할 프로그램 선택"
+
+#: app/content/companions_card.py:108
+msgid "程序或快捷方式 (*.exe *.lnk *.bat *.cmd *.url)"
+msgstr "프로그램 또는 바로 가기 (*.exe *.lnk *.bat *.cmd *.url)"
+
+#: app/content/screenshots.py:99
+msgid "已保存截图"
+msgstr "스크린샷을 저장했습니다"
+
+#: app/content/screenshots.py:102
+msgid "没有找到游戏窗口"
+msgstr "게임 창을 찾지 못했습니다"
+
+#: app/content/screenshots.py:102
+msgid "无法写入截图文件夹，请在设置中换一个文件夹"
+msgstr "스크린샷 폴더에 쓸 수 없습니다. 설정에서 다른 폴더를 선택하세요"
+
+#: app/content/screenshots.py:103
+msgid "游戏画面没能截取，请把游戏切到窗口化或无边框后再试"
+msgstr "게임 화면을 캡처하지 못했습니다. 창 모드나 테두리 없음으로 바꾼 뒤 다시 시도하세요"
+
+#: app/content/screenshots.py:105
+msgid "截图失败"
+msgstr "스크린샷 실패"
+
+#: app/content/screenshots.py:156
+msgid "截图库"
+msgstr "스크린샷 갤러리"
+
+#: app/content/screenshots.py:207
+msgid "还没有截图。游戏运行时按 {key} 截图（设置 → 快捷键 → 游戏截图）"
+msgstr "아직 스크린샷이 없습니다. 게임 실행 중 {key}를 누르세요(설정 → 단축키 → 게임 스크린샷)"
+
+#: app/content/screenshots.py:208
+msgid "还没有截图。可以在「设置 → 快捷键 → 游戏截图」打开截图快捷键"
+msgstr "아직 스크린샷이 없습니다. '설정 → 단축키 → 게임 스크린샷'에서 단축키를 켤 수 있습니다"
+
+#: app/content/screenshots.py:252
+msgid "在文件夹中显示"
+msgstr "폴더에서 보기"
+
+#: app/content/settings/hotkeys.py:19
+msgid "截图保存位置"
+msgstr "스크린샷 저장 위치"
+
+#: app/content/settings/hotkeys.py:25
+msgid "{folder}（默认）"
+msgstr "{folder} (기본값)"
+
+#: app/content/settings/hotkeys.py:28
+msgid "选择截图保存位置"
+msgstr "스크린샷 저장 위치 선택"
+
+#: app/content/settings/hotkeys.py:43
+msgid "截图快捷键"
+msgstr "스크린샷 단축키"
+
+#: app/content/settings/hotkeys.py:44
+msgid "游戏运行时按下按键，在后台截取游戏画面并保存，可在「工具箱 → 截图库」查看"
+msgstr "게임 실행 중 키를 누르면 백그라운드에서 게임 화면을 저장합니다. '도구 → 스크린샷 갤러리'에서 볼 수 있습니다"
+
+#: app/content/settings/hotkeys.py:47
+msgid "截图按键"
+msgstr "스크린샷 키"
+
+#: app/tools_interface.py:88
+msgid "游戏"
+msgstr "게임"
+
+#: app/tools_interface.py:90
+msgid "查看用截图快捷键保存的游戏截图，可以复制、打开所在文件夹或删除"
+msgstr "단축키로 저장한 스크린샷을 보고 복사·폴더 열기·삭제할 수 있습니다"
+
+#: module/tool_catalog.py:14
+msgid "查看用截图快捷键保存的游戏截图"
+msgstr "단축키로 저장한 스크린샷 보기"
+
+#: module/content_pages.py:29
+msgid "随游戏启动"
+msgstr "게임과 함께 실행"

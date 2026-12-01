@@ -114,6 +114,8 @@ SETTINGS = (
     _global('hnaInstallCard', 'HNAUnlocker 程序', 'game', 'launch', link_id='hnaunlocker_install',
         keywords=('安装', '更新', 'install', 'update')),
     _global('launcherPathCard', '启动器路径', 'game', 'launch', ('launcher_path',)),
+    _global('gameCompanionsCard', '随游戏启动的程序', 'game', 'companions', ('game_companions',),
+        keywords=('随游戏启动', '附加程序', '同时启动', 'companion', 'additional program', 'launch with game')),
     _global('gameUpdateCard', '游戏版本', 'game', 'files', link_id='game_update',
         keywords=('更新', '预下载', 'update', 'pre-download', 'version')),
     _global('gameVerifyCard', '校验游戏文件', 'game', 'files', link_id='game_verify',
@@ -165,6 +167,12 @@ SETTINGS = (
     _global('hotkey_auto_battleCard', '自动战斗', 'game', 'keys', ('hotkey_auto_battle',)),
     _global('hotkey_stop_taskCard', '停止任务（全局热键，支持后台）', 'hotkeys', 'keys', ('hotkey_stop_task',)),
     _global('hotkey_pause_taskCard', '暂停/继续任务（全局热键，支持后台）', 'hotkeys', 'keys', ('hotkey_pause_task',)),
+    _global('screenshotHotkeyEnableCard', '截图快捷键', 'hotkeys', 'screenshot', ('screenshot_hotkey_enable',),
+        keywords=('截图', '截屏', 'screenshot', 'F12')),
+    _global('hotkey_screenshotCard', '截图按键', 'hotkeys', 'screenshot', ('hotkey_screenshot',),
+        keywords=('截图', 'screenshot')),
+    _global('screenshotFolderCard', '截图保存位置', 'hotkeys', 'screenshot', ('screenshot_folder',),
+        keywords=('截图', '文件夹', 'screenshot', 'folder')),
 
     # 数据
     _global('folderCard', '数据文件夹', 'data', 'folder', doc='doc:Tutorial#数据保存在哪里', link_id='DataGroup.folderCard'),

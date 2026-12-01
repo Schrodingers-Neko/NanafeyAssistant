@@ -146,3 +146,34 @@ def test_setup_state_follows_the_pinned_release(monkeypatch):
     assert home.unlocker_setup_state(config) == ("", "")
     off = SimpleNamespace(get_value=lambda key, default=None: False)
     assert home.unlocker_setup_state(off) == ("", "")
+
+
+def test_companions_start_when_the_game_starts_and_close_when_it_exits(qtbot, setup, monkeypatch):
+    from module.hna import companions
+    calls = []
+    item = companions.Companion("C:/Tools/tool.exe", close_with_game=True)
+    monkeypatch.setattr(companions, "load", lambda config: (item,))
+    monkeypatch.setattr(companions, "start", lambda listed: calls.append("start") or [companions.Started(item, 5)])
+    monkeypatch.setattr(companions, "stop", lambda started: calls.append(("stop", [s.pid for s in started])) or [])
+    monitor = setup.monitor
+    monitor.poll()                                   # First look: nothing running.
+    setup.scans["now"] = process.Scan(7, True)
+    monitor.poll()                                   # The game started.
+    qtbot.waitUntil(lambda: bool(monitor.companions), timeout=3000)
+    setup.scans["now"] = process.Scan(None, False)
+    monitor.poll()                                   # The game exited.
+    qtbot.waitUntil(lambda: len(calls) == 2, timeout=3000)
+    assert calls == ["start", ("stop", [5])] and monitor.companions == []
+
+
+def test_a_game_already_running_when_nanafey_opens_starts_nothing(qtbot, monkeypatch):
+    from module.hna import companions
+    monkeypatch.setattr(game_monitor, "cfg", SimpleNamespace(get_value=lambda key, default=None: default))
+    monkeypatch.setattr(companions, "load", lambda config: (companions.Companion("C:/x.exe"),))
+    monkeypatch.setattr(companions, "start", lambda listed: pytest.fail("started for a game that was already open"))
+    window = QWidget()
+    qtbot.addWidget(window)
+    monitor = game_monitor.GameMonitor(window, interval=60_000, scan=lambda: process.Scan(7, True))
+    monitor.poll()
+    monitor.poll()
+    assert monitor.running and monitor.companions == []

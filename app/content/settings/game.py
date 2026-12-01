@@ -188,6 +188,8 @@ def build(host):
         tr("自动更新超过这个时间就先停下，已下载的部分会保留，下次继续"),
         parent=host.card_parent,
     )
+    from app.content.companions_card import CompanionsCard
+    host.gameCompanionsCard = CompanionsCard(host.card_parent)
     from module.hna import game_files as files
     host.downloadThreadsCard = SpinBoxSettingCard1(
         "download_threads", FIF.SPEED_HIGH, tr("下载线程数"),

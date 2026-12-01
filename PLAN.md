@@ -496,6 +496,19 @@ the official release.
 
 - Screenshot gallery, launching extra programs with the game (Fufu's AdditionalProgram), and the
   calculator (placeholder).
+
+  **Status (2026-12-01):** *Programs that start with the game* (`module/hna/companions.py`, Settings →
+  游戏与启动 → 随游戏启动): up to 10 programs, each on/off and optionally closed with the game. They
+  start when `GameMonitor` sees the game appear live (whoever started it; not for a game already running
+  when Nanafey opens), skip a program that's already running, and on exit close only the processes
+  Nanafey started (checked by PID and exe, so a reused PID is left alone). Shortcuts and scripts are
+  opened through the shell and can't be closed. They run elevated, like Nanafey.
+  *Screenshots* (`module/hna/screenshot.py`, `app/content/screenshots.py`): Settings → 快捷键 → 游戏截图
+  turns on a global key (F12 by default, off by default) that captures the game window while it runs
+  (PrintWindow full-content, falling back to the screen if that comes back black) into
+  `Pictures/Nanafey Assistant` or a chosen folder; the tray reports the result. Tools → 截图库 shows the
+  folder newest first (thumbnails load off the GUI thread) with a viewer: previous / next, copy, show in
+  folder, delete to the Recycle Bin. Not yet tried against the running game.
 - Keep M7A's notifications and after-task actions.
 - FPS overlay: Fufu's uses ETW tracing; evaluate a Python equivalent later.
 

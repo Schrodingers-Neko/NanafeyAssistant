@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:532
+#: app/main_window.py:534
 msgid "设置"
 msgstr "设置"
 
@@ -42,11 +42,11 @@ msgstr "更新日志"
 msgid "抽卡记录"
 msgstr "抽卡记录"
 
-#: app/main_window.py:504
+#: app/main_window.py:506
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:585
+#: app/main_window.py:587
 msgid "启动游戏"
 msgstr "启动游戏"
 
@@ -110,7 +110,7 @@ msgstr "杂项"
 msgid "账号"
 msgstr "账号"
 
-#: module/content_pages.py:61
+#: module/content_pages.py:63
 msgid "关于"
 msgstr "关于"
 
@@ -724,7 +724,7 @@ msgstr "仅推送错误通知"
 msgid "消息推送格式"
 msgstr "消息推送格式"
 
-#: app/content/settings/game.py:236
+#: app/content/settings/game.py:238
 msgid "启用自动战斗和二倍速检测"
 msgstr "启用自动战斗和二倍速检测"
 
@@ -759,11 +759,11 @@ msgstr "OpenVINO（CPU）"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime（CPU）"
 
-#: app/content/settings/game.py:215
+#: app/content/settings/game.py:217
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "启用自动修改分辨率并关闭自动 HDR"
 
-#: app/content/settings/game.py:216
+#: app/content/settings/game.py:218
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 
@@ -878,11 +878,11 @@ msgstr ""
 "如果喜欢本项目，可以微信赞赏送作者一杯咖啡☕\n"
 "您的支持就是作者开发和维护项目的动力🚀"
 
-#: app/main_window.py:575
+#: app/main_window.py:577
 msgid "显示主界面"
 msgstr "显示主界面"
 
-#: app/main_window.py:580
+#: app/main_window.py:582
 msgid "完整运行"
 msgstr "完整运行"
 
@@ -894,31 +894,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任务正在运行"
 
-#: app/main_window.py:765
+#: app/main_window.py:767
 msgid "请先停止当前任务后再启动新任务"
 msgstr "请先停止当前任务后再启动新任务"
 
-#: app/main_window.py:1208
+#: app/main_window.py:1210
 msgid "配置已更新"
 msgstr "配置已更新"
 
-#: app/main_window.py:1209
+#: app/main_window.py:1211
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "检测到配置文件变化，已自动重新加载"
 
-#: app/main_window.py:1220
+#: app/main_window.py:1222
 msgid "配置加载失败"
 msgstr "配置加载失败"
 
-#: app/main_window.py:1474
+#: app/main_window.py:1476
 msgid "启动成功(＾∀＾●)"
 msgstr "启动成功(＾∀＾●)"
 
-#: app/main_window.py:1398
+#: app/main_window.py:1400
 msgid "启动失败"
 msgstr "启动失败"
 
-#: app/main_window.py:1484
+#: app/main_window.py:1486
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "游戏路径配置错误(╥╯﹏╰╥)"
 
@@ -943,7 +943,7 @@ msgstr "下载成功后，将自动启动云·星穹铁道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在启动游戏(❁´◡`❁)"
 
-#: app/main_window.py:1301
+#: app/main_window.py:1303
 msgid "程序已最小化到托盘"
 msgstr "程序已最小化到托盘"
 
@@ -1030,11 +1030,11 @@ msgstr "自动对话"
 msgid "进入剧情页面后自动开始运行，支持大于等于 1920*1080 的 16:9 分辨率，不支持云·星穹铁道"
 msgstr "进入剧情页面后自动开始运行，支持大于等于 1920*1080 的 16:9 分辨率，不支持云·星穹铁道"
 
-#: app/tools_interface.py:89
+#: app/tools_interface.py:93
 msgid "游戏截图"
 msgstr "游戏截图"
 
-#: app/tools_interface.py:89
+#: app/tools_interface.py:93
 msgid "检查程序获取的图像是否正确，支持OCR识别文字（可用于自行排查异常）"
 msgstr "检查程序获取的图像是否正确，支持OCR识别文字（可用于自行排查异常）"
 
@@ -1239,7 +1239,7 @@ msgstr "常驻跃迁"
 msgid "新手跃迁"
 msgstr "新手跃迁"
 
-#: app/content/game_monitor.py:220
+#: app/content/game_monitor.py:243
 msgid "未知"
 msgstr "未知"
 
@@ -1275,7 +1275,7 @@ msgstr "清空抽卡记录"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "确定要清空抽卡记录吗？此操作不可撤销。"
 
-#: module/settings_registry.py:161
+#: module/settings_registry.py:163
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "秘技（只对清体力和逐光捡金场景生效）"
 
@@ -1287,11 +1287,11 @@ msgstr "地图"
 msgid "跃迁"
 msgstr "跃迁"
 
-#: module/settings_registry.py:165
+#: module/settings_registry.py:167
 msgid "自动战斗"
 msgstr "自动战斗"
 
-#: module/settings_registry.py:166
+#: module/settings_registry.py:168
 msgid "停止任务（全局热键，支持后台）"
 msgstr "停止任务（全局热键，支持后台）"
 
@@ -1302,7 +1302,7 @@ msgstr "按键设置"
 msgid "自动登录"
 msgstr "自动登录"
 
-#: app/overview/shortcut_dialog.py:27
+#: app/content/screenshots.py:161
 msgid "刷新"
 msgstr "刷新"
 
@@ -2707,7 +2707,7 @@ msgstr "鸣潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1064
+#: app/main_window.py:1066
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -2813,19 +2813,19 @@ msgstr "截图失败(╥╯﹏╰╥)"
 msgid "无法获取游戏窗口截图，请确认游戏窗口已打开"
 msgstr "无法获取游戏窗口截图，请确认游戏窗口已打开"
 
-#: app/tools_interface.py:112
+#: app/tools_interface.py:116
 msgid "截图来源"
 msgstr "截图来源"
 
-#: app/tools_interface.py:112
+#: app/tools_interface.py:116
 msgid "请选择截图方式"
 msgstr "请选择截图方式"
 
-#: app/tools_interface.py:89
+#: app/tools_interface.py:93
 msgid "捕获游戏窗口"
 msgstr "捕获游戏窗口"
 
-#: app/tools_interface.py:90
+#: app/tools_interface.py:94
 msgid "手动选择图片"
 msgstr "手动选择图片"
 
@@ -3717,7 +3717,7 @@ msgstr "确定"
 msgid "重返未来 M9A"
 msgstr "重返未来 M9A"
 
-#: module/settings_registry.py:164
+#: module/settings_registry.py:166
 msgid "短信"
 msgstr "短信"
 
@@ -3879,7 +3879,7 @@ msgstr "活动热点通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次运行时发送带有活动热点截图的通知"
 
-#: app/main_window.py:505
+#: app/main_window.py:507
 msgid "流程编排"
 msgstr "流程编排"
 
@@ -4740,11 +4740,11 @@ msgstr "Fate[UBW]角色联动跃迁"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光锥联动跃迁"
 
-#: app/main_window.py:1415
+#: app/main_window.py:1417
 msgid "游戏已在运行"
 msgstr "游戏已在运行"
 
-#: app/main_window.py:1416
+#: app/main_window.py:1418
 msgid "无需重复启动游戏"
 msgstr "无需重复启动游戏"
 
@@ -5075,7 +5075,7 @@ msgstr "执行完成(＾∀＾●)"
 msgid "执行出错"
 msgstr "执行出错"
 
-#: app/main_window.py:1087
+#: app/main_window.py:1089
 msgid "语言切换失败"
 msgstr "语言切换失败"
 
@@ -5232,7 +5232,7 @@ msgstr "按下 {stop} 停止 · {pause} 暂停"
 msgid "继续任务"
 msgstr "继续任务"
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:169
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "暂停/继续任务（全局热键，支持后台）"
 
@@ -5240,7 +5240,7 @@ msgstr "暂停/继续任务（全局热键，支持后台）"
 msgid "按下 {stop} 停止任务"
 msgstr "按下 {stop} 停止任务"
 
-#: app/help/blocks.py:453
+#: app/content/screenshots.py:251
 msgid "复制"
 msgstr "复制"
 
@@ -5548,7 +5548,7 @@ msgstr "开启后，下次启动小助手时将恢复自动对话的开关状态
 msgid "{error}（详情见日志）"
 msgstr "{error}（详情见日志）"
 
-#: app/content/settings/game.py:209
+#: app/content/settings/game.py:211
 msgid "启动器路径"
 msgstr "启动器路径"
 
@@ -5890,18 +5890,18 @@ msgstr ""
 "任务链全部成功后延迟 5 秒关闭，可与退出游戏组合。\n"
 "启用按时任务或等待完成后操作时保持运行。"
 
-#: app/content/settings/game.py:229
+#: app/content/settings/game.py:231
 msgid "启用游戏优化"
 msgstr "启用游戏优化"
 
 msgid "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 msgstr "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 
-#: app/content/settings/game.py:222
+#: app/content/settings/game.py:224
 msgid "任务期间自动降低画质"
 msgstr "任务期间自动降低画质"
 
-#: app/content/settings/game.py:223
+#: app/content/settings/game.py:225
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 
@@ -5979,7 +5979,7 @@ msgstr "等待分身注销超时"
 msgid "会话身份已变化，请在 Windows 中检查分身"
 msgstr "会话身份已变化，请在 Windows 中检查分身"
 
-#: app/tools_interface.py:102
+#: app/tools_interface.py:91
 msgid "打开"
 msgstr "打开"
 
@@ -5995,7 +5995,7 @@ msgstr "重新连接"
 msgid "隐藏"
 msgstr "隐藏"
 
-#: app/main_window.py:877
+#: app/main_window.py:879
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "请先结束主桌面的任务再连接分身"
 
@@ -6007,7 +6007,7 @@ msgstr "正在启动小助手…"
 msgid "等待分身中的小助手启动超时"
 msgstr "等待分身中的小助手启动超时"
 
-#: app/tools_interface.py:101
+#: app/tools_interface.py:105
 msgid "在独立的 Windows 桌面中运行小助手和游戏"
 msgstr "在独立的 Windows 桌面中运行小助手和游戏"
 
@@ -6101,27 +6101,27 @@ msgstr "隐藏窗口"
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 
-#: app/main_window.py:930
+#: app/main_window.py:932
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（运行中）"
 
-#: app/main_window.py:752
+#: app/main_window.py:754
 msgid "桌面分身运行中"
 msgstr "桌面分身运行中"
 
-#: app/main_window.py:938
+#: app/main_window.py:940
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 
-#: app/main_window.py:753
+#: app/main_window.py:755
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 
-#: app/main_window.py:939
+#: app/main_window.py:941
 msgid "打开分身窗口"
 msgstr "打开分身窗口"
 
-#: app/tools_interface.py:101
+#: app/tools_interface.py:105
 msgid "分身正在运行，打开窗口可查看分身画面或注销分身"
 msgstr "分身正在运行，打开窗口可查看分身画面或注销分身"
 
@@ -6885,11 +6885,11 @@ msgstr "用剩余资源刷默认副本"
 msgid "游戏连接"
 msgstr "游戏连接"
 
-#: app/content/settings/game.py:230
+#: app/content/settings/game.py:232
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr "控制自动战斗检测及本地游戏的分辨率与画质调整"
 
-#: app/content/settings/game.py:237
+#: app/content/settings/game.py:239
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr "战斗时检测并补开自动战斗和二倍速"
 
@@ -7158,15 +7158,15 @@ msgstr "长夜"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 
-#: module/settings_registry.py:158
+#: module/settings_registry.py:160
 msgid "自动识别游戏按键"
 msgstr "自动识别游戏按键"
 
-#: module/settings_registry.py:159
+#: module/settings_registry.py:161
 msgid "交互"
 msgstr "交互"
 
-#: module/settings_registry.py:160
+#: module/settings_registry.py:162
 msgid "战斗内角色详情"
 msgstr "战斗内角色详情"
 
@@ -7270,11 +7270,11 @@ msgstr "数据已移到 userdata 文件夹"
 msgid "设置、账号、流程编排和记录现在都保存在这个文件夹里，迁移前的副本在 userdata\\backup。"
 msgstr "设置、账号、流程编排和记录现在都保存在这个文件夹里，迁移前的副本在 userdata\\backup。"
 
-#: app/data_settings.py:34
+#: app/content/screenshots.py:158
 msgid "打开文件夹"
 msgstr "打开文件夹"
 
-#: module/content_pages.py:51
+#: module/content_pages.py:53
 msgid "数据与备份"
 msgstr "数据与备份"
 
@@ -7974,7 +7974,7 @@ msgstr "稍后会自动重试。"
 msgid "相机"
 msgstr "相机"
 
-#: app/main_window.py:502
+#: app/main_window.py:504
 msgid "运行"
 msgstr "运行"
 
@@ -8146,7 +8146,7 @@ msgstr "配置写入已暂停，请恢复后再保存。"
 msgid "操作类型"
 msgstr "操作类型"
 
-#: app/main_window.py:501
+#: app/main_window.py:503
 msgid "任务"
 msgstr "任务"
 
@@ -8234,7 +8234,7 @@ msgstr "主题切换由主窗口管理"
 msgid "云崩铁是否全屏运行"
 msgstr "云崩铁是否全屏运行"
 
-#: module/content_pages.py:33
+#: module/content_pages.py:34
 msgid "任务结束后"
 msgstr "任务结束后"
 
@@ -8242,7 +8242,7 @@ msgstr "任务结束后"
 msgid "保存失败，请稍后重试"
 msgstr "保存失败，请稍后重试"
 
-#: module/content_pages.py:42
+#: module/content_pages.py:43
 msgid "全局热键"
 msgstr "全局热键"
 
@@ -8284,7 +8284,7 @@ msgstr "发送失败，请检查渠道配置"
 msgid "发送成功"
 msgstr "发送成功"
 
-#: module/content_pages.py:58
+#: module/content_pages.py:60
 msgid "启动与权限"
 msgstr "启动与权限"
 
@@ -8324,15 +8324,15 @@ msgstr "地图与队伍"
 msgid "处理每月兑换、光锥叠加和遗器清理。"
 msgstr "处理每月兑换、光锥叠加和遗器清理。"
 
-#: module/content_pages.py:53
+#: module/content_pages.py:55
 msgid "备份与恢复"
 msgstr "备份与恢复"
 
-#: module/content_pages.py:45
+#: module/content_pages.py:47
 msgid "外观"
 msgstr "外观"
 
-#: module/content_pages.py:44
+#: module/content_pages.py:46
 msgid "外观与窗口"
 msgstr "外观与窗口"
 
@@ -8361,7 +8361,7 @@ msgstr "导出角色的属性、光锥、星魂、技能和遗器。"
 msgid "已填写 {count} 个字段"
 msgstr "已填写 {count} 个字段"
 
-#: module/content_pages.py:38
+#: module/content_pages.py:39
 msgid "已添加的渠道"
 msgstr "已添加的渠道"
 
@@ -8413,7 +8413,7 @@ msgstr "按所选星期挑战历战余响。"
 msgid "按月和其他"
 msgstr "按月和其他"
 
-#: module/content_pages.py:39
+#: module/content_pages.py:40
 msgid "推送内容"
 msgstr "推送内容"
 
@@ -8611,11 +8611,11 @@ msgstr "渠道字段需要一起校验"
 msgid "游戏与启动"
 msgstr "游戏与启动"
 
-#: module/content_pages.py:30
+#: module/content_pages.py:31
 msgid "游戏优化"
 msgstr "游戏优化"
 
-#: module/content_pages.py:31
+#: module/content_pages.py:32
 msgid "游戏内按键"
 msgstr "游戏内按键"
 
@@ -8633,14 +8633,14 @@ msgstr "特殊物品领取"
 msgid "用于“回忆一”的队伍配置"
 msgstr "用于“回忆一”的队伍配置"
 
-#: module/settings_registry.py:190
+#: module/settings_registry.py:198
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
 msgid "积分奖励"
 msgstr "积分奖励"
 
-#: module/content_pages.py:46
+#: module/content_pages.py:48
 msgid "窗口"
 msgstr "窗口"
 
@@ -8780,7 +8780,7 @@ msgstr "锄大地运行方式，可选 \"源码\"（source）或 \"集成\"（ex
 msgid "问候区自选背景；留空时使用当前主题的星轨"
 msgstr "问候区自选背景；留空时使用当前主题的星轨"
 
-#: module/content_pages.py:59
+#: module/content_pages.py:61
 msgid "隐私"
 msgstr "隐私"
 
@@ -8794,7 +8794,7 @@ msgstr "领取奖励"
 msgid "领取项目"
 msgstr "领取项目"
 
-#: app/tools_interface.py:86
+#: app/tools_interface.py:88
 msgid "高级"
 msgstr "高级"
 
@@ -9123,7 +9123,7 @@ msgstr "换个说法试试：{words}"
 msgid "搜索「{query}」"
 msgstr "搜索「{query}」"
 
-#: app/main_window.py:1009
+#: app/main_window.py:1011
 msgid "搜索功能、设置、帮助"
 msgstr "搜索功能、设置、帮助"
 
@@ -9135,7 +9135,7 @@ msgstr "搜索设置"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜索设置、任务、帮助和工具"
 
-#: app/main_window.py:1010
+#: app/main_window.py:1012
 msgid "搜索（Ctrl+K）"
 msgstr "搜索（Ctrl+K）"
 
@@ -9304,7 +9304,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 
-#: app/main_window.py:1485
+#: app/main_window.py:1487
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 
@@ -10864,7 +10864,7 @@ msgstr "警告和错误"
 msgid "计划未能启动，请查看运行日志"
 msgstr "计划未能启动，请查看运行日志"
 
-#: app/main_window.py:1432
+#: app/main_window.py:1434
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "请为这个账号设置同一服务器的游戏路径"
 
@@ -11242,7 +11242,7 @@ msgstr "只支持清体力、每日实训、领取奖励和历战余响"
 msgid "只有 Windows 通知"
 msgstr "只有 Windows 通知"
 
-#: app/main_window.py:665
+#: app/main_window.py:667
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「设置 › 高级」重新打开向导"
 
@@ -11404,7 +11404,7 @@ msgstr "支持全部任务，可以在前台运行，也可以设成后台运行
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:663
+#: app/main_window.py:665
 msgid "无法保存设置"
 msgstr "无法保存设置"
 
@@ -11412,7 +11412,7 @@ msgstr "无法保存设置"
 msgid "无法保存设置：{error}"
 msgstr "无法保存设置：{error}"
 
-#: app/main_window.py:644
+#: app/main_window.py:646
 msgid "无法打开首次配置向导"
 msgstr "无法打开首次配置向导"
 
@@ -11714,14 +11714,14 @@ msgstr "游戏已启动，但后台虚拟屏持续输出黑帧，请导出本轮
 msgid "游戏已启动，但后台虚拟屏持续没有新帧，请导出本轮日志反馈"
 msgstr "游戏已启动，但后台虚拟屏持续没有新帧，请导出本轮日志反馈"
 
-#: app/tools_interface.py:85
+#: app/tools_interface.py:87
 msgid "不参与完整运行，需要时单独打开"
 msgstr "不参与完整运行，需要时单独打开"
 
 msgid "游戏辅助"
 msgstr "游戏辅助"
 
-#: app/tools_interface.py:86
+#: app/tools_interface.py:88
 msgid "排查"
 msgstr "排查"
 
@@ -11734,7 +11734,7 @@ msgstr "快捷键 {hotkey}"
 msgid "第三方程序"
 msgstr "第三方程序"
 
-#: module/content_pages.py:63
+#: module/content_pages.py:65
 msgid "社区与工具"
 msgstr "社区与工具"
 
@@ -12571,7 +12571,7 @@ msgstr "正在准备修复"
 msgid "正在获取官方文件列表"
 msgstr "正在获取官方文件列表"
 
-#: module/content_pages.py:29
+#: module/content_pages.py:30
 msgid "游戏文件"
 msgstr "游戏文件"
 
@@ -12583,7 +12583,7 @@ msgstr "暂停预下载"
 msgid "预下载 {version}"
 msgstr "预下载 {version}"
 
-#: app/main_window.py:1403
+#: app/main_window.py:1405
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修复游戏文件，完成后再启动游戏"
 
@@ -12627,7 +12627,7 @@ msgstr "设置已保存，下次通过助手启动游戏时生效"
 msgid "HNAUnlocker 已停止，游戏仍在运行"
 msgstr "HNAUnlocker 已停止，游戏仍在运行"
 
-#: app/content/game_monitor.py:220
+#: app/content/game_monitor.py:243
 msgid "原因：{reason}"
 msgstr "原因：{reason}"
 
@@ -12635,47 +12635,47 @@ msgstr "原因：{reason}"
 msgid "帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"
 msgstr "帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效"
 
-#: app/content/game_monitor.py:96
+#: app/content/game_monitor.py:101
 msgid "游戏没有出现"
 msgstr "游戏没有出现"
 
-#: app/content/game_monitor.py:96
+#: app/content/game_monitor.py:101
 msgid "在启动超时时间内没有发现游戏进程，可以再试一次"
 msgstr "在启动超时时间内没有发现游戏进程，可以再试一次"
 
-#: app/content/game_monitor.py:165
+#: app/content/game_monitor.py:188
 msgid "没能结束游戏"
 msgstr "没能结束游戏"
 
-#: app/content/game_monitor.py:165
+#: app/content/game_monitor.py:188
 msgid "请手动关闭游戏"
 msgstr "请手动关闭游戏"
 
-#: app/content/game_monitor.py:204
+#: app/content/game_monitor.py:227
 msgid "HNAUnlocker 已应用到游戏"
 msgstr "HNAUnlocker 已应用到游戏"
 
-#: app/content/game_monitor.py:210
+#: app/content/game_monitor.py:233
 msgid "需要更新 HNAUnlocker"
 msgstr "需要更新 HNAUnlocker"
 
-#: app/content/game_monitor.py:211
+#: app/content/game_monitor.py:234
 msgid "附加到已打开的游戏需要 HNAUnlocker 0.5.0 或以上，可在「设置 → 游戏与启动」中更新"
 msgstr "附加到已打开的游戏需要 HNAUnlocker 0.5.0 或以上，可在「设置 → 游戏与启动」中更新"
 
-#: app/content/game_monitor.py:215
+#: app/content/game_monitor.py:238
 msgid "未安装 HNAUnlocker"
 msgstr "未安装 HNAUnlocker"
 
-#: app/content/game_monitor.py:215
+#: app/content/game_monitor.py:238
 msgid "可在「设置 → 游戏与启动」中安装"
 msgstr "可在「设置 → 游戏与启动」中安装"
 
-#: app/content/game_monitor.py:219
+#: app/content/game_monitor.py:242
 msgid "HNAUnlocker 未能应用到游戏"
 msgstr "HNAUnlocker 未能应用到游戏"
 
-#: app/content/game_monitor.py:221
+#: app/content/game_monitor.py:244
 msgid "可以稍后在主页再试，或重新通过助手启动游戏"
 msgstr "可以稍后在主页再试，或重新通过助手启动游戏"
 
@@ -12729,11 +12729,11 @@ msgstr "HNAUnlocker 未应用 · 点击应用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 
-#: app/main_window.py:1451
+#: app/main_window.py:1453
 msgid "结束游戏？"
 msgstr "结束游戏？"
 
-#: app/main_window.py:1451
+#: app/main_window.py:1453
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 
@@ -12777,7 +12777,7 @@ msgstr "正在更新 HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 
-#: app/main_window.py:1398
+#: app/main_window.py:1400
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "正在更新 HNAUnlocker，完成后再启动游戏"
 
@@ -13128,7 +13128,7 @@ msgstr "扫码登录另一个米游社账号"
 msgid "米游社关联"
 msgstr "米游社关联"
 
-#: app/main_window.py:836
+#: app/main_window.py:838
 msgid "正在使用「{name}」"
 msgstr "正在使用「{name}」"
 
@@ -13148,23 +13148,23 @@ msgstr "游戏文件夹里的 .nanafey-chunks（默认）。磁盘空间不够�
 msgid "选择下载缓存位置"
 msgstr "选择下载缓存位置"
 
-#: app/content/settings/game.py:193
+#: app/content/settings/game.py:195
 msgid "下载线程数"
 msgstr "下载线程数"
 
-#: app/content/settings/game.py:194
+#: app/content/settings/game.py:196
 msgid "更新、修复和预下载时同时下载的分块数。网络或硬盘较慢时可以调低"
 msgstr "更新、修复和预下载时同时下载的分块数。网络或硬盘较慢时可以调低"
 
-#: app/content/settings/game.py:199
+#: app/content/settings/game.py:201
 msgid "下载限速（MB/s）"
 msgstr "下载限速（MB/s）"
 
-#: app/content/settings/game.py:200
+#: app/content/settings/game.py:202
 msgid "所有下载合计不超过这个速度；0 表示不限速。下一次下载开始时生效"
 msgstr "所有下载合计不超过这个速度；0 表示不限速。下一次下载开始时生效"
 
-#: app/content/settings/game.py:204
+#: app/content/settings/game.py:206
 msgid "不限速"
 msgstr "不限速"
 
@@ -13267,3 +13267,123 @@ msgstr "这个文件夹里有其他文件。请选择空文件夹，或在路径
 #: app/content/install_dialog.py:104
 msgid "请填写完整的文件夹路径，例如 {example}"
 msgstr "请填写完整的文件夹路径，例如 {example}"
+
+#: app/content/companions_card.py:31
+msgid "找不到这个文件：{path}"
+msgstr "找不到这个文件：{path}"
+
+#: app/content/companions_card.py:37
+msgid "随游戏关闭"
+msgstr "随游戏关闭"
+
+#: app/content/companions_card.py:40
+msgid "游戏退出时关闭这个程序（只关闭由助手启动的那一个）"
+msgstr "游戏退出时关闭这个程序（只关闭由助手启动的那一个）"
+
+#: app/content/companions_card.py:48
+msgid "移除"
+msgstr "移除"
+
+#: app/content/companions_card.py:66
+msgid "随游戏启动的程序"
+msgstr "随游戏启动的程序"
+
+#: app/content/companions_card.py:67
+msgid "添加程序…"
+msgstr "添加程序…"
+
+#: app/content/companions_card.py:87
+msgid "还没有添加程序。添加后，游戏启动时会自动打开它们，例如录屏、语音或帧率工具"
+msgstr "还没有添加程序。添加后，游戏启动时会自动打开它们，例如录屏、语音或帧率工具"
+
+#: app/content/companions_card.py:92
+msgid "游戏启动时自动打开，已添加 {count} 个，开启 {enabled} 个"
+msgstr "游戏启动时自动打开，已添加 {count} 个，开启 {enabled} 个"
+
+#: app/content/companions_card.py:93
+msgid "游戏启动时自动打开你常用的程序"
+msgstr "游戏启动时自动打开你常用的程序"
+
+#: app/content/companions_card.py:107
+msgid "选择随游戏启动的程序"
+msgstr "选择随游戏启动的程序"
+
+#: app/content/companions_card.py:108
+msgid "程序或快捷方式 (*.exe *.lnk *.bat *.cmd *.url)"
+msgstr "程序或快捷方式 (*.exe *.lnk *.bat *.cmd *.url)"
+
+#: app/content/screenshots.py:99
+msgid "已保存截图"
+msgstr "已保存截图"
+
+#: app/content/screenshots.py:102
+msgid "没有找到游戏窗口"
+msgstr "没有找到游戏窗口"
+
+#: app/content/screenshots.py:102
+msgid "无法写入截图文件夹，请在设置中换一个文件夹"
+msgstr "无法写入截图文件夹，请在设置中换一个文件夹"
+
+#: app/content/screenshots.py:103
+msgid "游戏画面没能截取，请把游戏切到窗口化或无边框后再试"
+msgstr "游戏画面没能截取，请把游戏切到窗口化或无边框后再试"
+
+#: app/content/screenshots.py:105
+msgid "截图失败"
+msgstr "截图失败"
+
+#: app/content/screenshots.py:156
+msgid "截图库"
+msgstr "截图库"
+
+#: app/content/screenshots.py:207
+msgid "还没有截图。游戏运行时按 {key} 截图（设置 → 快捷键 → 游戏截图）"
+msgstr "还没有截图。游戏运行时按 {key} 截图（设置 → 快捷键 → 游戏截图）"
+
+#: app/content/screenshots.py:208
+msgid "还没有截图。可以在「设置 → 快捷键 → 游戏截图」打开截图快捷键"
+msgstr "还没有截图。可以在「设置 → 快捷键 → 游戏截图」打开截图快捷键"
+
+#: app/content/screenshots.py:252
+msgid "在文件夹中显示"
+msgstr "在文件夹中显示"
+
+#: app/content/settings/hotkeys.py:19
+msgid "截图保存位置"
+msgstr "截图保存位置"
+
+#: app/content/settings/hotkeys.py:25
+msgid "{folder}（默认）"
+msgstr "{folder}（默认）"
+
+#: app/content/settings/hotkeys.py:28
+msgid "选择截图保存位置"
+msgstr "选择截图保存位置"
+
+#: app/content/settings/hotkeys.py:43
+msgid "截图快捷键"
+msgstr "截图快捷键"
+
+#: app/content/settings/hotkeys.py:44
+msgid "游戏运行时按下按键，在后台截取游戏画面并保存，可在「工具箱 → 截图库」查看"
+msgstr "游戏运行时按下按键，在后台截取游戏画面并保存，可在「工具箱 → 截图库」查看"
+
+#: app/content/settings/hotkeys.py:47
+msgid "截图按键"
+msgstr "截图按键"
+
+#: app/tools_interface.py:88
+msgid "游戏"
+msgstr "游戏"
+
+#: app/tools_interface.py:90
+msgid "查看用截图快捷键保存的游戏截图，可以复制、打开所在文件夹或删除"
+msgstr "查看用截图快捷键保存的游戏截图，可以复制、打开所在文件夹或删除"
+
+#: module/tool_catalog.py:14
+msgid "查看用截图快捷键保存的游戏截图"
+msgstr "查看用截图快捷键保存的游戏截图"
+
+#: module/content_pages.py:29
+msgid "随游戏启动"
+msgstr "随游戏启动"

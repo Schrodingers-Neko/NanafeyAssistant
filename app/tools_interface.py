@@ -30,6 +30,7 @@ class ToolsInterface(ScrollArea):
 
         self.toolsLabel = TitleLabel(self.scrollWidget)
         self.subtitleLabel = secondary(BodyLabel(self.scrollWidget))
+        self.galleryCard = ToolCard(FIF.PHOTO, self.scrollWidget)
         self.gameScreenshotCard = ScreenshotCard(FIF.CAMERA, self.scrollWidget)
         self.desktopTwinCard = ToolCard(FIF.APPLICATION, self.scrollWidget)
         self.twinPill = Pill(self.desktopTwinCard)
@@ -39,6 +40,7 @@ class ToolsInterface(ScrollArea):
 
         self.grid = ToolGrid(self.scrollWidget)
         self.groupLabels = (
+            self.grid.addGroup(self.galleryCard),
             self.grid.addGroup(self.gameScreenshotCard),
             self.grid.addGroup(self.desktopTwinCard, beside=True),
         )
@@ -83,8 +85,10 @@ class ToolsInterface(ScrollArea):
     def _setTexts(self):
         self.toolsLabel.setText(tr('工具箱'))
         self.subtitleLabel.setText(tr('不参与完整运行，需要时单独打开'))
-        for label, text in zip(self.groupLabels, (tr('排查'), tr('高级'))):
+        for label, text in zip(self.groupLabels, (tr('游戏'), tr('排查'), tr('高级'))):
             label.setText(text)
+        self.galleryCard.setTexts(tr('截图库'), tr('查看用截图快捷键保存的游戏截图，可以复制、打开所在文件夹或删除'),
+                                  tr('打开'))
         self.gameScreenshotCard.setTexts(
             tr('游戏截图'), tr('检查程序获取的图像是否正确，支持OCR识别文字（可用于自行排查异常）'), tr('捕获游戏窗口'))
         self.gameScreenshotCard.fileButton.setText(tr('手动选择图片'))
@@ -148,6 +152,11 @@ class ToolsInterface(ScrollArea):
         self.gameScreenshotCard.captureClicked.connect(self.__captureScreenshot)
         self.gameScreenshotCard.fileClicked.connect(self.__openScreenshotFile)
         self.desktopTwinCard.clicked.connect(self.openDesktopTwin)
+        self.galleryCard.clicked.connect(self.openGallery)
+
+    def openGallery(self):
+        from .content.screenshots import GalleryDialog
+        GalleryDialog(self.window()).exec()
 
     def openDesktopTwin(self):
         if sys.platform != "win32" or in_desktop_twin():

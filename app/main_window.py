@@ -439,6 +439,8 @@ class MainWindow(FluentWindow):
         from .content.game_monitor import monitor_for
         self.gameFiles = service_for(self)  # Shared by Home and Settings → Game → Game files.
         self.gameMonitor = monitor_for(self)  # Is the game running (whoever started it); launch, end, attach.
+        from .content.screenshots import hotkey_for
+        self.screenshotHotkey = hotkey_for(self, self.gameMonitor)  # Settings → 快捷键 → 游戏截图
         from .content.hna_setup import updater_for
         self.unlockerUpdater = updater_for(self)  # Brings HNAUnlocker up to the pinned release without asking.
         self.gameMonitor.changed.connect(self.unlockerUpdater.maybe_update)

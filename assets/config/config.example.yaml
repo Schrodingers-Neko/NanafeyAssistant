@@ -58,6 +58,10 @@ download_threads: 8 # 更新、修复、预下载时同时下载的分块数，1
 download_speed_limit: 0 # 下载限速（MB/s），0 表示不限速。
 download_cache_dir: '' # 下载缓存位置；留空时放在游戏文件夹的 .nanafey-chunks 里。
 game_install_folder: '' # 没完成的游戏安装所在的文件夹，用于「继续安装」；安装完成后清空。
+screenshot_hotkey_enable: false # 游戏运行时按快捷键截取游戏画面。
+hotkey_screenshot: f12 # 截图快捷键。
+screenshot_folder: '' # 截图保存位置；留空时为「图片\Nanafey Assistant」。
+game_companions: [] # 随游戏启动的程序：每项 path（路径）、enabled（是否启用）、close_with_game（游戏退出时关闭）、args（参数）。
 
 # HNAUnlocker：通过它启动游戏，应用帧率、视场角和防角色淡出（独立程序，GPL-3.0）
 game_server: auto # 游戏服务器，可选值："auto"（跟随所选客户端）, "cn"（国服）, "global"（国际服）。决定主页资讯、账号注册表和游戏下载的来源。

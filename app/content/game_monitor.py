@@ -56,6 +56,7 @@ class GameMonitor(QObject):
         self.attaching = False
         self.ending = False
         self.attempted = set()        # Game PIDs automatic attaching already tried
+        self.companions = []          # Programs started with the game (module.hna.companions.Started)
         self._jobs = set()
         self.timer = QTimer(self)
         self.timer.setInterval(interval)
@@ -84,7 +85,11 @@ class GameMonitor(QObject):
         if not scan.known:
             return
         changed = scan != self.scan
-        self.scan = scan
+        previous, self.scan = self.scan, scan
+        if previous.known and previous.game_pid is None and scan.game_pid is not None:
+            self._startCompanions()
+        elif previous.known and previous.game_pid is not None and scan.game_pid is None:
+            self._stopCompanions()
         if self.launching:
             if scan.game_pid is not None:
                 self.launching, self.controller = False, None
@@ -100,6 +105,24 @@ class GameMonitor(QObject):
             self.attach(automatic=True)
         if changed:
             self.changed.emit()
+
+    def _startCompanions(self):
+        """The game just started (seen live, not already running when Nanafey opened): start the user's
+        programs that go with it."""
+        from module.hna import companions
+        listed = companions.load(cfg)
+        if not any(item.enabled for item in listed):
+            return
+
+        def done(result):
+            self.companions = result if isinstance(result, list) else []
+        self._run(lambda: companions.start(listed), done)
+
+    def _stopCompanions(self):
+        started, self.companions = self.companions, []
+        if any(item.companion.close_with_game and item.pid for item in started):
+            from module.hna import companions
+            self._run(lambda: companions.stop(started), lambda _result: None)
 
     def _launch_limit(self):
         try:
