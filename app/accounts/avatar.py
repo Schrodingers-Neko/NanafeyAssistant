@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QWidget
 
 from app.pages import style
 
-GRADIENTS = (("#d6739f", "#6f93dc"), ("#7c6be0", "#4fb3c6"), ("#e08a3c", "#d9546b"),
+GRADIENTS = (("#6cc0eb", "#2f7cbc"), ("#7c6be0", "#4fb3c6"), ("#e08a3c", "#d9546b"),
              ("#4fae8a", "#4a86cf"), ("#a772dc", "#d974a3"), ("#c2912f", "#5fa25a"))
 
 
