@@ -202,7 +202,23 @@ def test_refusal_by_open_window_hands_over_without_headless(monkeypatch):
     controller = make_controller(session(unlocker.EXIT_REFUSED))
     controller.recover_failed_unlocker()
     assert launch.call_args.args[2].headless is False
+    assert launch.call_args.args[3] == ("-force-d3d12",)  # Game arguments go through HNAUnlocker too.
     controller._start_directly.assert_not_called()
+
+
+def test_every_launch_uses_direct3d_12_like_the_official_launcher(monkeypatch, tmp_path):
+    from module import hna
+    from module.game import local
+    assert hna.GAME_ARGUMENTS == ("-force-d3d12",)
+    command = unlocker.build_command("H.exe", GAME, unlocker.UnlockerOptions(60, 0.0, True, True, headless=True),
+                                     hna.GAME_ARGUMENTS)
+    assert command[-2:] == ["--", "-force-d3d12"]
+    controller = local.LocalGameController.__new__(local.LocalGameController)
+    controller.logger, controller.game_path = Mock(), GAME
+    ran = []
+    monkeypatch.setattr(local.os, "system", lambda line: ran.append(line) or 0)
+    assert controller._start_directly()
+    assert ran[0].endswith(f'"{GAME}" -force-d3d12')
 
 
 def test_status_report_is_bounded_and_never_raises(tmp_path):

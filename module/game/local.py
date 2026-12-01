@@ -109,7 +109,9 @@ class LocalGameController(GameControllerBase):
 
     def _start_directly(self) -> bool:
         game_folder = self.game_path.rpartition('\\')[0]
-        if not os.system(f'cmd /C start "" /D "{game_folder}" "{self.game_path}"'):
+        from module.hna import GAME_ARGUMENTS
+        arguments = " ".join(GAME_ARGUMENTS)
+        if not os.system(f'cmd /C start "" /D "{game_folder}" "{self.game_path}" {arguments}'):
             self.launched_new_process = True
             self.log_info(f"游戏启动：{self.game_path}")
             return True
@@ -117,7 +119,7 @@ class LocalGameController(GameControllerBase):
             self.log_error("启动游戏时发生错误")
             try:
                 # 为什么有的用户环境变量内没有cmd呢？
-                subprocess.Popen(self.game_path)
+                subprocess.Popen([self.game_path, *GAME_ARGUMENTS], cwd=game_folder)
                 self.launched_new_process = True
                 self.log_info(f"游戏启动：{self.game_path}")
                 return True
@@ -155,7 +157,8 @@ class LocalGameController(GameControllerBase):
             timeout = int(self._config.get_value("start_game_timeout", 10) or 10) * 60
             extra = {"status_file": status_file, "timeout": timeout}
         try:
-            process = unlocker.launch(path, self.game_path, options, **extra)
+            from module.hna import GAME_ARGUMENTS
+            process = unlocker.launch(path, self.game_path, options, GAME_ARGUMENTS, **extra)
         except OSError as error:
             self.log_error(f"启动 HNAUnlocker 失败：{error}，改为直接启动游戏")
             return False
@@ -183,7 +186,9 @@ class LocalGameController(GameControllerBase):
         if code == unlocker.EXIT_REFUSED and session.options.headless:
             # A visible HNAUnlocker window refuses headless sessions; it accepts the same options without it.
             try:
-                unlocker.launch(session.path, self.game_path, replace(session.options, headless=False))
+                from module.hna import GAME_ARGUMENTS
+                unlocker.launch(session.path, self.game_path, replace(session.options, headless=False),
+                                GAME_ARGUMENTS)
                 self.log_info("已有 HNAUnlocker 窗口，改由该窗口启动游戏")
                 return
             except OSError as error:
