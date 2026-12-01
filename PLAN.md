@@ -446,8 +446,19 @@ the official release.
      3. If tickets work: ticket-based switching with snapshot fallback (this closes M2 step 6 without
         S2), then automatic linking from roles.
      4. After the official release: check-in, daily note, data center and gacha history on the link.
-   - **Library.** genshin.py (MIT) as planned, after checking it covers CN QR login, profile info and
-     auth tickets; port the gaps from Fufu's C#, which does all three (and the device fingerprint).
+   - **Library.** Not genshin.py after all: `module/hoyo/client.py` is a small `requests` port of Fufu's
+     C# (app QR sign-in, stoken exchanges, profile, roles, auth ticket), no new dependency.
+
+   **Status (2026-11-30):** the library side of "now" is in. `module/hoyo/client.py` signs in by
+   Miyoushe app QR, reads the profile and the roles, and creates auth tickets; `module/hoyo/store.py`
+   keeps passports in `accounts/passports.yaml` (nickname, avatar, roles) with the tokens in
+   `accounts/passports/<id>.bin` (DPAPI) and a stable device id. Miyoushe refused the direct
+   stoken → web-cookie exchange for this client ("use the latest version", -464), so, like Fufu, it
+   falls back to signing a web QR code with the stoken and reading the v2 cookies it sets. Tried on the
+   user's account: sign-in, the fallback, the profile (nickname, avatar, frame), 7 roles including
+   Nexus Anima, and auth tickets for `abc_cn`, `bh3_cn` and `hk4e_cn` all worked (S7). No device
+   fingerprint was needed so far. Next: the sign-in dialog and avatar in the UI, manual linking, token
+   refresh, and a `login_auth_ticket` launch test with the user.
 2. **Placeholder pages** reading "Available after the official release" for daily check-in,
    community check-in, the reward calendar, daily note, data center and calculator.
 3. **Gacha log:** re-target M7A's `module/gacha` (records, stats, UIGF export) to Nexus Anima pool
@@ -491,7 +502,7 @@ the official release.
 | S2 | Nexus Anima's registry value names for the login session and graphics settings. **Partly answered:** key `HKCU\Software\miHoYo\ABC` (CN beta), login session `MIHOYOSDK_ADL_PROD_CN_h3123967166`, Unity `Screenmanager *` values for resolution. Still unknown: where the client keeps the logged-in UID. | M2 |
 | S3 | Gacha endpoint and where the auth key lives (game web cache?). **Answered for the CN beta (2026-11-30): there is none to recover.** The history screen is drawn by the game, not a web page: opening and scrolling it wrote nothing to `webCaches` (`data_2` unchanged since 26 Nov), started no web view, and the game's only new HTTPS connection was to `abc-log-upload.mihoyo.com` (telemetry); the records come over the game server's UDP connection. Star Rail's method (cached `getGachaLog?authkey=…` in `data_2`, as M7A and Star Rail Station do) can't apply. Revisit at the official release: an official web history page or a Miyoushe/HoYoLAB key for `abc_cn` (`genAuthKey`) would make it possible. | M5 |
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
-| S7 | Does Miyoushe already know the beta? Does `getUserGameRolesByCookie` return roles for `abc_cn`, and does `createAuthTicketByGameBiz` (`login_auth_ticket=` launch, as Fufu does for Genshin) work for it? A yes to tickets closes M2 step 6 without S2. | M2, M5 |
+| S7 | Does Miyoushe already know the beta? **Yes (2026-11-30):** after a Miyoushe QR sign-in, `getUserGameRolesByCookie` lists the user's beta character (`abc_cn`, region `prod_cb301_cn` "幸福测试1服", level 38) next to their other games, and `createAuthTicketByGameBiz` issues a ticket for `abc_cn` just as it does for `bh3_cn` and `hk4e_cn`. Not yet tried: launching `NexusAnima.exe login_auth_ticket=<ticket>` (it signs the game in, so it waits for the user). If that works, M2 step 6 closes without S2. | M2, M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
 | S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |
 

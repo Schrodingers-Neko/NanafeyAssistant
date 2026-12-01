@@ -40,11 +40,13 @@ It builds on the projects below. Each keeps its own license and copyright.
 
 ## Planned dependencies
 
-### genshin.py *(planned for milestone M5)*
+### genshin.py *(considered for milestone M5, not used so far)*
 
 - Source: https://github.com/thesadru/genshin.py
 - License: MIT
-- Use: HoYoLAB / Miyoushe login, check-in and gacha APIs.
+- Use: was planned for HoYoLAB / Miyoushe login, check-in and gacha APIs. Miyoushe sign-in, profile,
+  roles and auth tickets are instead a small `requests`-based port of FufuLauncher's C#
+  (`module/hoyo/client.py`), which avoids genshin.py's async stack (aiohttp, pydantic).
 
 ## Removed from the fork
 
