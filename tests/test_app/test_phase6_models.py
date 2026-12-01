@@ -389,7 +389,129 @@ def test_unsupported_host_keeps_single_account_behavior(
         store.index_path.unlink()
         model.refresh()
         page.refresh()
-        assert page.stack.currentWidget() is page.empty and "Windows" in page.empty.textLabel.text()
+        assert page.stack.currentWidget() is page.empty and "Windows" in page.empty.notice.textLabel.text()
         assert not page.empty.addButton.isEnabled()
     finally:
         controller.cleanup()
+
+
+# ── Accounts page rework: Miyoushe links, characters found on Miyoushe, the switcher ────────────────
+
+def _passports(host, roles):
+    """A fake Miyoushe sign-in for the host window (fake DPAPI, no network)."""
+    from app.content.passport_model import PassportModel
+    from module.hoyo import client
+    from module.hoyo.store import PassportStore
+    store = PassportStore(protect=lambda data: data[::-1], unprotect=lambda data: data[::-1])
+    store.save("cn", client.Tokens("10001", "mid1", "fake"), client.Profile("10001", "测试昵称", ""), roles)
+    host.passportModel = PassportModel(host, store=store)
+    return host.passportModel
+
+
+def _role(uid, level=38, region="幸福测试1服"):
+    from module.hoyo.client import Role
+    return Role("abc_cn", "prod_cb301_cn", uid, "因缘师", level, region)
+
+
+def test_store_adds_an_account_from_miyoushe_and_keeps_its_link(host):
+    store = host.accountModel.store
+    store.add("100000123", server="cn", name="找到的号")
+    row = store.account("100000123")
+    assert row["name"] == "找到的号" and type(row["color"]) is int and not store.path("100000123", "login.reg").exists()
+    with pytest.raises(ValueError):
+        store.add("100000123")
+    store.update(A, passport="cn_10001")
+    store.update(B, passport="none")
+    assert store.account(A)["passport"] == "cn_10001" and store.account(B)["passport"] == "none"
+    with pytest.raises(ValueError):
+        store.update(A, passport="../secret")
+    host.accountModel.refresh()
+    info = next(a for a in host.accountModel.accounts() if a.uid == "100000123")
+    assert info.login == "missing" and info.passport == ""
+
+
+def test_page_lists_found_characters_and_adds_one(host, qtbot, monkeypatch):
+    from app import accounts_interface
+    passports = _passports(host, [_role(A), _role("100000999", 12, "幸福测试2服")])
+    monkeypatch.setattr(accounts_interface.InfoBar, "success", lambda *a, **k: None)
+    page = accounts_interface.AccountsInterface(host)
+    page.refresh()
+    assert [row.role.game_uid for row in page.panel.found.rows] == ["100000999"]
+    assert [row.passport.id for row in page.panel.passports.rows] == ["cn_10001"]
+    page.panel.found.rows[0].addButton.click()
+    assert "100000999" in [a.uid for a in host.accountModel.accounts()]
+    assert page.panel.found.rows == [] and page.selected() == "100000999"
+    assert passports.unclaimed([a.uid for a in host.accountModel.accounts()]) == ()
+
+
+def test_profile_card_links_and_unlinks_miyoushe(host, qtbot):
+    from app import accounts_interface
+    from app.accounts import avatar
+    passports = _passports(host, [_role(A)])
+
+    def link(uid, server):
+        info = next((a for a in host.accountModel.accounts() if a.uid == uid), None)
+        passport = passports.linked(uid, server, info.passport if info else "")
+        role = passports.role_for(passport, uid)
+        return avatar.Linked(passport.id, passport.nickname, None, role.level if role else 0) if passport else None
+
+    avatar.set_link_source(link)
+    try:
+        page = accounts_interface.AccountsInterface(host)
+        page.refresh()
+        page.showAccount(A)
+        header = page.detail.header
+        assert "Lv.38" in header.lineLabel.fullText() and header.chip.button.text() == "更改"
+        assert "测试昵称" in header.chip.label.text()
+        page._link(A, "none")
+        page.showAccount(A)
+        assert header.chip.label.text() == "未关联米游社" and header.chip.button.text() == "关联"
+        page._link(B, "cn_10001")
+        page.showAccount(B)
+        assert "测试昵称" in header.chip.label.text()
+    finally:
+        avatar.set_link_source(None)
+
+
+def test_switcher_shows_the_current_account_and_opens_upward(host, qtbot):
+    from PySide6.QtCore import QPoint
+    from app.accounts.switcher import AccountSwitcher
+    passports = _passports(host, [_role(A), _role("100000999", 12, "幸福测试2服")])
+    model = host.accountModel
+    host.resize(900, 700)
+    host.show()
+    target = QWidget(host)
+    target.setGeometry(4, 600, 40, 40)
+    target.show()
+    switcher = AccountSwitcher(model, passports)
+    assert switcher.profile.nameLabel.text() == "虚构甲" and switcher.profile.guest.isHidden()
+    rows = [(row.info.uid if row.info else row.role.game_uid) for row in switcher.rows]
+    assert rows == [B, "100000999"]
+    clicked = []
+    switcher.accountClicked.connect(clicked.append)
+    switcher.rows[0].click()
+    assert clicked == [B]
+    flyout = AccountSwitcher(model, passports).open(target)
+    qtbot.waitUntil(lambda: flyout.isVisible())
+    bottom = target.mapToGlobal(QPoint(0, target.height())).y()
+    assert flyout.geometry().top() < target.mapToGlobal(QPoint(0, 0)).y()  # Grows upward…
+    assert flyout.geometry().bottom() <= bottom + 40  # …and doesn't hang below the avatar.
+    flyout.close()
+
+
+def test_switcher_without_accounts_offers_both_ways_in(host, qtbot, monkeypatch):
+    from app.accounts.switcher import AccountSwitcher
+    from app.content.passport_model import PassportModel
+    from module.hoyo.store import PassportStore
+    model = host.accountModel
+    monkeypatch.setattr(model, "accounts", lambda: ())
+    monkeypatch.setattr(model, "shown", lambda: None)
+    passports = PassportModel(host, store=PassportStore(protect=bytes, unprotect=bytes))
+    switcher = AccountSwitcher(model, passports)
+    assert not switcher.profile.guest.isHidden() and switcher.profile.nameLabel.text() == "因缘师"
+    asked = []
+    switcher.signInClicked.connect(lambda: asked.append("sign in"))
+    switcher.addClicked.connect(lambda: asked.append("import"))
+    switcher.profile.signInButton.click()
+    switcher.profile.importButton.click()
+    assert asked == ["sign in", "import"]

@@ -1,7 +1,7 @@
-"""账号页右侧：所选账号的登录、任务方案和最近 7 天结果。"""
+"""账号页右侧：所选账号的资料卡（含米游社关联）、登录、任务方案（含最近 7 天）和收起的「更多设置」。"""
 from datetime import datetime
 
-from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QHBoxLayout, QToolTip, QVBoxLayout, QWidget
 from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIcon, IconWidget, PushButton, RoundMenu,
@@ -12,8 +12,8 @@ from app.overview.widgets import ElidedLabel, LinkButton, Pill
 from app.pages import style
 from app.pages.common import Divider, NoticeStrip, bare_switch, icon_of, popup_menu, secondary
 from module.localization import tr
-from .account_list import account_line, server_text
-from .avatar import Avatar
+from .account_list import server_text
+from .avatar import Avatar, linked
 
 DAY = {"success": ("success", "check"), "partial": ("warning", "alert"), "failed": ("error", "cross"),
        "stopped": ("neutral", "dash"), "none": ("neutral", "dash")}
@@ -77,25 +77,69 @@ class Group(QWidget):
         return widget
 
 
+class MiyousheChip(QWidget):
+    """「(头像) 米游社 · 昵称 · 更改」，或没有关联时「未关联米游社 · 关联」。"""
+    clicked = Signal(QPoint)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.avatar = Avatar(20, self)
+        self.label = BodyLabel(self)
+        self.label.setFont(style.font(13))
+        self.button = LinkButton("", self, size=13)
+        self.button.clicked.connect(lambda: self.clicked.emit(self.button.mapToGlobal(self.button.rect().bottomLeft())))
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(6, 4, 12, 4)
+        layout.setSpacing(8)
+        layout.addWidget(self.avatar)
+        layout.addWidget(self.label)
+        layout.addWidget(self.button)
+
+    def setLink(self, link, *, signed_in):
+        if link is not None:
+            self.avatar.setAccount(0, link.nickname or "米", pixmap=link.photo)
+            self.avatar.show()
+            text = tr("米游社 · {name}").format(name=link.nickname or tr("米游社用户"))
+            if link.expired:
+                text += " · " + tr("登录已失效")
+            self.label.setText(text)
+            self.button.setText(tr("更改"))
+        else:
+            self.avatar.hide()
+            self.label.setText(tr("未关联米游社") if signed_in else tr("未登录米游社"))
+            self.button.setText(tr("关联") if signed_in else tr("扫码登录"))
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(style.inset_fill())
+        rect = QRectF(self.rect())
+        painter.drawRoundedRect(rect, rect.height() / 2, rect.height() / 2)
+
+
 class HeaderCard(SimpleCardWidget):
+    """The selected account's profile card: avatar, name, server · UID · level, its Miyoushe link and actions."""
     renameClicked = Signal()
     switchClicked = Signal()
     runClicked = Signal()
     rotateToggled = Signal(bool)
     folderClicked = Signal()
     deleteClicked = Signal()
+    miyousheClicked = Signal(QPoint)
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setBorderRadius(8)
-        self.avatar = Avatar(48, self)
-        self.nameLabel = ElidedLabel(self, size=20)
-        self.nameLabel.setFont(style.strong(20))
+        self.avatar = Avatar(76, self)
+        self.nameLabel = ElidedLabel(self, size=22)
+        self.nameLabel.setFont(style.strong(22))
         self.renameButton = TransparentToolButton(FluentIcon.EDIT, self)
         self.renameButton.setFixedSize(28, 28)
         self.renameButton.clicked.connect(self.renameClicked)
-        self.lineLabel = secondary(ElidedLabel(self, size=13))
-        self.planPill = Pill(self)
+        self.lineLabel = secondary(ElidedLabel(self, size=14))
+        self.chip = MiyousheChip(self)
+        self.chip.clicked.connect(self.miyousheClicked)
         self.switchButton = PushButton(self)
         self.switchButton.clicked.connect(self.switchClicked)
         self.runButton = PushButton(self)
@@ -111,63 +155,58 @@ class HeaderCard(SimpleCardWidget):
         name.addWidget(self.nameLabel)
         name.addWidget(self.renameButton)
         name.addStretch(1)
-        line = QHBoxLayout()
-        line.setSpacing(8)
-        line.addWidget(self.lineLabel)
-        line.addWidget(self.planPill)
-        line.addStretch(1)
+        chip = QHBoxLayout()
+        chip.addWidget(self.chip)
+        chip.addStretch(1)
         column = QVBoxLayout()
-        column.setSpacing(4)
+        column.setSpacing(6)
         column.addLayout(name)
-        column.addLayout(line)
+        column.addWidget(self.lineLabel)
+        column.addSpacing(2)
+        column.addLayout(chip)
         self.buttons = QHBoxLayout()
         self.buttons.setSpacing(8)
         self.buttons.addWidget(self.switchButton)
         self.buttons.addWidget(self.runButton)
         self.buttons.addWidget(self.moreButton)
+        buttons = QVBoxLayout()
+        buttons.addLayout(self.buttons)
+        buttons.addStretch(1)
         top = QHBoxLayout()
-        top.setSpacing(14)
-        top.addWidget(self.avatar)
+        top.setSpacing(18)
+        top.addWidget(self.avatar, 0, Qt.AlignmentFlag.AlignTop)
         top.addLayout(column, 1)
-        top.addLayout(self.buttons)
+        top.addLayout(buttons)
         self.setLayout(top)
-        top.setContentsMargins(18, 16, 14, 16)
+        top.setContentsMargins(20, 18, 16, 18)
 
-    def event(self, event):
-        # 按钮文字或字体变了也会改变可用宽度，不只是缩放窗口。
-        if event.type() in (QEvent.Type.Resize, QEvent.Type.LayoutRequest) and hasattr(self, "buttons"):
-            self._fit()
-        return super().event(event)
-
-    def _fit(self):
-        """名字一栏放不下方案胶囊时收起它，下面的「任务方案」里也有。"""
-        column = self.width() - 32 - 48 - 14 * 2 - self.buttons.sizeHint().width()
-        needed = self.lineLabel.sizeHint().width() + 20 + self.planPill.sizeHint().width()
-        self.planPill.setVisible(self._active and needed <= column)
-
-    def setAccount(self, info, *, active, current, busy):
-        """active：多账号生效；current：界面正在查看和编辑的账号；busy：有任务在运行。"""
+    def setAccount(self, info, *, active, current, busy, signed_in=False):
+        """active：多账号生效；current：正在使用的账号；busy：有任务在运行；signed_in：有米游社登录。"""
         self._active, self._rotate = active, info.rotate
-        from .avatar import photo_for
-        self.avatar.setAccount(info.color, info.name, pixmap=photo_for(info.uid, info.server))
+        link = linked(info.uid, info.server)
+        self.avatar.setAccount(info.color, info.name, pixmap=link.photo if link else None, badge=link is not None)
         self.nameLabel.setFullText(info.name)
-        self.lineLabel.setFullText(account_line(info))
-        self.planPill.setPill(tr("任务方案：独立") if info.plan == "independent" else tr("任务方案：共享"),
-                              "neutral")
+        parts = [server_text(info.server)]
+        if link is not None and link.region_name:
+            parts.append(link.region_name)
+        parts.append(f"UID {info.masked}")
+        if link is not None and link.level:
+            parts.append(f"Lv.{link.level}")
+        self.lineLabel.setFullText(" · ".join(filter(None, parts)))
+        self.chip.setLink(link, signed_in=signed_in)
         if active:
-            self.switchButton.setIcon(FluentIcon.PEOPLE)
+            self.switchButton.setIcon(FluentIcon.ACCEPT if current else FluentIcon.PEOPLE)
             self.switchButton.setText(tr("正在使用") if current else tr("切换到此账号"))
             self.switchButton.setEnabled(not current)
             self.switchButton.setToolTip(tr("任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"))
         else:
-            self.switchButton.setIcon(FluentIcon.PEOPLE)
+            self.switchButton.setIcon(FluentIcon.ACCEPT if info.logged_in else FluentIcon.PEOPLE)
             self.switchButton.setText(tr("当前登录") if info.logged_in else tr("切换登录"))
             self.switchButton.setEnabled(not info.logged_in and info.login != "missing")
             self.switchButton.setToolTip(tr("把这个账号的登录信息写回游戏，需要先退出游戏"))
         self.runButton.setVisible(active)
         self.runButton.setText(tr("只运行此账号"))
         self.runButton.setEnabled(not busy)
-        self._fit()
 
     def _openMenu(self):
         menu = RoundMenu(parent=self)
@@ -185,9 +224,6 @@ class LoginGroup(Group):
     credentialsClicked = Signal()
     clearCredentialsClicked = Signal()
     autoLoginToggled = Signal(bool)
-    pathClicked = Signal()
-    pathCleared = Signal()
-    hourChanged = Signal(object)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -201,15 +237,6 @@ class LoginGroup(Group):
         self.credentialsButton.clicked.connect(self._openCredentials)
         self.autoSwitch = self.credentialsRow.addTrailing(bare_switch(self))
         self.autoSwitch.checkedChanged.connect(self.autoLoginToggled)
-        self.clientRow = self.addRow(Row(self.card))
-        self.clearPathButton = self.clientRow.addTrailing(LinkButton("", self, size=13))
-        self.clearPathButton.clicked.connect(self.pathCleared)
-        self.pathButton = self.clientRow.addTrailing(PushButton(self))
-        self.pathButton.clicked.connect(self.pathClicked)
-        self.hourRow = self.addRow(Row(self.card))
-        self.hourCombo = self.hourRow.addTrailing(ComboBox(self))
-        self.hourCombo.setMinimumWidth(150)
-        self.hourCombo.currentIndexChanged.connect(self._hourChanged)
         self._saved = False
 
     def _openCredentials(self):
@@ -221,11 +248,7 @@ class LoginGroup(Group):
         menu.addAction(Action(FluentIcon.DELETE, tr("清除保存的密码"), triggered=lambda: self.clearCredentialsClicked.emit()))
         popup_menu(self, menu, self.credentialsButton.mapToGlobal(self.credentialsButton.rect().bottomLeft()))
 
-    def _hourChanged(self, index):
-        if index >= 0:
-            self.hourChanged.emit(self.hourCombo.itemData(index))
-
-    def setAccount(self, info, *, active, default_hour, now=None):
+    def setAccount(self, info, *, active, now=None):
         now = now or datetime.now()
         self.titleLabel.setText(tr("登录"))
         if info.login == "missing":
@@ -252,6 +275,83 @@ class LoginGroup(Group):
         self.autoSwitch.blockSignals(False)
         self.autoSwitch.setVisible(self._saved)
         self.autoSwitch.setAccessibleName(tr("登录过期时自动填写账号密码"))
+
+
+class _ClickArea(QWidget):
+    clicked = Signal()
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton and self.rect().contains(event.position().toPoint()):
+            self.clicked.emit()
+        super().mouseReleaseEvent(event)
+
+
+class MoreGroup(SimpleCardWidget):
+    """「更多设置」：游戏客户端和每日刷新时间，默认收起。"""
+    pathClicked = Signal()
+    pathCleared = Signal()
+    hourChanged = Signal(object)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setBorderRadius(8)
+        self.head = _ClickArea(self)
+        self.head.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.head.clicked.connect(lambda: self.setExpanded(not self.expanded))
+        self.iconWidget = IconWidget(FluentIcon.SETTING, self.head)
+        self.iconWidget.setFixedSize(16, 16)
+        self.titleLabel = BodyLabel(self.head)
+        self.summaryLabel = secondary(CaptionLabel(self.head))
+        self.arrow = IconWidget(FluentIcon.ARROW_DOWN, self.head)
+        self.arrow.setFixedSize(12, 12)
+        texts = QVBoxLayout()
+        texts.setSpacing(1)
+        texts.addWidget(self.titleLabel)
+        texts.addWidget(self.summaryLabel)
+        head = QHBoxLayout(self.head)
+        head.setContentsMargins(18, 11, 18, 11)
+        head.setSpacing(14)
+        head.addWidget(self.iconWidget)
+        head.addLayout(texts, 1)
+        head.addWidget(self.arrow)
+        self.body = QWidget(self)
+        rows = QVBoxLayout(self.body)
+        rows.setContentsMargins(0, 0, 0, 0)
+        rows.setSpacing(0)
+        self.clientRow = Row(self.body)
+        self.clearPathButton = self.clientRow.addTrailing(LinkButton("", self, size=13))
+        self.clearPathButton.clicked.connect(self.pathCleared)
+        self.pathButton = self.clientRow.addTrailing(PushButton(self))
+        self.pathButton.clicked.connect(self.pathClicked)
+        self.hourRow = Row(self.body)
+        self.hourCombo = self.hourRow.addTrailing(ComboBox(self))
+        self.hourCombo.setMinimumWidth(150)
+        self.hourCombo.currentIndexChanged.connect(self._hourChanged)
+        for widget in (Divider(self.body), self.clientRow, Divider(self.body), self.hourRow):
+            rows.addWidget(widget)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+        layout.addWidget(self.head)
+        layout.addWidget(self.body)
+        self.setExpanded(False)
+
+    def setExpanded(self, expanded):
+        self.expanded = bool(expanded)
+        self.body.setVisible(self.expanded)
+        self.arrow.setIcon(FluentIcon.UP if expanded else FluentIcon.ARROW_DOWN)
+
+    def _hourChanged(self, index):
+        if index >= 0:
+            self.hourChanged.emit(self.hourCombo.itemData(index))
+
+    def setAccount(self, info, *, default_hour):
+        self.titleLabel.setText(tr("更多设置"))
+        hour = default_hour if info.refresh_hour is None else info.refresh_hour
+        client = tr("单独的游戏客户端") if info.game_path else tr("默认游戏客户端")
+        self.summaryLabel.setText(tr("{client} · 每日刷新时间 {hour}:00").format(client=client, hour=hour))
+        if info.status.kind == "need_path":
+            self.setExpanded(True)  # This account can't run until its client is chosen.
         own = bool(info.game_path)
         text = info.game_path if own else tr("使用「运行方式」里设置的游戏路径")
         if info.status.kind == "need_path":
@@ -313,73 +413,6 @@ class DiffRow(QWidget):
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(style.inset_fill())
         painter.drawRoundedRect(QRectF(self.rect()), 6, 6)
-
-
-class PlanGroup(Group):
-    planChanged = Signal(str)
-    restoreClicked = Signal(object)
-    editClicked = Signal()
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.modeRow = self.addRow(Row(self.card))
-        self.segment = self.modeRow.addTrailing(SegmentedWidget(self))
-        self.segment.addItem("shared", "")
-        self.segment.addItem("independent", "")
-        self.segment.currentItemChanged.connect(self._changed)
-        self._syncing = False
-        self.body = QWidget(self.card)
-        self.list = QVBoxLayout(self.body)
-        self.list.setContentsMargins(16, 0, 16, 0)
-        self.list.setSpacing(6)
-        self.emptyLabel = secondary(CaptionLabel(self.body))
-        self.emptyLabel.setWordWrap(True)
-        self.list.addWidget(self.emptyLabel)
-        self.diffRows = []
-        self.editButton = PushButton(self.card)
-        self.editButton.clicked.connect(self.editClicked)
-        footer = QHBoxLayout()
-        footer.setContentsMargins(16, 10, 16, 14)
-        footer.addStretch(1)
-        footer.addWidget(self.editButton)
-        self.rows.addWidget(self.body)
-        self.rows.addLayout(footer)
-
-    def _changed(self, key):
-        if not self._syncing:
-            self.planChanged.emit(key)
-
-    def setAccount(self, info, diffs):
-        independent = info.plan == "independent"
-        self.titleLabel.setText(tr("任务方案"))
-        self.modeRow.setTexts(tr("使用哪套任务设置"),
-                              tr("独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"))
-        self._syncing = True
-        self.segment.items["shared"].setText(tr("共享方案"))
-        self.segment.items["independent"].setText(tr("独立方案"))
-        self.segment.setCurrentItem(info.plan if info.plan in self.segment.items else "shared")
-        self._syncing = False
-        shown = list(diffs) if independent else []
-        while len(self.diffRows) > len(shown):
-            row = self.diffRows.pop()
-            row.hide()
-            row.deleteLater()
-        while len(self.diffRows) < len(shown):
-            row = DiffRow(self.body)
-            row.restoreClicked.connect(self.restoreClicked)
-            self.list.addWidget(row)
-            self.diffRows.append(row)
-        for row, diff in zip(self.diffRows, shown):
-            row.setDiff(diff)
-        if not independent and diffs:
-            text = tr("这个账号有 {count} 项独立设置，切回独立方案后会恢复。").format(count=len(diffs))
-        elif independent and not shown:
-            text = tr("还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。")
-        else:
-            text = ""
-        self.emptyLabel.setText(text)
-        self.emptyLabel.setVisible(bool(text))
-        self.editButton.setText(tr("编辑此账号的任务") + " ›")
 
 
 class WeekStrip(QWidget):
@@ -444,28 +477,76 @@ class WeekStrip(QWidget):
                              tr("{day} 日").format(day=day.date.day))
 
 
-class WeekGroup(SimpleCardWidget):
+class PlanGroup(Group):
+    planChanged = Signal(str)
+    restoreClicked = Signal(object)
+    editClicked = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setBorderRadius(8)
-        self.titleLabel = StrongBodyLabel(self)
-        self.hintLabel = secondary(CaptionLabel(self))
-        self.strip = WeekStrip(self)
-        head = QHBoxLayout()
-        head.setSpacing(10)
-        head.addWidget(self.titleLabel)
-        head.addWidget(self.hintLabel, 0, Qt.AlignmentFlag.AlignBottom)
-        head.addStretch(1)
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 14, 18, 10)
-        layout.setSpacing(8)
-        layout.addLayout(head)
-        layout.addWidget(self.strip)
+        self.modeRow = self.addRow(Row(self.card))
+        self.segment = self.modeRow.addTrailing(SegmentedWidget(self))
+        self.segment.addItem("shared", "")
+        self.segment.addItem("independent", "")
+        self.segment.currentItemChanged.connect(self._changed)
+        self._syncing = False
+        self.body = QWidget(self.card)
+        self.list = QVBoxLayout(self.body)
+        self.list.setContentsMargins(16, 0, 16, 0)
+        self.list.setSpacing(6)
+        self.emptyLabel = secondary(CaptionLabel(self.body))
+        self.emptyLabel.setWordWrap(True)
+        self.list.addWidget(self.emptyLabel)
+        self.diffRows = []
+        self.rows.addWidget(self.body)
+        self.weekRow = self.addRow(Row(self.card))
+        self.strip = self.weekRow.addTrailing(WeekStrip(self))
+        self.strip.setFixedWidth(7 * 46)
+        self.editButton = PushButton(self.card)
+        self.editButton.clicked.connect(self.editClicked)
+        footer = QHBoxLayout()
+        footer.setContentsMargins(16, 4, 16, 14)
+        footer.addStretch(1)
+        footer.addWidget(self.editButton)
+        self.rows.addLayout(footer)
 
-    def setDays(self, days):
-        self.titleLabel.setText(tr("最近 7 天"))
-        self.hintLabel.setText(tr("点击某天查看当次运行"))
-        self.strip.setDays(days)
+    def _changed(self, key):
+        if not self._syncing:
+            self.planChanged.emit(key)
+
+    def setAccount(self, info, diffs):
+        self.weekRow.setTexts(tr("最近 7 天"), tr("点击某天查看当次运行"))
+        self.strip.setDays(info.week)
+        independent = info.plan == "independent"
+        self.titleLabel.setText(tr("任务方案"))
+        self.modeRow.setTexts(tr("使用哪套任务设置"),
+                              tr("独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"))
+        self._syncing = True
+        self.segment.items["shared"].setText(tr("共享方案"))
+        self.segment.items["independent"].setText(tr("独立方案"))
+        self.segment.setCurrentItem(info.plan if info.plan in self.segment.items else "shared")
+        self._syncing = False
+        shown = list(diffs) if independent else []
+        while len(self.diffRows) > len(shown):
+            row = self.diffRows.pop()
+            row.hide()
+            row.deleteLater()
+        while len(self.diffRows) < len(shown):
+            row = DiffRow(self.body)
+            row.restoreClicked.connect(self.restoreClicked)
+            self.list.addWidget(row)
+            self.diffRows.append(row)
+        for row, diff in zip(self.diffRows, shown):
+            row.setDiff(diff)
+        if not independent and diffs:
+            text = tr("这个账号有 {count} 项独立设置，切回独立方案后会恢复。").format(count=len(diffs))
+        elif independent and not shown:
+            text = tr("还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。")
+        else:
+            text = ""
+        self.emptyLabel.setText(text)
+        self.emptyLabel.setVisible(bool(text))
+        self.editButton.setText(tr("编辑此账号的任务") + " ›")
 
 
 class AccountDetail(ScrollArea):
@@ -483,23 +564,22 @@ class AccountDetail(ScrollArea):
         self.problem.hide()
         self.login = LoginGroup(self.view)
         self.plan = PlanGroup(self.view)
-        self.week = WeekGroup(self.view)
+        self.more = MoreGroup(self.view)
         layout = QVBoxLayout(self.view)
         layout.setContentsMargins(0, 0, 12, 24)
         layout.setSpacing(14)
-        for widget in (self.header, self.problem, self.login, self.plan, self.week):
+        for widget in (self.header, self.problem, self.login, self.plan, self.more):
             layout.addWidget(widget)
         layout.addStretch(1)
 
-    def setAccount(self, info, *, active, current, busy, diffs, default_hour):
-        self.header.setAccount(info, active=active, current=current, busy=busy)
+    def setAccount(self, info, *, active, current, busy, diffs, default_hour, signed_in=False):
+        self.header.setAccount(info, active=active, current=current, busy=busy, signed_in=signed_in)
         failed = active and info.status.kind in ("failed", "partial") and bool(info.status.reason)
         self.problem.setKind("error" if info.status.kind == "failed" else "warning")
         self.problem.setText(info.status.reason if failed else "")
         self.problem.setVisible(bool(failed))
-        self.login.setAccount(info, active=active, default_hour=default_hour)
+        self.login.setAccount(info, active=active)
+        self.more.setAccount(info, default_hour=default_hour)
         self.plan.setVisible(active)
-        self.week.setVisible(active)
         if active:
             self.plan.setAccount(info, diffs)
-            self.week.setDays(info.week)

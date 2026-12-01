@@ -1,4 +1,4 @@
-"""账号列表：头像、服务器、遮挡后的 UID 和今天的状态，拖动调整轮流顺序。"""
+"""账号列表：头像（关联米游社时是米游社头像）、服务器、遮挡后的 UID、等级和需要注意的状态，拖动调整轮流顺序。"""
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QFontMetrics, QPainter
 from PySide6.QtWidgets import QAbstractItemView, QFrame, QListWidget, QListWidgetItem, QStyle, QStyledItemDelegate
@@ -6,7 +6,7 @@ from qfluentwidgets import SmoothScrollDelegate
 
 from app.pages import style
 from module.localization import tr
-from .avatar import paint_avatar, photo_for
+from .avatar import linked, paint_avatar
 
 ROW_HEIGHT = 56
 UID_ROLE = Qt.ItemDataRole.UserRole
@@ -25,8 +25,10 @@ def server_text(server):
 
 
 def account_line(info):
-    """「国服 · UID 1•••789」。"""
-    return " · ".join(filter(None, (server_text(info.server), f"UID {info.masked}")))
+    """「国服 · UID 1•••789 · Lv.38」；等级来自关联的米游社角色。"""
+    link = linked(info.uid, info.server)
+    level = f"Lv.{link.level}" if link is not None and link.level else ""
+    return " · ".join(filter(None, (server_text(info.server), f"UID {info.masked}", level)))
 
 
 def paint_pill(painter, right, center, text, kind, glyph=None, *, maximum=None):
@@ -89,8 +91,9 @@ class AccountDelegate(QStyledItemDelegate):
             painter.drawText(circle, Qt.AlignmentFlag.AlignCenter, str(index.row() + 1) if info.rotate else "–")
             x += 32
         faded = view.movable and not info.rotate
+        link = linked(info.uid, info.server)
         paint_avatar(painter, QRectF(x, center - 17, 34, 34), info.color, info.name, faded=faded,
-                     pixmap=photo_for(info.uid, info.server))
+                     pixmap=link.photo if link else None, badge=link is not None)
         x += 46
         right = rect.right() - 14
         kind, text = view.statusOf(info)

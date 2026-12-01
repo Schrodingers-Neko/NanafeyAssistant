@@ -96,6 +96,35 @@ class PassportModel(QObject):
                 return passport
         return None
 
+    def linked(self, uid, server="cn", link=""):
+        """The passport shown for a game account: the pinned one, none when turned off, else by UID."""
+        if link == "none":
+            return None
+        if link:
+            pinned = next((p for p in self._passports if p.id == link), None)
+            if pinned is not None:
+                return pinned
+        return self.for_account(uid, server)
+
+    def role_for(self, passport, uid):
+        """This game account's Nexus Anima role on the passport (level, server name), or None."""
+        if passport is None:
+            return None
+        return next((r for r in self.game_roles(passport) if r.game_uid == str(uid)), None)
+
+    def unclaimed(self, saved_uids):
+        """(passport, role) for Nexus Anima characters on signed-in passports with no saved account."""
+        saved = {str(uid) for uid in saved_uids}
+        found, seen = [], set()
+        for passport in self._passports:
+            if passport.status != "ok":
+                continue
+            for role in self.game_roles(passport):
+                if role.game_uid not in saved and role.game_uid not in seen:
+                    seen.add(role.game_uid)
+                    found.append((passport, role))
+        return tuple(found)
+
     def game_roles(self, passport):
         return passport.roles_for(GAME_BIZ.get(passport.server, "abc_cn"))
 

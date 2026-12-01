@@ -21,232 +21,272 @@ msgstr ""
 msgid "国际服"
 msgstr ""
 
-#: app/accounts/account_list.py:133
+#: app/accounts/account_list.py:136
 msgid "账号列表"
 msgstr ""
 
-#: app/accounts/detail.py:155
-msgid "任务方案：独立"
+#: app/accounts/detail.py:102
+msgid "米游社 · {name}"
 msgstr ""
 
-#: app/accounts/detail.py:155
-msgid "任务方案：共享"
+#: app/accounts/detail.py:102
+msgid "米游社用户"
 msgstr ""
 
-#: app/accounts/detail.py:159
+#: app/accounts/detail.py:104
+msgid "登录已失效"
+msgstr ""
+
+#: app/accounts/detail.py:106
+msgid "更改"
+msgstr ""
+
+#: app/accounts/detail.py:109
+msgid "未关联米游社"
+msgstr ""
+
+#: app/accounts/detail.py:109
+msgid "未登录米游社"
+msgstr ""
+
+#: app/accounts/detail.py:110
+msgid "关联"
+msgstr ""
+
+#: app/accounts/detail.py:110
+msgid "扫码登录"
+msgstr ""
+
+#: app/accounts/detail.py:199
 msgid "正在使用"
 msgstr ""
 
-#: app/accounts/detail.py:159
+#: app/accounts/detail.py:199
 msgid "切换到此账号"
 msgstr ""
 
-#: app/accounts/detail.py:161
+#: app/accounts/detail.py:201
 msgid "任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"
 msgstr ""
 
-#: app/accounts/detail.py:164
+#: app/accounts/detail.py:204
 msgid "当前登录"
 msgstr ""
 
-#: app/accounts/detail.py:164
+#: app/accounts/detail.py:204
 msgid "切换登录"
 msgstr ""
 
-#: app/accounts/detail.py:166
+#: app/accounts/detail.py:206
 msgid "把这个账号的登录信息写回游戏，需要先退出游戏"
 msgstr ""
 
-#: app/accounts/detail.py:168
+#: app/accounts/detail.py:208
 msgid "只运行此账号"
 msgstr ""
 
-#: app/accounts/detail.py:175
+#: app/accounts/detail.py:214
 msgid "不参与轮流"
 msgstr ""
 
-#: app/accounts/detail.py:175
+#: app/accounts/detail.py:214
 msgid "参与轮流"
 msgstr ""
 
-#: app/accounts/detail.py:177
+#: app/accounts/detail.py:216
 msgid "打开账号文件夹"
 msgstr ""
 
-#: app/accounts/detail.py:179
+#: app/accounts/detail.py:218
 msgid "删除账号…"
 msgstr ""
 
-#: app/accounts/detail.py:220
+#: app/accounts/detail.py:247
 msgid "重新填写…"
 msgstr ""
 
-#: app/accounts/detail.py:221
+#: app/accounts/detail.py:248
 msgid "清除保存的密码"
 msgstr ""
 
-#: app/accounts/detail.py:230
+#: app/accounts/detail.py:253
 msgid "登录"
 msgstr ""
 
-#: app/accounts/detail.py:232
+#: app/accounts/detail.py:255
 msgid "还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。"
 msgstr ""
 
-#: app/accounts/detail.py:234
+#: app/accounts/detail.py:257
 msgid "登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。"
 msgstr ""
 
-#: app/accounts/detail.py:236
+#: app/accounts/detail.py:259
 msgid "时间未知"
 msgstr ""
 
-#: app/accounts/detail.py:237
+#: app/accounts/detail.py:260
 msgid "切换账号时写回游戏的登录信息 · 上次保存于{time}"
 msgstr ""
 
-#: app/accounts/detail.py:239
+#: app/accounts/detail.py:262
 msgid "，运行结束后自动更新"
 msgstr ""
 
-#: app/accounts/detail.py:240
+#: app/accounts/detail.py:263
 msgid "游戏登录快照"
 msgstr ""
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:264
 msgid "保存"
 msgstr ""
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:264
 msgid "重新保存"
 msgstr ""
 
-#: app/accounts/detail.py:243
+#: app/accounts/detail.py:266
 msgid "登录过期时自动填写账号密码"
 msgstr ""
 
-#: app/accounts/detail.py:244
+#: app/accounts/detail.py:267
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr ""
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:268
 msgid "已保存"
 msgstr ""
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:268
 msgid "需要重新保存"
 msgstr ""
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:272
 msgid "修改"
 msgstr ""
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:272
 msgid "填写账号密码"
 msgstr ""
 
-#: app/accounts/detail.py:256
-msgid "使用「运行方式」里设置的游戏路径"
+#: app/accounts/detail.py:349
+msgid "更多设置"
 msgstr ""
 
-#: app/accounts/detail.py:258
-msgid "这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。"
+#: app/accounts/detail.py:351
+msgid "单独的游戏客户端"
 msgstr ""
 
-#: app/accounts/detail.py:259
-msgid "游戏客户端"
+#: app/accounts/detail.py:351
+msgid "默认游戏客户端"
 msgstr ""
 
-#: app/accounts/detail.py:261
-msgid "恢复默认"
-msgstr ""
-
-#: app/accounts/detail.py:263
-msgid "选择…"
-msgstr ""
-
-#: app/accounts/detail.py:264
-msgid "游戏每日刷新时间"
-msgstr ""
-
-#: app/accounts/detail.py:264
-msgid "其他服务器的刷新时间换算成本机时间后可能不同"
-msgstr ""
-
-#: app/accounts/detail.py:267
-msgid "跟随设置（{hour}:00）"
-msgstr ""
-
-#: app/accounts/detail.py:307
-msgid "共享方案：{value}"
-msgstr ""
-
-#: app/accounts/detail.py:308
-msgid "恢复共享"
-msgstr ""
-
-#: app/accounts/detail.py:354
-msgid "任务方案"
-msgstr ""
-
-#: app/accounts/detail.py:355
-msgid "使用哪套任务设置"
+#: app/accounts/detail.py:352
+msgid "{client} · 每日刷新时间 {hour}:00"
 msgstr ""
 
 #: app/accounts/detail.py:356
-msgid "独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"
+msgid "使用「运行方式」里设置的游戏路径"
 msgstr ""
 
 #: app/accounts/detail.py:358
-msgid "共享方案"
+msgid "这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。"
 msgstr ""
 
 #: app/accounts/detail.py:359
-msgid "独立方案"
+msgid "游戏客户端"
 msgstr ""
 
-#: app/accounts/detail.py:375
-msgid "这个账号有 {count} 项独立设置，切回独立方案后会恢复。"
+#: app/accounts/detail.py:361
+msgid "恢复默认"
 msgstr ""
 
-#: app/accounts/detail.py:377
-msgid "还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。"
+#: app/accounts/detail.py:363
+msgid "选择…"
 msgstr ""
 
-#: app/accounts/detail.py:382
-msgid "编辑此账号的任务"
+#: app/accounts/detail.py:364
+msgid "游戏每日刷新时间"
 msgstr ""
 
-#: app/accounts/detail.py:423
+#: app/accounts/detail.py:364
+msgid "其他服务器的刷新时间换算成本机时间后可能不同"
+msgstr ""
+
+#: app/accounts/detail.py:367
+msgid "跟随设置（{hour}:00）"
+msgstr ""
+
+#: app/accounts/detail.py:407
+msgid "共享方案：{value}"
+msgstr ""
+
+#: app/accounts/detail.py:408
+msgid "恢复共享"
+msgstr ""
+
+#: app/accounts/detail.py:456
 msgid "成功"
 msgstr ""
 
-#: app/accounts/detail.py:423
+#: app/accounts/detail.py:456
 msgid "部分完成"
 msgstr ""
 
-#: app/accounts/detail.py:423
+#: app/accounts/detail.py:456
 msgid "失败"
 msgstr ""
 
-#: app/accounts/detail.py:424
+#: app/accounts/detail.py:457
 msgid "已停止"
 msgstr ""
 
-#: app/accounts/detail.py:424
+#: app/accounts/detail.py:457
 msgid "没有完整运行"
 msgstr ""
 
-#: app/accounts/detail.py:444
+#: app/accounts/detail.py:477
 msgid "{day} 日"
 msgstr ""
 
-#: app/accounts/detail.py:466
+#: app/accounts/detail.py:518
 msgid "最近 7 天"
 msgstr ""
 
-#: app/accounts/detail.py:467
+#: app/accounts/detail.py:518
 msgid "点击某天查看当次运行"
+msgstr ""
+
+#: app/accounts/detail.py:521
+msgid "任务方案"
+msgstr ""
+
+#: app/accounts/detail.py:522
+msgid "使用哪套任务设置"
+msgstr ""
+
+#: app/accounts/detail.py:523
+msgid "独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"
+msgstr ""
+
+#: app/accounts/detail.py:525
+msgid "共享方案"
+msgstr ""
+
+#: app/accounts/detail.py:526
+msgid "独立方案"
+msgstr ""
+
+#: app/accounts/detail.py:542
+msgid "这个账号有 {count} 项独立设置，切回独立方案后会恢复。"
+msgstr ""
+
+#: app/accounts/detail.py:544
+msgid "还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。"
+msgstr ""
+
+#: app/accounts/detail.py:549
+msgid "编辑此账号的任务"
 msgstr ""
 
 #: app/accounts/dialogs.py:47
@@ -401,92 +441,116 @@ msgstr ""
 msgid "切换账号"
 msgstr ""
 
-#: app/accounts/empty.py:79
-msgid "把登录保存下来，换号时不用重新登录；保存两个以上就可以按顺序轮流运行。只支持本地客户端。"
+#: app/accounts/empty.py:122
+msgid "两种方式都可以，之后也能再补上另一种"
 msgstr ""
 
-#: app/accounts/empty.py:82
-msgid "还没有保存账号"
+#: app/accounts/empty.py:125
+msgid "先添加你的账号"
 msgstr ""
 
-#: app/accounts/empty.py:84
-msgid "启动游戏，登录要添加的账号，完全进入游戏（看到角色）"
+#: app/accounts/empty.py:127
+msgid "从当前游戏登录导入"
 msgstr ""
 
-#: app/accounts/empty.py:85
-msgid "回到这里点「添加账号」，保存它的登录"
+#: app/accounts/empty.py:128
+msgid "先启动游戏、登录并进入游戏，再回到这里保存它的登录。多账号轮流需要每个账号都保存一次。"
 msgstr ""
 
-#: app/accounts/empty.py:86
-msgid "在游戏里换一个账号，再添加一次；全部添加好后打开多账号轮流"
+#: app/accounts/empty.py:129
+msgid "导入当前登录"
 msgstr ""
 
-#: app/accounts/panel.py:56
-msgid "多账号轮流运行"
+#: app/accounts/empty.py:130
+msgid "推荐"
 msgstr ""
 
-#: app/accounts/panel.py:57
-msgid "每个账号使用自己的任务方案和完成状态，定时运行按下面的顺序依次切换"
+#: app/accounts/empty.py:137
+msgid "扫码登录米游社"
 msgstr ""
 
-#: app/accounts/panel.py:73
-msgid "拖动调整顺序。一个账号失败后会记录原因并继续下一个账号，全部结束后合并发送一条通知。多账号只支持本地客户端。"
+#: app/accounts/empty.py:138
+msgid "用米游社 App 扫码。显示你的头像和昵称，自动找到你在《崩坏：因缘精灵》的角色，一键添加为账号。"
 msgstr ""
 
-#: app/accounts/panel.py:74
-msgid "这里保存的是本地客户端的登录快照，换号时不用重新登录。打开上面的开关后，可以按顺序轮流运行。"
+#: app/accounts/empty.py:141
+msgid "已登录米游社"
 msgstr ""
 
-#: app/accounts/passport_card.py:18
-msgid "没有找到《崩坏：因缘精灵》角色"
+#: app/accounts/empty.py:143
+msgid "找到下面的角色，点「添加」保存为账号。之后在游戏里登录它，再保存它的登录。"
 msgstr ""
 
-#: app/accounts/passport_card.py:20
-msgid "因缘精灵：{server} · Lv.{level} · UID {uid}"
+#: app/accounts/empty.py:144
+msgid "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
 msgstr ""
 
-#: app/accounts/passport_card.py:22
-msgid "另有 {count} 个角色"
-msgstr ""
-
-#: app/accounts/passport_card.py:34
-msgid "米游社用户"
-msgstr ""
-
-#: app/accounts/passport_card.py:38
-msgid "登录已失效，请重新扫码登录"
-msgstr ""
-
-#: app/accounts/passport_card.py:41
-msgid "正在读取米游社资料…"
-msgstr ""
-
-#: app/accounts/passport_card.py:43
-msgid "资料没有读取成功，点右侧刷新重试"
-msgstr ""
-
-#: app/accounts/passport_card.py:49
-msgid "刷新头像、昵称和角色"
-msgstr ""
-
-#: app/accounts/passport_card.py:106
-msgid "米游社账号"
-msgstr ""
-
-#: app/accounts/passport_card.py:107
-msgid "扫码登录"
-msgstr ""
-
-#: app/accounts/passport_card.py:108
+#: app/accounts/empty.py:145
 msgid "再登录一个"
 msgstr ""
 
-#: app/accounts/passport_card.py:112
-msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
+#: app/accounts/found.py:37
+msgid "米游社找到的角色 · UID {uid}"
 msgstr ""
 
-#: app/accounts/passport_card.py:114
-msgid "扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"
+#: app/accounts/found.py:42
+msgid "添加为账号。之后在游戏里登录这个账号，再保存它的登录"
+msgstr ""
+
+#: app/accounts/panel.py:74
+msgid "游戏账号"
+msgstr ""
+
+#: app/accounts/panel.py:75
+msgid "拖动调整轮流顺序"
+msgstr ""
+
+#: app/accounts/panel.py:76
+msgid "多账号轮流运行"
+msgstr ""
+
+#: app/accounts/panel.py:82
+msgid "定时运行时按上面的顺序依次切换账号"
+msgstr ""
+
+#: app/accounts/panel.py:83
+msgid "打开后，定时运行会依次运行每个账号"
+msgstr ""
+
+#: app/accounts/passport_card.py:23
+msgid "没有找到《崩坏：因缘精灵》角色"
+msgstr ""
+
+#: app/accounts/passport_card.py:25
+msgid "{count} 个《崩坏：因缘精灵》角色"
+msgstr ""
+
+#: app/accounts/passport_card.py:43
+msgid "登录已失效，请重新扫码登录"
+msgstr ""
+
+#: app/accounts/passport_card.py:46
+msgid "正在读取米游社资料…"
+msgstr ""
+
+#: app/accounts/passport_card.py:48
+msgid "资料没有读取成功，点右侧刷新重试"
+msgstr ""
+
+#: app/accounts/passport_card.py:58
+msgid "刷新头像、昵称和角色"
+msgstr ""
+
+#: app/accounts/passport_card.py:77
+msgid "退出登录…"
+msgstr ""
+
+#: app/accounts/passport_card.py:120
+msgid "米游社登录"
+msgstr ""
+
+#: app/accounts/passport_card.py:122
+msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr ""
 
 #: app/accounts/passport_dialog.py:66
@@ -533,107 +597,175 @@ msgstr ""
 msgid "关闭"
 msgstr ""
 
-#: app/accounts/switcher.py:94
-msgid "切换要查看和编辑的账号"
+#: app/accounts/switcher.py:45
+msgid "米游社找到的角色 · 点击添加"
 msgstr ""
 
-#: app/accounts/switcher.py:94
-msgid "已保存的账号"
+#: app/accounts/switcher.py:142
+msgid "登录米游社后显示你的头像，并自动找到你在《崩坏：因缘精灵》的角色"
 msgstr ""
 
-#: app/accounts/switcher.py:97
+#: app/accounts/switcher.py:181
+msgid "登录已过期，需要在游戏里重新登录后保存"
+msgstr ""
+
+#: app/accounts/switcher.py:183
+msgid "还没有保存这个账号的游戏登录"
+msgstr ""
+
+#: app/accounts/switcher.py:185
+msgid "游戏当前登录的账号，还没有保存"
+msgstr ""
+
+#: app/accounts/switcher.py:187
+msgid "米游社登录已失效，请在账号页重新扫码"
+msgstr ""
+
+#: app/accounts/switcher.py:192
+msgid "米游社 · 还没有保存游戏账号"
+msgstr ""
+
+#: app/accounts/switcher.py:197
+msgid "还没有保存账号"
+msgstr ""
+
+#: app/accounts/switcher.py:229
+msgid "米游社找到的角色"
+msgstr ""
+
+#: app/accounts/switcher.py:232
 msgid "轮流运行：开"
 msgstr ""
 
-#: app/accounts/switcher.py:97
+#: app/accounts/switcher.py:232
 msgid "轮流运行：关"
 msgstr ""
 
-#: app/accounts/switcher.py:135
-msgid "从当前游戏登录导入"
+#: app/accounts/switcher.py:243
+msgid "登录已过期"
 msgstr ""
 
-#: app/accounts/switcher.py:137
-msgid "管理账号与轮流顺序"
-msgstr ""
-
-#: app/accounts_interface.py:57
-msgid "调整顺序"
-msgstr ""
-
-#: app/accounts_interface.py:116
-msgid "账号密码"
-msgstr ""
-
-#: app/accounts_interface.py:117
-msgid "自动填写"
-msgstr ""
-
-#: app/accounts_interface.py:120
-msgid "刷新时间"
-msgstr ""
-
-#: app/accounts_interface.py:128
-msgid "每个账号有自己的登录和任务方案，可以按顺序轮流运行"
-msgstr ""
-
-#: app/accounts_interface.py:130
-msgid "轮流运行全部"
-msgstr ""
-
-#: app/accounts_interface.py:131
-msgid "从另一个游戏客户端导入…"
-msgstr ""
-
-#: app/accounts_interface.py:132
-msgid "清除游戏登录信息…"
-msgstr ""
-
-#: app/accounts_interface.py:163
+#: app/accounts/switcher.py:243
 msgid "没有登录快照"
 msgstr ""
 
-#: app/accounts_interface.py:220
+#: app/accounts/switcher.py:271
+msgid "显示头像，找到角色"
+msgstr ""
+
+#: app/accounts/switcher.py:274
+msgid "管理账号"
+msgstr ""
+
+#: app/accounts_interface.py:67
+msgid "调整顺序"
+msgstr ""
+
+#: app/accounts_interface.py:122
+msgid "账号密码"
+msgstr ""
+
+#: app/accounts_interface.py:123
+msgid "自动填写"
+msgstr ""
+
+#: app/accounts_interface.py:126
+msgid "刷新时间"
+msgstr ""
+
+#: app/accounts_interface.py:134
+msgid "每个账号有自己的登录和任务方案"
+msgstr ""
+
+#: app/accounts_interface.py:136
+msgid "轮流运行全部"
+msgstr ""
+
+#: app/accounts_interface.py:137
+msgid "更多"
+msgstr ""
+
+#: app/accounts_interface.py:138
+msgid "从另一个游戏客户端导入…"
+msgstr ""
+
+#: app/accounts_interface.py:146
+msgid "清除游戏登录信息…"
+msgstr ""
+
+#: app/accounts_interface.py:183
+msgid "游戏当前登录"
+msgstr ""
+
+#: app/accounts_interface.py:247
 msgid "操作没有完成，详情见日志"
 msgstr ""
 
-#: app/accounts_interface.py:245
+#: app/accounts_interface.py:272
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr ""
 
-#: app/accounts_interface.py:255
+#: app/accounts_interface.py:282
 msgid "登录已保存"
 msgstr ""
 
-#: app/accounts_interface.py:259
+#: app/accounts_interface.py:286
 msgid "选择游戏客户端"
 msgstr ""
 
-#: app/accounts_interface.py:269
+#: app/accounts_interface.py:296
 msgid "清除游戏登录信息"
 msgstr ""
 
-#: app/accounts_interface.py:269
+#: app/accounts_interface.py:296
 msgid "游戏登录信息和设置已清除"
 msgstr ""
 
-#: app/accounts_interface.py:304
+#: app/accounts_interface.py:331
 msgid "已加密保存"
 msgstr ""
 
-#: app/accounts_interface.py:317
+#: app/accounts_interface.py:344
 msgid "账号已删除"
 msgstr ""
 
-#: app/accounts_interface.py:325
+#: app/accounts_interface.py:352
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr ""
 
-#: app/accounts_interface.py:342
+#: app/accounts_interface.py:370
+msgid "已添加账号"
+msgstr ""
+
+#: app/accounts_interface.py:370
+msgid "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
+msgstr ""
+
+#: app/accounts_interface.py:387
+msgid "关联到「{name}」"
+msgstr ""
+
+#: app/accounts_interface.py:393
+msgid "按 UID 自动关联"
+msgstr ""
+
+#: app/accounts_interface.py:397
+msgid "不关联"
+msgstr ""
+
+#: app/accounts_interface.py:402
+msgid "扫码登录另一个米游社账号"
+msgstr ""
+
+#: app/accounts_interface.py:406
+msgid "米游社关联"
+msgstr ""
+
+#: app/accounts_interface.py:410
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr ""
 
-#: app/accounts_interface.py:344
+#: app/accounts_interface.py:412
 msgid "刷新米游社资料失败：{error}"
 msgstr ""
 
@@ -1232,83 +1364,83 @@ msgstr ""
 msgid "未命名"
 msgstr ""
 
-#: app/content/account_model.py:237
+#: app/content/account_model.py:238
 msgid "桌面分身中账号页只读，请在主桌面管理账号"
 msgstr ""
 
-#: app/content/account_model.py:240
+#: app/content/account_model.py:241
 msgid "多账号轮流仅支持 Windows 本地客户端，当前按单账号运行"
 msgstr ""
 
-#: app/content/account_model.py:274
+#: app/content/account_model.py:275
 msgid "登录过期"
 msgstr ""
 
-#: app/content/account_model.py:280
+#: app/content/account_model.py:281
 msgid "未保存账号"
 msgstr ""
 
-#: app/content/account_model.py:294
+#: app/content/account_model.py:295
 msgid "无法读写账号文件或登录信息：{error}"
 msgstr ""
 
-#: app/content/account_model.py:299
+#: app/content/account_model.py:300
 msgid "账号资料当前只读"
 msgstr ""
 
-#: app/content/account_model.py:301
+#: app/content/account_model.py:302
 msgid "正在处理账号操作，请稍后再试"
 msgstr ""
 
-#: app/content/account_model.py:310
+#: app/content/account_model.py:311
 msgid "任务或账号操作正在运行，请稍后再试"
 msgstr ""
 
-#: app/content/account_model.py:317
+#: app/content/account_model.py:318
 msgid "账号操作未完成"
 msgstr ""
 
-#: app/content/account_model.py:321
+#: app/content/account_model.py:322
 msgid "正在处理账号操作"
 msgstr ""
 
-#: app/content/account_model.py:336
+#: app/content/account_model.py:337
 msgid "任务正在运行，结束后才能更改多账号开关"
 msgstr ""
 
-#: app/content/account_model.py:364
+#: app/content/account_model.py:373
 msgid "账号和密码都需要填写"
 msgstr ""
 
-#: app/content/account_model.py:381
+#: app/content/account_model.py:390
 msgid "此账号正在运行或等待轮流，暂时无法删除"
 msgstr ""
 
-#: app/content/account_model.py:395
+#: app/content/account_model.py:404
 msgid "找不到指定账号"
 msgstr ""
 
-#: app/content/account_model.py:408
+#: app/content/account_model.py:417
 msgid "切换登录需要 Windows 本地客户端"
 msgstr ""
 
-#: app/content/account_model.py:419
+#: app/content/account_model.py:428
 msgid "已切换查看的账号，下次运行时切换登录"
 msgstr ""
 
-#: app/content/account_model.py:420
+#: app/content/account_model.py:429
 msgid "游戏或任务仍在运行，请结束后再切换登录"
 msgstr ""
 
-#: app/content/account_model.py:426
+#: app/content/account_model.py:435
 msgid "已切换登录"
 msgstr ""
 
-#: app/content/account_model.py:436
+#: app/content/account_model.py:445
 msgid "此账号现在无法运行"
 msgstr ""
 
-#: app/content/account_model.py:442
+#: app/content/account_model.py:451
 msgid "当前没有可轮流运行的账号"
 msgstr ""
 
@@ -3554,99 +3686,99 @@ msgstr ""
 msgid "请先停止当前任务后再启动新任务"
 msgstr ""
 
-#: app/main_window.py:819
-msgid "正在查看「{name}」"
+#: app/main_window.py:836
+msgid "正在使用「{name}」"
 msgstr ""
 
-#: app/main_window.py:854
+#: app/main_window.py:877
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 
-#: app/main_window.py:907
+#: app/main_window.py:930
 msgid "桌面分身（运行中）"
 msgstr ""
 
-#: app/main_window.py:915
+#: app/main_window.py:938
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 
-#: app/main_window.py:916
+#: app/main_window.py:939
 msgid "打开分身窗口"
 msgstr ""
 
-#: app/main_window.py:986
+#: app/main_window.py:1009
 msgid "搜索功能、设置、帮助"
 msgstr ""
 
-#: app/main_window.py:987
+#: app/main_window.py:1010
 msgid "搜索（Ctrl+K）"
 msgstr ""
 
-#: app/main_window.py:1041
+#: app/main_window.py:1064
 msgid "更新成功"
 msgstr ""
 
-#: app/main_window.py:1064
+#: app/main_window.py:1087
 msgid "语言切换失败"
 msgstr ""
 
-#: app/main_window.py:1185
+#: app/main_window.py:1208
 msgid "配置已更新"
 msgstr ""
 
-#: app/main_window.py:1186
+#: app/main_window.py:1209
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr ""
 
-#: app/main_window.py:1197
+#: app/main_window.py:1220
 msgid "配置加载失败"
 msgstr ""
 
-#: app/main_window.py:1278
+#: app/main_window.py:1301
 msgid "程序已最小化到托盘"
 msgstr ""
 
-#: app/main_window.py:1375
+#: app/main_window.py:1398
 msgid "启动失败"
 msgstr ""
 
-#: app/main_window.py:1375
+#: app/main_window.py:1398
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr ""
 
-#: app/main_window.py:1380
+#: app/main_window.py:1403
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 
-#: app/main_window.py:1392
+#: app/main_window.py:1415
 msgid "游戏已在运行"
 msgstr ""
 
-#: app/main_window.py:1393
+#: app/main_window.py:1416
 msgid "无需重复启动游戏"
 msgstr ""
 
-#: app/main_window.py:1409
+#: app/main_window.py:1432
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr ""
 
-#: app/main_window.py:1428
+#: app/main_window.py:1451
 msgid "结束游戏？"
 msgstr ""
 
-#: app/main_window.py:1428
+#: app/main_window.py:1451
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr ""
 
-#: app/main_window.py:1451
+#: app/main_window.py:1474
 msgid "启动成功(＾∀＾●)"
 msgstr ""
 
-#: app/main_window.py:1461
+#: app/main_window.py:1484
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr ""
 
-#: app/main_window.py:1462
+#: app/main_window.py:1485
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 
@@ -4424,10 +4556,6 @@ msgstr ""
 
 #: app/run/schedule.py:226
 msgid "下次：{time}"
-msgstr ""
-
-#: app/run/schedule.py:227
-msgid "更多"
 msgstr ""
 
 #: app/run/schedule.py:329
@@ -7411,15 +7539,15 @@ msgstr ""
 msgid "userdata 与原数据目录重叠，无法安全移动文件"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "{account} 的 {name} 曾经损坏，已从空数据开始，损坏的副本留在账号文件夹里"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "{name} 损坏，已按空数据读取"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "{name} 暂时无法留存损坏副本，请稍后重试"
 msgstr ""
 
@@ -8363,15 +8491,15 @@ msgstr ""
 msgid "日常"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "旧快照损坏，已保留此前可用的备份"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "旧账号名称无法读取，可重新命名"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "旧账号缺少登录快照，相关文件已保留"
 msgstr ""
 
@@ -8399,7 +8527,7 @@ msgstr ""
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "暂时无法整理账号目录，本次按只读方式显示资料"
 msgstr ""
 
@@ -8907,7 +9035,7 @@ msgstr ""
 msgid "账号任务失败"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "账号列表曾经损坏，已按登录快照重建，损坏的副本留在账号文件夹里"
 msgstr ""
 
@@ -9023,11 +9151,11 @@ msgstr ""
 msgid "部分失败"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "部分旧账号文件尚未转换，原件已保留，下次打开时重试"
 msgstr ""
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "部分登录快照无法校验，请在客户端重新保存"
 msgstr ""
 

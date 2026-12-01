@@ -1,61 +1,92 @@
-"""账号页左侧：多账号总开关、账号列表和说明。"""
+"""账号页左侧：游戏账号列表、米游社找到但还没添加的角色、米游社登录，底部是多账号轮流开关。"""
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout
-from qfluentwidgets import BodyLabel, CaptionLabel, FluentIcon, IconWidget, SimpleCardWidget, StrongBodyLabel
+from qfluentwidgets import CaptionLabel, FluentIcon, IconWidget, SimpleCardWidget, StrongBodyLabel
 
 from app.pages.common import Divider, NoticeStrip, bare_switch, secondary
 from module.localization import tr
-from .account_list import AccountList
+from .account_list import ROW_HEIGHT, AccountList
+from .found import FoundRoles
+from .passport_card import PassportSection
+
+MAX_VISIBLE_ROWS = 6
 
 
 class AccountPanel(SimpleCardWidget):
     toggled = Signal(bool)
 
-    def __init__(self, parent=None):
+    def __init__(self, passports, parent=None):
         super().__init__(parent)
         self.setBorderRadius(8)
-        self.iconWidget = IconWidget(FluentIcon.PEOPLE, self)
-        self.iconWidget.setFixedSize(18, 18)
+        self.sectionLabel = secondary(CaptionLabel(self))
+        self.orderLabel = secondary(CaptionLabel(self))
+        head = QHBoxLayout()
+        head.setContentsMargins(14, 12, 14, 6)
+        head.addWidget(self.sectionLabel)
+        head.addStretch(1)
+        head.addWidget(self.orderLabel)
+        self.notice = NoticeStrip(self, kind="info")
+        self.notice.hide()
+        noticeRow = QHBoxLayout()
+        noticeRow.setContentsMargins(12, 0, 12, 0)
+        noticeRow.addWidget(self.notice)
+        self.noticeRow = noticeRow
+        self.list = AccountList(self)
+        self.found = FoundRoles(self)
+        self.found.hide()
+        self.passports = PassportSection(passports, self)
+        # The rotation switch, at the bottom: most people have one account and never need it.
+        self.iconWidget = IconWidget(FluentIcon.SYNC, self)
+        self.iconWidget.setFixedSize(16, 16)
         self.titleLabel = StrongBodyLabel(self)
         self.descriptionLabel = secondary(CaptionLabel(self))
         self.descriptionLabel.setWordWrap(True)
         self.switch = bare_switch(self)
         self.switch.checkedChanged.connect(self.toggled)
-        head = QHBoxLayout()
-        head.setContentsMargins(16, 14, 16, 12)
-        head.setSpacing(12)
-        column = QVBoxLayout()
-        column.setSpacing(2)
-        column.addWidget(self.titleLabel)
-        column.addWidget(self.descriptionLabel)
-        head.addWidget(self.iconWidget, 0, Qt.AlignmentFlag.AlignTop)
-        head.addLayout(column, 1)
-        head.addWidget(self.switch, 0, Qt.AlignmentFlag.AlignVCenter)
-        self.notice = NoticeStrip(self, kind="info")
-        self.notice.hide()
-        self.list = AccountList(self)
-        self.footLabel = secondary(CaptionLabel(self))
-        self.footLabel.setWordWrap(True)
-        self.footLabel.setContentsMargins(16, 10, 16, 12)
+        texts = QVBoxLayout()
+        texts.setSpacing(1)
+        texts.addWidget(self.titleLabel)
+        texts.addWidget(self.descriptionLabel)
+        foot = QHBoxLayout()
+        foot.setContentsMargins(14, 10, 14, 12)
+        foot.setSpacing(12)
+        foot.addWidget(self.iconWidget, 0, Qt.AlignmentFlag.AlignVCenter)
+        foot.addLayout(texts, 1)
+        foot.addWidget(self.switch, 0, Qt.AlignmentFlag.AlignVCenter)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
         layout.addLayout(head)
-        noticeRow = QHBoxLayout()
-        noticeRow.setContentsMargins(12, 0, 12, 12)
-        noticeRow.addWidget(self.notice)
-        self.noticeRow = noticeRow
         layout.addLayout(noticeRow)
+        layout.addWidget(self.list)
+        layout.addWidget(self.found)
+        self.passportDivider = Divider(self)
+        layout.addSpacing(6)
+        layout.addWidget(self.passportDivider)
+        layout.addWidget(self.passports)
+        layout.addStretch(1)
         layout.addWidget(Divider(self))
-        layout.addWidget(self.list, 1)
-        layout.addWidget(Divider(self))
-        layout.addWidget(self.footLabel)
+        layout.addLayout(foot)
+        self._active = False
         self.retranslateUi()
 
     def retranslateUi(self):
+        self.sectionLabel.setText(tr("游戏账号"))
+        self.orderLabel.setText(tr("拖动调整轮流顺序"))
         self.titleLabel.setText(tr("多账号轮流运行"))
-        self.descriptionLabel.setText(tr("每个账号使用自己的任务方案和完成状态，定时运行按下面的顺序依次切换"))
         self.switch.setAccessibleName(tr("多账号轮流运行"))
+        self._describe()
+        self.passports.render()
+
+    def _describe(self):
+        self.descriptionLabel.setText(tr("定时运行时按上面的顺序依次切换账号") if self._active
+                                      else tr("打开后，定时运行会依次运行每个账号"))
+
+    def fitList(self):
+        """The list is as tall as its rows (up to a few, then it scrolls), so what follows sits right under it."""
+        rows = min(self.list.count(), MAX_VISIBLE_ROWS)
+        self.list.setFixedHeight(rows * ROW_HEIGHT + (2 if rows else 0))
+        self.list.setVisible(rows > 0)
 
     def setState(self, *, enabled, reason):
         """enabled：总开关；reason：不能用多账号的原因，空串表示可以用。"""
@@ -66,9 +97,8 @@ class AccountPanel(SimpleCardWidget):
         self.notice.setKind("info")
         self.notice.setText(reason)
         self.notice.setVisible(bool(reason))
-        self.noticeRow.setContentsMargins(12, 0, 12, 12 if reason else 0)
-        active = enabled and not reason
-        self.list.setMovable(active)
-        self.footLabel.setText(
-            tr("拖动调整顺序。一个账号失败后会记录原因并继续下一个账号，全部结束后合并发送一条通知。多账号只支持本地客户端。")
-            if active else tr("这里保存的是本地客户端的登录快照，换号时不用重新登录。打开上面的开关后，可以按顺序轮流运行。"))
+        self.noticeRow.setContentsMargins(12, 0, 12, 8 if reason else 0)
+        self._active = enabled and not reason
+        self.list.setMovable(self._active)
+        self.orderLabel.setVisible(self._active and self.list.count() > 1)
+        self._describe()

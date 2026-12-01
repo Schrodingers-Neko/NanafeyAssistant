@@ -459,6 +459,18 @@ the official release.
    Nexus Anima, and auth tickets for `abc_cn`, `bh3_cn` and `hk4e_cn` all worked (S7). No device
    fingerprint was needed so far. A `login_auth_ticket=` launch did not sign the beta client in (S7).
    Next: the sign-in dialog and avatar in the UI, manual linking and token refresh.
+
+   **UI (2026-12-01):** QR sign-in dialog (the sign-in is saved the moment the phone confirms; the
+   profile loads in the background with a 5 s connect timeout and one retry). The sidebar switcher is a
+   profile card for the current account (Miyoushe avatar, nickname, level), opens upward from the avatar,
+   and clicking an account means "use it" (`AccountModel.switch_to`). The Accounts page lists game accounts
+   with their linked avatar (米 badge) and level, Nexus Anima characters found on Miyoushe with no account
+   (one-click 添加: the record is saved, its game login still has to be saved once, since ticket login
+   doesn't work for the beta), the Miyoushe sign-ins, and the rotation switch at the bottom. The detail is
+   a profile card with the Miyoushe chip (manual linking: pin a sign-in, follow the UID, or none — the
+   account's `passport:` field), 登录, 任务方案 with the last 7 days, and a folded 更多设置. With no
+   accounts, the page offers QR sign-in (recommended) or importing the game's login. Still to do: HoYoLAB
+   (global) sign-in, the avatar frame (pendant), token refresh driven by expiry rather than age.
 2. **Placeholder pages** reading "Available after the official release" for daily check-in,
    community check-in, the reward calendar, daily note, data center and calculator.
 3. **Gacha log:** re-target M7A's `module/gacha` (records, stats, UIGF export) to Nexus Anima pool

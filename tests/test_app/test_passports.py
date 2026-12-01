@@ -7,7 +7,7 @@ from PySide6.QtGui import QColor, QPixmap
 from PySide6.QtWidgets import QWidget
 
 from app.accounts import avatar, passport_dialog
-from app.accounts.passport_card import PassportCard
+from app.accounts.passport_card import PassportSection as PassportCard
 from app.accounts.passport_dialog import PassportSignInDialog
 from app.content.passport_model import PassportModel
 from module.hoyo import client, store
@@ -115,10 +115,10 @@ def test_the_card_lists_sign_ins_with_their_role_and_signs_out(qtbot, passports)
     [row] = card.rows
     assert row.nameLabel.text() == "测试昵称"
     assert "幸福测试1服" in row.lineLabel.text() and "Lv.38" in row.lineLabel.text()
-    assert "1•••789" in row.lineLabel.text() and "123456789" not in row.lineLabel.text()
-    assert card.signInButton.isHidden() and not card.addButton.isHidden()
+    assert "123456789" not in row.lineLabel.text()
+    assert card.hintLabel.isHidden()  # The "why sign in" hint shows only when nobody is signed in.
     model.sign_out("cn_10001")
-    assert card.rows == [] and not card.signInButton.isHidden() and card.addButton.isHidden()
+    assert card.rows == [] and not card.hintLabel.isHidden()
     assert passports.tokens("cn_10001") is None
 
 
@@ -144,10 +144,20 @@ def test_linked_accounts_paint_the_miyoushe_avatar(qtbot, passports, monkeypatch
     photo = QPixmap(8, 8)
     photo.fill(QColor("red"))
     model._pixmaps["cn_10001"] = photo
-    monkeypatch.setattr(avatar, "_photo_source", None)
-    avatar.set_photo_source(lambda uid, server: model.avatar(model.for_account(uid, server)))
-    assert avatar.photo_for("123456789", "cn") is photo
+    monkeypatch.setattr(avatar, "_link_source", None)
+
+    def link(uid, server, setting=""):
+        passport = model.linked(uid, server, setting)
+        role = model.role_for(passport, uid)
+        return avatar.Linked(passport.id, passport.nickname, model.avatar(passport), role.level) if passport else None
+
+    avatar.set_link_source(link)
+    assert avatar.photo_for("123456789", "cn") is photo and avatar.linked("123456789").level == 38
     assert avatar.photo_for("987654321", "cn") is None and avatar.photo_for("", "cn") is None
+    assert model.linked("123456789", "cn", "none") is None  # Linking turned off for this account.
+    assert model.linked("555", "cn", "cn_10001").id == "cn_10001"  # Pinned by hand, whatever the UID.
+    assert [r.game_uid for _p, r in model.unclaimed([])] == ["123456789"]
+    assert model.unclaimed(["123456789"]) == ()
     image = QPixmap(40, 40)
     image.fill(QColor("white"))
     from PySide6.QtGui import QPainter

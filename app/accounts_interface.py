@@ -1,8 +1,11 @@
-"""账号：登录快照、多账号轮流、每个账号的任务方案。数据和操作来自 app.content.account_model.AccountModel。"""
+"""账号：游戏账号（登录快照、任务方案、多账号轮流）和米游社登录（头像、昵称、找到的角色）。
+
+数据和操作来自 app.content.account_model.AccountModel 和 app.content.passport_model.PassportModel。
+"""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
 from qfluentwidgets import (Action, BodyLabel, DropDownPushButton, FluentIcon, InfoBar, PrimaryPushButton, RoundMenu,
-                            TitleLabel, qconfig)
+                            TitleLabel, TransparentToolButton, qconfig)
 
 from app.content.account_model import AccountModel
 from app.content.passport_model import model_for
@@ -13,8 +16,7 @@ from .accounts.dialogs import (AddAccountDialog, ClearLoginDialog, CredentialsDi
                                RenameDialog)
 from .accounts.empty import EmptyAccounts
 from .accounts.panel import AccountPanel
-from .accounts.passport_card import PassportCard
-from .pages.common import NoticeStrip, refresh_on_restore, secondary, shared, style_primary
+from .pages.common import NoticeStrip, popup_menu, refresh_on_restore, secondary, shared, style_primary
 
 PANEL_WIDTH = 356
 
@@ -25,6 +27,7 @@ class AccountsInterface(QWidget):
         self.setObjectName("accountsInterface")
         self.window_ = parent
         self.model = shared(parent, "accountModel", lambda: AccountModel(parent))
+        self.passports = model_for(parent)
         self._selected = None
         self.titleLabel = TitleLabel(self)
         self.subtitleLabel = secondary(BodyLabel(self))
@@ -32,29 +35,40 @@ class AccountsInterface(QWidget):
         self.addMenu = RoundMenu(parent=self)
         self.addActions = [Action(FluentIcon.GAME, "", triggered=lambda: self.addAccount()),
                            Action(FluentIcon.FOLDER, "", triggered=lambda: self.addFromClient()),
-                           Action(FluentIcon.DELETE, "", triggered=lambda: self.clearGameLogin())]
+                           Action(FluentIcon.QRCODE, "", triggered=lambda: self.signInPassport())]
         self.addMenu.addAction(self.addActions[0])
         self.addMenu.addAction(self.addActions[1])
         self.addMenu.addSeparator()
         self.addMenu.addAction(self.addActions[2])
         self.addButton.setMenu(self.addMenu)
+        self.moreButton = TransparentToolButton(FluentIcon.MORE, self)
+        self.moreButton.setFixedSize(32, 32)
+        self.moreButton.clicked.connect(self._openMoreMenu)
         self.runAllButton = PrimaryPushButton(FluentIcon.PLAY, "", self)
         self.runAllButton.clicked.connect(self.runAll)
         head = QHBoxLayout()
         head.setContentsMargins(0, 0, 12, 0)
-        head.setSpacing(12)
+        head.setSpacing(8)
         head.addWidget(self.titleLabel)
+        head.addSpacing(4)
         head.addWidget(self.subtitleLabel, 1, Qt.AlignmentFlag.AlignBottom)
-        head.addWidget(self.addButton)
         head.addWidget(self.runAllButton)
+        head.addWidget(self.addButton)
+        head.addWidget(self.moreButton)
         self.empty = EmptyAccounts(self)
         self.empty.addClicked.connect(self.addAccount)
-        self.panel = AccountPanel(self)
+        self.empty.signInClicked.connect(self.signInPassport)
+        self.empty.roleAddClicked.connect(self.addRole)
+        self.panel = AccountPanel(self.passports, self)
         self.panel.setFixedWidth(PANEL_WIDTH)
         self.panel.toggled.connect(self.setEnabledState)
         self.panel.list.setStatusSource(self._rowStatus)
         self.panel.list.accountSelected.connect(self.showAccount)
         self.panel.list.orderChanged.connect(lambda order: self._run(tr("调整顺序"), self.model.reorder, order))
+        self.panel.found.addClicked.connect(self.addRole)
+        self.panel.passports.signInClicked.connect(self.signInPassport)
+        self.panel.passports.refreshClicked.connect(self.passports.refresh)
+        self.panel.passports.signOutClicked.connect(self.signOutPassport)
         self.detail = AccountDetail(self)
         self._connectDetail()
         self.body = QWidget(self)
@@ -80,17 +94,8 @@ class AccountsInterface(QWidget):
         noticeRow.setContentsMargins(0, 0, 12, 0)
         noticeRow.addWidget(self.notice)
         layout.addLayout(noticeRow)
-        self.passports = model_for(parent)
-        self.passportCard = PassportCard(self.passports, self)
-        self.passportCard.signInClicked.connect(self.signInPassport)
-        self.passportCard.refreshClicked.connect(self.passports.refresh)
-        self.passportCard.signOutClicked.connect(self.signOutPassport)
         self.passports.changed.connect(self._passportsChanged)
         self.passports.failed.connect(self._passportFailed)
-        passportRow = QHBoxLayout()
-        passportRow.setContentsMargins(0, 0, 12, 0)
-        passportRow.addWidget(self.passportCard)
-        layout.addLayout(passportRow)
         layout.addWidget(self.stack, 1)
         self.model.changed.connect(self._modelChanged)
         self.model.operationFinished.connect(self._operationFinished)
@@ -103,45 +108,54 @@ class AccountsInterface(QWidget):
     # ---------- 界面 ----------
 
     def _connectDetail(self):
-        header, login, plan = self.detail.header, self.detail.login, self.detail.plan
+        header, login, plan, more = self.detail.header, self.detail.login, self.detail.plan, self.detail.more
         header.renameClicked.connect(self.rename)
         header.switchClicked.connect(self.switchAccount)
         header.runClicked.connect(self.runAccount)
         header.rotateToggled.connect(lambda on: self._run(tr("参与轮流"), self.model.set_rotate, self._selected, on))
         header.folderClicked.connect(lambda: self.model.open_folder(self._selected))
         header.deleteClicked.connect(self.deleteAccount)
+        header.miyousheClicked.connect(self._openLinkMenu)
         login.saveClicked.connect(self.saveLogin)
         login.credentialsClicked.connect(self.editCredentials)
         login.clearCredentialsClicked.connect(
             lambda: self._run(tr("账号密码"), self.model.clear_credentials, self._selected))
         login.autoLoginToggled.connect(lambda on: self._run(tr("自动填写"), self.model.set_auto_login, self._selected, on))
-        login.pathClicked.connect(self.choosePath)
-        login.pathCleared.connect(lambda: self._run(tr("游戏客户端"), self.model.set_game_path, self._selected, ""))
-        login.hourChanged.connect(lambda hour: self._run(tr("刷新时间"), self.model.set_refresh_hour, self._selected, hour))
+        more.pathClicked.connect(self.choosePath)
+        more.pathCleared.connect(lambda: self._run(tr("游戏客户端"), self.model.set_game_path, self._selected, ""))
+        more.hourChanged.connect(lambda hour: self._run(tr("刷新时间"), self.model.set_refresh_hour, self._selected, hour))
         plan.planChanged.connect(lambda mode: self._run(tr("任务方案"), self.model.set_plan, self._selected, mode))
         plan.restoreClicked.connect(lambda diff: self._run(tr("恢复共享"), self.model.restore_shared, self._selected, diff))
         plan.editClicked.connect(self.editPlan)
-        self.detail.week.strip.dayClicked.connect(lambda run_id: self.window_.navigate(f"run:{run_id}"))
+        plan.strip.dayClicked.connect(lambda run_id: self.window_.navigate(f"run:{run_id}"))
 
     def _setTexts(self):
         self.titleLabel.setText(tr("账号"))
-        self.subtitleLabel.setText(tr("每个账号有自己的登录和任务方案，可以按顺序轮流运行"))
-        self.addButton.setText(tr("添加账号"))
+        self.subtitleLabel.setText(tr("每个账号有自己的登录和任务方案"))
+        self.addButton.setText(tr("添加"))
         self.runAllButton.setText(tr("轮流运行全部"))
+        self.moreButton.setToolTip(tr("更多"))
         for action, text in zip(self.addActions, (tr("从当前游戏登录导入"), tr("从另一个游戏客户端导入…"),
-                                                  tr("清除游戏登录信息…"))):
+                                                  tr("扫码登录米游社"))):
             action.setText(text)
+
+    def _openMoreMenu(self):
+        menu = RoundMenu(parent=self)
+        menu.addAction(Action(FluentIcon.FOLDER, tr("打开账号文件夹"), triggered=lambda: self.model.open_folder(None)))
+        menu.addSeparator()
+        clear = Action(FluentIcon.DELETE, tr("清除游戏登录信息…"), triggered=lambda: self.clearGameLogin())
+        clear.setEnabled(not self.model.readonly())
+        menu.addAction(clear)
+        popup_menu(self, menu, self.moreButton.mapToGlobal(self.moreButton.rect().bottomLeft()))
 
     def retranslateUi(self):
         self._setTexts()
-        self.passportCard.render()
         self.empty.retranslateUi()
         self.panel.retranslateUi()
         self.refresh()
 
     def _restyle(self, *_):
         style_primary(self.runAllButton)
-        style_primary(self.passportCard.signInButton)
         if self.isVisible():
             self.refresh()
         self.update()
@@ -156,11 +170,18 @@ class AccountsInterface(QWidget):
         self.refresh()
 
     def _rowStatus(self, info):
-        if self.model.active():
+        """The list's pill: problems, a run in progress, and the account signed in to the game. "Not run
+        today" and the like aren't worth a pill on every row."""
+        if self.model.active() and info.status.kind in ("running", "failed", "partial", "expired", "no_login",
+                                                        "need_path"):
             return info.status.kind, info.status.text
+        if info.login == "expired":
+            return "expired", tr("登录已过期")
+        if info.login == "missing":
+            return "no_login", tr("没有登录快照")
         if info.logged_in:
-            return "login", tr("当前登录")
-        return ("no_login", tr("没有登录快照")) if info.login == "missing" else ("idle", "")
+            return "login", tr("游戏当前登录")
+        return "idle", ""
 
     def refresh(self):
         infos = self.model.accounts()
@@ -171,9 +192,10 @@ class AccountsInterface(QWidget):
         self.notice.setAction(tr("打开账号文件夹"))
         self.notice.setVisible(bool(problems))
         self.panel.setState(enabled=self.model.enabled(), reason=reason)
-        self.empty.textLabel.setText(reason or self.empty.introduction())
-        for step in self.empty.steps:
-            step.setVisible(not reason)
+        self.empty.setReason(reason)
+        found = self.passports.unclaimed([info.uid for info in infos])
+        self.empty.setPassports(self.passports, found)
+        self.panel.found.setRoles(found)
         readonly = self.model.readonly()
         self.addButton.setDisabled(readonly)
         self.empty.addButton.setDisabled(readonly)
@@ -181,6 +203,8 @@ class AccountsInterface(QWidget):
             group.setDisabled(readonly)
         if readonly or self.model.busy():
             self.panel.switch.setEnabled(False)
+        for button in self.empty.found.rows + self.panel.found.rows:
+            button.addButton.setDisabled(readonly)
         self.runAllButton.setVisible(active)
         self.runAllButton.setEnabled(not self.model.busy() and any(info.rotate for info in infos))
         self.stack.setCurrentWidget(self.body if infos else self.empty)
@@ -191,6 +215,8 @@ class AccountsInterface(QWidget):
         if self._selected not in uids:
             self._selected = self.model.current() if self.model.current() in uids else uids[0]
         self.panel.list.setAccounts(infos, self._selected)
+        self.panel.fitList()
+        self.panel.setState(enabled=self.model.enabled(), reason=reason)
         self.showAccount(self._selected)
 
     def selected(self):
@@ -204,7 +230,8 @@ class AccountsInterface(QWidget):
         self.panel.list.select(uid)
         active = self.model.active()
         self.detail.setAccount(info, active=active, current=uid == self.model.current(), busy=self.model.busy(),
-                               diffs=self.model.diffs(uid) if active else (), default_hour=self.model.default_hour())
+                               diffs=self.model.diffs(uid) if active else (), default_hour=self.model.default_hour(),
+                               signed_in=bool(self.passports.passports()))
         return True
 
     def info(self):
@@ -334,8 +361,49 @@ class AccountsInterface(QWidget):
 
     def _passportsChanged(self):
         self.panel.list.viewport().update()
-        if self._selected is not None and self.isVisible():
-            self.showAccount(self._selected)
+        if self.isVisible():
+            self.refresh()
+
+    def addRole(self, uid, server, name=""):
+        """Save a character Miyoushe found as an account; its game login is saved later, in the game."""
+        if self._run(tr("添加账号"), self.model.add_role, uid, server, name):
+            InfoBar.success(tr("已添加账号"), tr("在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"),
+                            duration=6000, parent=self.window_)
+            self.refresh()
+            self.showAccount(uid)
+
+    def _openLinkMenu(self, position):
+        """The profile card's Miyoushe chip: pick which sign-in this account shows, or none."""
+        info = self.info()
+        if info is None:
+            return
+        passports = self.passports.passports()
+        if not passports:
+            self.signInPassport()
+            return
+        menu = RoundMenu(parent=self)
+        for passport in passports:
+            name = passport.nickname or tr("米游社用户")
+            action = Action(FluentIcon.PEOPLE, tr("关联到「{name}」").format(name=name),
+                            triggered=lambda _=False, pid=passport.id: self._link(info.uid, pid))
+            action.setCheckable(True)
+            action.setChecked(info.passport == passport.id)
+            menu.addAction(action)
+        menu.addSeparator()
+        automatic = Action(FluentIcon.SYNC, tr("按 UID 自动关联"), triggered=lambda: self._link(info.uid, ""))
+        automatic.setCheckable(True)
+        automatic.setChecked(info.passport == "")
+        menu.addAction(automatic)
+        off = Action(FluentIcon.CLOSE, tr("不关联"), triggered=lambda: self._link(info.uid, "none"))
+        off.setCheckable(True)
+        off.setChecked(info.passport == "none")
+        menu.addAction(off)
+        menu.addSeparator()
+        menu.addAction(Action(FluentIcon.QRCODE, tr("扫码登录另一个米游社账号"), triggered=lambda: self.signInPassport()))
+        popup_menu(self, menu, position)
+
+    def _link(self, uid, link):
+        self._run(tr("米游社关联"), self.model.set_passport, uid, link)
 
     def _passportFailed(self, message):
         if message == "expired":

@@ -1,30 +1,49 @@
-"""账号头像：登录了米游社就用米游社头像，否则是首字加渐变底色。颜色编号在添加账号时定下，不随顺序变化。"""
+"""账号头像：关联了米游社就用米游社头像（右下角带「米」标记），否则是首字加渐变底色。颜色编号在添加账号时定下，不随顺序变化。"""
+from dataclasses import dataclass
+
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QLinearGradient, QPainter
+from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QWidget
 
 from app.pages import style
 
 GRADIENTS = (("#6cc0eb", "#2f7cbc"), ("#7c6be0", "#4fb3c6"), ("#e08a3c", "#d9546b"),
              ("#4fae8a", "#4a86cf"), ("#a772dc", "#d974a3"), ("#c2912f", "#5fa25a"))
+MIYOUSHE_BLUE = "#3694d5"
 
 
-_photo_source = None
+@dataclass(frozen=True)
+class Linked:
+    """What a game account's Miyoushe / HoYoLAB link adds to it."""
+    passport_id: str
+    nickname: str = ""
+    photo: object = None        # QPixmap, once downloaded
+    level: int = 0
+    region_name: str = ""
+    expired: bool = False
 
 
-def set_photo_source(source):
-    """source(uid, server) -> QPixmap or None: the Miyoushe avatar linked to a game account (MainWindow sets it)."""
-    global _photo_source
-    _photo_source = source
+_link_source = None
+
+
+def set_link_source(source):
+    """source(uid, server) -> Linked or None (MainWindow sets it from its PassportModel)."""
+    global _link_source
+    _link_source = source
+
+
+def linked(uid, server="cn"):
+    if _link_source is None or not uid:
+        return None
+    try:
+        return _link_source(str(uid), server)
+    except RuntimeError:  # The window that provided it has closed.
+        return None
 
 
 def photo_for(uid, server="cn"):
-    if _photo_source is None or not uid:
-        return None
-    try:
-        return _photo_source(uid, server)
-    except RuntimeError:  # The window that provided it has closed.
-        return None
+    link = linked(uid, server)
+    return link.photo if link is not None else None
 
 
 def initial(name):
@@ -34,37 +53,72 @@ def initial(name):
     return tail[:1].upper() or "?"
 
 
-def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None):
+def paint_badge(painter, rect):
+    """The small 米 mark at an avatar's bottom right: this account is linked to Miyoushe."""
+    rect = QRectF(rect)
+    size = max(17.0, rect.width() * 0.36)
+    outer = QRectF(rect.right() - size + 3, rect.bottom() - size + 3, size, size)
+    painter.save()
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setOpacity(1.0)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(style.card())  # A ring in the card colour separates the badge from the photo.
+    painter.drawEllipse(outer)
+    inner = outer.adjusted(1.5, 1.5, -1.5, -1.5)
+    painter.setBrush(QColor(MIYOUSHE_BLUE))
+    painter.drawEllipse(inner)
+    painter.setPen(QColor(255, 255, 255))
+    painter.setFont(style.strong(max(9, round(inner.height() * 0.68))))
+    painter.drawText(inner, Qt.AlignmentFlag.AlignCenter, "米")
+    painter.restore()
+
+
+def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, badge=False):
     """The account's photo (a Miyoushe / HoYoLAB avatar) in a circle, else its initial on a gradient."""
     rect = QRectF(rect)
+    painter.save()
+    painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
+    if faded:
+        painter.setOpacity(0.55)
     if pixmap is not None and not pixmap.isNull():
-        from PySide6.QtGui import QPainterPath
-        painter.save()
-        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
-        if faded:
-            painter.setOpacity(0.55)
         path = QPainterPath()
         path.addEllipse(rect)
         painter.setClipPath(path)
         size = min(pixmap.width(), pixmap.height())
         source = QRectF((pixmap.width() - size) / 2, (pixmap.height() - size) / 2, size, size)
         painter.drawPixmap(rect, pixmap, source)
-        painter.restore()
-        return
-    start, end = GRADIENTS[int(color or 0) % len(GRADIENTS)]
-    gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-    gradient.setColorAt(0, QColor(start))
-    gradient.setColorAt(1, QColor(end))
+        painter.setClipping(False)
+    else:
+        start, end = GRADIENTS[int(color or 0) % len(GRADIENTS)]
+        gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
+        gradient.setColorAt(0, QColor(start))
+        gradient.setColorAt(1, QColor(end))
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(gradient)
+        painter.drawEllipse(rect)
+        painter.setPen(QColor(255, 255, 255))
+        painter.setFont(style.strong(max(10, round(rect.height() * 0.42))))
+        painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, initial(name))
+    painter.restore()
+    if badge:
+        paint_badge(painter, rect)
+
+
+def paint_ghost(painter, rect):
+    """A dashed circle with a plus: a character Miyoushe found that isn't saved as an account yet."""
+    rect = QRectF(rect).adjusted(1, 1, -1, -1)
     painter.save()
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-    if faded:
-        painter.setOpacity(0.55)
-    painter.setPen(Qt.PenStyle.NoPen)
-    painter.setBrush(gradient)
+    pen = style.stroke(style.faint(), 1.3)
+    pen.setStyle(Qt.PenStyle.DashLine)
+    painter.setPen(pen)
+    painter.setBrush(Qt.BrushStyle.NoBrush)
     painter.drawEllipse(rect)
-    painter.setPen(QColor(255, 255, 255))
-    painter.setFont(style.strong(max(10, round(rect.height() * 0.42))))
-    painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, initial(name))
+    c = rect.center()
+    arm = rect.width() * 0.2
+    painter.setPen(style.stroke(style.faint(), 1.4))
+    painter.drawLine(c.x() - arm, c.y(), c.x() + arm, c.y())
+    painter.drawLine(c.x(), c.y() - arm, c.x(), c.y() + arm)
     painter.restore()
 
 
@@ -72,14 +126,13 @@ class Avatar(QWidget):
     def __init__(self, size=32, parent=None):
         super().__init__(parent)
         self.setFixedSize(size, size)
-        self._color, self._name, self._faded = 0, "", False
+        self._color, self._name, self._faded, self._pixmap, self._badge = 0, "", False, None, False
 
-    _pixmap = None
-
-    def setAccount(self, color, name, *, faded=False, pixmap=None):
-        self._color, self._name, self._faded, self._pixmap = color, name, faded, pixmap
+    def setAccount(self, color, name, *, faded=False, pixmap=None, badge=False):
+        self._color, self._name, self._faded, self._pixmap, self._badge = color, name, faded, pixmap, badge
         self.update()
 
     def paintEvent(self, event):
-        paint_avatar(QPainter(self), QRectF(self.rect()), self._color, self._name, faded=self._faded,
-                     pixmap=self._pixmap)
+        inset = 2 if self._badge else 0  # Room for the badge inside the widget.
+        paint_avatar(QPainter(self), QRectF(self.rect()).adjusted(0, 0, -inset, -inset), self._color, self._name,
+                     faded=self._faded, pixmap=self._pixmap, badge=self._badge)

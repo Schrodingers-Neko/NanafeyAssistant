@@ -56,6 +56,7 @@ class AccountInfo:
     status: Status
     week: tuple = ()
     color: int = 0
+    passport: str = ""      # The Miyoushe link setting: "" automatic, "none", or a passport id
 
 
 @dataclass(frozen=True)
@@ -92,7 +93,7 @@ def _info(row):
                        "missing" if not row["has_snapshot"] else "expired" if row["login_status"] == "expired" else "ok",
                        saved, row["is_logged_in"],
                        Status(kinds.get(row["status"], row["status"]), row["status_text"], row.get("reason") or ""),
-                       week, row["color"])
+                       week, row["color"], row.get("passport", ""))
 
 
 class AccountModel(QObject):
@@ -355,6 +356,14 @@ class AccountModel(QObject):
 
     def set_refresh_hour(self, uid, hour):
         return self._change(lambda: self.store.update(uid, refresh_hour=hour))
+
+    def set_passport(self, uid, link):
+        """"" links by UID, "none" unlinks, a passport id pins that sign-in."""
+        return self._change(lambda: self.store.update(uid, passport=link))
+
+    def add_role(self, uid, server, name=""):
+        """Add a character Miyoushe found as an account; its game login still has to be saved once."""
+        return self._change(lambda: self.store.add(uid, server=server, name=name))
 
     def set_auto_login(self, uid, on):
         return self._change(lambda: self.store.update(uid, auto_login=bool(on)))

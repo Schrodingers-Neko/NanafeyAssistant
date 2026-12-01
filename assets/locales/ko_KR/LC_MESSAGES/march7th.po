@@ -902,27 +902,27 @@ msgstr "임무 실행 중"
 msgid "请先停止当前任务后再启动新任务"
 msgstr "새 임무를 시작하려면 먼저 현재 임무를 중지하세요"
 
-#: app/main_window.py:1185
+#: app/main_window.py:1208
 msgid "配置已更新"
 msgstr "설정 업데이트됨"
 
-#: app/main_window.py:1186
+#: app/main_window.py:1209
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "설정 파일 변경 감지, 자동 재로드됨"
 
-#: app/main_window.py:1197
+#: app/main_window.py:1220
 msgid "配置加载失败"
 msgstr "설정 로드 실패"
 
-#: app/main_window.py:1451
+#: app/main_window.py:1474
 msgid "启动成功(＾∀＾●)"
 msgstr "시작 성공 (＾∀＾●)"
 
-#: app/main_window.py:1375
+#: app/main_window.py:1398
 msgid "启动失败"
 msgstr "시작 실패"
 
-#: app/main_window.py:1461
+#: app/main_window.py:1484
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "게임 경로 설정 오류 (╥╯﹏╰╥)"
 
@@ -947,7 +947,7 @@ msgstr "다운로드 완료 후 클라우드·붕괴: 스타레일을 자동 시
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "게임 시작 중 (❁´◡`❁)"
 
-#: app/main_window.py:1278
+#: app/main_window.py:1301
 msgid "程序已最小化到托盘"
 msgstr "프로그램이 트레이로 최소화되었습니다"
 
@@ -1011,7 +1011,7 @@ msgstr "상세"
 msgid "游戏路径"
 msgstr "게임 경로"
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:272
 msgid "修改"
 msgstr "수정"
 
@@ -2714,7 +2714,7 @@ msgstr "명조 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1041
+#: app/main_window.py:1064
 msgid "更新成功"
 msgstr "업데이트 성공"
 
@@ -3717,7 +3717,7 @@ msgstr "이름:"
 msgid "添加卡片"
 msgstr "카드 추가"
 
-#: app/accounts/detail.py:261
+#: app/accounts/detail.py:361
 msgid "恢复默认"
 msgstr "기본값 복원"
 
@@ -4012,7 +4012,7 @@ msgstr "버전"
 msgid "使用说明"
 msgstr "사용 설명"
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:264
 msgid "保存"
 msgstr "저장"
 
@@ -4419,7 +4419,7 @@ msgstr "워크플로 설명"
 msgid "结果"
 msgstr "결과"
 
-#: app/accounts/detail.py:423
+#: app/accounts/detail.py:456
 msgid "失败"
 msgstr "실패"
 
@@ -4427,7 +4427,7 @@ msgstr "실패"
 msgid "条件"
 msgstr "조건"
 
-#: app/accounts/detail.py:423
+#: app/accounts/detail.py:456
 msgid "成功"
 msgstr "성공"
 
@@ -4759,11 +4759,11 @@ msgstr "Fate[UBW] 캐릭터 컬래버 워프"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] 광추 컬래버레이션 워프"
 
-#: app/main_window.py:1392
+#: app/main_window.py:1415
 msgid "游戏已在运行"
 msgstr "게임이 이미 실행 중입니다"
 
-#: app/main_window.py:1393
+#: app/main_window.py:1416
 msgid "无需重复启动游戏"
 msgstr "게임을 다시 실행할 필요가 없습니다"
 
@@ -5094,7 +5094,7 @@ msgstr "실행 완료(＾∀＾●)"
 msgid "执行出错"
 msgstr "실행 오류"
 
-#: app/main_window.py:1064
+#: app/main_window.py:1087
 msgid "语言切换失败"
 msgstr "언어 전환 실패"
 
@@ -6036,7 +6036,7 @@ msgstr "다시 연결"
 msgid "隐藏"
 msgstr "숨기기"
 
-#: app/main_window.py:854
+#: app/main_window.py:877
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "주 데스크톱의 작업을 종료한 뒤 분신에 연결해 주세요."
 
@@ -6147,7 +6147,7 @@ msgstr ""
 "데스크톱 분신에서 실행 중인 도우미입니다. 분신 안에서는 항상 포그라운드 모드를 사용하며, 화질과 해상도를 바꾸지 않고 작업 완료 후 "
 "시스템 종료 등의 동작도 실행하지 않습니다"
 
-#: app/main_window.py:907
+#: app/main_window.py:930
 msgid "桌面分身（运行中）"
 msgstr "데스크톱 분신(실행 중)"
 
@@ -6155,7 +6155,7 @@ msgstr "데스크톱 분신(실행 중)"
 msgid "桌面分身运行中"
 msgstr "데스크톱 분신 실행 중"
 
-#: app/main_window.py:915
+#: app/main_window.py:938
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "작업, 예약 실행, 설정은 분신 안의 도우미가 맡고 있습니다. 충돌을 막기 위해 메인 화면은 일시 중지되며, 분신에서 로그아웃하면 "
@@ -6165,7 +6165,7 @@ msgstr ""
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "메인 화면이 일시 중지된 동안에는 작업을 시작할 수 없습니다. 분신 안의 도우미에서 실행해 주세요"
 
-#: app/main_window.py:916
+#: app/main_window.py:939
 msgid "打开分身窗口"
 msgstr "분신 창 열기"
 
@@ -7049,7 +7049,7 @@ msgstr "에이언즈★아하•별무리 로또"
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr "이 게임의 로그인 정보와 그래픽 품질, 해상도 등의 설정이 지워집니다. 계속하시겠습니까?"
 
-#: app/accounts_interface.py:269
+#: app/accounts_interface.py:296
 msgid "游戏登录信息和设置已清除"
 msgstr "게임 로그인 정보와 설정을 지웠습니다"
 
@@ -7658,7 +7658,7 @@ msgstr "차분화 우주 지정 횟수"
 msgid "差分宇宙积分奖励"
 msgstr "차분화 우주 점수 보상"
 
-#: app/accounts/detail.py:424
+#: app/accounts/detail.py:457
 msgid "已停止"
 msgstr "중지됨"
 
@@ -9204,7 +9204,7 @@ msgstr "다른 단어로 검색해 보세요: {words}"
 msgid "搜索「{query}」"
 msgstr "‘{query}’ 검색"
 
-#: app/main_window.py:986
+#: app/main_window.py:1009
 msgid "搜索功能、设置、帮助"
 msgstr "기능, 설정, 도움말 검색"
 
@@ -9216,7 +9216,7 @@ msgstr "설정 검색"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "설정, 작업, 도움말, 도구 검색"
 
-#: app/main_window.py:987
+#: app/main_window.py:1010
 msgid "搜索（Ctrl+K）"
 msgstr "검색 (Ctrl+K)"
 
@@ -9386,7 +9386,7 @@ msgstr "초기화"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "도우미가 백그라운드에 있어도 전역 단축키로 작업을 중지하거나 일시 정지하고 자동 대화를 전환할 수 있습니다."
 
-#: app/main_window.py:1462
+#: app/main_window.py:1485
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "설정 → 실행 방식 → 게임 경로에서 올바른 게임 실행 파일을 선택하세요."
 
@@ -10161,7 +10161,7 @@ msgstr "링크에는 임시 로그인 인증 정보가 들어 있습니다. 신�
 msgid "{count} 个账号"
 msgstr "계정 {count}개"
 
-#: app/accounts/detail.py:444
+#: app/accounts/detail.py:477
 msgid "{day} 日"
 msgstr "{day}일"
 
@@ -10229,7 +10229,7 @@ msgstr "지난 실행: {detail}"
 msgid "下次定时：{time} {name}"
 msgstr "다음: {time} {name}"
 
-#: app/accounts/detail.py:175
+#: app/accounts/detail.py:214
 msgid "不参与轮流"
 msgstr "순차 실행 제외"
 
@@ -10269,31 +10269,29 @@ msgstr "오늘 실행 안 함"
 msgid "今日部分完成"
 msgstr "오늘 일부 완료"
 
-#: app/accounts_interface.py:131
+#: app/accounts_interface.py:138
 msgid "从另一个游戏客户端导入…"
 msgstr "다른 클라이언트에서 가져오기…"
 
-#: app/accounts/switcher.py:135
+#: app/accounts/empty.py:127
 msgid "从当前游戏登录导入"
 msgstr "현재 로그인 가져오기"
 
-#: app/content/account_model.py:310
+#: app/content/account_model.py:311
 msgid "任务或账号操作正在运行，请稍后再试"
 msgstr "작업이나 계정 처리가 진행 중입니다. 잠시 후 다시 시도하세요."
 
-#: app/accounts/detail.py:354
+#: app/accounts/detail.py:521
 msgid "任务方案"
 msgstr "작업 계획"
 
-#: app/accounts/detail.py:155
 msgid "任务方案：共享"
 msgstr "공유 계획"
 
-#: app/accounts/detail.py:155
 msgid "任务方案：独立"
 msgstr "독립 계획"
 
-#: app/content/account_model.py:336
+#: app/content/account_model.py:337
 msgid "任务正在运行，结束后才能更改多账号开关"
 msgstr "현재 작업이 끝난 뒤 순차 실행 설정을 변경하세요."
 
@@ -10301,7 +10299,7 @@ msgstr "현재 작업이 끝난 뒤 순차 실행 설정을 변경하세요."
 msgid "任务运行时，日志会显示在这里"
 msgstr "작업을 실행하면 여기에 로그가 표시됩니다"
 
-#: app/accounts/detail.py:161
+#: app/accounts/detail.py:201
 msgid "任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"
 msgstr "작업과 개요에서 이 계정을 보고 편집합니다. 게임이 종료되어 있으면 로그인도 전환합니다."
 
@@ -10309,7 +10307,7 @@ msgstr "작업과 개요에서 이 계정을 보고 편집합니다. 게임이 �
 msgid "会删除它的登录快照、保存的密码、独立方案和完成状态。抽卡记录和运行记录不受影响，游戏账号本身也不受影响。"
 msgstr "로그인 스냅샷, 저장된 비밀번호, 독립 계획과 진행 상황을 삭제합니다. 게임 계정, 워프 기록과 실행 기록은 유지됩니다."
 
-#: app/accounts/detail.py:244
+#: app/accounts/detail.py:267
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr "이 PC에 암호화해 저장하며 현재 Windows 사용자만 복호화할 수 있습니다."
 
@@ -10319,11 +10317,11 @@ msgstr ""
 "이 PC에 암호화해 저장하며 현재 Windows 사용자만 복호화할 수 있습니다. 자동 입력에는 위험이 따릅니다. 인증 코드는 직접 "
 "입력해야 합니다."
 
-#: app/accounts/detail.py:256
+#: app/accounts/detail.py:356
 msgid "使用「运行方式」里设置的游戏路径"
 msgstr "실행 모드에 설정한 게임 경로 사용"
 
-#: app/accounts/detail.py:355
+#: app/accounts/detail.py:522
 msgid "使用哪套任务设置"
 msgstr "사용할 작업 설정 선택"
 
@@ -10343,7 +10341,7 @@ msgstr "별명 변경"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "순차 실행 전체를 중지합니다. 화살표를 누르면 현재 계정만 건너뜁니다."
 
-#: app/accounts_interface.py:245
+#: app/accounts_interface.py:272
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "계정을 하나 이상 추가한 뒤 순차 실행을 켜세요"
 
@@ -10363,11 +10361,11 @@ msgstr "모든 계정"
 msgid "全部账号轮流"
 msgstr "모든 계정 순차 실행"
 
-#: app/accounts/detail.py:358
+#: app/accounts/detail.py:525
 msgid "共享方案"
 msgstr "공유 계획"
 
-#: app/accounts/detail.py:307
+#: app/accounts/detail.py:407
 msgid "共享方案：{value}"
 msgstr "공유 계획: {value}"
 
@@ -10379,7 +10377,7 @@ msgstr "공유 계획: {value}. 카드에 마우스를 올리면 공유 설정�
 msgid "关闭助手"
 msgstr "도우미 종료"
 
-#: app/accounts/detail.py:264
+#: app/accounts/detail.py:364
 msgid "其他服务器的刷新时间换算成本机时间后可能不同"
 msgstr "서버에 따라 현지 시간 기준 초기화 시각이 다를 수 있습니다"
 
@@ -10391,11 +10389,11 @@ msgstr "{name} 계정으로 전환 후 계속"
 msgid "切换到「{name}」继续，最后{action}"
 msgstr "{name} 계정으로 전환해 계속한 뒤 {action}"
 
-#: app/accounts/detail.py:159
+#: app/accounts/detail.py:199
 msgid "切换到此账号"
 msgstr "이 계정으로 전환"
 
-#: app/accounts/detail.py:164
+#: app/accounts/detail.py:204
 msgid "切换登录"
 msgstr "로그인 전환"
 
@@ -10403,11 +10401,10 @@ msgstr "로그인 전환"
 msgid "切换登录失败"
 msgstr "로그인을 전환하지 못했습니다"
 
-#: app/content/account_model.py:408
+#: app/content/account_model.py:417
 msgid "切换登录需要 Windows 本地客户端"
 msgstr "로그인 전환에는 Windows 로컬 클라이언트가 필요합니다"
 
-#: app/accounts/switcher.py:94
 msgid "切换要查看和编辑的账号"
 msgstr "보고 편집할 계정 선택"
 
@@ -10415,7 +10412,7 @@ msgstr "보고 편집할 계정 선택"
 msgid "切换账号"
 msgstr "계정 전환"
 
-#: app/accounts/detail.py:237
+#: app/accounts/detail.py:260
 msgid "切换账号时写回游戏的登录信息 · 上次保存于{time}"
 msgstr "계정 전환 시 로그인을 복원합니다 · 마지막 저장: {time}"
 
@@ -10435,22 +10432,22 @@ msgstr "일정 삭제"
 msgid "删除账号"
 msgstr "계정 삭제"
 
-#: app/accounts/detail.py:179
+#: app/accounts/detail.py:218
 msgid "删除账号…"
 msgstr "계정 삭제…"
 
-#: app/accounts_interface.py:120
+#: app/accounts_interface.py:126
 msgid "刷新时间"
 msgstr "초기화 시각"
 
 msgid "助燃券连续挑战"
 msgstr "연소 촉진 티켓으로 연속 도전"
 
-#: app/accounts/detail.py:175
+#: app/accounts/detail.py:214
 msgid "参与轮流"
 msgstr "순차 실행에 포함"
 
-#: app/accounts/detail.py:168
+#: app/accounts/detail.py:208
 msgid "只运行此账号"
 msgstr "이 계정만 실행"
 
@@ -10462,7 +10459,6 @@ msgstr "이 계정을 시작하거나 실행하지 못했습니다"
 msgid "启动时自动运行"
 msgstr "시작할 때 자동 실행"
 
-#: app/accounts/empty.py:84
 msgid "启动游戏，登录要添加的账号，完全进入游戏（看到角色）"
 msgstr "게임을 실행해 추가할 계정으로 로그인하고 캐릭터가 보일 때까지 기다리세요."
 
@@ -10470,7 +10466,6 @@ msgstr "게임을 실행해 추가할 계정으로 로그인하고 캐릭터가 
 msgid "回到最新"
 msgstr "최신으로"
 
-#: app/accounts/empty.py:85
 msgid "回到这里点「添加账号」，保存它的登录"
 msgstr "여기로 돌아와 계정 추가를 눌러 로그인을 저장하세요."
 
@@ -10482,11 +10477,10 @@ msgstr "중국 서버"
 msgid "国际服"
 msgstr "글로벌 서버"
 
-#: app/accounts/empty.py:86
 msgid "在游戏里换一个账号，再添加一次；全部添加好后打开多账号轮流"
 msgstr "게임에서 다른 계정으로 로그인한 뒤 같은 방법으로 추가하세요. 모두 저장하면 순차 실행을 켜세요."
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:272
 msgid "填写账号密码"
 msgstr "계정과 비밀번호 입력"
 
@@ -10506,11 +10500,11 @@ msgstr "외부 프로그램: {name}"
 msgid "多账号轮流"
 msgstr "계정 순차 실행"
 
-#: app/content/account_model.py:240
+#: app/content/account_model.py:241
 msgid "多账号轮流仅支持 Windows 本地客户端，当前按单账号运行"
 msgstr "순차 실행은 Windows 로컬 클라이언트에서만 지원합니다. 현재는 단일 계정으로 실행합니다."
 
-#: app/accounts/panel.py:56
+#: app/accounts/panel.py:76
 msgid "多账号轮流运行"
 msgstr "계정 순차 실행"
 
@@ -10552,23 +10546,22 @@ msgstr "비밀번호"
 msgid "差分宇宙队伍类型"
 msgstr "차분화 우주 파티 유형"
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:268
 msgid "已保存"
 msgstr "저장됨"
 
-#: app/accounts/switcher.py:94
 msgid "已保存的账号"
 msgstr "저장된 계정"
 
-#: app/content/account_model.py:419
+#: app/content/account_model.py:428
 msgid "已切换查看的账号，下次运行时切换登录"
 msgstr "표시할 계정을 변경했습니다. 다음 실행 때 로그인도 전환됩니다."
 
-#: app/content/account_model.py:426
+#: app/content/account_model.py:435
 msgid "已切换登录"
 msgstr "로그인을 전환했습니다"
 
-#: app/accounts_interface.py:304
+#: app/accounts_interface.py:331
 msgid "已加密保存"
 msgstr "암호화하여 저장됨"
 
@@ -10598,11 +10591,11 @@ msgstr "개척자"
 msgid "开拓者名称"
 msgstr "개척자 이름"
 
-#: app/content/account_model.py:442
+#: app/content/account_model.py:451
 msgid "当前没有可轮流运行的账号"
 msgstr "순차 실행할 수 있는 계정이 없습니다"
 
-#: app/accounts/detail.py:164
+#: app/accounts/detail.py:204
 msgid "当前登录"
 msgstr "로그인 중"
 
@@ -10622,7 +10615,7 @@ msgstr "실행 대기"
 msgid "恢复"
 msgstr "복원"
 
-#: app/accounts/detail.py:308
+#: app/accounts/detail.py:408
 msgid "恢复共享"
 msgstr "공유 설정 복원"
 
@@ -10638,25 +10631,23 @@ msgstr "계정 순차 실행을 켤까요?"
 msgid "打开日志文件"
 msgstr "로그 파일 열기"
 
-#: app/accounts/detail.py:177
+#: app/accounts/detail.py:216
 msgid "打开账号文件夹"
 msgstr "계정 폴더 열기"
 
-#: app/content/account_model.py:395
+#: app/content/account_model.py:404
 msgid "找不到指定账号"
 msgstr "지정한 계정을 찾을 수 없습니다"
 
-#: app/accounts/empty.py:79
 msgid "把登录保存下来，换号时不用重新登录；保存两个以上就可以按顺序轮流运行。只支持本地客户端。"
 msgstr ""
 "로그인을 저장하면 다시 로그인하지 않고 계정을 바꿀 수 있습니다. 두 개 이상 저장하면 순차 실행이 가능합니다. 로컬 클라이언트 "
 "전용입니다."
 
-#: app/accounts/detail.py:166
+#: app/accounts/detail.py:206
 msgid "把这个账号的登录信息写回游戏，需要先退出游戏"
 msgstr "이 계정의 로그인을 복원하려면 먼저 게임을 종료하세요"
 
-#: app/accounts/panel.py:73
 msgid "拖动调整顺序。一个账号失败后会记录原因并继续下一个账号，全部结束后合并发送一条通知。多账号只支持本地客户端。"
 msgstr ""
 "드래그해 순서를 바꾸세요. 실패하면 이유를 기록하고 다음 계정으로 진행합니다. 마지막에 결과를 모아 알립니다. 로컬 클라이언트 "
@@ -10681,7 +10672,7 @@ msgstr "지정한 계정을 사용할 수 없어 이 일정을 건너뜁니다."
 msgid "推送通知"
 msgstr "푸시 알림"
 
-#: app/accounts_interface.py:220
+#: app/accounts_interface.py:247
 msgid "操作没有完成，详情见日志"
 msgstr "작업을 완료하지 못했습니다. 자세한 내용은 로그를 확인하세요."
 
@@ -10689,11 +10680,11 @@ msgstr "작업을 완료하지 못했습니다. 자세한 내용은 로그를 �
 msgid "收尾中"
 msgstr "마무리 중"
 
-#: app/content/account_model.py:294
+#: app/content/account_model.py:295
 msgid "无法读写账号文件或登录信息：{error}"
 msgstr "계정 파일 또는 로그인 정보를 읽거나 쓸 수 없습니다: {error}"
 
-#: app/accounts/detail.py:236
+#: app/accounts/detail.py:259
 msgid "时间未知"
 msgstr "시각 알 수 없음"
 
@@ -10701,15 +10692,15 @@ msgstr "시각 알 수 없음"
 msgid "昨天"
 msgstr "어제"
 
-#: app/run/schedule.py:227
+#: app/accounts_interface.py:137
 msgid "更多"
 msgstr "더 보기"
 
-#: app/accounts/detail.py:466
+#: app/accounts/detail.py:518
 msgid "最近 7 天"
 msgstr "최근 7일"
 
-#: app/content/account_model.py:280
+#: app/content/account_model.py:281
 msgid "未保存账号"
 msgstr "저장되지 않은 계정"
 
@@ -10737,11 +10728,11 @@ msgstr "전체 순차 실행 보기"
 msgid "查看记录"
 msgstr "기록 보기"
 
-#: app/content/account_model.py:237
+#: app/content/account_model.py:238
 msgid "桌面分身中账号页只读，请在主桌面管理账号"
 msgstr "데스크톱 분신에서는 계정을 볼 수만 있습니다. 주 데스크톱에서 관리하세요."
 
-#: app/accounts/detail.py:159
+#: app/accounts/detail.py:199
 msgid "正在使用"
 msgstr "사용 중"
 
@@ -10749,11 +10740,11 @@ msgstr "사용 중"
 msgid "正在停止"
 msgstr "중지 중"
 
-#: app/content/account_model.py:321
+#: app/content/account_model.py:322
 msgid "正在处理账号操作"
 msgstr "계정 처리 중…"
 
-#: app/content/account_model.py:301
+#: app/content/account_model.py:302
 msgid "正在处理账号操作，请稍后再试"
 msgstr "계정 처리 중입니다. 잠시 후 다시 시도하세요."
 
@@ -10761,7 +10752,6 @@ msgstr "계정 처리 중입니다. 잠시 후 다시 시도하세요."
 msgid "正在暂停"
 msgstr "일시 정지 중"
 
-#: app/main_window.py:819
 msgid "正在查看「{name}」"
 msgstr "{name} 보는 중"
 
@@ -10773,19 +10763,17 @@ msgstr "{name}의 독립 계획 편집 중"
 msgid "正在运行"
 msgstr "실행 중"
 
-#: app/content/account_model.py:381
+#: app/content/account_model.py:390
 msgid "此账号正在运行或等待轮流，暂时无法删除"
 msgstr "이 계정은 실행 중이거나 대기 중이어서 지금은 삭제할 수 없습니다."
 
-#: app/content/account_model.py:436
+#: app/content/account_model.py:445
 msgid "此账号现在无法运行"
 msgstr "지금은 이 계정을 실행할 수 없습니다"
 
-#: app/accounts/panel.py:57
 msgid "每个账号使用自己的任务方案和完成状态，定时运行按下面的顺序依次切换"
 msgstr "각 계정의 계획과 진행 상황을 따로 관리합니다. 예약 실행은 아래 순서를 따릅니다."
 
-#: app/accounts_interface.py:128
 msgid "每个账号有自己的登录和任务方案，可以按顺序轮流运行"
 msgstr "계정마다 로그인과 작업 계획을 저장해 순서대로 실행할 수 있습니다."
 
@@ -10793,7 +10781,7 @@ msgstr "계정마다 로그인과 작업 계획을 저장해 순서대로 실행
 msgid "没有任务在运行"
 msgstr "실행 중인 작업 없음"
 
-#: app/accounts/detail.py:424
+#: app/accounts/detail.py:457
 msgid "没有完整运行"
 msgstr "전체 실행 기록 없음"
 
@@ -10809,7 +10797,7 @@ msgstr "로그인이 감지되지 않았습니다"
 msgid "没有检测到账号登录"
 msgstr "로그인된 계정을 찾을 수 없습니다"
 
-#: app/accounts_interface.py:163
+#: app/accounts/switcher.py:243
 msgid "没有登录快照"
 msgstr "로그인 스냅샷 없음"
 
@@ -10829,15 +10817,15 @@ msgstr "계정 추가"
 msgid "清除"
 msgstr "지우기"
 
-#: app/accounts/detail.py:221
+#: app/accounts/detail.py:248
 msgid "清除保存的密码"
 msgstr "저장된 비밀번호 지우기"
 
-#: app/accounts_interface.py:269
+#: app/accounts_interface.py:296
 msgid "清除游戏登录信息"
 msgstr "게임 로그인 정보 지우기"
 
-#: app/accounts_interface.py:132
+#: app/accounts_interface.py:146
 msgid "清除游戏登录信息…"
 msgstr "게임 로그인 정보 지우기…"
 
@@ -10849,7 +10837,7 @@ msgstr "게임 로그인 정보를 지울까요?"
 msgid "游戏仍在运行"
 msgstr "게임 실행 중"
 
-#: app/accounts/detail.py:259
+#: app/accounts/detail.py:359
 msgid "游戏客户端"
 msgstr "게임 클라이언트"
 
@@ -10857,27 +10845,27 @@ msgstr "게임 클라이언트"
 msgid "游戏当前登录的账号"
 msgstr "게임에 로그인 중인 계정"
 
-#: app/content/account_model.py:420
+#: app/content/account_model.py:429
 msgid "游戏或任务仍在运行，请结束后再切换登录"
 msgstr "게임을 종료하거나 작업이 끝난 뒤 로그인을 전환하세요."
 
-#: app/accounts/detail.py:264
+#: app/accounts/detail.py:364
 msgid "游戏每日刷新时间"
 msgstr "일일 초기화 시각"
 
-#: app/accounts/detail.py:240
+#: app/accounts/detail.py:263
 msgid "游戏登录快照"
 msgstr "게임 로그인 스냅샷"
 
-#: app/accounts/detail.py:467
+#: app/accounts/detail.py:518
 msgid "点击某天查看当次运行"
 msgstr "날짜를 선택하면 해당 실행을 볼 수 있습니다"
 
-#: app/accounts/detail.py:359
+#: app/accounts/detail.py:526
 msgid "独立方案"
 msgstr "독립 계획"
 
-#: app/accounts/detail.py:356
+#: app/accounts/detail.py:523
 msgid "独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"
 msgstr "독립 계획은 공유 계획에서 변경한 항목만 저장합니다. 나머지 항목은 공유 계획의 변경을 따릅니다."
 
@@ -10885,7 +10873,7 @@ msgstr "독립 계획은 공유 계획에서 변경한 항목만 저장합니다
 msgid "用时 {time}"
 msgstr "소요 시간: {time}"
 
-#: app/accounts/detail.py:230
+#: app/accounts/detail.py:253
 msgid "登录"
 msgstr "로그인"
 
@@ -10893,11 +10881,11 @@ msgstr "로그인"
 msgid "登录信息写入失败"
 msgstr "로그인 정보를 쓰지 못했습니다"
 
-#: app/accounts_interface.py:255
+#: app/accounts_interface.py:282
 msgid "登录已保存"
 msgstr "로그인 정보를 저장했습니다"
 
-#: app/accounts/detail.py:234
+#: app/accounts/detail.py:257
 msgid "登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。"
 msgstr "로그인이 만료되었습니다. 게임에 다시 로그인해 캐릭터가 보이면 다시 저장을 누르세요."
 
@@ -10909,11 +10897,11 @@ msgstr "로그인 스냅샷이 손상되었거나 다른 계정의 것입니다"
 msgid "登录的 UID 与指定账号不符"
 msgstr "로그인된 UID가 지정한 계정과 일치하지 않습니다"
 
-#: app/content/account_model.py:274
+#: app/content/account_model.py:275
 msgid "登录过期"
 msgstr "로그인 만료"
 
-#: app/accounts/detail.py:243
+#: app/accounts/detail.py:266
 msgid "登录过期时自动填写账号密码"
 msgstr "로그인 만료 시 계정과 비밀번호 자동 입력"
 
@@ -10929,7 +10917,6 @@ msgstr "{level}층"
 msgid "等待中"
 msgstr "대기 중"
 
-#: app/accounts/switcher.py:137
 msgid "管理账号与轮流顺序"
 msgstr "계정과 실행 순서 관리"
 
@@ -10945,11 +10932,11 @@ msgstr "계속 실행: {task}"
 msgid "编辑定时计划"
 msgstr "일정 편집"
 
-#: app/accounts/detail.py:382
+#: app/accounts/detail.py:549
 msgid "编辑此账号的任务"
 msgstr "이 계정의 작업 편집"
 
-#: app/accounts_interface.py:117
+#: app/accounts_interface.py:123
 msgid "自动填写"
 msgstr "자동 입력"
 
@@ -10965,7 +10952,7 @@ msgstr "경고 및 오류"
 msgid "计划未能启动，请查看运行日志"
 msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요."
 
-#: app/main_window.py:1409
+#: app/main_window.py:1432
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
@@ -10982,7 +10969,7 @@ msgstr ""
 msgid "请在账号页的任务方案里恢复"
 msgstr "계정 페이지의 작업 계획에서 공유 설정으로 복원하세요"
 
-#: app/accounts_interface.py:57
+#: app/accounts_interface.py:67
 msgid "调整顺序"
 msgstr "순서 변경"
 
@@ -10994,7 +10981,7 @@ msgstr "디버그"
 msgid "账号任务失败"
 msgstr "계정 작업 실패"
 
-#: app/accounts/account_list.py:133
+#: app/accounts/account_list.py:136
 msgid "账号列表"
 msgstr "계정 목록"
 
@@ -11002,11 +10989,11 @@ msgstr "계정 목록"
 msgid "账号和客户端服务器不符"
 msgstr "계정과 클라이언트의 서버가 다릅니다"
 
-#: app/content/account_model.py:364
+#: app/content/account_model.py:373
 msgid "账号和密码都需要填写"
 msgstr "계정과 비밀번호를 모두 입력하세요"
 
-#: app/accounts_interface.py:116
+#: app/accounts_interface.py:122
 msgid "账号密码"
 msgstr "계정과 비밀번호"
 
@@ -11014,15 +11001,15 @@ msgstr "계정과 비밀번호"
 msgid "账号密码自动填写"
 msgstr "로그인 자동 입력"
 
-#: app/accounts_interface.py:317
+#: app/accounts_interface.py:344
 msgid "账号已删除"
 msgstr "계정을 삭제했습니다"
 
-#: app/content/account_model.py:317
+#: app/content/account_model.py:318
 msgid "账号操作未完成"
 msgstr "계정 처리를 완료하지 못했습니다"
 
-#: app/content/account_model.py:299
+#: app/content/account_model.py:300
 msgid "账号资料当前只读"
 msgstr "계정 정보가 읽기 전용입니다"
 
@@ -11042,7 +11029,7 @@ msgstr "시간 초과"
 msgid "超时 {minutes} 分钟"
 msgstr "제한 시간: {minutes}분"
 
-#: app/accounts/detail.py:267
+#: app/accounts/detail.py:367
 msgid "跟随设置（{hour}:00）"
 msgstr "설정 따름 ({hour}:00)"
 
@@ -11050,7 +11037,7 @@ msgstr "설정 따름 ({hour}:00)"
 msgid "跳过当前账号"
 msgstr "현재 계정 건너뛰기"
 
-#: app/accounts_interface.py:130
+#: app/accounts_interface.py:136
 msgid "轮流运行全部"
 msgstr "모든 계정 순차 실행"
 
@@ -11062,11 +11049,11 @@ msgstr "순차 실행 마무리에 실패했습니다"
 msgid "轮流运行进程已退出"
 msgstr "순차 실행 프로세스가 종료되었습니다"
 
-#: app/accounts/switcher.py:97
+#: app/accounts/switcher.py:232
 msgid "轮流运行：关"
 msgstr "순차 실행 꺼짐"
 
-#: app/accounts/switcher.py:97
+#: app/accounts/switcher.py:232
 msgid "轮流运行：开"
 msgstr "순차 실행 켜짐"
 
@@ -11090,11 +11077,11 @@ msgstr "실행 프로세스가 종료되었습니다"
 msgid "还有 {count} 项"
 msgstr "{count}개 더 있음"
 
-#: app/accounts/detail.py:232
+#: app/accounts/detail.py:255
 msgid "还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。"
 msgstr "저장된 로그인이 없습니다. 이 계정으로 로그인한 뒤 캐릭터가 보이면 저장을 누르세요."
 
-#: app/accounts/empty.py:82
+#: app/accounts/switcher.py:197
 msgid "还没有保存账号"
 msgstr "저장된 계정 없음"
 
@@ -11102,7 +11089,7 @@ msgstr "저장된 계정 없음"
 msgid "还没有启用的计划"
 msgstr "활성화된 일정 없음"
 
-#: app/accounts/detail.py:377
+#: app/accounts/detail.py:544
 msgid "还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。"
 msgstr "공유 계획과 다른 설정이 아직 없습니다. 작업 페이지에서 변경하면 이 계정에만 적용됩니다."
 
@@ -11118,11 +11105,11 @@ msgstr "실행 기록 없음"
 msgid "这个账号改过，和共享方案不同"
 msgstr "이 계정에서 변경한 설정"
 
-#: app/accounts/detail.py:258
+#: app/accounts/detail.py:358
 msgid "这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。"
 msgstr "이 계정은 {server}이며 실행 모드에 설정한 클라이언트와 서버가 다릅니다. 별도 클라이언트를 선택하세요."
 
-#: app/accounts/detail.py:375
+#: app/accounts/detail.py:542
 msgid "这个账号有 {count} 项独立设置，切回独立方案后会恢复。"
 msgstr "이 계정에는 개별 설정이 {count}개 있습니다. 독립 계획으로 돌아가면 복원됩니다."
 
@@ -11130,7 +11117,6 @@ msgstr "이 계정에는 개별 설정이 {count}개 있습니다. 독립 계획
 msgid "这条运行记录已清理"
 msgstr "이 실행 기록은 삭제되었습니다"
 
-#: app/accounts/panel.py:74
 msgid "这里保存的是本地客户端的登录快照，换号时不用重新登录。打开上面的开关后，可以按顺序轮流运行。"
 msgstr ""
 "로컬 클라이언트의 로그인을 저장하면 다시 로그인하지 않고 계정을 바꿀 수 있습니다. 순차 실행을 켜면 목록 순서대로 실행합니다."
@@ -11139,23 +11125,23 @@ msgstr ""
 msgid "退出游戏"
 msgstr "게임 종료"
 
-#: app/accounts/detail.py:263
+#: app/accounts/detail.py:363
 msgid "选择…"
 msgstr "선택…"
 
-#: app/accounts_interface.py:259
+#: app/accounts_interface.py:286
 msgid "选择游戏客户端"
 msgstr "게임 클라이언트 선택"
 
-#: app/accounts/detail.py:423
+#: app/accounts/detail.py:456
 msgid "部分完成"
 msgstr "일부 완료"
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:264
 msgid "重新保存"
 msgstr "다시 저장"
 
-#: app/accounts/detail.py:220
+#: app/accounts/detail.py:247
 msgid "重新填写…"
 msgstr "다시 입력…"
 
@@ -11183,7 +11169,7 @@ msgstr "먼저 최초 사용 확인을 완료하세요"
 msgid "需要设置游戏路径"
 msgstr "게임 경로 설정 필요"
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:268
 msgid "需要重新保存"
 msgstr "다시 저장 필요"
 
@@ -11191,47 +11177,47 @@ msgstr "다시 저장 필요"
 msgid "（{index} / {total}）"
 msgstr "({index}/{total})"
 
-#: app/accounts/detail.py:239
+#: app/accounts/detail.py:262
 msgid "，运行结束后自动更新"
 msgstr ". 실행이 끝나면 자동 갱신됩니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "账号列表曾经损坏，已按登录快照重建，损坏的副本留在账号文件夹里"
 msgstr "계정 목록이 손상되어 로그인 스냅샷으로 다시 만들었습니다. 손상된 사본은 계정 폴더에 남아 있습니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "{account} 的 {name} 曾经损坏，已从空数据开始，损坏的副本留在账号文件夹里"
 msgstr "{account}의 {name} 파일이 손상되어 빈 데이터로 시작했습니다. 손상된 사본은 계정 폴더에 남아 있습니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "旧账号名称无法读取，可重新命名"
 msgstr "이전 계정 이름을 읽을 수 없습니다. 이름을 다시 지정하세요."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "部分登录快照无法校验，请在客户端重新保存"
 msgstr "일부 로그인 스냅샷을 확인할 수 없습니다. 게임 클라이언트에서 다시 저장하세요."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "旧快照损坏，已保留此前可用的备份"
 msgstr "이전 스냅샷이 손상되었습니다. 사용 가능한 이전 백업을 유지했습니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "暂时无法整理账号目录，本次按只读方式显示资料"
 msgstr "지금은 계정 폴더를 정리할 수 없어 읽기 전용으로 표시합니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "部分旧账号文件尚未转换，原件已保留，下次打开时重试"
 msgstr "일부 이전 계정 파일을 변환하지 못했습니다. 원본은 그대로 두었으며 다음에 열 때 다시 시도합니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "旧账号缺少登录快照，相关文件已保留"
 msgstr "이전 계정에 로그인 스냅샷이 없습니다. 관련 파일은 그대로 두었습니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "{name} 损坏，已按空数据读取"
 msgstr "{name} 파일이 손상되어 빈 데이터로 읽었습니다."
 
-#: module/accounts/store.py:21
+#: module/accounts/store.py:24
 msgid "{name} 暂时无法留存损坏副本，请稍后重试"
 msgstr "지금은 {name}의 손상된 사본을 보관할 수 없습니다. 나중에 다시 시도하세요."
 
@@ -12706,7 +12692,7 @@ msgstr "사전 다운로드 일시 중지"
 msgid "预下载 {version}"
 msgstr "{version} 사전 다운로드"
 
-#: app/main_window.py:1380
+#: app/main_window.py:1403
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "게임 파일을 업데이트하거나 복구하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -12853,11 +12839,11 @@ msgstr "HNAUnlocker 미적용 · 클릭하여 적용"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "게임은 실행 중이지만 HNAUnlocker가 연결되어 있지 않습니다"
 
-#: app/main_window.py:1428
+#: app/main_window.py:1451
 msgid "结束游戏？"
 msgstr "게임을 종료할까요?"
 
-#: app/main_window.py:1428
+#: app/main_window.py:1451
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "실행 중인 게임을 닫습니다. 저장하지 않은 진행 상황은 사라질 수 있습니다."
 
@@ -12901,7 +12887,7 @@ msgstr "HNAUnlocker 업데이트 중…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "HNAUnlocker를 Nanafey에 포함된 버전으로 업데이트하는 중입니다"
 
-#: app/main_window.py:1375
+#: app/main_window.py:1398
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker를 업데이트하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -12943,46 +12929,41 @@ msgstr ""
 "이 PC에 저장된 Miyoushe 로그인을 삭제합니다. 게임 계정, 로그인 스냅샷, 작업 플랜은 영향을 받지 않으며 나중에 QR 코드로 "
 "다시 로그인할 수 있습니다."
 
-#: app/accounts/passport_card.py:18
+#: app/accounts/passport_card.py:23
 msgid "没有找到《崩坏：因缘精灵》角色"
 msgstr "붕괴: 넥서스 아니마 캐릭터를 찾지 못했습니다"
 
-#: app/accounts/passport_card.py:20
 msgid "因缘精灵：{server} · Lv.{level} · UID {uid}"
 msgstr "넥서스 아니마: {server} · Lv.{level} · UID {uid}"
 
-#: app/accounts/passport_card.py:22
 msgid "另有 {count} 个角色"
 msgstr "외 {count}개 캐릭터"
 
 msgid "未读取到昵称"
 msgstr "닉네임을 불러오지 못했습니다"
 
-#: app/accounts/passport_card.py:38
+#: app/accounts/passport_card.py:43
 msgid "登录已失效，请重新扫码登录"
 msgstr "로그인이 만료되었습니다. QR 코드로 다시 로그인하세요"
 
-#: app/accounts/passport_card.py:49
+#: app/accounts/passport_card.py:58
 msgid "刷新头像、昵称和角色"
 msgstr "프로필 사진, 닉네임, 캐릭터 새로고침"
 
-#: app/accounts/passport_card.py:106
 msgid "米游社账号"
 msgstr "Miyoushe 계정"
 
-#: app/accounts/passport_card.py:112
 msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
 msgstr "Miyoushe 프로필 사진과 닉네임을 표시합니다. 게임 계정의 UID가 여기의 캐릭터와 같으면 자동으로 연결됩니다"
 
-#: app/accounts/passport_card.py:108
+#: app/accounts/empty.py:145
 msgid "再登录一个"
 msgstr "다른 계정 로그인"
 
-#: app/accounts/passport_card.py:114
 msgid "扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"
 msgstr "QR 코드로 로그인하면 Miyoushe 프로필 사진과 닉네임을 표시하고 UID로 붕괴: 넥서스 아니마 계정을 인식합니다"
 
-#: app/accounts/passport_card.py:107
+#: app/accounts/detail.py:110
 msgid "扫码登录"
 msgstr "QR 코드로 로그인"
 
@@ -13033,23 +13014,23 @@ msgstr "로그인은 저장했지만 프로필을 불러오지 못했습니다: 
 msgid "已登录「{name}」"
 msgstr "「{name}」(으)로 로그인했습니다"
 
-#: app/accounts_interface.py:342
+#: app/accounts_interface.py:410
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr "Miyoushe 로그인이 만료되었습니다. 계정 페이지에서 QR 코드로 다시 로그인하세요"
 
-#: app/accounts_interface.py:344
+#: app/accounts_interface.py:412
 msgid "刷新米游社资料失败：{error}"
 msgstr "Miyoushe 프로필을 새로고침하지 못했습니다: {error}"
 
-#: app/accounts/passport_card.py:34
+#: app/accounts/detail.py:102
 msgid "米游社用户"
 msgstr "Miyoushe 사용자"
 
-#: app/accounts/passport_card.py:41
+#: app/accounts/passport_card.py:46
 msgid "正在读取米游社资料…"
 msgstr "Miyoushe 프로필을 불러오는 중…"
 
-#: app/accounts/passport_card.py:43
+#: app/accounts/passport_card.py:48
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "프로필을 불러오지 못했습니다. 오른쪽 새로고침으로 다시 시도하세요"
 
@@ -13057,6 +13038,213 @@ msgstr "프로필을 불러오지 못했습니다. 오른쪽 새로고침으로 
 msgid "无法保存登录：{error}"
 msgstr "로그인을 저장하지 못했습니다: {error}"
 
-#: app/accounts_interface.py:325
+#: app/accounts_interface.py:352
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr "로그인했습니다. 프로필 사진, 닉네임, 캐릭터를 불러오는 중"
+
+#: app/accounts/detail.py:102
+msgid "米游社 · {name}"
+msgstr "Miyoushe · {name}"
+
+#: app/accounts/detail.py:104
+msgid "登录已失效"
+msgstr "로그인 만료"
+
+#: app/accounts/detail.py:106
+msgid "更改"
+msgstr "변경"
+
+#: app/accounts/detail.py:109
+msgid "未关联米游社"
+msgstr "Miyoushe 미연결"
+
+#: app/accounts/detail.py:109
+msgid "未登录米游社"
+msgstr "Miyoushe 로그인 안 됨"
+
+#: app/accounts/detail.py:110
+msgid "关联"
+msgstr "연결"
+
+#: app/accounts/detail.py:349
+msgid "更多设置"
+msgstr "추가 설정"
+
+#: app/accounts/detail.py:351
+msgid "单独的游戏客户端"
+msgstr "개별 게임 클라이언트"
+
+#: app/accounts/detail.py:351
+msgid "默认游戏客户端"
+msgstr "기본 게임 클라이언트"
+
+#: app/accounts/detail.py:352
+msgid "{client} · 每日刷新时间 {hour}:00"
+msgstr "{client} · 일일 초기화 {hour}:00"
+
+#: app/accounts/empty.py:122
+msgid "两种方式都可以，之后也能再补上另一种"
+msgstr "어느 방법이든 괜찮고, 나중에 다른 방법도 추가할 수 있습니다"
+
+#: app/accounts/empty.py:125
+msgid "先添加你的账号"
+msgstr "먼저 계정을 추가하세요"
+
+#: app/accounts/empty.py:128
+msgid "先启动游戏、登录并进入游戏，再回到这里保存它的登录。多账号轮流需要每个账号都保存一次。"
+msgstr ""
+"게임을 시작해 로그인하고 게임에 들어간 뒤, 여기로 돌아와 로그인을 저장하세요. 여러 계정 순환 실행에는 계정마다 한 번씩 저장해야 "
+"합니다."
+
+#: app/accounts/empty.py:129
+msgid "导入当前登录"
+msgstr "현재 로그인 가져오기"
+
+#: app/accounts/empty.py:130
+msgid "推荐"
+msgstr "추천"
+
+#: app/accounts/empty.py:137
+msgid "扫码登录米游社"
+msgstr "QR 코드로 Miyoushe 로그인"
+
+#: app/accounts/empty.py:138
+msgid "用米游社 App 扫码。显示你的头像和昵称，自动找到你在《崩坏：因缘精灵》的角色，一键添加为账号。"
+msgstr ""
+"Miyoushe 앱으로 스캔하세요. 프로필 사진과 닉네임을 표시하고 붕괴: 넥서스 아니마 캐릭터를 찾아 한 번에 계정으로 추가합니다."
+
+#: app/accounts/empty.py:141
+msgid "已登录米游社"
+msgstr "Miyoushe 로그인됨"
+
+#: app/accounts/empty.py:143
+msgid "找到下面的角色，点「添加」保存为账号。之后在游戏里登录它，再保存它的登录。"
+msgstr "아래 캐릭터를 찾았습니다. '추가'로 계정으로 저장한 뒤 게임에서 로그인하고 로그인을 저장하세요."
+
+#: app/accounts/empty.py:144
+msgid "没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"
+msgstr "붕괴: 넥서스 아니마 캐릭터를 찾지 못했습니다. 다른 Miyoushe 계정을 사용하거나 게임의 현재 로그인을 가져오세요."
+
+#: app/accounts/found.py:37
+msgid "米游社找到的角色 · UID {uid}"
+msgstr "Miyoushe에서 찾은 캐릭터 · UID {uid}"
+
+#: app/accounts/found.py:42
+msgid "添加为账号。之后在游戏里登录这个账号，再保存它的登录"
+msgstr "계정으로 추가합니다. 그다음 게임에서 로그인하고 로그인을 저장하세요"
+
+#: app/accounts/panel.py:74
+msgid "游戏账号"
+msgstr "게임 계정"
+
+#: app/accounts/panel.py:75
+msgid "拖动调整轮流顺序"
+msgstr "드래그해 순서 변경"
+
+#: app/accounts/panel.py:82
+msgid "定时运行时按上面的顺序依次切换账号"
+msgstr "예약 실행 시 위 순서대로 계정을 전환합니다"
+
+#: app/accounts/panel.py:83
+msgid "打开后，定时运行会依次运行每个账号"
+msgstr "켜면 예약 실행이 계정을 차례로 실행합니다"
+
+#: app/accounts/passport_card.py:25
+msgid "{count} 个《崩坏：因缘精灵》角色"
+msgstr "붕괴: 넥서스 아니마 캐릭터 {count}개"
+
+#: app/accounts/passport_card.py:77
+msgid "退出登录…"
+msgstr "로그아웃…"
+
+#: app/accounts/passport_card.py:120
+msgid "米游社登录"
+msgstr "Miyoushe 로그인"
+
+#: app/accounts/passport_card.py:122
+msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
+msgstr "로그인하면 프로필 사진과 닉네임을 표시하고 UID로 캐릭터를 찾습니다"
+
+#: app/accounts/switcher.py:45
+msgid "米游社找到的角色 · 点击添加"
+msgstr "Miyoushe에서 찾은 캐릭터 · 클릭해 추가"
+
+#: app/accounts/switcher.py:142
+msgid "登录米游社后显示你的头像，并自动找到你在《崩坏：因缘精灵》的角色"
+msgstr "Miyoushe에 로그인하면 프로필 사진을 표시하고 붕괴: 넥서스 아니마 캐릭터를 자동으로 찾습니다"
+
+#: app/accounts/switcher.py:181
+msgid "登录已过期，需要在游戏里重新登录后保存"
+msgstr "로그인이 만료되었습니다. 게임에서 다시 로그인한 뒤 저장하세요"
+
+#: app/accounts/switcher.py:183
+msgid "还没有保存这个账号的游戏登录"
+msgstr "이 계정의 게임 로그인이 아직 저장되지 않았습니다"
+
+#: app/accounts/switcher.py:185
+msgid "游戏当前登录的账号，还没有保存"
+msgstr "게임에 로그인된 계정, 아직 저장 안 됨"
+
+#: app/accounts/switcher.py:187
+msgid "米游社登录已失效，请在账号页重新扫码"
+msgstr "Miyoushe 로그인이 만료되었습니다. 계정 페이지에서 QR 코드를 다시 스캔하세요"
+
+#: app/accounts/switcher.py:192
+msgid "米游社 · 还没有保存游戏账号"
+msgstr "Miyoushe · 저장된 게임 계정 없음"
+
+#: app/accounts/switcher.py:229
+msgid "米游社找到的角色"
+msgstr "Miyoushe에서 찾은 캐릭터"
+
+#: app/accounts/switcher.py:243
+msgid "登录已过期"
+msgstr "로그인 만료"
+
+#: app/accounts/switcher.py:271
+msgid "显示头像，找到角色"
+msgstr "프로필 사진 표시, 캐릭터 찾기"
+
+#: app/accounts/switcher.py:274
+msgid "管理账号"
+msgstr "계정 관리"
+
+#: app/accounts_interface.py:134
+msgid "每个账号有自己的登录和任务方案"
+msgstr "계정마다 로그인과 작업 플랜이 따로 있습니다"
+
+#: app/accounts_interface.py:183
+msgid "游戏当前登录"
+msgstr "게임 로그인 중"
+
+#: app/accounts_interface.py:370
+msgid "已添加账号"
+msgstr "계정을 추가했습니다"
+
+#: app/accounts_interface.py:370
+msgid "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
+msgstr "게임에서 이 계정으로 로그인해 들어간 뒤, 여기로 돌아와 '저장'을 눌러 로그인을 저장하세요"
+
+#: app/accounts_interface.py:387
+msgid "关联到「{name}」"
+msgstr "「{name}」에 연결"
+
+#: app/accounts_interface.py:393
+msgid "按 UID 自动关联"
+msgstr "UID로 자동 연결"
+
+#: app/accounts_interface.py:397
+msgid "不关联"
+msgstr "연결 안 함"
+
+#: app/accounts_interface.py:402
+msgid "扫码登录另一个米游社账号"
+msgstr "다른 Miyoushe 계정으로 로그인"
+
+#: app/accounts_interface.py:406
+msgid "米游社关联"
+msgstr "Miyoushe 연결"
+
+#: app/main_window.py:836
+msgid "正在使用「{name}」"
+msgstr "「{name}」 사용 중"

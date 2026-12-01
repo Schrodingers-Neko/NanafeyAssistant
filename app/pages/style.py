@@ -59,6 +59,11 @@ def inset_fill():
     return QColor(255, 255, 255, 10) if isDarkTheme() else QColor(0, 0, 0, 8)
 
 
+def card():
+    """不透明的卡片底色，近似 SimpleCardWidget 叠在页面上的颜色（头像上的小标记要用它描边）。"""
+    return QColor(43, 43, 43) if isDarkTheme() else QColor(252, 252, 252)
+
+
 def solid():
     """实心强调色和它上面的文字颜色，和主按钮一致。"""
     return (QColor("#6cc0eb"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#2674b3"), QColor("#ffffff"))

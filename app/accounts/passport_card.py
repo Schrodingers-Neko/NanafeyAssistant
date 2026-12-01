@@ -1,25 +1,30 @@
-"""The Accounts page's Miyoushe / HoYoLAB card: who's signed in, their Nexus Anima role, sign in and out."""
+"""The Accounts page's Miyoushe / HoYoLAB sign-ins, compact, in the account column under the game accounts.
+
+Each sign-in: avatar, nickname, what it found (its Nexus Anima character, or how many), refresh, and sign out
+in its "…" menu. The section's header has the QR sign-in link.
+"""
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
-from qfluentwidgets import (CaptionLabel, FluentIcon, PrimaryPushButton, PushButton, SimpleCardWidget, StrongBodyLabel,
-                            TransparentPushButton, TransparentToolButton)
+from qfluentwidgets import (Action, CaptionLabel, FluentIcon, RoundMenu, StrongBodyLabel, TransparentPushButton,
+                            TransparentToolButton)
 
-from app.pages.common import secondary, style_primary
-from module.accounts.store import masked_uid
+from app.pages.common import popup_menu, secondary
 from module.localization import tr
 from .avatar import Avatar
 
 SERVER_NAMES = {"cn": "米游社", "global": "HoYoLAB"}
+ERROR_COLOR = "#c42b1c"
 
 
 def role_text(model, passport):
+    """「幸福测试1服 · Lv.38」 for one Nexus Anima character, 「3 个角色」 for several."""
     roles = model.game_roles(passport)
     if not roles:
         return tr("没有找到《崩坏：因缘精灵》角色")
+    if len(roles) > 1:
+        return tr("{count} 个《崩坏：因缘精灵》角色").format(count=len(roles))
     role = roles[0]
-    text = tr("因缘精灵：{server} · Lv.{level} · UID {uid}").format(
-        server=role.region_name or role.region, level=role.level, uid=masked_uid(role.game_uid))
-    return text + (" · " + tr("另有 {count} 个角色").format(count=len(roles) - 1) if len(roles) > 1 else "")
+    return " · ".join(filter(None, (role.region_name or role.region, f"Lv.{role.level}" if role.level else "")))
 
 
 class PassportRow(QWidget):
@@ -29,38 +34,52 @@ class PassportRow(QWidget):
     def __init__(self, model, passport, parent=None):
         super().__init__(parent)
         self.passport = passport
-        self.avatar = Avatar(40, self)
+        self.avatar = Avatar(30, self)
         self.avatar.setAccount(0, passport.nickname or tr("因缘师"), pixmap=model.avatar(passport))
         self.nameLabel = StrongBodyLabel(passport.nickname or tr("米游社用户"), self)
         server = tr(SERVER_NAMES.get(passport.server, passport.server))
-        self.lineLabel = secondary(CaptionLabel(f"{server} · " + role_text(model, passport), self))
+        self.lineLabel = secondary(CaptionLabel(self))
         if passport.status == "expired":
             self.lineLabel.setText(tr("登录已失效，请重新扫码登录"))
-            self.lineLabel.setStyleSheet("color: #c42b1c;")
+            self.lineLabel.setStyleSheet(f"color: {ERROR_COLOR};")
         elif passport.id in model.busy:
             self.lineLabel.setText(f"{server} · " + tr("正在读取米游社资料…"))
         elif not passport.nickname:
             self.lineLabel.setText(f"{server} · " + tr("资料没有读取成功，点右侧刷新重试"))
+        else:
+            self.lineLabel.setText(f"{server} · " + role_text(model, passport))
+        self.lineLabel.setToolTip(self.lineLabel.text())
         text = QVBoxLayout()
-        text.setSpacing(2)
+        text.setSpacing(1)
         text.addWidget(self.nameLabel)
         text.addWidget(self.lineLabel)
         self.refreshButton = TransparentToolButton(FluentIcon.SYNC, self)
+        self.refreshButton.setFixedSize(30, 30)
         self.refreshButton.setToolTip(tr("刷新头像、昵称和角色"))
         self.refreshButton.setEnabled(passport.id not in model.busy and passport.status == "ok")
         self.refreshButton.clicked.connect(lambda: self.refreshClicked.emit(passport.id))
-        self.signOutButton = TransparentPushButton(tr("退出登录"), self)
-        self.signOutButton.clicked.connect(lambda: self.signOutClicked.emit(passport.id))
+        self.moreButton = TransparentToolButton(FluentIcon.MORE, self)
+        self.moreButton.setFixedSize(30, 30)
+        self.moreButton.clicked.connect(self._openMenu)
         row = QHBoxLayout(self)
-        row.setContentsMargins(0, 4, 0, 4)
-        row.setSpacing(12)
+        row.setContentsMargins(14, 6, 8, 6)
+        row.setSpacing(10)
         row.addWidget(self.avatar, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addLayout(text, 1)
         row.addWidget(self.refreshButton)
-        row.addWidget(self.signOutButton)
+        row.addWidget(self.moreButton)
+
+    def _openMenu(self):
+        menu = RoundMenu(parent=self)
+        menu.addAction(Action(FluentIcon.SYNC, tr("刷新头像、昵称和角色"),
+                              triggered=lambda: self.refreshClicked.emit(self.passport.id)))
+        menu.addSeparator()
+        menu.addAction(Action(FluentIcon.CLOSE, tr("退出登录…"), triggered=lambda: self.signOutClicked.emit(self.passport.id)))
+        popup_menu(self, menu, self.moreButton.mapToGlobal(self.moreButton.rect().bottomLeft()))
 
 
-class PassportCard(SimpleCardWidget):
+class PassportSection(QWidget):
+    """「米游社登录」：小标题加扫码登录，下面每个登录一行。"""
     signInClicked = Signal()
     refreshClicked = Signal(str)
     signOutClicked = Signal(str)
@@ -68,30 +87,24 @@ class PassportCard(SimpleCardWidget):
     def __init__(self, model, parent=None):
         super().__init__(parent)
         self.model = model
-        self.titleLabel = StrongBodyLabel(self)
+        self.titleLabel = secondary(CaptionLabel(self))
+        self.signInButton = TransparentPushButton(FluentIcon.QRCODE, "", self)
+        self.signInButton.clicked.connect(self.signInClicked)
         self.hintLabel = secondary(CaptionLabel(self))
         self.hintLabel.setWordWrap(True)
-        # Primary while nobody's signed in; a plain "add another" button after that.
-        self.signInButton = PrimaryPushButton(FluentIcon.QRCODE, "", self)
-        self.signInButton.clicked.connect(self.signInClicked)
-        style_primary(self.signInButton)
-        self.addButton = PushButton(FluentIcon.ADD, "", self)
-        self.addButton.clicked.connect(self.signInClicked)
+        self.hintLabel.setContentsMargins(14, 0, 14, 6)
         head = QHBoxLayout()
-        head.setSpacing(12)
-        titles = QVBoxLayout()
-        titles.setSpacing(2)
-        titles.addWidget(self.titleLabel)
-        titles.addWidget(self.hintLabel)
-        head.addLayout(titles, 1)
-        head.addWidget(self.signInButton, 0, Qt.AlignmentFlag.AlignVCenter)
-        head.addWidget(self.addButton, 0, Qt.AlignmentFlag.AlignVCenter)
+        head.setContentsMargins(14, 6, 6, 0)
+        head.addWidget(self.titleLabel)
+        head.addStretch(1)
+        head.addWidget(self.signInButton)
         self.rowsLayout = QVBoxLayout()
         self.rowsLayout.setSpacing(0)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(16, 12, 16, 12)
-        layout.setSpacing(6)
+        layout.setContentsMargins(0, 0, 0, 4)
+        layout.setSpacing(0)
         layout.addLayout(head)
+        layout.addWidget(self.hintLabel)
         layout.addLayout(self.rowsLayout)
         self.rows = []
         model.changed.connect(self.render)
@@ -100,18 +113,14 @@ class PassportCard(SimpleCardWidget):
     def render(self):
         for row in self.rows:
             self.rowsLayout.removeWidget(row)
+            row.hide()  # deleteLater waits for the event loop; until then it would still paint.
             row.deleteLater()
         self.rows = []
         passports = self.model.passports()
-        self.titleLabel.setText(tr("米游社账号"))
+        self.titleLabel.setText(tr("米游社登录"))
         self.signInButton.setText(tr("扫码登录"))
-        self.addButton.setText(tr("再登录一个"))
-        self.signInButton.setVisible(not passports)
-        self.addButton.setVisible(bool(passports))
-        if passports:
-            self.hintLabel.setText(tr("显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"))
-        else:
-            self.hintLabel.setText(tr("扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"))
+        self.hintLabel.setText(tr("登录后显示头像和昵称，并按 UID 找到你的角色"))
+        self.hintLabel.setVisible(not passports)
         for passport in passports:
             row = PassportRow(self.model, passport, self)
             row.refreshClicked.connect(self.refreshClicked)

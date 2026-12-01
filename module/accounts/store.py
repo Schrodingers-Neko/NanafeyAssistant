@@ -15,6 +15,9 @@ from utils.encryption import wdp_decrypt, wdp_encrypt
 from .files import read_yaml, retry, write_bytes, write_yaml
 
 _UID = re.compile(r"[0-9]{1,20}", re.ASCII)
+# An account's Miyoushe / HoYoLAB link: "" follows the UID automatically, "none" turns it off, and
+# "<server>_<stuid>" pins one sign-in (module/hoyo/store.py).
+_PASSPORT_LINK = re.compile(r"|none|(cn|global)_[0-9]{1,20}", re.ASCII)
 _BROKEN = re.compile(r"\.broken-(\d{8})_")
 # 账号页显示的问题。损坏的副本只提醒几天，之后仍留在原处。
 BROKEN_DAYS = 7
@@ -102,6 +105,7 @@ def _valid_fields(item):
         and type(item.get("rotate", True)) is bool
         and type(item.get("auto_login", False)) is bool
         and (hour is None or type(hour) is int and 0 <= hour <= 23)
+        and isinstance(item.get("passport", ""), str) and _PASSPORT_LINK.fullmatch(item.get("passport", "")) is not None
     )
 
 
@@ -312,7 +316,7 @@ class AccountStore:
 
     def update(self, uid, **fields):
         uid = uid_string(uid)
-        if fields.keys() - {"name", "rotate", "plan", "game_path", "refresh_hour", "auto_login", "server"}:
+        if fields.keys() - {"name", "rotate", "plan", "game_path", "refresh_hour", "auto_login", "server", "passport"}:
             raise ValueError("未知的账号设置")
         if "name" in fields and not fields["name"].strip():
             raise ValueError("账户名不能为空")
@@ -328,6 +332,23 @@ class AccountStore:
                     del state["detected_game_path"]
                     write_yaml(path, state)
             row.update(fields)
+
+        self.edit_index(change)
+
+    def add(self, uid, *, server="cn", name=""):
+        """An account known from Miyoushe before its game login is saved (it shows "no login snapshot")."""
+        uid = uid_string(uid)
+
+        def change(data):
+            if any(a["uid"] == uid for a in data["accounts"]):
+                raise ValueError("账号已经存在")
+            used = [a.get("color") for a in data["accounts"]]
+            row = _account(uid, server=server, color=min(range(6), key=used.count))
+            if name.strip():
+                row["name"] = name.strip()
+            data["accounts"].append(row)
+            if data.get("current") is None:
+                data["current"] = uid
 
         self.edit_index(change)
 

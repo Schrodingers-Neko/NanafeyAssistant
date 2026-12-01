@@ -431,8 +431,8 @@ class MainWindow(FluentWindow):
         self.accountModel = AccountModel(self)
         from .content.passport_model import model_for
         self.passportModel = model_for(self)  # Miyoushe sign-ins: avatars, nicknames, linked game accounts.
-        from .accounts.avatar import set_photo_source
-        set_photo_source(self._accountPhoto)
+        from .accounts.avatar import set_link_source
+        set_link_source(self._accountLink)
         from .home_interface import HomeInterface
         from .content.hna_live import UnlockerLiveApplier
         from .content.game_files import service_for
@@ -784,23 +784,36 @@ class MainWindow(FluentWindow):
         from tasks.base.tasks import start_task
         start_task("main")
 
-    def _accountPhoto(self, uid, server):
+    def _accountLink(self, uid, server):
+        """What a game account's Miyoushe link adds (avatar, nickname, level), honouring its link setting."""
         from shiboken6 import isValid
-        model = self.passportModel
-        return model.avatar(model.for_account(uid, server)) if isValid(model) else None
+        from .accounts.avatar import Linked
+        model, accounts = self.passportModel, self.accountModel
+        if not isValid(model) or not isValid(accounts):
+            return None
+        info = next((a for a in accounts.accounts() if a.uid == uid), None)
+        passport = model.linked(uid, server, info.passport if info is not None else "")
+        if passport is None:
+            return None
+        role = model.role_for(passport, uid)
+        return Linked(passport.id, passport.nickname, model.avatar(passport), role.level if role else 0,
+                      role.region_name if role else "", passport.status == "expired")
 
     def _refreshAccountNavigation(self):
         color, name, line, kind = self.accountModel.card()
         account = self.accountModel.shown()
+        badge = False
         if account is not None:
-            pixmap = self._accountPhoto(account.uid, account.server)
+            link = self._accountLink(account.uid, account.server)
+            pixmap, badge = (link.photo, True) if link is not None else (None, False)
         else:
             # No game account saved yet: show who's signed in to Miyoushe instead of the placeholder.
             passport = self.passportModel.primary()
             pixmap = self.passportModel.avatar(passport)
+            badge = passport is not None
             if passport is not None and passport.nickname:
                 name = passport.nickname
-        self.accountNavCard.setAccount(color, name, line, kind, pixmap)
+        self.accountNavCard.setAccount(color, name, line, kind, pixmap, badge)
 
     def _accountBindingChanged(self):
         self.taskInterface.rebuild(account_changed=True)
@@ -810,21 +823,31 @@ class MainWindow(FluentWindow):
     def openAccountSwitcher(self, target):
         from .accounts.switcher import AccountSwitcher
         self.accountModel.refresh()
-        switcher = AccountSwitcher(self.accountModel)
+        switcher = AccountSwitcher(self.accountModel, self.passportModel)
+
         def select(uid):
-            if self.accountModel.active():
-                result = self.accountModel.set_current(uid)
-                show = InfoBar.success if result.ok else InfoBar.warning
-                name = next((a.name for a in self.accountModel.accounts() if a.uid == uid), "")
-                show(tr("切换账号"), result.text or tr("正在查看「{name}」").format(name=name), parent=self)
-            else:
-                self.switchTo(self.accountsInterface)
-                self.accountsInterface.showAccount(uid)
+            # One meaning everywhere: use this account (AccountModel.switch_to: the account Nanafey runs and
+            # edits when rotation is on, and the game's login when the game isn't running).
+            result = self.accountModel.switch_to(uid)
+            name = next((a.name for a in self.accountModel.accounts() if a.uid == uid), "")
+            if not result.ok:
+                InfoBar.warning(tr("切换账号"), result.text, duration=5000, parent=self)
+            elif not self.accountModel.working():
+                InfoBar.success(tr("切换账号"), result.text or tr("正在使用「{name}」").format(name=name),
+                                parent=self)
+
         def add():
             self.switchTo(self.accountsInterface)
             self.accountsInterface.addAccount()
+
+        def sign_in():
+            self.switchTo(self.accountsInterface)
+            self.accountsInterface.signInPassport()
+
         switcher.accountClicked.connect(select)
+        switcher.roleAddClicked.connect(lambda uid, server, name: self.accountsInterface.addRole(uid, server, name))
         switcher.addClicked.connect(add)
+        switcher.signInClicked.connect(sign_in)
         switcher.manageClicked.connect(lambda: self.switchTo(self.accountsInterface))
         return switcher.open(target)
 
