@@ -37,7 +37,9 @@ SALT_PASSPORT = "JwYDpKvLj6MrMqqYU6jTKF17KNO2PXoS"  # PassportProd: stoken excha
 SALT_USER = "xV8v4Qu54lUKrEYFZkJhB8cuoh9NXmz9"      # profile and role calls
 APP_ID_PASSPORT = "bll8iq97cem8"
 APP_ID_GAME_COMBO = "ddxf5dufpuyo"
-TIMEOUT = 15
+# (connect, read) seconds. Connecting is retried address by address (bbs-api.miyoushe.com has six), each
+# with the connect timeout, so it's kept short: 30 s at most there on a bad network, not 90.
+TIMEOUT = (5, 15)
 QR_EXPIRED = (-3501, -106)
 
 

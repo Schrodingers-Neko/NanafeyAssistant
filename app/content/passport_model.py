@@ -17,6 +17,7 @@ from module.logger import log
 
 GAME_BIZ = {"cn": "abc_cn", "global": "abc_global"}
 REFRESH_AFTER = timedelta(hours=12)
+RETRY_AFTER_MS = 15_000     # One more try after a network error before telling the user
 # Miyoushe's answers when the stoken itself is no longer accepted: the user has to sign in again.
 SIGNED_OUT_CODES = (-100, -1004, -3101, -10001, 10001)
 
@@ -40,6 +41,11 @@ class _Job(QRunnable):
             self.signals.done.emit(result, error)
         except RuntimeError:
             pass  # The window closed meanwhile.
+
+
+def is_network_error(error):
+    """No answer from Miyoushe at all (timeouts, refused connections), as opposed to Miyoushe saying no."""
+    return isinstance(error, client.HoyoError) and error.code is None and "网络错误" in str(error)
 
 
 def avatar_folder():
@@ -143,23 +149,15 @@ class PassportModel(QObject):
         roles = client.roles(tokens, send=send)
         return self.store.save(server, tokens, profile, roles)
 
-    def finish_sign_in(self, server, tokens, done=None):
-        """After the QR code was confirmed: save at once, then fetch the rest. done(passport, error)."""
-        store = self.store
+    def finish_sign_in(self, server, tokens):
+        """After the QR code was confirmed: save the sign-in now (the user is done), then load the web
+        tokens, profile and roles in the background. Miyoushe can take a while from abroad."""
+        passport = self.store.save(server, tokens)
+        self.reload()
+        self.refresh(passport.id)
+        return passport
 
-        def work():
-            store.save(server, tokens)  # Keep the sign-in even if a later step fails.
-            return self._fetchAll(server, tokens)
-
-        def finished(passport, error):
-            self.reload()
-            if error is not None:
-                log.warning(f"米游社登录后读取资料失败：{error}")
-            if done is not None:
-                done(passport, error)
-        self._run(work, finished)
-
-    def refresh(self, pid, *, quiet=False):
+    def refresh(self, pid, *, quiet=False, retried=False):
         passport = self.store.get(pid)
         tokens = self.store.tokens(pid)
         if passport is None or tokens is None or pid in self.busy:
@@ -176,12 +174,20 @@ class PassportModel(QObject):
                 self.store.mark_expired(pid)
                 log.warning(f"米游社登录已失效，需要重新扫码：{error}")
                 self.failed.emit("expired")
+            elif error is not None and is_network_error(error) and not retried:
+                log.info(f"读取米游社资料遇到网络问题，{RETRY_AFTER_MS // 1000} 秒后重试：{error}")
+                self.busy.add(pid)  # Still loading, as far as the user is concerned.
+                QTimer.singleShot(RETRY_AFTER_MS, self, lambda: self._retry(pid, quiet))
             elif error is not None:
                 log.warning(f"刷新米游社资料失败：{error}")
                 if not quiet:
                     self.failed.emit(str(error))
             self.reload()
         self._run(work, finished)
+
+    def _retry(self, pid, quiet):
+        self.busy.discard(pid)
+        self.refresh(pid, quiet=quiet, retried=True)
 
     def sign_out(self, pid):
         self.store.remove(pid)
@@ -195,6 +201,7 @@ class PassportModel(QObject):
                 stale = now - datetime.fromisoformat(passport.updated_at) > REFRESH_AFTER
             except (TypeError, ValueError):
                 stale = True
+            stale = stale or not passport.nickname  # Signed in, but the profile never loaded.
             if passport.status == "ok" and stale:
                 self.refresh(passport.id, quiet=True)
 

@@ -106,7 +106,7 @@ msgstr "通知"
 msgid "杂项"
 msgstr "その他"
 
-#: app/accounts/dialogs.py:140
+#: app/accounts/dialogs.py:143
 msgid "账号"
 msgstr "アカウント"
 
@@ -452,7 +452,7 @@ msgstr "前回フィールド探索を実行した時刻"
 msgid "购买代币与过期邮包"
 msgstr "トークンと受取期限が過ぎた荷物を購入"
 
-#: app/accounts/dialogs.py:157
+#: app/accounts/dialogs.py:160
 msgid "启用"
 msgstr "有効"
 
@@ -1103,11 +1103,11 @@ msgstr "最終確認：慎重に操作してください"
 msgid "确认继续并允许启用触屏模式？"
 msgstr "続行してタッチモードを有効にしますか？"
 
-#: app/accounts/dialogs.py:120
+#: app/accounts/dialogs.py:123
 msgid "确认"
 msgstr "確認"
 
-#: app/accounts/dialogs.py:44
+#: app/accounts/dialogs.py:47
 msgid "取消"
 msgstr "キャンセル"
 
@@ -1126,7 +1126,7 @@ msgstr "使用済みの交換コードはありません"
 msgid "已使用兑换码"
 msgstr "使用済み交換コード"
 
-#: app/accounts/passport_dialog.py:165
+#: app/accounts/passport_dialog.py:161
 msgid "关闭"
 msgstr "閉じる"
 
@@ -1398,7 +1398,7 @@ msgstr "{exe} のフルパス"
 msgid "通知"
 msgstr "通知"
 
-#: app/accounts/dialogs.py:68
+#: app/accounts/dialogs.py:71
 msgid "添加"
 msgstr "追加"
 
@@ -7046,11 +7046,11 @@ msgstr "貪悦の神首"
 msgid "星神★阿哈·群星乐透"
 msgstr "星神★アッハ・群星ロッタリー"
 
-#: app/accounts/dialogs.py:175
+#: app/accounts/dialogs.py:178
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr "このゲームのログイン情報と、画質や解像度などの設定が削除されます。続行しますか？"
 
-#: app/accounts_interface.py:268
+#: app/accounts_interface.py:269
 msgid "游戏登录信息和设置已清除"
 msgstr "ゲームのログイン情報と設定を削除しました"
 
@@ -8606,7 +8606,7 @@ msgstr "メール報酬を受け取る"
 msgid "暂时无法读取"
 msgstr "現在読み取れません"
 
-#: app/accounts/dialogs.py:110
+#: app/accounts/dialogs.py:113
 msgid "更新"
 msgstr "アップデート"
 
@@ -10194,15 +10194,15 @@ msgstr "{name}（コピー）"
 msgid "{result}（{reason}）"
 msgstr "{result}（{reason}）"
 
-#: app/accounts/dialogs.py:159
+#: app/accounts/dialogs.py:162
 msgid "· 「{name}」沿用现在的完成状态，其他账号从空的状态开始。"
 msgstr "・「{name}」は現在の進捗を引き継ぎます。他のアカウントは未実行から始まります。"
 
-#: app/accounts/dialogs.py:160
+#: app/accounts/dialogs.py:163
 msgid "· 现在的任务设置成为共享方案，每个账号可以改用独立方案。"
 msgstr "・現在のタスク設定が共有プランになります。アカウントごとに個別プランも選べます。"
 
-#: app/accounts/dialogs.py:161
+#: app/accounts/dialogs.py:164
 msgid "· 轮流运行时按顺序切换：关闭游戏、写回登录、重新启动并核对 UID。"
 msgstr "・順番にゲームを閉じ、ログイン情報を復元して再起動し、UIDを確認します。"
 
@@ -10214,7 +10214,7 @@ msgstr "「終了」でゲームを閉じます。予約実行は「実行」→
 msgid "「{name}」使用共享方案"
 msgstr "「{name}」は共有プランを使用中"
 
-#: app/accounts/dialogs.py:136
+#: app/accounts/dialogs.py:139
 msgid "「{name}」的登录过期时，小助手会在登录界面自动输入下面的账号密码。"
 msgstr "「{name}」のログインが期限切れになると、ログイン画面に以下のアカウントとパスワードを自動入力します。"
 
@@ -10306,7 +10306,7 @@ msgstr "タスクを実行すると、ここにログが表示されます"
 msgid "任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"
 msgstr "タスクと概要をこのアカウントに切り替えます。ゲームを終了している場合はログインも切り替えます。"
 
-#: app/accounts/dialogs.py:168
+#: app/accounts/dialogs.py:171
 msgid "会删除它的登录快照、保存的密码、独立方案和完成状态。抽卡记录和运行记录不受影响，游戏账号本身也不受影响。"
 msgstr "ログインスナップショット、保存したパスワード、個別プラン、進捗を削除します。ゲームアカウント、ワープ履歴、実行履歴は保持されます。"
 
@@ -10314,7 +10314,7 @@ msgstr "ログインスナップショット、保存したパスワード、個
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr "このPCに暗号化して保存します。復号できるのは現在のWindowsユーザーだけです。"
 
-#: app/accounts/dialogs.py:142
+#: app/accounts/dialogs.py:145
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密。自动输入密码有一定风险，需要验证码时仍要你自己处理。"
 msgstr ""
 "WindowsがこのPCに暗号化して保存し、現在のユーザーだけが復号できます。自動入力にはリスクがあります。認証コードはご自身で入力してください。"
@@ -10327,7 +10327,7 @@ msgstr "「実行モード」のゲームパスを使用"
 msgid "使用哪套任务设置"
 msgstr "使用するタスク設定を選択"
 
-#: app/accounts/dialogs.py:90
+#: app/accounts/dialogs.py:93
 msgid "例如：小号"
 msgstr "例：サブアカウント"
 
@@ -10335,7 +10335,7 @@ msgstr "例：サブアカウント"
 msgid "信息"
 msgstr "情報"
 
-#: app/accounts/dialogs.py:120
+#: app/accounts/dialogs.py:123
 msgid "修改备注名"
 msgstr "表示名を変更"
 
@@ -10343,7 +10343,7 @@ msgstr "表示名を変更"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "順次実行をすべて停止します。矢印から現在のアカウントだけをスキップできます。"
 
-#: app/accounts_interface.py:244
+#: app/accounts_interface.py:245
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "アカウントを追加してから順次実行を有効にしてください"
 
@@ -10423,7 +10423,7 @@ msgstr "切り替え時にログインを復元します・最終保存：{time}
 msgid "删除…"
 msgstr "削除…"
 
-#: app/accounts/dialogs.py:167
+#: app/accounts/dialogs.py:170
 msgid "删除「{name}」？"
 msgstr "「{name}」を削除しますか？"
 
@@ -10431,7 +10431,7 @@ msgstr "「{name}」を削除しますか？"
 msgid "删除定时计划"
 msgstr "スケジュールを削除"
 
-#: app/accounts/dialogs.py:167
+#: app/accounts/dialogs.py:170
 msgid "删除账号"
 msgstr "アカウントを削除"
 
@@ -10490,7 +10490,7 @@ msgstr "ゲームで次のアカウントにログインし、同じように追
 msgid "填写账号密码"
 msgstr "アカウントとパスワードを入力"
 
-#: app/accounts/dialogs.py:92
+#: app/accounts/dialogs.py:95
 msgid "备注名"
 msgstr "表示名"
 
@@ -10545,7 +10545,7 @@ msgstr "終了時の操作：{seconds}秒後に{action}"
 msgid "定时计划已删除"
 msgstr "スケジュールを削除しました"
 
-#: app/accounts/dialogs.py:141
+#: app/accounts/dialogs.py:144
 msgid "密码"
 msgstr "パスワード"
 
@@ -10568,7 +10568,7 @@ msgstr "表示するアカウントを変更しました。次の実行時にロ
 msgid "已切换登录"
 msgstr "ログインを切り替えました"
 
-#: app/accounts_interface.py:303
+#: app/accounts_interface.py:304
 msgid "已加密保存"
 msgstr "暗号化して保存済み"
 
@@ -10584,7 +10584,7 @@ msgstr "別のタスクを実行中です"
 msgid "已有任务在运行时"
 msgstr "他のタスクの実行中"
 
-#: app/accounts/dialogs.py:109
+#: app/accounts/dialogs.py:112
 msgid "已经保存过，会更新它的登录快照"
 msgstr "保存済みのため、ログインスナップショットを更新します。"
 
@@ -10626,11 +10626,11 @@ msgstr "元に戻す"
 msgid "恢复共享"
 msgstr "共有設定に戻す"
 
-#: app/accounts/dialogs.py:138
+#: app/accounts/dialogs.py:141
 msgid "手机号、邮箱或用户名"
 msgstr "電話番号、メールアドレスまたはユーザー名"
 
-#: app/accounts/dialogs.py:157
+#: app/accounts/dialogs.py:160
 msgid "打开多账号轮流？"
 msgstr "アカウントの順次実行を有効にしますか？"
 
@@ -10677,7 +10677,7 @@ msgstr "指定したアカウントを使用できないため、このスケジ
 msgid "推送通知"
 msgstr "プッシュ通知"
 
-#: app/accounts_interface.py:219
+#: app/accounts_interface.py:220
 msgid "操作没有完成，详情见日志"
 msgstr "操作を完了できませんでした。詳細はログを確認してください。"
 
@@ -10797,7 +10797,7 @@ msgstr "完全実行の記録はありません"
 msgid "没有恢复共享"
 msgstr "共有設定に戻せませんでした"
 
-#: app/accounts/dialogs.py:103
+#: app/accounts/dialogs.py:106
 msgid "没有检测到登录"
 msgstr "ログインを検出できませんでした"
 
@@ -10805,7 +10805,7 @@ msgstr "ログインを検出できませんでした"
 msgid "没有检测到账号登录"
 msgstr "ログイン中のアカウントが見つかりません"
 
-#: app/accounts_interface.py:162
+#: app/accounts_interface.py:163
 msgid "没有登录快照"
 msgstr "ログインスナップショットなし"
 
@@ -10817,11 +10817,11 @@ msgstr "タスク、ワークフロー、外部プログラムを指定した時
 msgid "添加定时计划"
 msgstr "スケジュールを追加"
 
-#: app/accounts/dialogs.py:68
+#: app/accounts/dialogs.py:71
 msgid "添加账号"
 msgstr "アカウントを追加"
 
-#: app/accounts/dialogs.py:174
+#: app/accounts/dialogs.py:177
 msgid "清除"
 msgstr "クリア"
 
@@ -10829,7 +10829,7 @@ msgstr "クリア"
 msgid "清除保存的密码"
 msgstr "保存したパスワードを削除"
 
-#: app/accounts_interface.py:268
+#: app/accounts_interface.py:269
 msgid "清除游戏登录信息"
 msgstr "ゲームのログイン情報を消去"
 
@@ -10837,7 +10837,7 @@ msgstr "ゲームのログイン情報を消去"
 msgid "清除游戏登录信息…"
 msgstr "ゲームのログイン情報を消去…"
 
-#: app/accounts/dialogs.py:174
+#: app/accounts/dialogs.py:177
 msgid "清除游戏登录信息？"
 msgstr "ゲームのログイン情報を消去しますか？"
 
@@ -10849,7 +10849,7 @@ msgstr "ゲームはまだ起動中です"
 msgid "游戏客户端"
 msgstr "ゲームクライアント"
 
-#: app/accounts/dialogs.py:109
+#: app/accounts/dialogs.py:112
 msgid "游戏当前登录的账号"
 msgstr "ゲームにログイン中のアカウント"
 
@@ -10889,7 +10889,7 @@ msgstr "ログイン"
 msgid "登录信息写入失败"
 msgstr "ログイン情報を書き込めませんでした"
 
-#: app/accounts_interface.py:254
+#: app/accounts_interface.py:255
 msgid "登录已保存"
 msgstr "ログインを保存しました"
 
@@ -10965,11 +10965,11 @@ msgstr "スケジュールを開始できませんでした。実行ログを確
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "このアカウントと同じサーバーのゲームパスを指定してください"
 
-#: app/accounts/dialogs.py:104
+#: app/accounts/dialogs.py:107
 msgid "请先启动游戏并登录要添加的账号，进入游戏后点「重新检测」。"
 msgstr "追加するアカウントでゲームにログインしてから「再検出」を押してください。"
 
-#: app/accounts/dialogs.py:93
+#: app/accounts/dialogs.py:96
 msgid "请先完全进入游戏（看到角色）再添加。否则读到的是上一个账号的 UID，保存的登录和账号会对不上。"
 msgstr "キャラクターが表示されてから追加してください。早すぎると前のアカウントのUIDが読み取られ、ログインと一致しません。"
 
@@ -11009,7 +11009,7 @@ msgstr "アカウントとパスワード"
 msgid "账号密码自动填写"
 msgstr "ログイン自動入力"
 
-#: app/accounts_interface.py:316
+#: app/accounts_interface.py:317
 msgid "账号已删除"
 msgstr "アカウントを削除しました"
 
@@ -11137,7 +11137,7 @@ msgstr "ゲームを終了"
 msgid "选择…"
 msgstr "選択…"
 
-#: app/accounts_interface.py:258
+#: app/accounts_interface.py:259
 msgid "选择游戏客户端"
 msgstr "ゲームクライアントを選択"
 
@@ -11153,7 +11153,7 @@ msgstr "再保存"
 msgid "重新填写…"
 msgstr "再入力…"
 
-#: app/accounts/dialogs.py:76
+#: app/accounts/dialogs.py:79
 msgid "重新检测"
 msgstr "再検出"
 
@@ -12896,7 +12896,7 @@ msgstr "HNAUnlocker を Nanafey 同梱のバージョンに更新しています
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker を更新中です。完了してからゲームを起動してください"
 
-#: app/accounts/passport_card.py:33
+#: app/accounts/dialogs.py:187
 msgid "因缘师"
 msgstr "アニマスター"
 
@@ -12916,19 +12916,19 @@ msgstr "こんにちは、アニマスター"
 msgid "晚上好，因缘师"
 msgstr "こんばんは、アニマスター"
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "退出米游社「{name}」？"
 msgstr "米游社「{name}」からログアウトしますか？"
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "米游社"
 msgstr "米游社"
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "退出登录"
 msgstr "ログアウト"
 
-#: app/accounts/dialogs.py:182
+#: app/accounts/dialogs.py:191
 msgid "会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"
 msgstr ""
 "この PC に保存された米游社のログインを削除します。ゲームアカウント、ログインスナップショット、タスクプランは影響を受けません。あとで QR "
@@ -12946,7 +12946,6 @@ msgstr "ネクサスアニマ：{server} · Lv.{level} · UID {uid}"
 msgid "另有 {count} 个角色"
 msgstr "ほか {count} キャラ"
 
-#: app/accounts/passport_card.py:34
 msgid "未读取到昵称"
 msgstr "ニックネームを取得できていません"
 
@@ -12954,84 +12953,101 @@ msgstr "ニックネームを取得できていません"
 msgid "登录已失效，请重新扫码登录"
 msgstr "ログインが無効です。QR コードで再ログインしてください"
 
-#: app/accounts/passport_card.py:45
+#: app/accounts/passport_card.py:49
 msgid "刷新头像、昵称和角色"
 msgstr "アイコン、ニックネーム、キャラクターを更新"
 
-#: app/accounts/passport_card.py:97
+#: app/accounts/passport_card.py:106
 msgid "米游社账号"
 msgstr "米游社アカウント"
 
-#: app/accounts/passport_card.py:99
+#: app/accounts/passport_card.py:112
 msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
 msgstr "米游社のアイコンとニックネームを表示します。ゲームアカウントの UID がここのキャラクターと一致すると自動で関連付けます"
 
-#: app/accounts/passport_card.py:100
+#: app/accounts/passport_card.py:108
 msgid "再登录一个"
 msgstr "別のアカウントでログイン"
 
-#: app/accounts/passport_card.py:103
+#: app/accounts/passport_card.py:114
 msgid "扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"
 msgstr "QR コードでログインすると、米游社のアイコンとニックネームを表示し、UID で『崩壊：ネクサスアニマ』のアカウントを認識します"
 
-#: app/accounts/passport_card.py:104
+#: app/accounts/passport_card.py:107
 msgid "扫码登录"
 msgstr "QR コードでログイン"
 
-#: app/accounts/passport_dialog.py:65
+#: app/accounts/passport_dialog.py:66
 msgid "登录米游社"
 msgstr "米游社にログイン"
 
-#: app/accounts/passport_dialog.py:66
+#: app/accounts/passport_dialog.py:67
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 msgstr ""
 "米游社アプリで QR コードを読み取り、スマホでログインを確認してください。ログイン後、米游社のアイコンとニックネームを表示し、UID "
 "で『崩壊：ネクサスアニマ』のアカウントを認識します。"
 
-#: app/accounts/passport_dialog.py:81
+#: app/accounts/passport_dialog.py:82
 msgid "重新获取二维码"
 msgstr "QR コードを再取得"
 
-#: app/accounts/passport_dialog.py:112
+#: app/accounts/passport_dialog.py:113
 msgid "正在获取二维码…"
 msgstr "QR コードを取得中…"
 
-#: app/accounts/passport_dialog.py:118
+#: app/accounts/passport_dialog.py:119
 msgid "无法获取二维码：{error}"
 msgstr "QR コードを取得できません：{error}"
 
-#: app/accounts/passport_dialog.py:123
+#: app/accounts/passport_dialog.py:124
 msgid "请用米游社 App 扫码"
 msgstr "米游社アプリで読み取ってください"
 
-#: app/accounts/passport_dialog.py:140
+#: app/accounts/passport_dialog.py:141
 msgid "查询扫码状态失败：{error}"
 msgstr "読み取り状態を確認できません：{error}"
 
-#: app/accounts/passport_dialog.py:144
+#: app/accounts/passport_dialog.py:145
 msgid "已扫码，请在手机上确认登录"
 msgstr "読み取りました。スマホでログインを確認してください"
 
-#: app/accounts/passport_dialog.py:151
+#: app/accounts/passport_dialog.py:152
 msgid "二维码已过期"
 msgstr "QR コードの有効期限が切れました"
 
-#: app/accounts/passport_dialog.py:156
 msgid "已确认，正在读取米游社资料…"
 msgstr "確認しました。米游社のプロフィールを読み込み中…"
 
-#: app/accounts/passport_dialog.py:162
 msgid "登录已保存，但读取资料失败：{error}"
 msgstr "ログインは保存しましたが、プロフィールを読み込めませんでした：{error}"
 
-#: app/accounts_interface.py:324
 msgid "已登录「{name}」"
 msgstr "「{name}」でログインしました"
 
-#: app/accounts_interface.py:341
+#: app/accounts_interface.py:342
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr "米游社のログインが無効になりました。アカウントページで QR コードから再ログインしてください"
 
-#: app/accounts_interface.py:343
+#: app/accounts_interface.py:344
 msgid "刷新米游社资料失败：{error}"
 msgstr "米游社のプロフィールを更新できません：{error}"
+
+#: app/accounts/passport_card.py:34
+msgid "米游社用户"
+msgstr "米游社ユーザー"
+
+#: app/accounts/passport_card.py:41
+msgid "正在读取米游社资料…"
+msgstr "米游社のプロフィールを読み込み中…"
+
+#: app/accounts/passport_card.py:43
+msgid "资料没有读取成功，点右侧刷新重试"
+msgstr "プロフィールを読み込めませんでした。右の更新ボタンで再試行してください"
+
+#: app/accounts/passport_dialog.py:160
+msgid "无法保存登录：{error}"
+msgstr "ログインを保存できません：{error}"
+
+#: app/accounts_interface.py:325
+msgid "已登录，正在读取头像、昵称和角色"
+msgstr "ログインしました。アイコン、ニックネーム、キャラクターを読み込み中"

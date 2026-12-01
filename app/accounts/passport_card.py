@@ -31,12 +31,16 @@ class PassportRow(QWidget):
         self.passport = passport
         self.avatar = Avatar(40, self)
         self.avatar.setAccount(0, passport.nickname or tr("因缘师"), pixmap=model.avatar(passport))
-        self.nameLabel = StrongBodyLabel(passport.nickname or tr("未读取到昵称"), self)
+        self.nameLabel = StrongBodyLabel(passport.nickname or tr("米游社用户"), self)
         server = tr(SERVER_NAMES.get(passport.server, passport.server))
         self.lineLabel = secondary(CaptionLabel(f"{server} · " + role_text(model, passport), self))
         if passport.status == "expired":
             self.lineLabel.setText(tr("登录已失效，请重新扫码登录"))
             self.lineLabel.setStyleSheet("color: #c42b1c;")
+        elif passport.id in model.busy:
+            self.lineLabel.setText(f"{server} · " + tr("正在读取米游社资料…"))
+        elif not passport.nickname:
+            self.lineLabel.setText(f"{server} · " + tr("资料没有读取成功，点右侧刷新重试"))
         text = QVBoxLayout()
         text.setSpacing(2)
         text.addWidget(self.nameLabel)

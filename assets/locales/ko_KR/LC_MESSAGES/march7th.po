@@ -106,7 +106,7 @@ msgstr "알림"
 msgid "杂项"
 msgstr "기타"
 
-#: app/accounts/dialogs.py:140
+#: app/accounts/dialogs.py:143
 msgid "账号"
 msgstr "계정"
 
@@ -452,7 +452,7 @@ msgstr "지난 필드 정리 실행 시간"
 msgid "购买代币与过期邮包"
 msgstr "토큰 및 수취 기한이 지난 우편물 구매"
 
-#: app/accounts/dialogs.py:157
+#: app/accounts/dialogs.py:160
 msgid "启用"
 msgstr "활성화"
 
@@ -1099,11 +1099,11 @@ msgstr "최종 확인: 신중하게 조작하세요"
 msgid "确认继续并允许启用触屏模式？"
 msgstr "계속 진행하고 터치스크린 모드를 활성화하시겠습니까?"
 
-#: app/accounts/dialogs.py:120
+#: app/accounts/dialogs.py:123
 msgid "确认"
 msgstr "확인"
 
-#: app/accounts/dialogs.py:44
+#: app/accounts/dialogs.py:47
 msgid "取消"
 msgstr "취소"
 
@@ -1122,7 +1122,7 @@ msgstr "사용된 리딤코드가 없습니다"
 msgid "已使用兑换码"
 msgstr "사용된 리딤코드"
 
-#: app/accounts/passport_dialog.py:165
+#: app/accounts/passport_dialog.py:161
 msgid "关闭"
 msgstr "닫기"
 
@@ -1394,7 +1394,7 @@ msgstr "{exe} 의 전체 경로"
 msgid "通知"
 msgstr "알림"
 
-#: app/accounts/dialogs.py:68
+#: app/accounts/dialogs.py:71
 msgid "添加"
 msgstr "추가"
 
@@ -7045,11 +7045,11 @@ msgstr "탐환의 신의 머리"
 msgid "星神★阿哈·群星乐透"
 msgstr "에이언즈★아하•별무리 로또"
 
-#: app/accounts/dialogs.py:175
+#: app/accounts/dialogs.py:178
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr "이 게임의 로그인 정보와 그래픽 품질, 해상도 등의 설정이 지워집니다. 계속하시겠습니까?"
 
-#: app/accounts_interface.py:268
+#: app/accounts_interface.py:269
 msgid "游戏登录信息和设置已清除"
 msgstr "게임 로그인 정보와 설정을 지웠습니다"
 
@@ -8605,7 +8605,7 @@ msgstr "우편 보상 수령"
 msgid "暂时无法读取"
 msgstr "현재 읽을 수 없음"
 
-#: app/accounts/dialogs.py:110
+#: app/accounts/dialogs.py:113
 msgid "更新"
 msgstr "업데이트"
 
@@ -10193,15 +10193,15 @@ msgstr "{name} (복사본)"
 msgid "{result}（{reason}）"
 msgstr "{result} ({reason})"
 
-#: app/accounts/dialogs.py:159
+#: app/accounts/dialogs.py:162
 msgid "· 「{name}」沿用现在的完成状态，其他账号从空的状态开始。"
 msgstr "· {name} 계정은 현재 진행 상황을 이어받습니다. 다른 계정은 처음부터 시작합니다."
 
-#: app/accounts/dialogs.py:160
+#: app/accounts/dialogs.py:163
 msgid "· 现在的任务设置成为共享方案，每个账号可以改用独立方案。"
 msgstr "· 현재 작업 설정이 공유 계획이 됩니다. 계정마다 독립 계획을 선택할 수 있습니다."
 
-#: app/accounts/dialogs.py:161
+#: app/accounts/dialogs.py:164
 msgid "· 轮流运行时按顺序切换：关闭游戏、写回登录、重新启动并核对 UID。"
 msgstr "· 순서대로 게임을 종료하고 로그인 정보를 복원한 뒤 다시 실행해 UID를 확인합니다."
 
@@ -10213,7 +10213,7 @@ msgstr "종료를 선택하면 게임이 종료됩니다. 예약 실행은 실�
 msgid "「{name}」使用共享方案"
 msgstr "{name} 계정은 공유 계획을 사용 중입니다"
 
-#: app/accounts/dialogs.py:136
+#: app/accounts/dialogs.py:139
 msgid "「{name}」的登录过期时，小助手会在登录界面自动输入下面的账号密码。"
 msgstr "{name} 계정의 로그인이 만료되면 로그인 화면에 아래 계정과 비밀번호를 자동으로 입력합니다."
 
@@ -10305,7 +10305,7 @@ msgstr "작업을 실행하면 여기에 로그가 표시됩니다"
 msgid "任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"
 msgstr "작업과 개요에서 이 계정을 보고 편집합니다. 게임이 종료되어 있으면 로그인도 전환합니다."
 
-#: app/accounts/dialogs.py:168
+#: app/accounts/dialogs.py:171
 msgid "会删除它的登录快照、保存的密码、独立方案和完成状态。抽卡记录和运行记录不受影响，游戏账号本身也不受影响。"
 msgstr "로그인 스냅샷, 저장된 비밀번호, 독립 계획과 진행 상황을 삭제합니다. 게임 계정, 워프 기록과 실행 기록은 유지됩니다."
 
@@ -10313,7 +10313,7 @@ msgstr "로그인 스냅샷, 저장된 비밀번호, 독립 계획과 진행 상
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr "이 PC에 암호화해 저장하며 현재 Windows 사용자만 복호화할 수 있습니다."
 
-#: app/accounts/dialogs.py:142
+#: app/accounts/dialogs.py:145
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密。自动输入密码有一定风险，需要验证码时仍要你自己处理。"
 msgstr ""
 "이 PC에 암호화해 저장하며 현재 Windows 사용자만 복호화할 수 있습니다. 자동 입력에는 위험이 따릅니다. 인증 코드는 직접 "
@@ -10327,7 +10327,7 @@ msgstr "실행 모드에 설정한 게임 경로 사용"
 msgid "使用哪套任务设置"
 msgstr "사용할 작업 설정 선택"
 
-#: app/accounts/dialogs.py:90
+#: app/accounts/dialogs.py:93
 msgid "例如：小号"
 msgstr "예: 부계정"
 
@@ -10335,7 +10335,7 @@ msgstr "예: 부계정"
 msgid "信息"
 msgstr "정보"
 
-#: app/accounts/dialogs.py:120
+#: app/accounts/dialogs.py:123
 msgid "修改备注名"
 msgstr "별명 변경"
 
@@ -10343,7 +10343,7 @@ msgstr "별명 변경"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "순차 실행 전체를 중지합니다. 화살표를 누르면 현재 계정만 건너뜁니다."
 
-#: app/accounts_interface.py:244
+#: app/accounts_interface.py:245
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "계정을 하나 이상 추가한 뒤 순차 실행을 켜세요"
 
@@ -10423,7 +10423,7 @@ msgstr "계정 전환 시 로그인을 복원합니다 · 마지막 저장: {tim
 msgid "删除…"
 msgstr "삭제…"
 
-#: app/accounts/dialogs.py:167
+#: app/accounts/dialogs.py:170
 msgid "删除「{name}」？"
 msgstr "{name} 계정을 삭제할까요?"
 
@@ -10431,7 +10431,7 @@ msgstr "{name} 계정을 삭제할까요?"
 msgid "删除定时计划"
 msgstr "일정 삭제"
 
-#: app/accounts/dialogs.py:167
+#: app/accounts/dialogs.py:170
 msgid "删除账号"
 msgstr "계정 삭제"
 
@@ -10490,7 +10490,7 @@ msgstr "게임에서 다른 계정으로 로그인한 뒤 같은 방법으로 �
 msgid "填写账号密码"
 msgstr "계정과 비밀번호 입력"
 
-#: app/accounts/dialogs.py:92
+#: app/accounts/dialogs.py:95
 msgid "备注名"
 msgstr "별명"
 
@@ -10545,7 +10545,7 @@ msgstr "완료 후 동작: {seconds}초 뒤 {action}"
 msgid "定时计划已删除"
 msgstr "일정을 삭제했습니다"
 
-#: app/accounts/dialogs.py:141
+#: app/accounts/dialogs.py:144
 msgid "密码"
 msgstr "비밀번호"
 
@@ -10568,7 +10568,7 @@ msgstr "표시할 계정을 변경했습니다. 다음 실행 때 로그인도 �
 msgid "已切换登录"
 msgstr "로그인을 전환했습니다"
 
-#: app/accounts_interface.py:303
+#: app/accounts_interface.py:304
 msgid "已加密保存"
 msgstr "암호화하여 저장됨"
 
@@ -10584,7 +10584,7 @@ msgstr "이미 실행 중인 작업이 있습니다"
 msgid "已有任务在运行时"
 msgstr "다른 작업 실행 중"
 
-#: app/accounts/dialogs.py:109
+#: app/accounts/dialogs.py:112
 msgid "已经保存过，会更新它的登录快照"
 msgstr "이미 저장된 계정입니다. 로그인 스냅샷을 갱신합니다."
 
@@ -10626,11 +10626,11 @@ msgstr "복원"
 msgid "恢复共享"
 msgstr "공유 설정 복원"
 
-#: app/accounts/dialogs.py:138
+#: app/accounts/dialogs.py:141
 msgid "手机号、邮箱或用户名"
 msgstr "전화번호, 이메일 또는 사용자 이름"
 
-#: app/accounts/dialogs.py:157
+#: app/accounts/dialogs.py:160
 msgid "打开多账号轮流？"
 msgstr "계정 순차 실행을 켤까요?"
 
@@ -10681,7 +10681,7 @@ msgstr "지정한 계정을 사용할 수 없어 이 일정을 건너뜁니다."
 msgid "推送通知"
 msgstr "푸시 알림"
 
-#: app/accounts_interface.py:219
+#: app/accounts_interface.py:220
 msgid "操作没有完成，详情见日志"
 msgstr "작업을 완료하지 못했습니다. 자세한 내용은 로그를 확인하세요."
 
@@ -10801,7 +10801,7 @@ msgstr "전체 실행 기록 없음"
 msgid "没有恢复共享"
 msgstr "공유 설정을 복원하지 못했습니다"
 
-#: app/accounts/dialogs.py:103
+#: app/accounts/dialogs.py:106
 msgid "没有检测到登录"
 msgstr "로그인이 감지되지 않았습니다"
 
@@ -10809,7 +10809,7 @@ msgstr "로그인이 감지되지 않았습니다"
 msgid "没有检测到账号登录"
 msgstr "로그인된 계정을 찾을 수 없습니다"
 
-#: app/accounts_interface.py:162
+#: app/accounts_interface.py:163
 msgid "没有登录快照"
 msgstr "로그인 스냅샷 없음"
 
@@ -10821,11 +10821,11 @@ msgstr "작업, 워크플로 또는 외부 프로그램을 지정한 시각에 �
 msgid "添加定时计划"
 msgstr "일정 추가"
 
-#: app/accounts/dialogs.py:68
+#: app/accounts/dialogs.py:71
 msgid "添加账号"
 msgstr "계정 추가"
 
-#: app/accounts/dialogs.py:174
+#: app/accounts/dialogs.py:177
 msgid "清除"
 msgstr "지우기"
 
@@ -10833,7 +10833,7 @@ msgstr "지우기"
 msgid "清除保存的密码"
 msgstr "저장된 비밀번호 지우기"
 
-#: app/accounts_interface.py:268
+#: app/accounts_interface.py:269
 msgid "清除游戏登录信息"
 msgstr "게임 로그인 정보 지우기"
 
@@ -10841,7 +10841,7 @@ msgstr "게임 로그인 정보 지우기"
 msgid "清除游戏登录信息…"
 msgstr "게임 로그인 정보 지우기…"
 
-#: app/accounts/dialogs.py:174
+#: app/accounts/dialogs.py:177
 msgid "清除游戏登录信息？"
 msgstr "게임 로그인 정보를 지울까요?"
 
@@ -10853,7 +10853,7 @@ msgstr "게임 실행 중"
 msgid "游戏客户端"
 msgstr "게임 클라이언트"
 
-#: app/accounts/dialogs.py:109
+#: app/accounts/dialogs.py:112
 msgid "游戏当前登录的账号"
 msgstr "게임에 로그인 중인 계정"
 
@@ -10893,7 +10893,7 @@ msgstr "로그인"
 msgid "登录信息写入失败"
 msgstr "로그인 정보를 쓰지 못했습니다"
 
-#: app/accounts_interface.py:254
+#: app/accounts_interface.py:255
 msgid "登录已保存"
 msgstr "로그인 정보를 저장했습니다"
 
@@ -10969,11 +10969,11 @@ msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
-#: app/accounts/dialogs.py:104
+#: app/accounts/dialogs.py:107
 msgid "请先启动游戏并登录要添加的账号，进入游戏后点「重新检测」。"
 msgstr "게임을 실행해 추가할 계정으로 로그인한 뒤 게임에 들어가 다시 확인을 누르세요."
 
-#: app/accounts/dialogs.py:93
+#: app/accounts/dialogs.py:96
 msgid "请先完全进入游戏（看到角色）再添加。否则读到的是上一个账号的 UID，保存的登录和账号会对不上。"
 msgstr ""
 "캐릭터가 보일 때까지 기다린 뒤 추가하세요. 그전에 추가하면 이전 UID를 읽어 저장한 로그인과 계정이 일치하지 않을 수 있습니다."
@@ -11014,7 +11014,7 @@ msgstr "계정과 비밀번호"
 msgid "账号密码自动填写"
 msgstr "로그인 자동 입력"
 
-#: app/accounts_interface.py:316
+#: app/accounts_interface.py:317
 msgid "账号已删除"
 msgstr "계정을 삭제했습니다"
 
@@ -11143,7 +11143,7 @@ msgstr "게임 종료"
 msgid "选择…"
 msgstr "선택…"
 
-#: app/accounts_interface.py:258
+#: app/accounts_interface.py:259
 msgid "选择游戏客户端"
 msgstr "게임 클라이언트 선택"
 
@@ -11159,7 +11159,7 @@ msgstr "다시 저장"
 msgid "重新填写…"
 msgstr "다시 입력…"
 
-#: app/accounts/dialogs.py:76
+#: app/accounts/dialogs.py:79
 msgid "重新检测"
 msgstr "다시 확인"
 
@@ -12905,7 +12905,7 @@ msgstr "HNAUnlocker를 Nanafey에 포함된 버전으로 업데이트하는 중�
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker를 업데이트하는 중입니다. 완료된 후 게임을 시작하세요"
 
-#: app/accounts/passport_card.py:33
+#: app/accounts/dialogs.py:187
 msgid "因缘师"
 msgstr "아니마 마스터"
 
@@ -12925,19 +12925,19 @@ msgstr "좋은 오후예요, 아니마 마스터"
 msgid "晚上好，因缘师"
 msgstr "좋은 저녁이에요, 아니마 마스터"
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "退出米游社「{name}」？"
 msgstr "Miyoushe 「{name}」에서 로그아웃할까요?"
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "米游社"
 msgstr "Miyoushe"
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "退出登录"
 msgstr "로그아웃"
 
-#: app/accounts/dialogs.py:182
+#: app/accounts/dialogs.py:191
 msgid "会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"
 msgstr ""
 "이 PC에 저장된 Miyoushe 로그인을 삭제합니다. 게임 계정, 로그인 스냅샷, 작업 플랜은 영향을 받지 않으며 나중에 QR 코드로 "
@@ -12955,7 +12955,6 @@ msgstr "넥서스 아니마: {server} · Lv.{level} · UID {uid}"
 msgid "另有 {count} 个角色"
 msgstr "외 {count}개 캐릭터"
 
-#: app/accounts/passport_card.py:34
 msgid "未读取到昵称"
 msgstr "닉네임을 불러오지 못했습니다"
 
@@ -12963,84 +12962,101 @@ msgstr "닉네임을 불러오지 못했습니다"
 msgid "登录已失效，请重新扫码登录"
 msgstr "로그인이 만료되었습니다. QR 코드로 다시 로그인하세요"
 
-#: app/accounts/passport_card.py:45
+#: app/accounts/passport_card.py:49
 msgid "刷新头像、昵称和角色"
 msgstr "프로필 사진, 닉네임, 캐릭터 새로고침"
 
-#: app/accounts/passport_card.py:97
+#: app/accounts/passport_card.py:106
 msgid "米游社账号"
 msgstr "Miyoushe 계정"
 
-#: app/accounts/passport_card.py:99
+#: app/accounts/passport_card.py:112
 msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
 msgstr "Miyoushe 프로필 사진과 닉네임을 표시합니다. 게임 계정의 UID가 여기의 캐릭터와 같으면 자동으로 연결됩니다"
 
-#: app/accounts/passport_card.py:100
+#: app/accounts/passport_card.py:108
 msgid "再登录一个"
 msgstr "다른 계정 로그인"
 
-#: app/accounts/passport_card.py:103
+#: app/accounts/passport_card.py:114
 msgid "扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"
 msgstr "QR 코드로 로그인하면 Miyoushe 프로필 사진과 닉네임을 표시하고 UID로 붕괴: 넥서스 아니마 계정을 인식합니다"
 
-#: app/accounts/passport_card.py:104
+#: app/accounts/passport_card.py:107
 msgid "扫码登录"
 msgstr "QR 코드로 로그인"
 
-#: app/accounts/passport_dialog.py:65
+#: app/accounts/passport_dialog.py:66
 msgid "登录米游社"
 msgstr "Miyoushe 로그인"
 
-#: app/accounts/passport_dialog.py:66
+#: app/accounts/passport_dialog.py:67
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 msgstr ""
 "Miyoushe 앱으로 QR 코드를 스캔하고 휴대폰에서 로그인을 확인하세요. 로그인 후 Miyoushe 프로필 사진과 닉네임을 표시하고 "
 "UID로 붕괴: 넥서스 아니마 계정을 인식합니다."
 
-#: app/accounts/passport_dialog.py:81
+#: app/accounts/passport_dialog.py:82
 msgid "重新获取二维码"
 msgstr "QR 코드 다시 받기"
 
-#: app/accounts/passport_dialog.py:112
+#: app/accounts/passport_dialog.py:113
 msgid "正在获取二维码…"
 msgstr "QR 코드를 받는 중…"
 
-#: app/accounts/passport_dialog.py:118
+#: app/accounts/passport_dialog.py:119
 msgid "无法获取二维码：{error}"
 msgstr "QR 코드를 받지 못했습니다: {error}"
 
-#: app/accounts/passport_dialog.py:123
+#: app/accounts/passport_dialog.py:124
 msgid "请用米游社 App 扫码"
 msgstr "Miyoushe 앱으로 스캔하세요"
 
-#: app/accounts/passport_dialog.py:140
+#: app/accounts/passport_dialog.py:141
 msgid "查询扫码状态失败：{error}"
 msgstr "스캔 상태를 확인하지 못했습니다: {error}"
 
-#: app/accounts/passport_dialog.py:144
+#: app/accounts/passport_dialog.py:145
 msgid "已扫码，请在手机上确认登录"
 msgstr "스캔했습니다. 휴대폰에서 로그인을 확인하세요"
 
-#: app/accounts/passport_dialog.py:151
+#: app/accounts/passport_dialog.py:152
 msgid "二维码已过期"
 msgstr "QR 코드가 만료되었습니다"
 
-#: app/accounts/passport_dialog.py:156
 msgid "已确认，正在读取米游社资料…"
 msgstr "확인했습니다. Miyoushe 프로필을 불러오는 중…"
 
-#: app/accounts/passport_dialog.py:162
 msgid "登录已保存，但读取资料失败：{error}"
 msgstr "로그인은 저장했지만 프로필을 불러오지 못했습니다: {error}"
 
-#: app/accounts_interface.py:324
 msgid "已登录「{name}」"
 msgstr "「{name}」(으)로 로그인했습니다"
 
-#: app/accounts_interface.py:341
+#: app/accounts_interface.py:342
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr "Miyoushe 로그인이 만료되었습니다. 계정 페이지에서 QR 코드로 다시 로그인하세요"
 
-#: app/accounts_interface.py:343
+#: app/accounts_interface.py:344
 msgid "刷新米游社资料失败：{error}"
 msgstr "Miyoushe 프로필을 새로고침하지 못했습니다: {error}"
+
+#: app/accounts/passport_card.py:34
+msgid "米游社用户"
+msgstr "Miyoushe 사용자"
+
+#: app/accounts/passport_card.py:41
+msgid "正在读取米游社资料…"
+msgstr "Miyoushe 프로필을 불러오는 중…"
+
+#: app/accounts/passport_card.py:43
+msgid "资料没有读取成功，点右侧刷新重试"
+msgstr "프로필을 불러오지 못했습니다. 오른쪽 새로고침으로 다시 시도하세요"
+
+#: app/accounts/passport_dialog.py:160
+msgid "无法保存登录：{error}"
+msgstr "로그인을 저장하지 못했습니다: {error}"
+
+#: app/accounts_interface.py:325
+msgid "已登录，正在读取头像、昵称和角色"
+msgstr "로그인했습니다. 프로필 사진, 닉네임, 캐릭터를 불러오는 중"

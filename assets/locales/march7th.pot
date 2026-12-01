@@ -249,139 +249,143 @@ msgstr ""
 msgid "点击某天查看当次运行"
 msgstr ""
 
-#: app/accounts/dialogs.py:44
+#: app/accounts/dialogs.py:47
 msgid "取消"
 msgstr ""
 
-#: app/accounts/dialogs.py:68
+#: app/accounts/dialogs.py:71
 msgid "添加账号"
 msgstr ""
 
-#: app/accounts/dialogs.py:68
+#: app/accounts/dialogs.py:71
 msgid "添加"
 msgstr ""
 
-#: app/accounts/dialogs.py:76
+#: app/accounts/dialogs.py:79
 msgid "重新检测"
 msgstr ""
 
-#: app/accounts/dialogs.py:90
+#: app/accounts/dialogs.py:93
 msgid "例如：小号"
 msgstr ""
 
-#: app/accounts/dialogs.py:92
+#: app/accounts/dialogs.py:95
 msgid "备注名"
 msgstr ""
 
-#: app/accounts/dialogs.py:93
+#: app/accounts/dialogs.py:96
 msgid "请先完全进入游戏（看到角色）再添加。否则读到的是上一个账号的 UID，保存的登录和账号会对不上。"
 msgstr ""
 
-#: app/accounts/dialogs.py:103
+#: app/accounts/dialogs.py:106
 msgid "没有检测到登录"
 msgstr ""
 
-#: app/accounts/dialogs.py:104
+#: app/accounts/dialogs.py:107
 msgid "请先启动游戏并登录要添加的账号，进入游戏后点「重新检测」。"
 msgstr ""
 
-#: app/accounts/dialogs.py:109
+#: app/accounts/dialogs.py:112
 msgid "已经保存过，会更新它的登录快照"
 msgstr ""
 
-#: app/accounts/dialogs.py:109
+#: app/accounts/dialogs.py:112
 msgid "游戏当前登录的账号"
 msgstr ""
 
-#: app/accounts/dialogs.py:110
+#: app/accounts/dialogs.py:113
 msgid "更新"
 msgstr ""
 
-#: app/accounts/dialogs.py:120
+#: app/accounts/dialogs.py:123
 msgid "修改备注名"
 msgstr ""
 
-#: app/accounts/dialogs.py:120
+#: app/accounts/dialogs.py:123
 msgid "确认"
 msgstr ""
 
-#: app/accounts/dialogs.py:136
+#: app/accounts/dialogs.py:139
 msgid "「{name}」的登录过期时，小助手会在登录界面自动输入下面的账号密码。"
 msgstr ""
 
-#: app/accounts/dialogs.py:138
+#: app/accounts/dialogs.py:141
 msgid "手机号、邮箱或用户名"
 msgstr ""
 
-#: app/accounts/dialogs.py:140
+#: app/accounts/dialogs.py:143
 msgid "账号"
 msgstr ""
 
-#: app/accounts/dialogs.py:141
+#: app/accounts/dialogs.py:144
 msgid "密码"
 msgstr ""
 
-#: app/accounts/dialogs.py:142
+#: app/accounts/dialogs.py:145
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密。自动输入密码有一定风险，需要验证码时仍要你自己处理。"
 msgstr ""
 
-#: app/accounts/dialogs.py:157
+#: app/accounts/dialogs.py:160
 msgid "打开多账号轮流？"
 msgstr ""
 
-#: app/accounts/dialogs.py:157
+#: app/accounts/dialogs.py:160
 msgid "启用"
 msgstr ""
 
-#: app/accounts/dialogs.py:159
+#: app/accounts/dialogs.py:162
 msgid "· 「{name}」沿用现在的完成状态，其他账号从空的状态开始。"
 msgstr ""
 
-#: app/accounts/dialogs.py:160
+#: app/accounts/dialogs.py:163
 msgid "· 现在的任务设置成为共享方案，每个账号可以改用独立方案。"
 msgstr ""
 
-#: app/accounts/dialogs.py:161
+#: app/accounts/dialogs.py:164
 msgid "· 轮流运行时按顺序切换：关闭游戏、写回登录、重新启动并核对 UID。"
 msgstr ""
 
-#: app/accounts/dialogs.py:167
+#: app/accounts/dialogs.py:170
 msgid "删除「{name}」？"
 msgstr ""
 
-#: app/accounts/dialogs.py:167
+#: app/accounts/dialogs.py:170
 msgid "删除账号"
 msgstr ""
 
-#: app/accounts/dialogs.py:168
+#: app/accounts/dialogs.py:171
 msgid "会删除它的登录快照、保存的密码、独立方案和完成状态。抽卡记录和运行记录不受影响，游戏账号本身也不受影响。"
 msgstr ""
 
-#: app/accounts/dialogs.py:174
+#: app/accounts/dialogs.py:177
 msgid "清除游戏登录信息？"
 msgstr ""
 
-#: app/accounts/dialogs.py:174
+#: app/accounts/dialogs.py:177
 msgid "清除"
 msgstr ""
 
-#: app/accounts/dialogs.py:175
+#: app/accounts/dialogs.py:178
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr ""
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:187
+msgid "因缘师"
+msgstr ""
+
+#: app/accounts/dialogs.py:188
 msgid "退出米游社「{name}」？"
 msgstr ""
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "米游社"
 msgstr ""
 
-#: app/accounts/dialogs.py:181
+#: app/accounts/dialogs.py:188
 msgid "退出登录"
 msgstr ""
 
-#: app/accounts/dialogs.py:182
+#: app/accounts/dialogs.py:191
 msgid "会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"
 msgstr ""
 
@@ -445,87 +449,87 @@ msgstr ""
 msgid "另有 {count} 个角色"
 msgstr ""
 
-#: app/accounts/passport_card.py:33
-msgid "因缘师"
-msgstr ""
-
 #: app/accounts/passport_card.py:34
-msgid "未读取到昵称"
+msgid "米游社用户"
 msgstr ""
 
 #: app/accounts/passport_card.py:38
 msgid "登录已失效，请重新扫码登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:45
+#: app/accounts/passport_card.py:41
+msgid "正在读取米游社资料…"
+msgstr ""
+
+#: app/accounts/passport_card.py:43
+msgid "资料没有读取成功，点右侧刷新重试"
+msgstr ""
+
+#: app/accounts/passport_card.py:49
 msgid "刷新头像、昵称和角色"
 msgstr ""
 
-#: app/accounts/passport_card.py:97
+#: app/accounts/passport_card.py:106
 msgid "米游社账号"
 msgstr ""
 
-#: app/accounts/passport_card.py:99
-msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
-msgstr ""
-
-#: app/accounts/passport_card.py:100
-msgid "再登录一个"
-msgstr ""
-
-#: app/accounts/passport_card.py:103
-msgid "扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"
-msgstr ""
-
-#: app/accounts/passport_card.py:104
+#: app/accounts/passport_card.py:107
 msgid "扫码登录"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:65
-msgid "登录米游社"
+#: app/accounts/passport_card.py:108
+msgid "再登录一个"
+msgstr ""
+
+#: app/accounts/passport_card.py:112
+msgid "显示你的米游社头像和昵称；游戏账号的 UID 和这里的角色一致时会自动关联"
+msgstr ""
+
+#: app/accounts/passport_card.py:114
+msgid "扫码登录后显示你的米游社头像和昵称，并按 UID 认出你的《崩坏：因缘精灵》账号"
 msgstr ""
 
 #: app/accounts/passport_dialog.py:66
+msgid "登录米游社"
+msgstr ""
+
+#: app/accounts/passport_dialog.py:67
 msgid "用米游社 App 扫描二维码，并在手机上确认登录。登录后会显示你的米游社头像和昵称，并按 UID 认出你在《崩坏：因缘精灵》的账号。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:81
+#: app/accounts/passport_dialog.py:82
 msgid "重新获取二维码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:112
+#: app/accounts/passport_dialog.py:113
 msgid "正在获取二维码…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:118
+#: app/accounts/passport_dialog.py:119
 msgid "无法获取二维码：{error}"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:123
+#: app/accounts/passport_dialog.py:124
 msgid "请用米游社 App 扫码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:140
+#: app/accounts/passport_dialog.py:141
 msgid "查询扫码状态失败：{error}"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:144
+#: app/accounts/passport_dialog.py:145
 msgid "已扫码，请在手机上确认登录"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:151
+#: app/accounts/passport_dialog.py:152
 msgid "二维码已过期"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:156
-msgid "已确认，正在读取米游社资料…"
+#: app/accounts/passport_dialog.py:160
+msgid "无法保存登录：{error}"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:162
-msgid "登录已保存，但读取资料失败：{error}"
-msgstr ""
-
-#: app/accounts/passport_dialog.py:165
+#: app/accounts/passport_dialog.py:161
 msgid "关闭"
 msgstr ""
 
@@ -585,51 +589,51 @@ msgstr ""
 msgid "清除游戏登录信息…"
 msgstr ""
 
-#: app/accounts_interface.py:162
+#: app/accounts_interface.py:163
 msgid "没有登录快照"
 msgstr ""
 
-#: app/accounts_interface.py:219
+#: app/accounts_interface.py:220
 msgid "操作没有完成，详情见日志"
 msgstr ""
 
-#: app/accounts_interface.py:244
+#: app/accounts_interface.py:245
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr ""
 
-#: app/accounts_interface.py:254
+#: app/accounts_interface.py:255
 msgid "登录已保存"
 msgstr ""
 
-#: app/accounts_interface.py:258
+#: app/accounts_interface.py:259
 msgid "选择游戏客户端"
 msgstr ""
 
-#: app/accounts_interface.py:268
+#: app/accounts_interface.py:269
 msgid "清除游戏登录信息"
 msgstr ""
 
-#: app/accounts_interface.py:268
+#: app/accounts_interface.py:269
 msgid "游戏登录信息和设置已清除"
 msgstr ""
 
-#: app/accounts_interface.py:303
+#: app/accounts_interface.py:304
 msgid "已加密保存"
 msgstr ""
 
-#: app/accounts_interface.py:316
+#: app/accounts_interface.py:317
 msgid "账号已删除"
 msgstr ""
 
-#: app/accounts_interface.py:324
-msgid "已登录「{name}」"
+#: app/accounts_interface.py:325
+msgid "已登录，正在读取头像、昵称和角色"
 msgstr ""
 
-#: app/accounts_interface.py:341
+#: app/accounts_interface.py:342
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr ""
 
-#: app/accounts_interface.py:343
+#: app/accounts_interface.py:344
 msgid "刷新米游社资料失败：{error}"
 msgstr ""
 

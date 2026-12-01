@@ -73,8 +73,11 @@ def test_scanning_the_qr_code_saves_the_sign_in_and_links_the_game_account(qtbot
     dialog.signedIn.connect(signed.append)
     qtbot.waitUntil(lambda: not dialog.qrLabel.pixmap().isNull(), timeout=3000)
     qtbot.waitUntil(lambda: bool(signed), timeout=5000)
-    assert signed[0].nickname == "测试昵称"
+    # The dialog is done once the sign-in is saved; the profile and roles load afterwards.
+    assert signed[0].id == "cn_10001" and not signed[0].nickname
+    qtbot.waitUntil(lambda: not model.busy, timeout=5000)
     [saved] = model.passports()
+    assert saved.nickname == "测试昵称"
     assert model.game_roles(saved) == (ROLE,)
     assert model.for_account("123456789", "cn") == saved and model.for_account("987654321", "cn") is None
     assert model.for_account("123456789", "global") is None
@@ -163,3 +166,45 @@ def test_signing_out_shows_the_accounts_own_avatar(qtbot, parent):
     assert dialog.mascotLabel is None and dialog.avatar._pixmap is photo
     assert dialog.avatar.parent() is dialog.widget
     dialog.reject()
+
+
+def test_a_network_failure_is_retried_once_before_the_user_is_told(qtbot, passports, monkeypatch):
+    from app.content import passport_model
+    monkeypatch.setattr(passport_model, "RETRY_AFTER_MS", 20)
+    passports.save("cn", Tokens("10001", "mid1", "v2_stoken"))
+    calls = []
+
+    def flaky(method, url, headers, params=None, body=None):
+        calls.append(url)
+        if url == client.USER_FULL_INFO and calls.count(url) == 1:
+            raise TimeoutError("connect timeout")
+        return Server(dict(SIGNED_IN))(method, url, headers, params, body)
+
+    model = PassportModel(store=passports, send=flaky)
+    card = PassportCard(model)
+    qtbot.addWidget(card)
+    told = []
+    model.failed.connect(told.append)
+    model.refresh("cn_10001")
+    assert "正在读取米游社资料" in card.rows[0].lineLabel.text()
+    qtbot.waitUntil(lambda: bool(model.passports()[0].nickname), timeout=5000)
+    assert calls.count(client.USER_FULL_INFO) == 2 and told == [] and not model.busy
+
+
+def test_a_network_failure_twice_is_reported_and_left_to_retry(qtbot, passports, monkeypatch):
+    from app.content import passport_model
+    monkeypatch.setattr(passport_model, "RETRY_AFTER_MS", 20)
+    passports.save("cn", Tokens("10001", "mid1", "v2_stoken"))
+
+    def down(*_args):
+        raise TimeoutError("connect timeout")
+
+    model = PassportModel(store=passports, send=down)
+    card = PassportCard(model)
+    qtbot.addWidget(card)
+    with qtbot.waitSignal(model.failed, timeout=5000) as failed:
+        model.refresh("cn_10001")
+    assert "网络错误" in failed.args[0] and not model.busy
+    assert card.rows[0].nameLabel.text() == "米游社用户"
+    assert "资料没有读取成功" in card.rows[0].lineLabel.text() and card.rows[0].refreshButton.isEnabled()
+    assert model.passports()[0].status == "ok"  # A network problem isn't a sign-out.

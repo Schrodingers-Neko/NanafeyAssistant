@@ -321,9 +321,8 @@ class AccountsInterface(QWidget):
     def signInPassport(self):
         from .accounts.passport_dialog import PassportSignInDialog
         dialog = PassportSignInDialog(self.passports, self.window_)
-        dialog.signedIn.connect(lambda passport: InfoBar.success(
-            tr("米游社"), tr("已登录「{name}」").format(name=passport.nickname or passport.stuid),
-            duration=3000, parent=self.window_))
+        dialog.signedIn.connect(lambda _passport: InfoBar.success(
+            tr("米游社"), tr("已登录，正在读取头像、昵称和角色"), duration=3000, parent=self.window_))
         dialog.exec()
 
     def signOutPassport(self, pid):

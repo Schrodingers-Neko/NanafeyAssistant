@@ -1,7 +1,8 @@
 """Sign in to Miyoushe by scanning a QR code with the Miyoushe app (PLAN.md, M5 step 1).
 
 The QR code is made and checked off the GUI thread; an expired code is replaced up to MAX_REFRESH times.
-Once the phone confirms, PassportModel saves the sign-in and fetches the profile and roles.
+Once the phone confirms, the sign-in is saved and the dialog closes; PassportModel loads the profile
+and roles in the background (the Accounts page shows that).
 """
 import io
 
@@ -153,19 +154,14 @@ class PassportSignInDialog(MessageBoxBase):
         elif status.state == "confirmed":
             self.timer.stop()
             self.finished_ = True
-            self._status(tr("已确认，正在读取米游社资料…"))
-            self.model.finish_sign_in("cn", status.tokens, done=self._signedIn)
-
-    def _signedIn(self, passport, error):
-        if passport is None:
-            saved = next((p for p in self.model.passports() if p.server == "cn"), None)
-            self._status(tr("登录已保存，但读取资料失败：{error}").format(error=error), error=True)
-            if saved is not None:
-                self.signedIn.emit(saved)
-            self.cancelButton.setText(tr("关闭"))
-            return
-        self.signedIn.emit(passport)
-        self.accept()
+            try:
+                passport = self.model.finish_sign_in("cn", status.tokens)
+            except Exception as error:  # Saving failed (disk, DPAPI): say so, keep the dialog open.
+                self._status(tr("无法保存登录：{error}").format(error=type(error).__name__), error=True)
+                self.cancelButton.setText(tr("关闭"))
+                return
+            self.signedIn.emit(passport)
+            self.accept()
 
     def reject(self):
         self.timer.stop()
