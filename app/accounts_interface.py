@@ -329,7 +329,8 @@ class AccountsInterface(QWidget):
     def signOutPassport(self, pid):
         from .accounts.dialogs import SignOutPassportDialog
         passport = next((p for p in self.passports.passports() if p.id == pid), None)
-        if passport is not None and SignOutPassportDialog(passport.nickname, self.window_).exec():
+        if passport is not None and SignOutPassportDialog(passport.nickname, self.window_,
+                                                          self.passports.avatar(passport)).exec():
             self.passports.sign_out(pid)
 
     def _passportsChanged(self):

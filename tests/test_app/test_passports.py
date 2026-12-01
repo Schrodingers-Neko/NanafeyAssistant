@@ -153,3 +153,13 @@ def test_linked_accounts_paint_the_miyoushe_avatar(qtbot, passports, monkeypatch
     painter.end()
     assert image.toImage().pixelColor(20, 20) == QColor("red")
     assert image.toImage().pixelColor(1, 1) == QColor("white")  # Clipped to a circle.
+
+
+def test_signing_out_shows_the_accounts_own_avatar(qtbot, parent):
+    from app.accounts.dialogs import SignOutPassportDialog
+    photo = QPixmap(8, 8)
+    photo.fill(QColor("red"))
+    dialog = SignOutPassportDialog("测试昵称", parent, photo)
+    assert dialog.mascotLabel is None and dialog.avatar._pixmap is photo
+    assert dialog.avatar.parent() is dialog.widget
+    dialog.reject()

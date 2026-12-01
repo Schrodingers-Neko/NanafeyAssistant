@@ -16,7 +16,7 @@ MASCOT_HEIGHT = 108
 class AccountDialog(MessageBoxBase):
     """标题、说明和右侧的 Q 版插画；表单放进 form。"""
 
-    def __init__(self, title, yes, parent, *, pose=None, width=460):
+    def __init__(self, title, yes, parent, *, pose=None, width=460, picture=None):
         super().__init__(parent)
         self.titleLabel = SubtitleLabel(title, self.widget)
         self.textLabel = secondary(BodyLabel(self.widget))
@@ -35,6 +35,9 @@ class AccountDialog(MessageBoxBase):
             self.mascotLabel = QLabel(self.widget)
             self.mascotLabel.setPixmap(load_mascot(pose, MASCOT_HEIGHT, self.devicePixelRatioF()))
             head.addWidget(self.mascotLabel, 0, Qt.AlignmentFlag.AlignTop)
+        elif picture is not None:  # Instead of the mascot, e.g. the account's own avatar.
+            picture.setParent(self.widget)
+            head.addWidget(picture, 0, Qt.AlignmentFlag.AlignTop)
         self.form = QVBoxLayout()
         self.form.setSpacing(8)
         self.viewLayout.addLayout(head)
@@ -177,7 +180,13 @@ class ClearLoginDialog(AccountDialog):
 
 
 class SignOutPassportDialog(AccountDialog):
-    def __init__(self, name, parent):
-        super().__init__(tr("退出米游社「{name}」？").format(name=name or tr("米游社")), tr("退出登录"), parent, pose=Mascot.BOX)
+    """Shows the account's own Miyoushe avatar: a mascot there reads as someone else's avatar."""
+
+    def __init__(self, name, parent, pixmap=None):
+        avatar = Avatar(64)
+        avatar.setAccount(0, name or tr("因缘师"), pixmap=pixmap)
+        super().__init__(tr("退出米游社「{name}」？").format(name=name or tr("米游社")), tr("退出登录"), parent,
+                         picture=avatar)
+        self.avatar = avatar
         self.setText(tr("会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"))
         self.cancelButton.setFocus()
