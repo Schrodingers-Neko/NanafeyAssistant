@@ -122,14 +122,17 @@ def cached_chunk(chunk, manifest: BuildManifest, cache):
         return None
 
 
-def download_chunk(chunk, manifest: BuildManifest, cache, get, cancelled):
-    """Download the chunk, keep it in the cache, and return it decompressed. Raises SophonError."""
+def download_chunk(chunk, manifest: BuildManifest, cache, get, cancelled, keep=True):
+    """Download the chunk, keep it in the cache (unless keep is False), and return it decompressed.
+    Raises SophonError."""
     checked = {}
 
     def check(raw):
         checked["data"] = _decompressed(chunk, manifest, raw)
 
     raw = _fetch(get, manifest.chunk_url(chunk.name), check, cancelled)
+    if not keep:
+        return checked["data"]
     cached = os.path.join(cache, chunk.name)
     try:
         with open(cached + ".part", "wb") as stream:
@@ -140,22 +143,22 @@ def download_chunk(chunk, manifest: BuildManifest, cache, get, cancelled):
     return checked["data"]
 
 
-def _chunk_bytes(chunk, manifest: BuildManifest, cache, get, cancelled, progress):
+def _chunk_bytes(chunk, manifest: BuildManifest, cache, get, cancelled, progress, keep=True):
     """The decompressed chunk, from the cache when it's there and still valid."""
     data = cached_chunk(chunk, manifest, cache)
     if data is None:
-        data = download_chunk(chunk, manifest, cache, get, cancelled)
+        data = download_chunk(chunk, manifest, cache, get, cancelled, keep)
     progress.add(chunk.size)
     return data
 
 
-def _build_from_chunks(asset: Asset, target, manifest, cache, get, cancelled, progress, workers):
+def _build_from_chunks(asset: Asset, target, manifest, cache, get, cancelled, progress, workers, keep=True):
     with open(target, "wb") as stream:
         stream.truncate(asset.size)
     lock = threading.Lock()
 
     def write(chunk):
-        data = _chunk_bytes(chunk, manifest, cache, get, cancelled, progress)
+        data = _chunk_bytes(chunk, manifest, cache, get, cancelled, progress, keep)
         with lock, open(target, "r+b") as stream:
             stream.seek(chunk.offset)
             stream.write(data)
@@ -192,8 +195,11 @@ def extract_plugin_file(package, member, expected, target):
 
 def repair(folder, problems: list[Problem], assets: tuple[Asset, ...], manifest: BuildManifest,
            plugins: tuple[Plugin, ...] = (), *, cache, get=None, workers=8, progress=None,
-           cancelled=lambda: False, free_space=shutil.disk_usage) -> RepairResult:
-    """Fix every problem. Never raises for one file: its reason goes to result.failed."""
+           cancelled=lambda: False, free_space=shutil.disk_usage, keep_chunks=True) -> RepairResult:
+    """Fix every problem. Never raises for one file: its reason goes to result.failed.
+
+    keep_chunks=False doesn't cache the chunks it downloads: a fresh install would otherwise need the
+    game's size twice over (the finished files are what a resumed install skips)."""
     get = _default_get(get)
     result = RepairResult()
     by_name = {asset.name: asset for asset in assets}
@@ -229,7 +235,8 @@ def repair(folder, problems: list[Problem], assets: tuple[Asset, ...], manifest:
                     if asset is None:
                         result.failed[problem.path] = "not_in_manifest"
                         continue
-                    _build_from_chunks(asset, staged, manifest, cache, get, cancelled, tracker, workers)
+                    _build_from_chunks(asset, staged, manifest, cache, get, cancelled, tracker, workers,
+                                       keep_chunks)
                 else:
                     plugin = by_plugin.get(problem.expected.source)
                     if plugin is None:

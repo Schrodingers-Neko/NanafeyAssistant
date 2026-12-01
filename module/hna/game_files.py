@@ -280,3 +280,105 @@ def run_predownload(folder, server, pre: api.Branch, installed: Remote, *, get=N
                                   old_assets=installed.assets, cache=_cache_for(folder, settings),
                                   get=_get_for(get, settings, cancelled), workers=settings.workers,
                                   progress=progress, cancelled=cancelled)
+
+
+# ── Fresh install (PLAN.md, M4 step 8) ─────────────────────────────────────────────────────────────
+
+INSTALL_MARKER = ".nanafey-installing"
+# What HoYoPlay writes into a fresh install's config.ini besides the versions (seen on a real CN install).
+INSTALL_CONFIG = "[General]\r\nchannel=1\r\nsub_channel=1\r\ncps=mihoyo\r\n"
+
+
+def default_install_folder():
+    drive = os.environ.get("SystemDrive", "C:")
+    return os.path.join(drive + os.sep, "Games", "Nexus Anima")
+
+
+def install_state(folder) -> str:
+    """What's in a folder chosen for an install:
+    "new" (missing or empty), "resume" (an install Nanafey started there), "installed" (a game is
+    already there: use it instead), "not_empty" (other files: refuse), "invalid" (not a usable path).
+    """
+    if not folder or not os.path.isabs(folder):
+        return "invalid"
+    if os.path.isfile(folder):
+        return "invalid"
+    if not os.path.isdir(folder):
+        return "new"
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return "invalid"
+    if INSTALL_MARKER in names:
+        return "resume"
+    if GAME_EXE in names:
+        return "installed"
+    return "new" if not names else "not_empty"
+
+
+@dataclass
+class InstallResult:
+    version: str = ""
+    total: int = 0              # Bytes the finished install takes
+    repaired: tuple = ()
+    failed: dict = None
+    cancelled: bool = False
+    error: str = ""             # "no_space", "not_empty", "invalid"
+
+    @property
+    def ok(self):
+        return not self.failed and not self.error and not self.cancelled
+
+
+def latest_remote(config, *, get=None) -> Remote:
+    """The current build of the chosen server's main branch, to install. Raises SophonError."""
+    server = servers.resolve(config)
+    main, _pre = api.get_branches(server, get=get)
+    if main is None:
+        raise api.SophonError("getGameBranches: no main branch")
+    return fetch_remote(server, main, get=get)
+
+
+def run_install(folder, remote: Remote, *, get=None, progress=None, cancelled=lambda: False,
+                settings: DownloadSettings | None = None, free_space=shutil.disk_usage) -> InstallResult:
+    """Download the whole game into `folder` (new, empty, or an install Nanafey started there).
+
+    Files are built one at a time from their chunks and only moved into place once their MD5 matches,
+    so stopping leaves finished files that the next try keeps. config.ini (versions, as HoYoPlay
+    writes it) comes last, then the marker is removed: until then the folder is "resume".
+    """
+    settings = settings or DownloadSettings()
+    state = install_state(folder)
+    result = InstallResult(version=remote.version, failed={})
+    if state in ("invalid", "not_empty", "installed"):
+        result.error = "not_empty" if state != "invalid" else "invalid"
+        return result
+    os.makedirs(folder, exist_ok=True)
+    with files_lock(folder):
+        marker = os.path.join(folder, INSTALL_MARKER)
+        with open(marker, "w", encoding="utf-8") as stream:
+            stream.write(remote.version)
+        wanted = expected(remote)
+        result.total = sum(item.size for item in wanted.values())
+        problems = verify.verify(folder, wanted, full=False, cancelled=cancelled).problems
+        try:
+            if free_space(folder).free < sum(p.expected.size for p in problems) + update.SPACE_MARGIN:
+                result.error = "no_space"
+                return result
+        except OSError:
+            pass
+        cache = os.path.join(_cache_for(folder, settings), "install")
+        fixed = repair.repair(folder, problems, remote.assets, remote.manifest, remote.plugins, cache=cache,
+                              get=_get_for(get, settings, cancelled), workers=settings.workers, progress=progress,
+                              cancelled=cancelled, free_space=free_space, keep_chunks=False)
+        result.repaired, result.failed, result.cancelled = tuple(fixed.repaired), dict(fixed.failed), fixed.cancelled
+        if not result.ok:
+            return result
+        config = os.path.join(folder, "config.ini")
+        versions = {plugin.plugin_id: plugin.version for plugin in remote.plugins}
+        with open(config + ".tmp", "w", encoding="utf-8", newline="") as stream:
+            stream.write(update.updated_config(INSTALL_CONFIG, remote.version, versions))
+        os.replace(config + ".tmp", config)
+        shutil.rmtree(cache, ignore_errors=True)
+        os.remove(marker)
+    return result

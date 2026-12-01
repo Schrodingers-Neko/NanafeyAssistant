@@ -846,7 +846,7 @@ msgstr "Join Group Chat"
 msgid "QQ群"
 msgstr "QQ Group"
 
-#: app/content/game_files.py:408
+#: app/content/game_files.py:487
 msgid "检查更新"
 msgstr "Check for Updates"
 
@@ -1842,7 +1842,7 @@ msgstr "Pure Fiction"
 msgid "请确认是否已打开游戏抽卡记录"
 msgstr "Please confirm if Warp History is open"
 
-#: app/content/game_files.py:310
+#: app/content/game_files.py:355
 msgid "更新游戏"
 msgstr "Update Game"
 
@@ -4608,7 +4608,7 @@ msgstr "Already on the latest version"
 msgid "Mirror酱 API 请求失败"
 msgstr "Mirror API request failed"
 
-#: app/content/game_files.py:321
+#: app/content/game_files.py:366
 msgid "正在准备更新"
 msgstr "Preparing update"
 
@@ -4646,7 +4646,7 @@ msgstr "Update cancelled"
 msgid "后台更新"
 msgstr "Background Update"
 
-#: module/update/update_window.py:162
+#: app/content/install_dialog.py:92
 msgid "开始安装"
 msgstr "Start Installation"
 
@@ -8076,7 +8076,7 @@ msgstr "Show chibi mascot"
 msgid "晚上好，开拓者"
 msgstr "Good evening, Trailblazer"
 
-#: app/content/game_files.py:426
+#: app/content/game_files.py:505
 msgid "暂停"
 msgstr "Pause"
 
@@ -12639,7 +12639,7 @@ msgstr "Close HNAUnlocker when the game exits"
 msgid "安装 HNAUnlocker 时发生意外错误：{error}"
 msgstr "Unexpected error while installing HNAUnlocker: {error}"
 
-#: app/content/game_files.py:379
+#: app/content/game_files.py:458
 msgid "未知版本"
 msgstr "unknown version"
 
@@ -12847,17 +12847,17 @@ msgstr "Start game"
 msgid "刷新主页内容"
 msgstr "Refresh home content"
 
-#: app/home_interface.py:325
+#: app/home_interface.py:328
 msgid "正在获取游戏资讯…"
 msgstr "Loading game news…"
 
-#: app/home_interface.py:348
+#: app/home_interface.py:351
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr ""
 "Couldn't load game news. Check your network, then click refresh at the top "
 "right"
 
-#: app/home_interface.py:362
+#: app/home_interface.py:365
 msgid "暂无活动横幅"
 msgstr "No banners right now"
 
@@ -13015,230 +13015,230 @@ msgstr ""
 "page will update records from the game, track pity, and import and export "
 "UIGF files."
 
-#: app/content/game_files.py:28
+#: app/content/game_files.py:30
 msgid "{size:.2f} GB"
 msgstr "{size:.2f} GB"
 
-#: app/content/game_files.py:29
+#: app/content/game_files.py:31
 msgid "{size:.1f} MB"
 msgstr "{size:.1f} MB"
 
-#: app/content/game_files.py:35
+#: app/content/game_files.py:37
 msgid "游戏正在运行，请先关闭游戏"
 msgstr "The game is running. Close it first"
 
-#: app/content/game_files.py:36
+#: app/content/game_files.py:38
 msgid "HNAUnlocker 正在运行，请先关闭它"
 msgstr "HNAUnlocker is running. Close it first"
 
-#: app/content/game_files.py:37
+#: app/content/game_files.py:39
 msgid "游戏所在的磁盘空间不足"
 msgstr "There isn't enough free space on the game's drive"
 
-#: app/content/game_files.py:38
+#: app/content/game_files.py:40
 msgid "未找到游戏，请先在「运行方式」中设置游戏路径"
 msgstr "Game not found. Set the game path in Run Mode first"
 
-#: app/content/game_files.py:40
+#: app/content/game_files.py:42
 msgid "官方文件列表中有指向游戏文件夹外的路径，已停止"
 msgstr ""
 "The official file list points outside the game folder, so nothing was "
 "changed"
 
-#: app/content/game_files.py:41
+#: app/content/game_files.py:43
 msgid "替换文件时出错（文件可能正被占用），已还原到更新前的状态"
 msgstr ""
 "A file couldn't be replaced (it may be in use). Everything was put back as "
 "it was before the update"
 
-#: app/content/game_files.py:42
+#: app/content/game_files.py:44
 msgid "替换文件时出错，且有文件没能还原。请运行「校验游戏文件」修复"
 msgstr ""
 "A file couldn't be replaced, and some files couldn't be put back. Run Verify"
 " game files to fix them"
 
-#: app/content/game_files.py:43
+#: app/content/game_files.py:45
 msgid "官方文件列表中没有这个文件"
 msgstr "This file isn't in the official file list"
 
-#: app/content/game_files.py:44
+#: app/content/game_files.py:46
 msgid "官方没有提供这个文件所需的补丁"
 msgstr "The official patch this file needs isn't available"
 
-#: app/content/game_files.py:71
+#: app/content/game_files.py:75
 msgid "无法连接官方服务器，请检查网络后重试（{error}）"
 msgstr ""
 "Couldn't reach the official server. Check your connection and try again "
 "({error})"
 
-#: app/content/game_files.py:74
+#: app/content/game_files.py:78
 msgid "发生意外错误：{error}"
 msgstr "Unexpected error: {error}"
 
-#: app/content/game_files.py:408
+#: app/content/game_files.py:487
 msgid "游戏版本"
 msgstr "Game version"
 
-#: app/content/game_files.py:409
+#: app/content/game_files.py:488
 msgid "校验"
 msgstr "Verify"
 
-#: app/content/game_files.py:409
+#: app/content/game_files.py:488
 msgid "校验游戏文件"
 msgstr "Verify game files"
 
-#: app/content/game_files.py:452
+#: app/content/game_files.py:533
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr ""
 "Check for missing or damaged game files and repair them from the official "
 "server"
 
-#: app/content/game_files.py:448
+#: app/content/game_files.py:529
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr ""
 "{count} files are missing or damaged; repairing downloads up to {size}"
 
-#: app/content/game_files.py:357
+#: app/content/game_files.py:436
 msgid "修复"
 msgstr "Repair"
 
-#: app/content/game_files.py:373
+#: app/content/game_files.py:452
 msgid "检查官方服务器上是否有新版本"
 msgstr "Check the official server for a new version"
 
-#: app/content/game_files.py:376
+#: app/content/game_files.py:455
 msgid "{version} 有补丁更新"
 msgstr "{version} has a patch update"
 
-#: app/content/game_files.py:378
+#: app/content/game_files.py:457
 msgid "可从 {installed} 更新到 {latest}"
 msgstr "Update available: {installed} → {latest}"
 
-#: app/content/game_files.py:381
+#: app/content/game_files.py:460
 msgid "已暂停，已下载的部分会保留"
 msgstr "Paused; what's downloaded is kept"
 
-#: app/content/game_files.py:383
+#: app/content/game_files.py:462
 msgid "已是最新版本 {version}"
 msgstr "Up to date ({version})"
 
-#: app/content/game_files.py:385
+#: app/content/game_files.py:464
 msgid "可预下载 {version}"
 msgstr "{version} can be pre-downloaded"
 
-#: app/content/game_files.py:435
+#: app/content/game_files.py:516
 msgid "继续更新"
 msgstr "Resume update"
 
-#: app/content/game_files.py:437
+#: app/content/game_files.py:518
 msgid "预下载"
 msgstr "Pre-download"
 
-#: app/content/game_files.py:184
+#: app/content/game_files.py:197
 msgid "正在检查本地文件：{done} / {total}"
 msgstr "Checking local files: {done} / {total}"
 
-#: app/content/game_files.py:187
+#: app/content/game_files.py:200
 msgid "正在替换文件，请不要关闭助手"
 msgstr "Replacing files. Don't close the assistant"
 
-#: app/content/game_files.py:189
+#: app/content/game_files.py:202
 msgid "正在下载：{done} / {total}"
 msgstr "Downloading: {done} / {total}"
 
-#: app/content/game_files.py:192
+#: app/content/game_files.py:205
 msgid "{speed}/s"
 msgstr "{speed}/s"
 
-#: app/content/game_files.py:194
+#: app/content/game_files.py:207
 msgid "还需约 {minutes} 分钟"
 msgstr "About {minutes} min left"
 
-#: app/content/game_files.py:198
+#: app/content/game_files.py:219
 msgid "正在校验：{done} / {total}"
 msgstr "Verifying: {done} / {total}"
 
-#: app/content/game_files.py:198
+#: app/content/game_files.py:219
 msgid "正在修复：已下载 {done} / {total}"
 msgstr "Repairing: downloaded {done} / {total}"
 
-#: app/content/game_files.py:211
+#: app/content/game_files.py:232
 msgid "检查更新失败"
 msgstr "Couldn't check for updates"
 
-#: app/content/game_files.py:211
+#: app/content/game_files.py:232
 msgid "更新未完成"
 msgstr "The update didn't finish"
 
-#: app/content/game_files.py:211
+#: app/content/game_files.py:232
 msgid "预下载未完成"
 msgstr "The pre-download didn't finish"
 
-#: app/content/game_files.py:212
+#: app/content/game_files.py:233
 msgid "校验未完成"
 msgstr "Verification didn't finish"
 
-#: app/content/game_files.py:212
+#: app/content/game_files.py:233
 msgid "修复未完成"
 msgstr "The repair didn't finish"
 
-#: app/content/game_files.py:228
+#: app/content/game_files.py:249
 msgid "游戏已更新到 {version}"
 msgstr "The game is updated to {version}"
 
-#: app/content/game_files.py:236
+#: app/content/game_files.py:257
 msgid "游戏仍是原来的版本，可以正常启动"
 msgstr "The game is still on its previous version and starts normally"
 
-#: app/content/game_files.py:239
+#: app/content/game_files.py:260
 msgid "{path}：{reason}"
 msgstr "{path}: {reason}"
 
-#: app/content/game_files.py:240
+#: app/content/game_files.py:261
 msgid "游戏仍是原来的版本，可以正常启动；已下载的部分会保留"
 msgstr ""
 "The game is still on its previous version and starts normally; what's "
 "downloaded is kept"
 
-#: app/content/game_files.py:244
+#: app/content/game_files.py:289
 msgid "{version} 已预下载完成，正式更新时只需替换文件"
 msgstr ""
 "{version} is pre-downloaded; on release day the update only replaces files"
 
-#: app/content/game_files.py:249
+#: app/content/game_files.py:294
 msgid "有 {count} 个数据块下载失败，请稍后重试"
 msgstr "{count} pieces failed to download. Try again later"
 
-#: app/content/game_files.py:256
+#: app/content/game_files.py:301
 msgid "请先更新游戏"
 msgstr "Update the game first"
 
-#: app/content/game_files.py:257
+#: app/content/game_files.py:302
 msgid "游戏版本不是最新的 {version}，更新后再校验"
 msgstr ""
 "The game isn't on the latest version ({version}). Update it, then verify"
 
-#: app/content/game_files.py:263
+#: app/content/game_files.py:308
 msgid "全部 {count} 个文件正常"
 msgstr "All {count} files are OK"
 
-#: app/content/game_files.py:266
+#: app/content/game_files.py:311
 msgid "发现 {count} 个文件缺失或损坏"
 msgstr "{count} files are missing or damaged"
 
-#: app/content/game_files.py:272
+#: app/content/game_files.py:317
 msgid "已修复 {count} 个文件"
 msgstr "Repaired {count} files"
 
-#: app/content/game_files.py:276
+#: app/content/game_files.py:321
 msgid "有 {count} 个文件没能修复"
 msgstr "{count} files couldn't be repaired"
 
-#: app/content/game_files.py:289
+#: app/content/game_files.py:334
 msgid "正在检查更新"
 msgstr "Checking for updates"
 
-#: app/content/game_files.py:311
+#: app/content/game_files.py:356
 msgid ""
 "将从官方服务器下载 {version} 的新文件，全部下载并校验后再替换，期间可以暂停。\n"
 "\n"
@@ -13248,15 +13248,15 @@ msgstr ""
 "\n"
 "Don't start the game or HNAUnlocker while it updates. If you cancel or something goes wrong before the download finishes, the game stays on its current version."
 
-#: app/content/game_files.py:332
+#: app/content/game_files.py:411
 msgid "正在准备预下载"
 msgstr "Preparing the pre-download"
 
-#: app/content/game_files.py:353
+#: app/content/game_files.py:432
 msgid "修复游戏文件"
 msgstr "Repair game files"
 
-#: app/content/game_files.py:354
+#: app/content/game_files.py:433
 msgid ""
 "将从官方服务器重新下载 {count} 个缺失或损坏的文件（最多 {size}），校验无误后替换。\n"
 "\n"
@@ -13266,11 +13266,11 @@ msgstr ""
 "\n"
 "Don't start the game or HNAUnlocker during the repair."
 
-#: app/content/game_files.py:364
+#: app/content/game_files.py:443
 msgid "正在准备修复"
 msgstr "Preparing the repair"
 
-#: app/content/game_files.py:347
+#: app/content/game_files.py:400
 msgid "正在获取官方文件列表"
 msgstr "Getting the official file list"
 
@@ -13278,11 +13278,11 @@ msgstr "Getting the official file list"
 msgid "游戏文件"
 msgstr "Game files"
 
-#: app/home_interface.py:218
+#: app/home_interface.py:221
 msgid "暂停预下载"
 msgstr "Pause the pre-download"
 
-#: app/home_interface.py:219
+#: app/home_interface.py:222
 msgid "预下载 {version}"
 msgstr "Pre-download {version}"
 
@@ -13291,7 +13291,7 @@ msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 "Game files are being updated or repaired. Start the game when that's done"
 
-#: app/content/game_files.py:39
+#: app/content/game_files.py:41
 msgid "另一个更新、修复或预下载正在进行（可能是计划任务），请等它完成"
 msgstr ""
 "Another update, repair or pre-download is running (maybe a scheduled task). "
@@ -13433,19 +13433,19 @@ msgstr "Ending…"
 msgid "结束游戏"
 msgstr "End game"
 
-#: app/home_interface.py:235
+#: app/home_interface.py:238
 msgid "正在应用 HNAUnlocker…"
 msgstr "Applying HNAUnlocker…"
 
-#: app/home_interface.py:236
+#: app/home_interface.py:239
 msgid "HNAUnlocker 正在附加到游戏"
 msgstr "HNAUnlocker is attaching to the game"
 
-#: app/home_interface.py:238
+#: app/home_interface.py:241
 msgid "HNAUnlocker 未应用 · 点击应用"
 msgstr "HNAUnlocker not applied · Click to apply"
 
-#: app/home_interface.py:239
+#: app/home_interface.py:242
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "The game is running, but HNAUnlocker isn't attached to it"
 
@@ -13463,15 +13463,15 @@ msgstr ""
 "HNAUnlocker lost access to the game and is undoing its changes; it won't "
 "take new settings for now"
 
-#: app/home_interface.py:250
+#: app/home_interface.py:253
 msgid "HNAUnlocker 未安装 · 点击安装"
 msgstr "HNAUnlocker not installed · Click to install"
 
-#: app/home_interface.py:251
+#: app/home_interface.py:254
 msgid "在设置中安装 HNAUnlocker {version}"
 msgstr "Install HNAUnlocker {version} in Settings"
 
-#: app/home_interface.py:255
+#: app/home_interface.py:258
 msgid "HNAUnlocker {version} 可用，点击前往设置更新"
 msgstr "HNAUnlocker {version} is available. Click to update it in Settings"
 
@@ -13492,11 +13492,11 @@ msgstr ""
 msgid "HNAUnlocker 已自动更新到 {version}"
 msgstr "HNAUnlocker was updated to {version}"
 
-#: app/home_interface.py:232
+#: app/home_interface.py:235
 msgid "正在更新 HNAUnlocker…"
 msgstr "Updating HNAUnlocker…"
 
-#: app/home_interface.py:233
+#: app/home_interface.py:236
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "Updating HNAUnlocker to the version that comes with Nanafey"
 
@@ -13921,3 +13921,112 @@ msgstr ""
 #: app/content/settings/game.py:204
 msgid "不限速"
 msgstr "No limit"
+
+#: app/content/game_files.py:47
+msgid "所选文件夹里有其他文件，请选择空文件夹"
+msgstr "The chosen folder has other files in it; choose an empty folder"
+
+#: app/content/game_files.py:48
+msgid "安装位置无效，请重新选择"
+msgstr "Invalid install location, choose again"
+
+#: app/content/game_files.py:211
+msgid "正在下载游戏：{done} / {total}"
+msgstr "Downloading the game: {done} / {total}"
+
+#: app/content/game_files.py:233
+msgid "安装未完成"
+msgstr "Install not finished"
+
+#: app/content/game_files.py:270
+msgid "游戏已安装"
+msgstr "Game installed"
+
+#: app/content/game_files.py:270
+msgid "《崩坏：因缘精灵》{version} 已安装到 {folder}"
+msgstr "Honkai: Nexus Anima {version} is installed in {folder}"
+
+#: app/content/game_files.py:278
+msgid "所选磁盘空间不足。已下载的文件会保留，腾出空间后可以继续安装"
+msgstr ""
+"Not enough space on the chosen disk. Downloaded files are kept; free some "
+"space and continue the install"
+
+#: app/content/game_files.py:283
+msgid "有 {count} 个文件没能下载"
+msgstr "{count} files couldn't be downloaded"
+
+#: app/content/game_files.py:285
+msgid "已下载的文件会保留，稍后点「继续安装」重试"
+msgstr "Downloaded files are kept; press Continue install to try again later"
+
+#: app/content/game_files.py:383
+msgid "已设为游戏路径"
+msgstr "Set as the game path"
+
+#: app/content/game_files.py:509
+msgid "有一次没完成的安装：{folder}"
+msgstr "An unfinished install: {folder}"
+
+#: app/content/game_files.py:510
+msgid "未找到游戏。可以从官方服务器下载安装，或在「运行方式」中设置游戏路径"
+msgstr ""
+"No game found. Download and install it from the official servers, or set the"
+" game path in Run mode"
+
+#: app/content/game_files.py:511
+msgid "继续安装"
+msgstr "Continue install"
+
+#: app/content/game_files.py:511
+msgid "安装游戏"
+msgstr "Install game"
+
+#: app/content/install_dialog.py:33
+msgid "该磁盘可用 {size}"
+msgstr "{size} free on this disk"
+
+#: app/content/install_dialog.py:41
+msgid ""
+"从官方服务器下载《崩坏：因缘精灵》到下面的文件夹，大约需要 "
+"{size}。可以随时暂停，下次从中断处继续。如果已经装过游戏，也可以直接选择它所在的文件夹。"
+msgstr ""
+"Downloads Honkai: Nexus Anima from the official servers into the folder "
+"below, about {size}. You can pause any time and continue where it stopped. "
+"If the game is already installed, choose its folder instead."
+
+#: app/content/install_dialog.py:74
+msgid "选择安装位置"
+msgstr "Choose the install location"
+
+#: app/content/install_dialog.py:88
+msgid "将安装到这个文件夹。"
+msgstr "The game will be installed in this folder."
+
+#: app/content/install_dialog.py:90
+msgid "这个磁盘空间可能不够（需要约 17 GB）。"
+msgstr "This disk may not have enough space (about 17 GB needed). "
+
+#: app/content/install_dialog.py:94
+msgid "这里有一次没完成的安装，会从中断处继续。"
+msgstr "An unfinished install is here; it continues where it stopped."
+
+#: app/content/install_dialog.py:97
+msgid "这里已经有游戏（{exe}），点「使用」直接设为游戏路径，不用下载。"
+msgstr ""
+"The game is already here ({exe}). Press Use to set it as the game path "
+"without downloading."
+
+#: app/content/install_dialog.py:98
+msgid "使用"
+msgstr "Use"
+
+#: app/content/install_dialog.py:100
+msgid "这个文件夹里有其他文件。请选择空文件夹，或在路径末尾加一个新文件夹名。"
+msgstr ""
+"This folder has other files. Choose an empty folder, or add a new folder "
+"name to the end of the path."
+
+#: app/content/install_dialog.py:104
+msgid "请填写完整的文件夹路径，例如 {example}"
+msgstr "Enter a full folder path, such as {example}"

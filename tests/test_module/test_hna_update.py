@@ -330,3 +330,77 @@ def test_space_is_checked_per_disk_when_the_cache_is_elsewhere(tmp_path, monkeyp
     assert not update._room(tmp_path / "game", tmp_path / "cache", 101, 10, space)
     monkeypatch.setattr(update, "_same_disk", lambda a, b: True)
     assert not update._room(tmp_path / "game", tmp_path / "cache", 90, 900, space)
+
+
+# ── Fresh install ───────────────────────────────────────────────────────────────────────────────────
+
+def _remote(assets, plugins):
+    return game_files.Remote(servers.CN, None, api.Build("2.0.0", "b", (BUILD,)), BUILD, assets, plugins)
+
+
+def test_install_states_of_a_chosen_folder(tmp_path):
+    state = game_files.install_state
+    assert state("relative") == "invalid" and state(str(tmp_path / "new")) == "new"
+    (tmp_path / "empty").mkdir()
+    assert state(str(tmp_path / "empty")) == "new"
+    (tmp_path / "busy").mkdir()
+    (tmp_path / "busy" / "photo.jpg").write_bytes(b"x")
+    assert state(str(tmp_path / "busy")) == "not_empty"
+    (tmp_path / "game").mkdir()
+    (tmp_path / "game" / "NexusAnima.exe").write_bytes(b"x")
+    assert state(str(tmp_path / "game")) == "installed"
+    (tmp_path / "busy" / game_files.INSTALL_MARKER).write_text("1.0")
+    assert state(str(tmp_path / "busy")) == "resume"
+
+
+def test_install_downloads_everything_without_keeping_chunks_and_writes_config(tmp_path):
+    _old, new, contents, _ = builds()
+    patch, extra = plugin(PLUGIN_NEW, "2")
+    get = server(extra)
+    folder = tmp_path / "Nexus Anima"
+    settings = game_files.DownloadSettings(2, 0, str(tmp_path / "cache"))
+    result = game_files.run_install(str(folder), _remote(new, (patch,)), get=get, settings=settings)
+    assert result.ok and result.failed == {} and result.version == "2.0.0"
+    files = snapshot(folder)
+    assert {path: files[path] for path in contents} == contents and files["GameAssembly.dll"] == PLUGIN_NEW
+    config = files["config.ini"].decode()
+    assert "channel=1" in config and "cps=mihoyo" in config and "plugin_pWnk4DJi2z_version=2" in config
+    assert game_files.INSTALL_MARKER not in files and game_files.install_state(str(folder)) != "resume"
+    cache = tmp_path / "cache"
+    assert not any(path.is_file() and path.name in CHUNKS for path in cache.rglob("*"))  # No chunk kept.
+
+
+def test_a_stopped_install_resumes_with_the_files_it_finished(tmp_path):
+    _old, new, contents, _ = builds()
+    folder = tmp_path / "game"
+    calls = {"n": 0}
+
+    def stop_after_first_file():
+        return calls["n"] >= 1
+
+    get = server()
+    original = get.side_effect
+
+    def counting(url, timeout=None):
+        response = original(url, timeout=timeout)
+        calls["n"] += 1
+        return response
+    get.side_effect = counting
+    first = game_files.run_install(str(folder), _remote(new, ()), get=get, cancelled=stop_after_first_file)
+    assert first.cancelled and game_files.install_state(str(folder)) == "resume"
+    done = set(first.repaired)
+    get2 = server()
+    second = game_files.run_install(str(folder), _remote(new, ()), get=get2)
+    assert second.ok and not done & set(second.repaired)  # Finished files weren't downloaded again.
+    assert {path: snapshot(folder)[path] for path in contents} == contents
+
+
+def test_install_refuses_a_folder_with_other_files_and_checks_space(tmp_path):
+    _old, new, _contents, _ = builds()
+    busy = tmp_path / "busy"
+    busy.mkdir()
+    (busy / "photo.jpg").write_bytes(b"x")
+    assert game_files.run_install(str(busy), _remote(new, ())).error == "not_empty"
+    full = game_files.run_install(str(tmp_path / "small"), _remote(new, ()), get=server(),
+                                  free_space=lambda path: SimpleNamespace(free=10))
+    assert full.error == "no_space" and game_files.install_state(str(tmp_path / "small")) == "resume"

@@ -40,8 +40,9 @@ def status(installed="0.75.0", latest="0.75.0", pre=""):
 
 def test_without_a_game_the_cards_say_what_to_do(qtbot, monkeypatch):
     view, service, _ = make_cards(qtbot, monkeypatch, folder=None)
-    assert not view.updateCard.button.isEnabled() and not view.verifyCard.button.isEnabled()
-    assert view.updateCard.contentLabel.text() == tr("未找到游戏，请先在「运行方式」中设置游戏路径")
+    assert view.updateCard.button.isEnabled() and not view.verifyCard.button.isEnabled()
+    assert view.updateCard.button.text() == tr("安装游戏")
+    assert view.updateCard.contentLabel.text() == tr("未找到游戏。可以从官方服务器下载安装，或在「运行方式」中设置游戏路径")
     assert service.check() is False
 
 
@@ -226,3 +227,64 @@ def test_writing_jobs_block_starting_the_game(qtbot, monkeypatch):
     wait(qtbot, service)
     panel.showFiles(service)
     assert panel.startButton.isEnabled()
+
+
+def test_installing_the_game_sets_the_game_path_and_can_be_paused_and_continued(qtbot, monkeypatch, tmp_path):
+    from module.hna import GAME_EXE
+    view, service, bars = make_cards(qtbot, monkeypatch, folder=None)
+    saved = {}
+    monkeypatch.setattr(cards.cfg, "set_value", lambda key, value: saved.__setitem__(key, value))
+    monkeypatch.setattr(cards.cfg, "get_value", lambda key, default=None: saved.get(key, default))
+    monkeypatch.setattr(game_files, "latest_remote", lambda config: "remote")
+    folder = str(tmp_path / "Nexus Anima")
+    runs = []
+
+    def run_install(path, remote, *, settings, progress, cancelled):
+        runs.append(path)
+        progress(50, 100)
+        if len(runs) == 1:
+            (tmp_path / "Nexus Anima").mkdir()
+            (tmp_path / "Nexus Anima" / game_files.INSTALL_MARKER).write_text("1")
+            return game_files.InstallResult(version="0.75.0", failed={}, cancelled=True)
+        return game_files.InstallResult(version="0.75.0", failed={})
+
+    monkeypatch.setattr(game_files, "run_install", run_install)
+    service.install(folder)
+    assert saved[cards.PENDING_INSTALL] == folder and view.updateCard.button.text() == tr("暂停")
+    wait(qtbot, service)
+    assert service.paused and service.pending_install() == folder, bars
+    assert view.updateCard.button.text() == tr("继续安装")
+    service.startInstall()  # Paused: continues without asking where again.
+    wait(qtbot, service)
+    assert runs == [folder, folder]
+    assert saved["game_path"] == __import__("os").path.join(folder, GAME_EXE)
+    assert saved[cards.PENDING_INSTALL] == "" and bars[-1][:2] == ("success", tr("游戏已安装"))
+
+
+def test_the_install_dialog_explains_each_kind_of_folder(qtbot, tmp_path):
+    from app.content.install_dialog import InstallDialog
+    from module.hna import GAME_EXE
+    window = QWidget()
+    window.resize(900, 700)
+    qtbot.addWidget(window)
+    dialog = InstallDialog(window, str(tmp_path / "new"))
+    assert dialog.state == "new" and dialog.yesButton.isEnabled() and dialog.yesButton.text() == tr("开始安装")
+    (tmp_path / "busy").mkdir()
+    (tmp_path / "busy" / "photo.jpg").write_bytes(b"x")
+    dialog.pathEdit.setText(str(tmp_path / "busy"))
+    assert dialog.state == "not_empty" and not dialog.yesButton.isEnabled()
+    (tmp_path / "game").mkdir()
+    (tmp_path / "game" / GAME_EXE).write_bytes(b"x")
+    dialog.pathEdit.setText(str(tmp_path / "game"))
+    assert dialog.state == "installed" and dialog.yesButton.text() == tr("使用")
+    dialog.pathEdit.setText("relative\path")
+    assert dialog.state == "invalid" and not dialog.validate()
+    dialog.reject()
+
+
+def test_home_offers_the_install_when_there_is_no_game(qtbot, monkeypatch):
+    view, service, _ = make_cards(qtbot, monkeypatch, folder=None)
+    panel = LaunchPanel()
+    qtbot.addWidget(panel)
+    panel.showFiles(service)
+    assert panel.mode == "install" and panel.startButton.text() == tr("安装游戏") and panel.startButton.isEnabled()

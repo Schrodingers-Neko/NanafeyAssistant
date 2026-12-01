@@ -331,8 +331,7 @@ saved accounts.
 7. **Unattended:** bring back the `game_update` task (hidden since M2): before a scheduled run it
    updates if needed, within a time limit, reports through notifications, and never fails the
    whole run because an update couldn't finish (the game starts on the old version when it still can).
-8. **Fresh install** (choose a folder, download the whole game): after updates work, since the
-   official launcher covers it today.
+8. **Fresh install** (choose a folder, download the whole game). Done 2026-12-01, see the status above.
 
 **Status (2026-11-30):** steps 1 and 2 are in as a library, without UI yet. `module/hna/sophon/`
 (`api`, `manifest`, `local`, `verify`) reads branches, builds, plugins and manifests for either server,
@@ -392,8 +391,15 @@ would have crashed instead of reporting. **Download settings (2026-12-01):** Set
 download threads (1–32, default 8), a speed limit shared by all threads (MB/s, 0 = none; a token bucket
 that streams each chunk) and the chunk cache's location (default `.nanafey-chunks` in the game folder; a
 chosen folder gets one subfolder per game folder, falls back to the game folder if it can't be created,
-and the update's space check then counts the staged files and the downloads on their own disks). Still
-to do: fresh install (step 8). An
+and the update's space check then counts the staged files and the downloads on their own disks).
+**Fresh install (2026-12-01):** with no game set, Home's button and Settings' version card offer
+"安装游戏". The dialog checks the folder first: new or empty (install), an install Nanafey started
+(`.nanafey-installing` marker: continue), the game already there (just set the path), other files (refused).
+The install is the repair path over an empty folder without keeping chunks (so it needs the game's size
+once, not twice): each file is built from its chunks, MD5-checked and moved in, so a pause or crash keeps
+the finished files and "继续安装" (the folder is remembered in `game_install_folder`) picks up from there.
+Last come `config.ini` (game_version, plugin versions, channel/sub_channel/cps as HoYoPlay writes them) and
+the game path. Tried offline only: a real 17 GB install hasn't been run end to end. An
 update between two real versions can only be tried on the next game release.
 
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried

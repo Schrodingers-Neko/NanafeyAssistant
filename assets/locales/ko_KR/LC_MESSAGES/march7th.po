@@ -804,7 +804,7 @@ msgstr "채팅방 참여"
 msgid "QQ群"
 msgstr "QQ 그룹"
 
-#: app/content/game_files.py:408
+#: app/content/game_files.py:487
 msgid "检查更新"
 msgstr "업데이트 확인"
 
@@ -1787,7 +1787,7 @@ msgstr "허구 이야기"
 msgid "请确认是否已打开游戏抽卡记录"
 msgstr "게임 가챠 기록을 열었는지 확인해주세요"
 
-#: app/content/game_files.py:310
+#: app/content/game_files.py:355
 msgid "更新游戏"
 msgstr "게임 업데이트"
 
@@ -4509,7 +4509,7 @@ msgstr "이미 최신 버전입니다"
 msgid "Mirror酱 API 请求失败"
 msgstr "Mirror API 요청 실패"
 
-#: app/content/game_files.py:321
+#: app/content/game_files.py:366
 msgid "正在准备更新"
 msgstr "업데이트 준비 중"
 
@@ -4545,7 +4545,7 @@ msgstr "업데이트가 취소되었습니다"
 msgid "后台更新"
 msgstr "백그라운드 업데이트"
 
-#: module/update/update_window.py:162
+#: app/content/install_dialog.py:92
 msgid "开始安装"
 msgstr "설치 시작"
 
@@ -7716,7 +7716,7 @@ msgstr "SD 캐릭터 표시"
 msgid "晚上好，开拓者"
 msgstr "좋은 저녁이에요, 개척자"
 
-#: app/content/game_files.py:426
+#: app/content/game_files.py:505
 msgid "暂停"
 msgstr "일시 정지"
 
@@ -12079,7 +12079,7 @@ msgstr "게임 종료 시 HNAUnlocker 닫기"
 msgid "安装 HNAUnlocker 时发生意外错误：{error}"
 msgstr "HNAUnlocker 설치 중 예기치 않은 오류가 발생했습니다: {error}"
 
-#: app/content/game_files.py:379
+#: app/content/game_files.py:458
 msgid "未知版本"
 msgstr "알 수 없는 버전"
 
@@ -12274,15 +12274,15 @@ msgstr "게임 시작"
 msgid "刷新主页内容"
 msgstr "홈 콘텐츠 새로고침"
 
-#: app/home_interface.py:325
+#: app/home_interface.py:328
 msgid "正在获取游戏资讯…"
 msgstr "게임 소식을 불러오는 중…"
 
-#: app/home_interface.py:348
+#: app/home_interface.py:351
 msgid "暂时无法获取游戏资讯，请检查网络后点击右上角刷新"
 msgstr "게임 소식을 불러올 수 없습니다. 네트워크를 확인한 후 오른쪽 위의 새로고침을 누르세요"
 
-#: app/home_interface.py:362
+#: app/home_interface.py:365
 msgid "暂无活动横幅"
 msgstr "현재 배너가 없습니다"
 
@@ -12436,215 +12436,215 @@ msgstr ""
 "정식 버전에서 웹 기록 페이지나 미유셰 API가 제공되면, 이곳에서 게임 기록 업데이트, 천장 통계, UIGF 형식 가져오기와 내보내기를"
 " 지원합니다."
 
-#: app/content/game_files.py:28
+#: app/content/game_files.py:30
 msgid "{size:.2f} GB"
 msgstr "{size:.2f} GB"
 
-#: app/content/game_files.py:29
+#: app/content/game_files.py:31
 msgid "{size:.1f} MB"
 msgstr "{size:.1f} MB"
 
-#: app/content/game_files.py:35
+#: app/content/game_files.py:37
 msgid "游戏正在运行，请先关闭游戏"
 msgstr "게임이 실행 중입니다. 먼저 게임을 종료하세요"
 
-#: app/content/game_files.py:36
+#: app/content/game_files.py:38
 msgid "HNAUnlocker 正在运行，请先关闭它"
 msgstr "HNAUnlocker가 실행 중입니다. 먼저 종료하세요"
 
-#: app/content/game_files.py:37
+#: app/content/game_files.py:39
 msgid "游戏所在的磁盘空间不足"
 msgstr "게임이 설치된 드라이브의 공간이 부족합니다"
 
-#: app/content/game_files.py:38
+#: app/content/game_files.py:40
 msgid "未找到游戏，请先在「运行方式」中设置游戏路径"
 msgstr "게임을 찾을 수 없습니다. 먼저 「실행 방식」에서 게임 경로를 설정하세요"
 
-#: app/content/game_files.py:40
+#: app/content/game_files.py:42
 msgid "官方文件列表中有指向游戏文件夹外的路径，已停止"
 msgstr "공식 파일 목록에 게임 폴더 밖을 가리키는 경로가 있어 중단했습니다"
 
-#: app/content/game_files.py:41
+#: app/content/game_files.py:43
 msgid "替换文件时出错（文件可能正被占用），已还原到更新前的状态"
 msgstr "파일을 교체하지 못했습니다(사용 중일 수 있음). 업데이트 전 상태로 되돌렸습니다"
 
-#: app/content/game_files.py:42
+#: app/content/game_files.py:44
 msgid "替换文件时出错，且有文件没能还原。请运行「校验游戏文件」修复"
 msgstr "파일 교체 중 오류가 발생했고 일부 파일을 되돌리지 못했습니다. 「게임 파일 검사」로 복구하세요"
 
-#: app/content/game_files.py:43
+#: app/content/game_files.py:45
 msgid "官方文件列表中没有这个文件"
 msgstr "공식 파일 목록에 이 파일이 없습니다"
 
-#: app/content/game_files.py:44
+#: app/content/game_files.py:46
 msgid "官方没有提供这个文件所需的补丁"
 msgstr "이 파일에 필요한 공식 패치가 제공되지 않습니다"
 
-#: app/content/game_files.py:71
+#: app/content/game_files.py:75
 msgid "无法连接官方服务器，请检查网络后重试（{error}）"
 msgstr "공식 서버에 연결할 수 없습니다. 네트워크를 확인한 후 다시 시도하세요({error})"
 
-#: app/content/game_files.py:74
+#: app/content/game_files.py:78
 msgid "发生意外错误：{error}"
 msgstr "예기치 않은 오류가 발생했습니다: {error}"
 
-#: app/content/game_files.py:408
+#: app/content/game_files.py:487
 msgid "游戏版本"
 msgstr "게임 버전"
 
-#: app/content/game_files.py:409
+#: app/content/game_files.py:488
 msgid "校验"
 msgstr "검사"
 
-#: app/content/game_files.py:409
+#: app/content/game_files.py:488
 msgid "校验游戏文件"
 msgstr "게임 파일 검사"
 
-#: app/content/game_files.py:452
+#: app/content/game_files.py:533
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr "게임 파일의 누락이나 손상을 확인하고 공식 서버에서 복구합니다"
 
-#: app/content/game_files.py:448
+#: app/content/game_files.py:529
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr "{count}개 파일이 누락되었거나 손상되었습니다. 복구하려면 최대 {size}를 내려받아야 합니다"
 
-#: app/content/game_files.py:357
+#: app/content/game_files.py:436
 msgid "修复"
 msgstr "복구"
 
-#: app/content/game_files.py:373
+#: app/content/game_files.py:452
 msgid "检查官方服务器上是否有新版本"
 msgstr "공식 서버에 새 버전이 있는지 확인합니다"
 
-#: app/content/game_files.py:376
+#: app/content/game_files.py:455
 msgid "{version} 有补丁更新"
 msgstr "{version}에 패치 업데이트가 있습니다"
 
-#: app/content/game_files.py:378
+#: app/content/game_files.py:457
 msgid "可从 {installed} 更新到 {latest}"
 msgstr "{installed}에서 {latest}(으)로 업데이트할 수 있습니다"
 
-#: app/content/game_files.py:381
+#: app/content/game_files.py:460
 msgid "已暂停，已下载的部分会保留"
 msgstr "일시 중지됨. 내려받은 부분은 유지됩니다"
 
-#: app/content/game_files.py:383
+#: app/content/game_files.py:462
 msgid "已是最新版本 {version}"
 msgstr "최신 버전입니다({version})"
 
-#: app/content/game_files.py:385
+#: app/content/game_files.py:464
 msgid "可预下载 {version}"
 msgstr "{version} 사전 다운로드 가능"
 
-#: app/content/game_files.py:435
+#: app/content/game_files.py:516
 msgid "继续更新"
 msgstr "업데이트 계속"
 
-#: app/content/game_files.py:437
+#: app/content/game_files.py:518
 msgid "预下载"
 msgstr "사전 다운로드"
 
-#: app/content/game_files.py:184
+#: app/content/game_files.py:197
 msgid "正在检查本地文件：{done} / {total}"
 msgstr "로컬 파일 확인 중: {done} / {total}"
 
-#: app/content/game_files.py:187
+#: app/content/game_files.py:200
 msgid "正在替换文件，请不要关闭助手"
 msgstr "파일을 교체하는 중입니다. 도우미를 닫지 마세요"
 
-#: app/content/game_files.py:189
+#: app/content/game_files.py:202
 msgid "正在下载：{done} / {total}"
 msgstr "다운로드 중: {done} / {total}"
 
-#: app/content/game_files.py:192
+#: app/content/game_files.py:205
 msgid "{speed}/s"
 msgstr "{speed}/s"
 
-#: app/content/game_files.py:194
+#: app/content/game_files.py:207
 msgid "还需约 {minutes} 分钟"
 msgstr "약 {minutes}분 남음"
 
-#: app/content/game_files.py:198
+#: app/content/game_files.py:219
 msgid "正在校验：{done} / {total}"
 msgstr "검사 중: {done} / {total}"
 
-#: app/content/game_files.py:198
+#: app/content/game_files.py:219
 msgid "正在修复：已下载 {done} / {total}"
 msgstr "복구 중: {done} / {total} 내려받음"
 
-#: app/content/game_files.py:211
+#: app/content/game_files.py:232
 msgid "检查更新失败"
 msgstr "업데이트를 확인하지 못했습니다"
 
-#: app/content/game_files.py:211
+#: app/content/game_files.py:232
 msgid "更新未完成"
 msgstr "업데이트가 완료되지 않았습니다"
 
-#: app/content/game_files.py:211
+#: app/content/game_files.py:232
 msgid "预下载未完成"
 msgstr "사전 다운로드가 완료되지 않았습니다"
 
-#: app/content/game_files.py:212
+#: app/content/game_files.py:233
 msgid "校验未完成"
 msgstr "검사가 완료되지 않았습니다"
 
-#: app/content/game_files.py:212
+#: app/content/game_files.py:233
 msgid "修复未完成"
 msgstr "복구가 완료되지 않았습니다"
 
-#: app/content/game_files.py:228
+#: app/content/game_files.py:249
 msgid "游戏已更新到 {version}"
 msgstr "게임을 {version}(으)로 업데이트했습니다"
 
-#: app/content/game_files.py:236
+#: app/content/game_files.py:257
 msgid "游戏仍是原来的版本，可以正常启动"
 msgstr "게임은 이전 버전 그대로이며 정상적으로 실행할 수 있습니다"
 
-#: app/content/game_files.py:239
+#: app/content/game_files.py:260
 msgid "{path}：{reason}"
 msgstr "{path}: {reason}"
 
-#: app/content/game_files.py:240
+#: app/content/game_files.py:261
 msgid "游戏仍是原来的版本，可以正常启动；已下载的部分会保留"
 msgstr "게임은 이전 버전 그대로이며 정상적으로 실행할 수 있습니다. 내려받은 부분은 유지됩니다"
 
-#: app/content/game_files.py:244
+#: app/content/game_files.py:289
 msgid "{version} 已预下载完成，正式更新时只需替换文件"
 msgstr "{version} 사전 다운로드가 완료되었습니다. 정식 업데이트 때는 파일만 교체합니다"
 
-#: app/content/game_files.py:249
+#: app/content/game_files.py:294
 msgid "有 {count} 个数据块下载失败，请稍后重试"
 msgstr "{count}개 데이터 블록을 내려받지 못했습니다. 잠시 후 다시 시도하세요"
 
-#: app/content/game_files.py:256
+#: app/content/game_files.py:301
 msgid "请先更新游戏"
 msgstr "먼저 게임을 업데이트하세요"
 
-#: app/content/game_files.py:257
+#: app/content/game_files.py:302
 msgid "游戏版本不是最新的 {version}，更新后再校验"
 msgstr "게임이 최신 버전({version})이 아닙니다. 업데이트한 후 검사하세요"
 
-#: app/content/game_files.py:263
+#: app/content/game_files.py:308
 msgid "全部 {count} 个文件正常"
 msgstr "{count}개 파일 모두 정상입니다"
 
-#: app/content/game_files.py:266
+#: app/content/game_files.py:311
 msgid "发现 {count} 个文件缺失或损坏"
 msgstr "{count}개 파일이 누락되었거나 손상되었습니다"
 
-#: app/content/game_files.py:272
+#: app/content/game_files.py:317
 msgid "已修复 {count} 个文件"
 msgstr "{count}개 파일을 복구했습니다"
 
-#: app/content/game_files.py:276
+#: app/content/game_files.py:321
 msgid "有 {count} 个文件没能修复"
 msgstr "{count}개 파일을 복구하지 못했습니다"
 
-#: app/content/game_files.py:289
+#: app/content/game_files.py:334
 msgid "正在检查更新"
 msgstr "업데이트 확인 중"
 
-#: app/content/game_files.py:311
+#: app/content/game_files.py:356
 msgid ""
 "将从官方服务器下载 {version} 的新文件，全部下载并校验后再替换，期间可以暂停。\n"
 "\n"
@@ -12654,15 +12654,15 @@ msgstr ""
 "\n"
 "업데이트 중에는 게임이나 HNAUnlocker를 실행하지 마세요. 다운로드가 끝나기 전에 취소하거나 오류가 나도 게임은 현재 버전으로 유지됩니다."
 
-#: app/content/game_files.py:332
+#: app/content/game_files.py:411
 msgid "正在准备预下载"
 msgstr "사전 다운로드 준비 중"
 
-#: app/content/game_files.py:353
+#: app/content/game_files.py:432
 msgid "修复游戏文件"
 msgstr "게임 파일 복구"
 
-#: app/content/game_files.py:354
+#: app/content/game_files.py:433
 msgid ""
 "将从官方服务器重新下载 {count} 个缺失或损坏的文件（最多 {size}），校验无误后替换。\n"
 "\n"
@@ -12672,11 +12672,11 @@ msgstr ""
 "\n"
 "복구 중에는 게임이나 HNAUnlocker를 실행하지 마세요."
 
-#: app/content/game_files.py:364
+#: app/content/game_files.py:443
 msgid "正在准备修复"
 msgstr "복구 준비 중"
 
-#: app/content/game_files.py:347
+#: app/content/game_files.py:400
 msgid "正在获取官方文件列表"
 msgstr "공식 파일 목록을 가져오는 중"
 
@@ -12684,11 +12684,11 @@ msgstr "공식 파일 목록을 가져오는 중"
 msgid "游戏文件"
 msgstr "게임 파일"
 
-#: app/home_interface.py:218
+#: app/home_interface.py:221
 msgid "暂停预下载"
 msgstr "사전 다운로드 일시 중지"
 
-#: app/home_interface.py:219
+#: app/home_interface.py:222
 msgid "预下载 {version}"
 msgstr "{version} 사전 다운로드"
 
@@ -12696,7 +12696,7 @@ msgstr "{version} 사전 다운로드"
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "게임 파일을 업데이트하거나 복구하는 중입니다. 완료된 후 게임을 시작하세요"
 
-#: app/content/game_files.py:39
+#: app/content/game_files.py:41
 msgid "另一个更新、修复或预下载正在进行（可能是计划任务），请等它完成"
 msgstr "다른 업데이트, 복구 또는 사전 다운로드가 진행 중입니다(예약 작업일 수 있음). 끝날 때까지 기다려 주세요"
 
@@ -12823,19 +12823,19 @@ msgstr "종료하는 중…"
 msgid "结束游戏"
 msgstr "게임 종료"
 
-#: app/home_interface.py:235
+#: app/home_interface.py:238
 msgid "正在应用 HNAUnlocker…"
 msgstr "HNAUnlocker 적용 중…"
 
-#: app/home_interface.py:236
+#: app/home_interface.py:239
 msgid "HNAUnlocker 正在附加到游戏"
 msgstr "HNAUnlocker를 게임에 연결하는 중입니다"
 
-#: app/home_interface.py:238
+#: app/home_interface.py:241
 msgid "HNAUnlocker 未应用 · 点击应用"
 msgstr "HNAUnlocker 미적용 · 클릭하여 적용"
 
-#: app/home_interface.py:239
+#: app/home_interface.py:242
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "게임은 실행 중이지만 HNAUnlocker가 연결되어 있지 않습니다"
 
@@ -12851,15 +12851,15 @@ msgstr "실행 중인 게임을 닫습니다. 저장하지 않은 진행 상황�
 msgid "HNAUnlocker 已失去对游戏的访问，正在尝试还原，暂时不接受新设置"
 msgstr "HNAUnlocker가 게임에 대한 접근을 잃어 변경 사항을 되돌리는 중이며, 지금은 새 설정을 받지 않습니다"
 
-#: app/home_interface.py:250
+#: app/home_interface.py:253
 msgid "HNAUnlocker 未安装 · 点击安装"
 msgstr "HNAUnlocker 미설치 · 클릭하여 설치"
 
-#: app/home_interface.py:251
+#: app/home_interface.py:254
 msgid "在设置中安装 HNAUnlocker {version}"
 msgstr "설정에서 HNAUnlocker {version} 설치"
 
-#: app/home_interface.py:255
+#: app/home_interface.py:258
 msgid "HNAUnlocker {version} 可用，点击前往设置更新"
 msgstr "HNAUnlocker {version}을(를) 사용할 수 있습니다. 클릭하여 설정에서 업데이트"
 
@@ -12879,11 +12879,11 @@ msgstr "「설정 → 게임 및 실행 → HNAUnlocker 프로그램」에서 �
 msgid "HNAUnlocker 已自动更新到 {version}"
 msgstr "HNAUnlocker를 {version}(으)로 자동 업데이트했습니다"
 
-#: app/home_interface.py:232
+#: app/home_interface.py:235
 msgid "正在更新 HNAUnlocker…"
 msgstr "HNAUnlocker 업데이트 중…"
 
-#: app/home_interface.py:233
+#: app/home_interface.py:236
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "HNAUnlocker를 Nanafey에 포함된 버전으로 업데이트하는 중입니다"
 
@@ -13284,3 +13284,103 @@ msgstr "모든 다운로드 합계가 이 속도를 넘지 않습니다. 0은 �
 #: app/content/settings/game.py:204
 msgid "不限速"
 msgstr "제한 없음"
+
+#: app/content/game_files.py:47
+msgid "所选文件夹里有其他文件，请选择空文件夹"
+msgstr "선택한 폴더에 다른 파일이 있습니다. 빈 폴더를 선택하세요"
+
+#: app/content/game_files.py:48
+msgid "安装位置无效，请重新选择"
+msgstr "설치 위치가 올바르지 않습니다. 다시 선택하세요"
+
+#: app/content/game_files.py:211
+msgid "正在下载游戏：{done} / {total}"
+msgstr "게임 다운로드 중: {done} / {total}"
+
+#: app/content/game_files.py:233
+msgid "安装未完成"
+msgstr "설치가 완료되지 않았습니다"
+
+#: app/content/game_files.py:270
+msgid "游戏已安装"
+msgstr "게임을 설치했습니다"
+
+#: app/content/game_files.py:270
+msgid "《崩坏：因缘精灵》{version} 已安装到 {folder}"
+msgstr "붕괴: 넥서스 아니마 {version}을(를) {folder}에 설치했습니다"
+
+#: app/content/game_files.py:278
+msgid "所选磁盘空间不足。已下载的文件会保留，腾出空间后可以继续安装"
+msgstr "선택한 디스크 공간이 부족합니다. 받은 파일은 남아 있으니 공간을 확보한 뒤 설치를 계속할 수 있습니다"
+
+#: app/content/game_files.py:283
+msgid "有 {count} 个文件没能下载"
+msgstr "파일 {count}개를 받지 못했습니다"
+
+#: app/content/game_files.py:285
+msgid "已下载的文件会保留，稍后点「继续安装」重试"
+msgstr "받은 파일은 남아 있습니다. 나중에 '설치 계속'으로 다시 시도하세요"
+
+#: app/content/game_files.py:383
+msgid "已设为游戏路径"
+msgstr "게임 경로로 설정했습니다"
+
+#: app/content/game_files.py:509
+msgid "有一次没完成的安装：{folder}"
+msgstr "완료되지 않은 설치: {folder}"
+
+#: app/content/game_files.py:510
+msgid "未找到游戏。可以从官方服务器下载安装，或在「运行方式」中设置游戏路径"
+msgstr "게임을 찾지 못했습니다. 공식 서버에서 받아 설치하거나 '실행 방식'에서 게임 경로를 설정하세요"
+
+#: app/content/game_files.py:511
+msgid "继续安装"
+msgstr "설치 계속"
+
+#: app/content/game_files.py:511
+msgid "安装游戏"
+msgstr "게임 설치"
+
+#: app/content/install_dialog.py:33
+msgid "该磁盘可用 {size}"
+msgstr "이 디스크 여유 공간: {size}"
+
+#: app/content/install_dialog.py:41
+msgid ""
+"从官方服务器下载《崩坏：因缘精灵》到下面的文件夹，大约需要 "
+"{size}。可以随时暂停，下次从中断处继续。如果已经装过游戏，也可以直接选择它所在的文件夹。"
+msgstr ""
+"공식 서버에서 붕괴: 넥서스 아니마을(를) 아래 폴더로 받습니다(약 {size}). 언제든 일시 정지할 수 있고 다음에 멈춘 곳부터 "
+"이어서 받습니다. 이미 설치했다면 그 폴더를 선택해도 됩니다."
+
+#: app/content/install_dialog.py:74
+msgid "选择安装位置"
+msgstr "설치 위치 선택"
+
+#: app/content/install_dialog.py:88
+msgid "将安装到这个文件夹。"
+msgstr "이 폴더에 설치합니다."
+
+#: app/content/install_dialog.py:90
+msgid "这个磁盘空间可能不够（需要约 17 GB）。"
+msgstr "이 디스크는 공간이 부족할 수 있습니다(약 17 GB 필요). "
+
+#: app/content/install_dialog.py:94
+msgid "这里有一次没完成的安装，会从中断处继续。"
+msgstr "여기에 완료되지 않은 설치가 있습니다. 멈춘 곳부터 이어서 받습니다."
+
+#: app/content/install_dialog.py:97
+msgid "这里已经有游戏（{exe}），点「使用」直接设为游戏路径，不用下载。"
+msgstr "이미 게임이 있습니다({exe}). '사용'을 누르면 받지 않고 게임 경로로 설정합니다."
+
+#: app/content/install_dialog.py:98
+msgid "使用"
+msgstr "사용"
+
+#: app/content/install_dialog.py:100
+msgid "这个文件夹里有其他文件。请选择空文件夹，或在路径末尾加一个新文件夹名。"
+msgstr "이 폴더에 다른 파일이 있습니다. 빈 폴더를 선택하거나 경로 끝에 새 폴더 이름을 붙이세요."
+
+#: app/content/install_dialog.py:104
+msgid "请填写完整的文件夹路径，例如 {example}"
+msgstr "전체 폴더 경로를 입력하세요(예: {example})"

@@ -179,7 +179,7 @@ class LaunchPanel(GlassPanel):
         self.launchEnabled = True
         self.files = None
         self.monitor = None
-        self.mode = "start"          # What the big button does: start, launching, ending, end, update, pause
+        self.mode = "start"          # What the big button does: start, launching, ending, end, update, install, pause
         self.chipMode = "options"    # The HNAUnlocker label: options (its settings), setup (install / update), attach, attaching
         self.refresh()
 
@@ -190,13 +190,13 @@ class LaunchPanel(GlassPanel):
             self.monitor = monitor
         monitor = self.monitor
         kind = service.kind
-        running = kind in ("update", "predownload", "verify", "repair")
+        running = kind in ("update", "predownload", "verify", "repair", "install")
         self.progressRow.setVisible(running)
         if running:
             self.progressLabel.setText(service.progress_text)
             self.progressBar.setValue(round((service.fraction or 0) * 1000))
         launching = monitor is not None and monitor.launching
-        if kind == "update":
+        if kind in ("update", "install"):
             self._big("pause", tr("暂停"), FIF.PAUSE, service.stoppable)
         elif launching:
             self._big("launching", tr("正在启动…"), FIF.PLAY, False)
@@ -206,6 +206,9 @@ class LaunchPanel(GlassPanel):
             self._big("end", tr("结束游戏"), FIF.POWER_BUTTON, not service.writing)
         elif service.update_available():
             self._big("update", tr("继续更新") if service.paused else tr("更新游戏"), FIF.DOWNLOAD, not kind)
+        elif service.can_install():
+            self._big("install", tr("继续安装") if service.pending_install() else tr("安装游戏"), FIF.DOWNLOAD,
+                      not kind)
         else:
             updating = getattr(self, "updater", None) is not None and self.updater.busy
             self._big("start", tr("开始游戏"), FIF.PLAY, self.launchEnabled and not service.writing and not updating)
@@ -386,6 +389,8 @@ class HomeInterface(QWidget):
             self._window.endGame()
         elif mode == "update":
             self.files.update()
+        elif mode == "install":
+            self.files.startInstall()
         elif mode == "start":
             self._window.startGame()
 

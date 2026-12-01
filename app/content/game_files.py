@@ -5,6 +5,7 @@ launch panel and the cards in Settings → Game → Game files always show the s
 is in `module.hna.game_files`; this runs it off the GUI thread, tracks progress, and explains the outcome
 in plain words.
 """
+import os
 import threading
 import time
 
@@ -13,13 +14,14 @@ from qfluentwidgets import FluentIcon as FIF
 from qfluentwidgets import InfoBar, InfoBarPosition, MessageBox, PushSettingCard
 
 from module.config import cfg
-from module.hna import game_files
+from module.hna import GAME_EXE, game_files
 from module.hna.sophon.api import SophonError
 from module.localization import tr
 from module.logger import log
 
-UPDATE_KINDS = ("check", "update", "predownload")
-WRITING_KINDS = ("update", "repair")      # Jobs that replace game files: the game mustn't start meanwhile.
+UPDATE_KINDS = ("check", "update", "predownload", "install")
+WRITING_KINDS = ("update", "repair", "install")  # Jobs that write game files: the game mustn't start meanwhile.
+PENDING_INSTALL = "game_install_folder"   # Config: where an unfinished install is, to offer "continue"
 RECHECK_SECONDS = 60 * 60
 
 
@@ -42,6 +44,8 @@ def reason_text(reason):
         "rollback_failed": tr("替换文件时出错，且有文件没能还原。请运行「校验游戏文件」修复"),
         "not_in_manifest": tr("官方文件列表中没有这个文件"),
         "plugin_unavailable": tr("官方没有提供这个文件所需的补丁"),
+        "not_empty": tr("所选文件夹里有其他文件，请选择空文件夹"),
+        "invalid": tr("安装位置无效，请重新选择"),
     }
     return texts.get(reason, reason)
 
@@ -136,6 +140,15 @@ class GameFilesService(QObject):
     def update_available(self):
         return self.status is not None and self.status.update_available
 
+    def pending_install(self):
+        """The folder of an install that was started and not finished (paused, or the app closed), or ""."""
+        folder = cfg.get_value(PENDING_INSTALL) or ""
+        return folder if isinstance(folder, str) and game_files.install_state(folder) == "resume" else ""
+
+    def can_install(self):
+        """No game is set up, so Home and Settings offer to install one."""
+        return self.folder() is None
+
     def predownload_available(self):
         return self.status is not None and not self.status.update_available and self.status.predownload_available
 
@@ -193,6 +206,14 @@ class GameFilesService(QObject):
                     if done < total and kind == "predownload":
                         text += " · " + tr("还需约 {minutes} 分钟").format(
                             minutes=max(1, round((total - done) / speed / 60)))
+        elif kind == "install":
+            done, total = value
+            text = tr("正在下载游戏：{done} / {total}").format(done=size_text(done), total=size_text(total))
+            speed = self.speed.update(done)
+            if speed:
+                text += " · " + tr("{speed}/s").format(speed=size_text(speed))
+                if done < total:
+                    text += " · " + tr("还需约 {minutes} 分钟").format(minutes=max(1, round((total - done) / speed / 60)))
         else:
             done, total = value
             template = tr("正在校验：{done} / {total}") if kind == "verify" else tr("正在修复：已下载 {done} / {total}")
@@ -209,7 +230,7 @@ class GameFilesService(QObject):
             self.changed.emit()
             if not (kind == "check" and self._quiet):
                 title = {"check": tr("检查更新失败"), "update": tr("更新未完成"), "predownload": tr("预下载未完成"),
-                         "verify": tr("校验未完成"), "repair": tr("修复未完成")}[kind]
+                         "verify": tr("校验未完成"), "repair": tr("修复未完成"), "install": tr("安装未完成")}[kind]
                 self.info("error", title, error)
             return
         getattr(self, f"_{kind}_done")(result)
@@ -238,6 +259,30 @@ class GameFilesService(QObject):
             path, reason = next(iter(result.failed.items()))
             self.info("error", tr("更新未完成"), tr("{path}：{reason}").format(path=path, reason=reason_text(reason))
                       + "\n" + tr("游戏仍是原来的版本，可以正常启动；已下载的部分会保留"))
+
+    def _install_done(self, outcome):
+        folder, result = outcome
+        self.paused = result.cancelled
+        if result.ok:
+            cfg.set_value("game_path", os.path.join(folder, GAME_EXE))
+            cfg.set_value(PENDING_INSTALL, "")
+            self.paused = False
+            self.info("success", tr("游戏已安装"), tr("《崩坏：因缘精灵》{version} 已安装到 {folder}").format(
+                version=result.version, folder=folder))
+            self.status, self.remote, self.problems = None, None, []
+            QTimer.singleShot(0, self.check)
+            return
+        if result.cancelled:
+            return
+        if result.error == "no_space":
+            self.info("error", tr("安装未完成"), tr("所选磁盘空间不足。已下载的文件会保留，腾出空间后可以继续安装"))
+        elif result.error:
+            self.info("error", tr("安装未完成"), reason_text(result.error))
+        elif result.failed:
+            path, reason = next(iter(result.failed.items()))
+            self.info("error", tr("有 {count} 个文件没能下载").format(count=len(result.failed)),
+                      tr("{path}：{reason}").format(path=path, reason=reason_text(reason)) + "\n" +
+                      tr("已下载的文件会保留，稍后点「继续安装」重试"))
 
     def _predownload_done(self, result):
         if result.ok:
@@ -319,6 +364,40 @@ class GameFilesService(QObject):
             return game_files.run_update(status.folder, latest(), progress=progress, cancelled=cancelled,
                                          settings=game_files.download_settings(cfg))
         self._start("update", work, tr("正在准备更新"))
+
+    def startInstall(self):
+        """Home's and Settings' install button: continue a paused install, or choose where to install."""
+        if self.job is not None or not self.can_install():
+            return
+        pending = self.pending_install()
+        if pending and self.paused:
+            self.install(pending)
+            return
+        from .install_dialog import InstallDialog
+        dialog = InstallDialog(self.window, pending)
+        if not dialog.exec():
+            return
+        folder = dialog.folder()
+        if dialog.state == "installed":
+            cfg.set_value("game_path", os.path.join(folder, GAME_EXE))
+            self.info("success", tr("已设为游戏路径"), os.path.join(folder, GAME_EXE))
+            self.changed.emit()
+            QTimer.singleShot(0, self.check)
+            return
+        self.install(folder)
+
+    def install(self, folder):
+        if self.job is not None:
+            return
+        cfg.set_value(PENDING_INSTALL, folder)
+
+        def work(progress, cancelled):
+            remote = game_files.latest_remote(cfg)
+            result = game_files.run_install(folder, remote, settings=game_files.download_settings(cfg),
+                                            progress=lambda done, total: progress((done, total)),
+                                            cancelled=cancelled)
+            return folder, result
+        self._start("install", work, tr("正在获取官方文件列表"))
 
     def predownload(self):
         status, pre = self.status, self.pre
@@ -426,9 +505,11 @@ class GameFilesCards(QObject):
             update.button.setText(tr("暂停") if kind != "check" else tr("检查更新"))
             update.button.setEnabled(service.stoppable and kind != "check")
         elif not has_game:
-            update.setContent(tr("未找到游戏，请先在「运行方式」中设置游戏路径"))
-            update.button.setText(tr("检查更新"))
-            update.button.setEnabled(False)
+            pending = service.pending_install()
+            update.setContent(tr("有一次没完成的安装：{folder}").format(folder=pending) if pending else
+                              tr("未找到游戏。可以从官方服务器下载安装，或在「运行方式」中设置游戏路径"))
+            update.button.setText(tr("继续安装") if pending else tr("安装游戏"))
+            update.button.setEnabled(True)
         else:
             update.setContent(service.version_text())
             if service.update_available():
@@ -458,6 +539,8 @@ class GameFilesCards(QObject):
         service = self.service
         if service.kind in UPDATE_KINDS:
             service.stop()
+        elif service.can_install():
+            service.startInstall()
         elif service.update_available():
             service.update()
         elif service.predownload_available():
