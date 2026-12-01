@@ -481,6 +481,49 @@ the official release.
    account's `passport:` field), 登录, 任务方案 with the last 7 days, and a folded 更多设置. With no
    accounts, the page offers QR sign-in (recommended) or importing the game's login. Still to do: HoYoLAB
    (global) sign-in, the avatar frame (pendant), token refresh driven by expiry rather than age.
+
+   **Revision (2026-12-01): Miyoushe / HoYoLAB first.** Two logins per account read as redundant, but
+   neither replaces the other yet: a Miyoushe/HoYoLAB sign-in can't choose which account the game client
+   signs in to (ticket login doesn't work for the beta, S7), so switching and rotation still need the saved
+   game login. The change is in emphasis, not in what's kept:
+   - **An account is a character** (UID + server). It's normally added from a Miyoushe/HoYoLAB sign-in
+     (one click per character found) and shows that sign-in's avatar, nickname and level. Importing the
+     game's current login stays, demoted to a secondary option, for people who don't use Miyoushe and for
+     the global server until HoYoLAB sign-in exists.
+   - **The saved game login becomes an optional per-account "switching aid"** (saved login + saved
+     password for auto-fill). With one account and rotation off it's out of sight (under 更多设置) and never
+     nags: the game remembers its own login. It comes forward, with "needs saving" states, only when there
+     are two or more accounts or rotation is on, i.e. when switching is actually needed.
+   - **What each sign-in gives.** Miyoushe/HoYoLAB: identity, characters, and later check-in, daily note,
+     gacha history and redemption. Saved game login: switching the client between accounts, rotation, and
+     re-entering an expired login with the saved password. Everything else M7A does (per-account task plans,
+     run history, the week view, schedules, notifications, after-run actions, the single-account flow) works
+     with either, keyed by the character's UID.
+   - **Drop the saved game login entirely** only if the official release accepts ticket login (S7 again then):
+     switching would go through the Miyoushe/HoYoLAB sign-in, and the game-login UI and snapshot code would go.
+
+   Order of work:
+   1. **Accounts UI, Miyoushe first** (no new APIs). Empty page and 添加 menu lead with the sign-ins (米游社
+      QR for 国服; HoYoLAB once step 2 lands), import from the game moves to a link. Adding a found
+      character no longer asks to save its game login. The detail's 登录 card becomes 切换账号 (saved game
+      login and password), shown only when switching matters; with one account it lives in 更多设置. The
+      list's "没有登录快照" pill appears only when rotation needs it. Existing game-login-only accounts keep
+      working and get a "关联米游社" prompt instead of a warning.
+   2. **HoYoLAB sign-in (spike S8, then build).** Find out what HoYoLAB offers a desktop app: a HoYoLAB-app QR
+      flow if there is one (best: no password through Nanafey), else Fufu's password login
+      (`appLoginByPassword`, RSA-encrypted, with the email code HoYoverse asks for on new devices) and its
+      captcha, done in the user's browser from a local page rather than an embedded web view. Third-party
+      logins (Google, Apple…) go through HoYoverse's own page the same way. HoYoLAB roles for `abc_global`
+      won't exist until the global release, so until then a HoYoLAB sign-in shows the profile only.
+   3. **Keeping sign-ins alive.** Refresh by expiry instead of age (web cookies from the stoken when they
+      lapse); "sign in again" once, with a notification, when the stoken itself is refused; SMS-code sign-in
+      for Miyoushe as a second way in.
+   4. **Miyoushe community check-in (spike S9).** The 米游社 daily tasks (check-in, browse, like, share for
+      米游币) don't depend on Nexus Anima, so they can run now, per sign-in, as an unattended task. Fufu does
+      them; the spike checks the device fingerprint and captcha (risk control) they need.
+   5. **After the official release:** the game's own check-in, daily note, data center, gacha history via a
+      Miyoushe/HoYoLAB auth key (S3), redemption codes, per character during rotation; then S7 again for
+      ticket login.
 2. **Placeholder pages** reading "Available after the official release" for daily check-in,
    community check-in, the reward calendar, daily note, data center and calculator.
 3. **Gacha log:** re-target M7A's `module/gacha` (records, stats, UIGF export) to Nexus Anima pool
@@ -538,6 +581,8 @@ the official release.
 | S3 | Gacha endpoint and where the auth key lives (game web cache?). **Answered for the CN beta (2026-11-30): there is none to recover.** The history screen is drawn by the game, not a web page: opening and scrolling it wrote nothing to `webCaches` (`data_2` unchanged since 26 Nov), started no web view, and the game's only new HTTPS connection was to `abc-log-upload.mihoyo.com` (telemetry); the records come over the game server's UDP connection. Star Rail's method (cached `getGachaLog?authkey=…` in `data_2`, as M7A and Star Rail Station do) can't apply. Revisit at the official release: an official web history page or a Miyoushe/HoYoLAB key for `abc_cn` (`genAuthKey`) would make it possible. | M5 |
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
 | S7 | Does Miyoushe already know the beta? **Yes (2026-11-30):** after a Miyoushe QR sign-in, `getUserGameRolesByCookie` lists the user's beta character (`abc_cn`, region `prod_cb301_cn` "幸福测试1服", level 38) next to their other games, and `createAuthTicketByGameBiz` issues a ticket for `abc_cn` just as it does for `bh3_cn` and `hk4e_cn`. **Launch tried (2026-11-30): no.** `NexusAnima.exe login_auth_ticket=<ticket>` (Genshin's form, as Fufu passes it) opened the normal sign-in screen, and the client replaced its saved login value (`MIHOYOSDK_ADL_PROD_CN_h3123967166`) while open; the backup taken first was restored. The official launcher (HYP 1.20.1.392) doesn't pass one either: it starts the beta with only `login_trace_id=<uuid>` (login telemetry, not a credential) and `-force-d3d12`. So ticket login isn't available for the beta; M2 step 6 still needs S2 (or a ticket form in the official release). | M2, M5 |
+| S8 | How can a desktop app sign in to HoYoLAB? Is there a HoYoLAB-app QR flow (no password through Nanafey), or only Fufu's password login (`sg-public-api.hoyoverse.com/account/ma-passport/api/appLoginByPassword`, RSA-encrypted, email code on new devices) and third-party OAuth via `account.hoyoverse.com`? Which captcha does it need, and can it be done in the user's browser? | M5 |
+| S9 | Miyoushe community check-in (米游币 tasks): which endpoints, and does it need a device fingerprint (`getFp`) or a captcha for this client? | M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
 | S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |
 
