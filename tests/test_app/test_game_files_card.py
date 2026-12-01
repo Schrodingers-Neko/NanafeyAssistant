@@ -57,7 +57,7 @@ def test_check_then_update_runs_in_background_and_checks_again(qtbot, monkeypatc
 
     threads = []
 
-    def run_update(folder, remote, *, progress, cancelled):
+    def run_update(folder, remote, *, progress, cancelled, settings=None):
         threads.append(threading.current_thread())
         assert remote == "remote"
         progress(("download", 50, 100, 10))
@@ -79,7 +79,7 @@ def test_pausing_an_update_offers_to_continue(qtbot, monkeypatch):
     service.status, service.main = status("0.75.0", "0.76.0"), "main"
     started = threading.Event()
 
-    def run_update(folder, remote, *, progress, cancelled):
+    def run_update(folder, remote, *, progress, cancelled, settings=None):
         started.set()
         while not cancelled():
             pass
@@ -138,7 +138,7 @@ def test_verify_finds_problems_and_repair_fixes_them(qtbot, monkeypatch):
     assert view.verifyCard.button.text() == tr("修复")
     assert bars[-1][:2] == ("warning", tr("发现 {count} 个文件缺失或损坏").format(count=1))
 
-    def run_repair(folder, problems, remote, *, progress, cancelled):
+    def run_repair(folder, problems, remote, *, progress, cancelled, settings=None):
         assert remote == "remote"
         progress(1, 2)
         return RepairResult(repaired=[p.path for p in problems])
@@ -180,7 +180,7 @@ def test_home_panel_turns_start_into_update_and_shows_progress(qtbot, monkeypatc
 
     release = threading.Event()
 
-    def run_update(folder, remote, *, progress, cancelled):
+    def run_update(folder, remote, *, progress, cancelled, settings=None):
         progress(("download", 25, 100, 5))
         release.wait(5)
         return UpdateResult(version="0.76.0", cancelled=True)

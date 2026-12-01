@@ -1737,98 +1737,98 @@ msgid ""
 "更新时请不要启动游戏或 HNAUnlocker。下载完成前取消或出错，游戏仍保持原来的版本。"
 msgstr ""
 
-#: app/content/game_files.py:320
+#: app/content/game_files.py:321
 msgid "正在准备更新"
 msgstr ""
 
-#: app/content/game_files.py:331
+#: app/content/game_files.py:332
 msgid "正在准备预下载"
 msgstr ""
 
-#: app/content/game_files.py:346
+#: app/content/game_files.py:347
 msgid "正在获取官方文件列表"
 msgstr ""
 
-#: app/content/game_files.py:352
+#: app/content/game_files.py:353
 msgid "修复游戏文件"
 msgstr ""
 
-#: app/content/game_files.py:353
+#: app/content/game_files.py:354
 msgid ""
 "将从官方服务器重新下载 {count} 个缺失或损坏的文件（最多 {size}），校验无误后替换。\n"
 "\n"
 "修复时请不要启动游戏或 HNAUnlocker。"
 msgstr ""
 
-#: app/content/game_files.py:356
+#: app/content/game_files.py:357
 msgid "修复"
 msgstr ""
 
-#: app/content/game_files.py:362
+#: app/content/game_files.py:364
 msgid "正在准备修复"
 msgstr ""
 
-#: app/content/game_files.py:371
+#: app/content/game_files.py:373
 msgid "检查官方服务器上是否有新版本"
 msgstr ""
 
-#: app/content/game_files.py:374
+#: app/content/game_files.py:376
 msgid "{version} 有补丁更新"
 msgstr ""
 
-#: app/content/game_files.py:376
+#: app/content/game_files.py:378
 msgid "可从 {installed} 更新到 {latest}"
 msgstr ""
 
-#: app/content/game_files.py:377
+#: app/content/game_files.py:379
 msgid "未知版本"
 msgstr ""
 
-#: app/content/game_files.py:379
+#: app/content/game_files.py:381
 msgid "已暂停，已下载的部分会保留"
 msgstr ""
 
-#: app/content/game_files.py:381
+#: app/content/game_files.py:383
 msgid "已是最新版本 {version}"
 msgstr ""
 
-#: app/content/game_files.py:383
+#: app/content/game_files.py:385
 msgid "可预下载 {version}"
 msgstr ""
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:408
 msgid "检查更新"
 msgstr ""
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:408
 msgid "游戏版本"
 msgstr ""
 
-#: app/content/game_files.py:407
+#: app/content/game_files.py:409
 msgid "校验"
 msgstr ""
 
-#: app/content/game_files.py:407
+#: app/content/game_files.py:409
 msgid "校验游戏文件"
 msgstr ""
 
-#: app/content/game_files.py:424
+#: app/content/game_files.py:426
 msgid "暂停"
 msgstr ""
 
-#: app/content/game_files.py:433
+#: app/content/game_files.py:435
 msgid "继续更新"
 msgstr ""
 
-#: app/content/game_files.py:435
+#: app/content/game_files.py:437
 msgid "预下载"
 msgstr ""
 
-#: app/content/game_files.py:446
+#: app/content/game_files.py:448
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr ""
 
-#: app/content/game_files.py:450
+#: app/content/game_files.py:452
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr ""
 
@@ -2488,15 +2488,31 @@ msgstr ""
 msgid "助手总览"
 msgstr ""
 
-#: app/content/settings/game.py:21
-msgid "选择启动器路径"
+#: app/content/settings/game.py:24
+msgid "下载缓存位置"
 msgstr ""
 
 #: app/content/settings/game.py:34
-msgid "启用临时降低画质前请确认"
+msgid "{folder}（更改后，已预下载的内容需要重新下载）"
 msgstr ""
 
 #: app/content/settings/game.py:35
+msgid "游戏文件夹里的 .nanafey-chunks（默认）。磁盘空间不够时，可以换到别的磁盘"
+msgstr ""
+
+#: app/content/settings/game.py:39
+msgid "选择下载缓存位置"
+msgstr ""
+
+#: app/content/settings/game.py:55
+msgid "选择启动器路径"
+msgstr ""
+
+#: app/content/settings/game.py:68
+msgid "启用临时降低画质前请确认"
+msgstr ""
+
+#: app/content/settings/game.py:69
 msgid ""
 "此功能仅在执行任务时，由助手启动 Windows 本地游戏才生效；云游戏和已经运行的游戏不会调整。\n"
 "\n"
@@ -2507,132 +2523,152 @@ msgid ""
 "异常退出的备份会在下次启动助手时尝试恢复；如果检测到其它来源修改了设置，将保留备份并提示，避免覆盖你的新配置。"
 msgstr ""
 
-#: app/content/settings/game.py:50
+#: app/content/settings/game.py:84
 msgid "启动游戏超时时间（分）"
 msgstr ""
 
-#: app/content/settings/game.py:58
+#: app/content/settings/game.py:92
 msgid "游戏刷新时间"
 msgstr ""
 
-#: app/content/settings/game.py:59
+#: app/content/settings/game.py:93
 msgid "用于判断游戏每日刷新及任务状态，默认凌晨四点"
 msgstr ""
 
-#: app/content/settings/game.py:66
+#: app/content/settings/game.py:100
 msgid "无法判断所选客户端的服务器，自动时按国服处理"
 msgstr ""
 
-#: app/content/settings/game.py:68
+#: app/content/settings/game.py:102
 msgid "所选客户端：{server}"
 msgstr ""
 
-#: app/content/settings/game.py:69
+#: app/content/settings/game.py:103
 msgid "决定主页资讯、账号和游戏下载使用哪个服务器"
 msgstr ""
 
-#: app/content/settings/game.py:74
+#: app/content/settings/game.py:108
 msgid "游戏服务器"
 msgstr ""
 
-#: app/content/settings/game.py:76
+#: app/content/settings/game.py:110
 msgid "自动（跟随客户端）"
 msgstr ""
 
-#: app/content/settings/game.py:90
+#: app/content/settings/game.py:124
 msgid "通过 HNAUnlocker 启动游戏"
 msgstr ""
 
-#: app/content/settings/game.py:91
+#: app/content/settings/game.py:125
 msgid "启动游戏时应用帧率上限、视场角和防角色淡出。HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议"
 msgstr ""
 
-#: app/content/settings/game.py:98
+#: app/content/settings/game.py:132
 msgid "帧率上限"
 msgstr ""
 
-#: app/content/settings/game.py:106
+#: app/content/settings/game.py:140
 msgid "视场角增量（度）"
 msgstr ""
 
-#: app/content/settings/game.py:112
+#: app/content/settings/game.py:146
 msgid "防止角色淡出"
 msgstr ""
 
-#: app/content/settings/game.py:113
+#: app/content/settings/game.py:147
 msgid "低角度和近距离时保持角色不透明"
 msgstr ""
 
-#: app/content/settings/game.py:119
+#: app/content/settings/game.py:153
 msgid "在后台运行 HNAUnlocker"
 msgstr ""
 
-#: app/content/settings/game.py:120
+#: app/content/settings/game.py:154
 msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
 msgstr ""
 
-#: app/content/settings/game.py:126
+#: app/content/settings/game.py:160
 msgid "自动附加到已打开的游戏"
 msgstr ""
 
-#: app/content/settings/game.py:127
+#: app/content/settings/game.py:161
 msgid ""
 "游戏不是由助手启动时（例如通过官方启动器），自动让 HNAUnlocker 附加到游戏；同一次游戏中失败后不再自动重试。需要 0.5.0 或以上"
 msgstr ""
 
-#: app/content/settings/game.py:133
+#: app/content/settings/game.py:167
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr ""
 
-#: app/content/settings/game.py:144
+#: app/content/settings/game.py:178
 msgid "运行任务前自动更新游戏"
 msgstr ""
 
-#: app/content/settings/game.py:145
+#: app/content/settings/game.py:179
 msgid "计划任务启动游戏前，如果官方有新版本就先更新；没能完成时使用已安装的版本继续运行"
 msgstr ""
 
-#: app/content/settings/game.py:153
+#: app/content/settings/game.py:187
 msgid "更新游戏时限（时）"
 msgstr ""
 
-#: app/content/settings/game.py:154
+#: app/content/settings/game.py:188
 msgid "自动更新超过这个时间就先停下，已下载的部分会保留，下次继续"
 msgstr ""
 
-#: app/content/settings/game.py:160
+#: app/content/settings/game.py:193
+msgid "下载线程数"
+msgstr ""
+
+#: app/content/settings/game.py:194
+msgid "更新、修复和预下载时同时下载的分块数。网络或硬盘较慢时可以调低"
+msgstr ""
+
+#: app/content/settings/game.py:199
+msgid "下载限速（MB/s）"
+msgstr ""
+
+#: app/content/settings/game.py:200
+msgid "所有下载合计不超过这个速度；0 表示不限速。下一次下载开始时生效"
+msgstr ""
+
+#: app/content/settings/game.py:204
+msgid "不限速"
+msgstr ""
+
+#: app/content/settings/game.py:209
 msgid "启动器路径"
 msgstr ""
 
-#: app/content/settings/game.py:166
+#: app/content/settings/game.py:215
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr ""
 
-#: app/content/settings/game.py:167
+#: app/content/settings/game.py:216
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr ""
 
-#: app/content/settings/game.py:173
+#: app/content/settings/game.py:222
 msgid "任务期间自动降低画质"
 msgstr ""
 
-#: app/content/settings/game.py:174
+#: app/content/settings/game.py:223
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr ""
 
-#: app/content/settings/game.py:180
+#: app/content/settings/game.py:229
 msgid "启用游戏优化"
 msgstr ""
 
-#: app/content/settings/game.py:181
+#: app/content/settings/game.py:230
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr ""
 
-#: app/content/settings/game.py:187
+#: app/content/settings/game.py:236
 msgid "启用自动战斗和二倍速检测"
 msgstr ""
 
-#: app/content/settings/game.py:188
+#: app/content/settings/game.py:237
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr ""
 
@@ -7587,7 +7623,7 @@ msgstr ""
 msgid "云游戏"
 msgstr ""
 
-#: module/settings_registry.py:153
+#: module/settings_registry.py:159
 msgid "交互"
 msgstr ""
 
@@ -7659,7 +7695,7 @@ msgstr ""
 msgid "使用截图、兑换码和角色面板导出等工具。"
 msgstr ""
 
-#: module/settings_registry.py:160
+#: module/settings_registry.py:166
 msgid "停止任务（全局热键，支持后台）"
 msgstr ""
 
@@ -8323,7 +8359,7 @@ msgstr ""
 msgid "快捷键"
 msgstr ""
 
-#: module/settings_registry.py:154
+#: module/settings_registry.py:160
 msgid "战斗内角色详情"
 msgstr ""
 
@@ -8523,7 +8559,7 @@ msgstr ""
 msgid "显示用户名"
 msgstr ""
 
-#: module/settings_registry.py:161
+#: module/settings_registry.py:167
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr ""
 
@@ -8767,7 +8803,7 @@ msgstr ""
 msgid "画面"
 msgstr ""
 
-#: module/settings_registry.py:184
+#: module/settings_registry.py:190
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr ""
 
@@ -8799,7 +8835,7 @@ msgstr ""
 msgid "目标房间 ID，例如 !xxx:matrix.org"
 msgstr ""
 
-#: module/settings_registry.py:158
+#: module/settings_registry.py:164
 msgid "短信"
 msgstr ""
 
@@ -8811,7 +8847,7 @@ msgstr ""
 msgid "私聊用户 ID"
 msgstr ""
 
-#: module/settings_registry.py:155
+#: module/settings_registry.py:161
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr ""
 
@@ -8887,7 +8923,7 @@ msgstr ""
 msgid "自动复制"
 msgstr ""
 
-#: module/settings_registry.py:159
+#: module/settings_registry.py:165
 msgid "自动战斗"
 msgstr ""
 
@@ -8895,7 +8931,7 @@ msgstr ""
 msgid "自动识别 Windows 本地客户端的按键，缺失时使用以下设置"
 msgstr ""
 
-#: module/settings_registry.py:152
+#: module/settings_registry.py:158
 msgid "自动识别游戏按键"
 msgstr ""
 

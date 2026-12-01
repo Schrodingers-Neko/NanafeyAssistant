@@ -18,6 +18,39 @@ from .sophon import api, local, manifest, repair, update, verify
 
 CACHE = ".nanafey-chunks"
 
+# Download settings (Settings → 游戏 → 游戏文件).
+THREADS_KEY = "download_threads"
+SPEED_KEY = "download_speed_limit"     # MB/s; 0 = no limit
+CACHE_KEY = "download_cache_dir"       # "" = CACHE inside the game folder
+THREADS_RANGE = (1, 32)
+DEFAULT_THREADS = 8
+SPEED_RANGE = (0, 1000)
+
+
+@dataclass(frozen=True)
+class DownloadSettings:
+    workers: int = DEFAULT_THREADS
+    limit: int = 0          # Bytes per second; 0 = no limit
+    cache_root: str = ""    # A folder of the user's choosing, or "" for the game folder
+
+
+def _number(config, key, default, low, high):
+    try:
+        value = int(config.get_value(key))
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return max(low, min(high, value))
+
+
+def download_settings(config) -> DownloadSettings:
+    """The user's download settings; anything unreadable falls back to the default."""
+    root = config.get_value(CACHE_KEY) or ""
+    root = root.strip() if isinstance(root, str) else ""
+    if root and not os.path.isabs(root):
+        root = ""
+    return DownloadSettings(_number(config, THREADS_KEY, DEFAULT_THREADS, *THREADS_RANGE),
+                            _number(config, SPEED_KEY, 0, *SPEED_RANGE) * 1024 * 1024, root)
+
 
 class Busy(RuntimeError):
     """The game or HNAUnlocker is running, so files can't be replaced now. args[0] is the reason code."""
@@ -31,9 +64,36 @@ def game_folder(config) -> str | None:
     return os.path.dirname(path)
 
 
-def cache_folder(folder):
-    """Downloaded chunks wait here, on the game's own drive, until an update or repair has used them."""
+def _folder_key(folder):
+    return hashlib.md5(os.path.normcase(os.path.abspath(folder)).encode("utf-8")).hexdigest()[:16]
+
+
+def cache_folder(folder, root=""):
+    """Downloaded chunks wait here until an update or repair has used them: in the game folder, or under
+    the folder the user chose (one subfolder per game folder, so two clients never share chunks)."""
+    if root:
+        return os.path.join(root, f"nanafey-chunks-{_folder_key(folder)}")
     return os.path.join(folder, CACHE)
+
+
+def _cache_for(folder, settings: DownloadSettings):
+    """The cache to use now: the chosen one when it can be created, else the game folder's (logged)."""
+    if settings.cache_root:
+        chosen = cache_folder(folder, settings.cache_root)
+        try:
+            os.makedirs(chosen, exist_ok=True)
+            return chosen
+        except OSError as error:
+            from module.logger import log
+            log.warning(f"下载缓存位置不可用，改用游戏文件夹：{type(error).__name__}")
+    return cache_folder(folder)
+
+
+def _get_for(get, settings: DownloadSettings, cancelled):
+    if get is not None or not settings.limit:
+        return get
+    from .sophon.throttle import limited_get
+    return limited_get(settings.limit, cancelled=cancelled)
 
 
 def version_key(tag):
@@ -139,8 +199,7 @@ def ensure_idle():
 
 def _lock_path(folder):
     from utils import paths
-    key = hashlib.md5(os.path.normcase(os.path.abspath(folder)).encode("utf-8")).hexdigest()[:16]
-    return os.path.join(paths.cache_dir(), "game_files", f"{key}.lock")
+    return os.path.join(paths.cache_dir(), "game_files", f"{_folder_key(folder)}.lock")
 
 
 @contextmanager
@@ -181,35 +240,43 @@ def run_verify(folder, remote: Remote, *, full=True, progress=None, cancelled=la
     return verify.verify(folder, expected(remote), full=full, progress=progress, cancelled=cancelled)
 
 
-def run_repair(folder, problems, remote: Remote, *, get=None, progress=None, cancelled=lambda: False):
+def run_repair(folder, problems, remote: Remote, *, get=None, progress=None, cancelled=lambda: False,
+               settings: DownloadSettings | None = None):
     """Raises Busy while the game or HNAUnlocker runs."""
     ensure_idle()
+    settings = settings or DownloadSettings()
     # Its own part of the cache: clearing it after a repair mustn't throw away a pre-download.
-    cache = os.path.join(cache_folder(folder), "repair")
+    cache = os.path.join(_cache_for(folder, settings), "repair")
     with files_lock(folder):
         result = repair.repair(folder, problems, remote.assets, remote.manifest, remote.plugins,
-                               cache=cache, get=get, progress=progress, cancelled=cancelled)
+                               cache=cache, get=_get_for(get, settings, cancelled), workers=settings.workers,
+                               progress=progress, cancelled=cancelled)
     if result.ok:
         shutil.rmtree(cache, ignore_errors=True)
     return result
 
 
-def run_update(folder, remote: Remote, *, get=None, progress=None, cancelled=lambda: False):
+def run_update(folder, remote: Remote, *, get=None, progress=None, cancelled=lambda: False,
+               settings: DownloadSettings | None = None):
     """Raises Busy while the game or HNAUnlocker runs."""
     ensure_idle()
+    settings = settings or DownloadSettings()
     with files_lock(folder):
         old_md5, old_assets = installed_records(folder, remote, get=get)
         return update.update(folder, remote.assets, remote.manifest, remote.plugins, version=remote.version,
-                             old_md5=old_md5, old_assets=old_assets, cache=cache_folder(folder), get=get,
+                             old_md5=old_md5, old_assets=old_assets, cache=_cache_for(folder, settings),
+                             get=_get_for(get, settings, cancelled), workers=settings.workers,
                              progress=progress, cancelled=cancelled, refuse=repair.refuse_reason)
 
 
 def run_predownload(folder, server, pre: api.Branch, installed: Remote, *, get=None, progress=None,
-                    cancelled=lambda: False):
+                    cancelled=lambda: False, settings: DownloadSettings | None = None):
     """Download the pre-download build's new chunks into the cache; `installed` is the current build."""
+    settings = settings or DownloadSettings()
     target = fetch_remote(server, pre, get=get, plugins=False)
     old_md5 = {asset.name: asset.md5 for asset in installed.assets if not asset.is_directory}
     with files_lock(folder):
         return update.predownload(folder, target.assets, target.manifest, old_md5=old_md5,
-                                  old_assets=installed.assets, cache=cache_folder(folder), get=get,
+                                  old_assets=installed.assets, cache=_cache_for(folder, settings),
+                                  get=_get_for(get, settings, cancelled), workers=settings.workers,
                                   progress=progress, cancelled=cancelled)

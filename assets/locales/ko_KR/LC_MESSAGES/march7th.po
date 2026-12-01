@@ -588,7 +588,7 @@ msgstr "런처를 통한 게임 업데이트"
 msgid "米哈游启动器路径"
 msgstr "HoYoPlay 런처 경로"
 
-#: app/content/settings/game.py:50
+#: app/content/settings/game.py:84
 msgid "启动游戏超时时间（分）"
 msgstr "게임 시작 타임아웃 (분)"
 
@@ -660,11 +660,11 @@ msgstr "예약 임무"
 msgid "定时任务时间"
 msgstr "예약 임무 시간"
 
-#: app/content/settings/game.py:58
+#: app/content/settings/game.py:92
 msgid "游戏刷新时间"
 msgstr "게임 리셋 시간"
 
-#: app/content/settings/game.py:59
+#: app/content/settings/game.py:93
 msgid "用于判断游戏每日刷新及任务状态，默认凌晨四点"
 msgstr "게임 일일 초기화 및 작업 상태 판단에 사용, 기본값 오전 4시"
 
@@ -728,7 +728,7 @@ msgstr "오류 알림만 푸시"
 msgid "消息推送格式"
 msgstr "알림 푸시 형식"
 
-#: app/content/settings/game.py:187
+#: app/content/settings/game.py:236
 msgid "启用自动战斗和二倍速检测"
 msgstr "자동 전투 및 2배속 감지 활성화"
 
@@ -763,11 +763,11 @@ msgstr "OpenVINO (CPU)"
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime (CPU)"
 
-#: app/content/settings/game.py:166
+#: app/content/settings/game.py:215
 msgid "启用自动修改分辨率并关闭自动 HDR"
 msgstr "자동 해상도 변경 및 자동 HDR 끄기 활성화"
 
-#: app/content/settings/game.py:167
+#: app/content/settings/game.py:216
 msgid "通过软件启动游戏会自动修改 1920x1080 分辨率并关闭自动 HDR，不影响手动启动游戏（支持国服和国际服）"
 msgstr "소프트웨어로 게임 시작 시 1920x1080 및 자동 HDR 끄기 적용. 수동 실행 시 영향 없음 (중국/글로벌 서버 지원)"
 
@@ -804,7 +804,7 @@ msgstr "채팅방 참여"
 msgid "QQ群"
 msgstr "QQ 그룹"
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:408
 msgid "检查更新"
 msgstr "업데이트 확인"
 
@@ -1281,7 +1281,7 @@ msgstr "가챠 기록 비우기"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "가챠 기록을 비우시겠습니까? 이 작업은 취소할 수 없습니다."
 
-#: module/settings_registry.py:155
+#: module/settings_registry.py:161
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "비술 (개척력 소모 및 버전 행사 일정에만 유효)"
 
@@ -1293,11 +1293,11 @@ msgstr "지도"
 msgid "跃迁"
 msgstr "워프"
 
-#: module/settings_registry.py:159
+#: module/settings_registry.py:165
 msgid "自动战斗"
 msgstr "자동 전투"
 
-#: module/settings_registry.py:160
+#: module/settings_registry.py:166
 msgid "停止任务（全局热键，支持后台）"
 msgstr "임무 중지 (전역 단축키, 백그라운드 지원)"
 
@@ -3729,7 +3729,7 @@ msgstr "확인"
 msgid "重返未来 M9A"
 msgstr "리버스: 1999 M9A"
 
-#: module/settings_registry.py:158
+#: module/settings_registry.py:164
 msgid "短信"
 msgstr "문자 메시지"
 
@@ -4509,7 +4509,7 @@ msgstr "이미 최신 버전입니다"
 msgid "Mirror酱 API 请求失败"
 msgstr "Mirror API 요청 실패"
 
-#: app/content/game_files.py:320
+#: app/content/game_files.py:321
 msgid "正在准备更新"
 msgstr "업데이트 준비 중"
 
@@ -5252,7 +5252,7 @@ msgstr "{stop} 중지 · {pause} 일시 중지"
 msgid "继续任务"
 msgstr "임무 재개"
 
-#: module/settings_registry.py:161
+#: module/settings_registry.py:167
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "임무 일시 중지/재개 (전역 단축키, 백그라운드 지원)"
 
@@ -5583,7 +5583,7 @@ msgstr ""
 msgid "{error}（详情见日志）"
 msgstr "{error} (자세한 내용은 로그 참조)"
 
-#: app/content/settings/game.py:160
+#: app/content/settings/game.py:209
 msgid "启动器路径"
 msgstr "런처 경로"
 
@@ -5596,7 +5596,7 @@ msgstr "미호요 런처"
 msgid "HoYoPlay"
 msgstr "HoYoPlay"
 
-#: app/content/settings/game.py:21
+#: app/content/settings/game.py:55
 msgid "选择启动器路径"
 msgstr "런처 경로 선택"
 
@@ -5930,27 +5930,27 @@ msgstr ""
 "전체 작업 성공 5초 후 종료하며, 게임 종료와 함께 사용할 수 있습니다.\n"
 "시간 예약 작업이 활성화되어 있거나 후속 동작 대기 중이면 종료하지 않습니다."
 
-#: app/content/settings/game.py:180
+#: app/content/settings/game.py:229
 msgid "启用游戏优化"
 msgstr "게임 최적화 활성화"
 
 msgid "展开配置自动战斗、分辨率与临时画质；关闭总开关不会清除各项设置"
 msgstr "펼쳐서 자동 전투, 해상도, 임시 그래픽을 설정합니다. 전체 스위치를 꺼도 개별 설정은 유지됩니다"
 
-#: app/content/settings/game.py:173
+#: app/content/settings/game.py:222
 msgid "任务期间自动降低画质"
 msgstr "작업 중 그래픽 품질 일시적으로 낮추기"
 
-#: app/content/settings/game.py:174
+#: app/content/settings/game.py:223
 msgid "默认关闭，仅调整助手启动的 Windows 本地游戏；恢复的画质在重启游戏后生效"
 msgstr ""
 "기본값은 꺼짐입니다. 도우미가 실행한 Windows 로컬 게임에만 적용되며, 복원된 그래픽은 게임을 다시 시작한 후 적용됩니다"
 
-#: app/content/settings/game.py:34
+#: app/content/settings/game.py:68
 msgid "启用临时降低画质前请确认"
 msgstr "임시 그래픽 품질 저하를 활성화하기 전에 확인하세요"
 
-#: app/content/settings/game.py:35
+#: app/content/settings/game.py:69
 msgid ""
 "此功能仅在执行任务时，由助手启动 Windows 本地游戏才生效；云游戏和已经运行的游戏不会调整。\n"
 "\n"
@@ -6963,11 +6963,11 @@ msgstr "남은 자원을 기본 던전에 사용합니다."
 msgid "游戏连接"
 msgstr "게임 연결"
 
-#: app/content/settings/game.py:181
+#: app/content/settings/game.py:230
 msgid "控制自动战斗检测及本地游戏的分辨率与画质调整"
 msgstr "자동 전투 감지와 로컬 게임의 해상도 및 그래픽 조정을 제어합니다."
 
-#: app/content/settings/game.py:188
+#: app/content/settings/game.py:237
 msgid "战斗时检测并补开自动战斗和二倍速"
 msgstr "전투 중 자동 전투와 2배속을 확인하고 필요하면 켭니다."
 
@@ -7238,15 +7238,15 @@ msgstr "긴 밤"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "열차 보급 팝업에서 제한 시간 안에 메인 화면으로 돌아가지 못했습니다. 게임에서 보상을 받았는지 확인하세요."
 
-#: module/settings_registry.py:152
+#: module/settings_registry.py:158
 msgid "自动识别游戏按键"
 msgstr "게임 키 설정 자동 감지"
 
-#: module/settings_registry.py:153
+#: module/settings_registry.py:159
 msgid "交互"
 msgstr "상호작용"
 
-#: module/settings_registry.py:154
+#: module/settings_registry.py:160
 msgid "战斗内角色详情"
 msgstr "전투 중 캐릭터 상세 정보"
 
@@ -7716,7 +7716,7 @@ msgstr "SD 캐릭터 표시"
 msgid "晚上好，开拓者"
 msgstr "좋은 저녁이에요, 개척자"
 
-#: app/content/game_files.py:424
+#: app/content/game_files.py:426
 msgid "暂停"
 msgstr "일시 정지"
 
@@ -8714,7 +8714,7 @@ msgstr "특수 아이템 수령"
 msgid "用于“回忆一”的队伍配置"
 msgstr "기억 1단계에 사용할 파티"
 
-#: module/settings_registry.py:184
+#: module/settings_registry.py:190
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -12045,33 +12045,33 @@ msgstr "control_backend 값 {value}이(가) 잘못되었습니다. local을 선�
 msgid "无效的 ui_profile：{value}，可选值为 pc_1080"
 msgstr "ui_profile 값 {value}이(가) 잘못되었습니다. pc_1080을 선택하세요."
 
-#: app/content/settings/game.py:90
+#: app/content/settings/game.py:124
 msgid "通过 HNAUnlocker 启动游戏"
 msgstr "HNAUnlocker로 게임 실행"
 
-#: app/content/settings/game.py:91
+#: app/content/settings/game.py:125
 msgid "启动游戏时应用帧率上限、视场角和防角色淡出。HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议"
 msgstr ""
 "게임을 실행할 때 프레임 상한, 시야각, 캐릭터 페이드 방지를 적용합니다. HNAUnlocker는 게임 프로세스를 수정하므로 이용 약관에"
 " 위반될 수 있습니다"
 
-#: app/content/settings/game.py:98
+#: app/content/settings/game.py:132
 msgid "帧率上限"
 msgstr "프레임 상한"
 
-#: app/content/settings/game.py:106
+#: app/content/settings/game.py:140
 msgid "视场角增量（度）"
 msgstr "시야각 증감(도)"
 
-#: app/content/settings/game.py:112
+#: app/content/settings/game.py:146
 msgid "防止角色淡出"
 msgstr "캐릭터 페이드 방지"
 
-#: app/content/settings/game.py:113
+#: app/content/settings/game.py:147
 msgid "低角度和近距离时保持角色不透明"
 msgstr "낮은 카메라 각도와 근거리에서도 캐릭터를 불투명하게 유지합니다"
 
-#: app/content/settings/game.py:133
+#: app/content/settings/game.py:167
 msgid "游戏退出后关闭 HNAUnlocker"
 msgstr "게임 종료 시 HNAUnlocker 닫기"
 
@@ -12079,7 +12079,7 @@ msgstr "게임 종료 시 HNAUnlocker 닫기"
 msgid "安装 HNAUnlocker 时发生意外错误：{error}"
 msgstr "HNAUnlocker 설치 중 예기치 않은 오류가 발생했습니다: {error}"
 
-#: app/content/game_files.py:377
+#: app/content/game_files.py:379
 msgid "未知版本"
 msgstr "알 수 없는 버전"
 
@@ -12212,11 +12212,11 @@ msgstr "설치가 취소되었습니다"
 msgid "安装需要重启电脑后才能完成，请重启后再试"
 msgstr "설치를 완료하려면 다시 시작해야 합니다. PC를 다시 시작한 후 다시 시도하세요"
 
-#: app/content/settings/game.py:119
+#: app/content/settings/game.py:153
 msgid "在后台运行 HNAUnlocker"
 msgstr "HNAUnlocker를 백그라운드에서 실행"
 
-#: app/content/settings/game.py:120
+#: app/content/settings/game.py:154
 msgid "不显示 HNAUnlocker 窗口和托盘图标，游戏退出时自动关闭；需要 HNAUnlocker 0.4.0 或以上"
 msgstr ""
 "HNAUnlocker 창과 트레이 아이콘을 표시하지 않고 게임이 종료되면 자동으로 닫힙니다. HNAUnlocker 0.4.0 이상이 "
@@ -12328,23 +12328,23 @@ msgstr ""
 "홈에서 게임 공식 영상 배경을 재생합니다(약 4 MB, 처음 켤 때 다운로드). 홈을 표시할 때만 재생하며 사용자 지정 이미지를 쓰면 "
 "재생하지 않습니다"
 
-#: app/content/settings/game.py:66
+#: app/content/settings/game.py:100
 msgid "无法判断所选客户端的服务器，自动时按国服处理"
 msgstr "선택한 클라이언트의 서버를 알 수 없어 자동일 때 중국 서버로 처리합니다"
 
-#: app/content/settings/game.py:68
+#: app/content/settings/game.py:102
 msgid "所选客户端：{server}"
 msgstr "선택한 클라이언트: {server}"
 
-#: app/content/settings/game.py:69
+#: app/content/settings/game.py:103
 msgid "决定主页资讯、账号和游戏下载使用哪个服务器"
 msgstr "홈 소식, 계정, 게임 다운로드에 사용할 서버입니다"
 
-#: app/content/settings/game.py:74
+#: app/content/settings/game.py:108
 msgid "游戏服务器"
 msgstr "게임 서버"
 
-#: app/content/settings/game.py:76
+#: app/content/settings/game.py:110
 msgid "自动（跟随客户端）"
 msgstr "자동(클라이언트 따름)"
 
@@ -12488,59 +12488,59 @@ msgstr "공식 서버에 연결할 수 없습니다. 네트워크를 확인한 �
 msgid "发生意外错误：{error}"
 msgstr "예기치 않은 오류가 발생했습니다: {error}"
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:408
 msgid "游戏版本"
 msgstr "게임 버전"
 
-#: app/content/game_files.py:407
+#: app/content/game_files.py:409
 msgid "校验"
 msgstr "검사"
 
-#: app/content/game_files.py:407
+#: app/content/game_files.py:409
 msgid "校验游戏文件"
 msgstr "게임 파일 검사"
 
-#: app/content/game_files.py:450
+#: app/content/game_files.py:452
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr "게임 파일의 누락이나 손상을 확인하고 공식 서버에서 복구합니다"
 
-#: app/content/game_files.py:446
+#: app/content/game_files.py:448
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr "{count}개 파일이 누락되었거나 손상되었습니다. 복구하려면 최대 {size}를 내려받아야 합니다"
 
-#: app/content/game_files.py:356
+#: app/content/game_files.py:357
 msgid "修复"
 msgstr "복구"
 
-#: app/content/game_files.py:371
+#: app/content/game_files.py:373
 msgid "检查官方服务器上是否有新版本"
 msgstr "공식 서버에 새 버전이 있는지 확인합니다"
 
-#: app/content/game_files.py:374
+#: app/content/game_files.py:376
 msgid "{version} 有补丁更新"
 msgstr "{version}에 패치 업데이트가 있습니다"
 
-#: app/content/game_files.py:376
+#: app/content/game_files.py:378
 msgid "可从 {installed} 更新到 {latest}"
 msgstr "{installed}에서 {latest}(으)로 업데이트할 수 있습니다"
 
-#: app/content/game_files.py:379
+#: app/content/game_files.py:381
 msgid "已暂停，已下载的部分会保留"
 msgstr "일시 중지됨. 내려받은 부분은 유지됩니다"
 
-#: app/content/game_files.py:381
+#: app/content/game_files.py:383
 msgid "已是最新版本 {version}"
 msgstr "최신 버전입니다({version})"
 
-#: app/content/game_files.py:383
+#: app/content/game_files.py:385
 msgid "可预下载 {version}"
 msgstr "{version} 사전 다운로드 가능"
 
-#: app/content/game_files.py:433
+#: app/content/game_files.py:435
 msgid "继续更新"
 msgstr "업데이트 계속"
 
-#: app/content/game_files.py:435
+#: app/content/game_files.py:437
 msgid "预下载"
 msgstr "사전 다운로드"
 
@@ -12654,15 +12654,15 @@ msgstr ""
 "\n"
 "업데이트 중에는 게임이나 HNAUnlocker를 실행하지 마세요. 다운로드가 끝나기 전에 취소하거나 오류가 나도 게임은 현재 버전으로 유지됩니다."
 
-#: app/content/game_files.py:331
+#: app/content/game_files.py:332
 msgid "正在准备预下载"
 msgstr "사전 다운로드 준비 중"
 
-#: app/content/game_files.py:352
+#: app/content/game_files.py:353
 msgid "修复游戏文件"
 msgstr "게임 파일 복구"
 
-#: app/content/game_files.py:353
+#: app/content/game_files.py:354
 msgid ""
 "将从官方服务器重新下载 {count} 个缺失或损坏的文件（最多 {size}），校验无误后替换。\n"
 "\n"
@@ -12672,11 +12672,11 @@ msgstr ""
 "\n"
 "복구 중에는 게임이나 HNAUnlocker를 실행하지 마세요."
 
-#: app/content/game_files.py:362
+#: app/content/game_files.py:364
 msgid "正在准备修复"
 msgstr "복구 준비 중"
 
-#: app/content/game_files.py:346
+#: app/content/game_files.py:347
 msgid "正在获取官方文件列表"
 msgstr "공식 파일 목록을 가져오는 중"
 
@@ -12700,19 +12700,19 @@ msgstr "게임 파일을 업데이트하거나 복구하는 중입니다. 완료
 msgid "另一个更新、修复或预下载正在进行（可能是计划任务），请等它完成"
 msgstr "다른 업데이트, 복구 또는 사전 다운로드가 진행 중입니다(예약 작업일 수 있음). 끝날 때까지 기다려 주세요"
 
-#: app/content/settings/game.py:144
+#: app/content/settings/game.py:178
 msgid "运行任务前自动更新游戏"
 msgstr "작업 실행 전에 게임 자동 업데이트"
 
-#: app/content/settings/game.py:145
+#: app/content/settings/game.py:179
 msgid "计划任务启动游戏前，如果官方有新版本就先更新；没能完成时使用已安装的版本继续运行"
 msgstr "작업이 게임을 시작하기 전에 공식 새 버전이 있으면 먼저 업데이트합니다. 완료하지 못하면 설치된 버전으로 계속 실행합니다"
 
-#: app/content/settings/game.py:153
+#: app/content/settings/game.py:187
 msgid "更新游戏时限（时）"
 msgstr "업데이트 제한 시간(시간)"
 
-#: app/content/settings/game.py:154
+#: app/content/settings/game.py:188
 msgid "自动更新超过这个时间就先停下，已下载的部分会保留，下次继续"
 msgstr "자동 업데이트가 이 시간을 넘기면 일단 멈춥니다. 내려받은 부분은 유지되어 다음에 이어서 진행합니다"
 
@@ -12800,11 +12800,11 @@ msgstr "HNAUnlocker가 게임에 대한 접근을 잃었습니다"
 msgid "它正在尝试还原所做的修改；在此期间不接受新设置"
 msgstr "변경 사항을 되돌리는 중이며 그동안 새 설정을 받지 않습니다"
 
-#: app/content/settings/game.py:126
+#: app/content/settings/game.py:160
 msgid "自动附加到已打开的游戏"
 msgstr "이미 열린 게임에 자동으로 연결"
 
-#: app/content/settings/game.py:127
+#: app/content/settings/game.py:161
 msgid ""
 "游戏不是由助手启动时（例如通过官方启动器），自动让 HNAUnlocker 附加到游戏；同一次游戏中失败后不再自动重试。需要 0.5.0 或以上"
 msgstr ""
@@ -13248,3 +13248,39 @@ msgstr "Miyoushe 연결"
 #: app/main_window.py:836
 msgid "正在使用「{name}」"
 msgstr "「{name}」 사용 중"
+
+#: app/content/settings/game.py:24
+msgid "下载缓存位置"
+msgstr "다운로드 캐시 위치"
+
+#: app/content/settings/game.py:34
+msgid "{folder}（更改后，已预下载的内容需要重新下载）"
+msgstr "{folder} (변경하면 미리 받은 내용은 다시 받아야 합니다)"
+
+#: app/content/settings/game.py:35
+msgid "游戏文件夹里的 .nanafey-chunks（默认）。磁盘空间不够时，可以换到别的磁盘"
+msgstr "게임 폴더의 .nanafey-chunks(기본값). 공간이 부족하면 다른 디스크로 바꿀 수 있습니다"
+
+#: app/content/settings/game.py:39
+msgid "选择下载缓存位置"
+msgstr "다운로드 캐시 위치 선택"
+
+#: app/content/settings/game.py:193
+msgid "下载线程数"
+msgstr "다운로드 스레드 수"
+
+#: app/content/settings/game.py:194
+msgid "更新、修复和预下载时同时下载的分块数。网络或硬盘较慢时可以调低"
+msgstr "업데이트·복구·사전 다운로드 시 동시에 받는 청크 수. 네트워크나 디스크가 느리면 낮추세요"
+
+#: app/content/settings/game.py:199
+msgid "下载限速（MB/s）"
+msgstr "다운로드 속도 제한(MB/s)"
+
+#: app/content/settings/game.py:200
+msgid "所有下载合计不超过这个速度；0 表示不限速。下一次下载开始时生效"
+msgstr "모든 다운로드 합계가 이 속도를 넘지 않습니다. 0은 제한 없음. 다음 다운로드부터 적용됩니다"
+
+#: app/content/settings/game.py:204
+msgid "不限速"
+msgstr "제한 없음"

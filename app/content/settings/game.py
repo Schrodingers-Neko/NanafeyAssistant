@@ -6,12 +6,46 @@ from app.card.switchsettingcard1 import SwitchSettingCard1
 from app.card.rangesettingcard1 import RangeSettingCard1
 from app.card.expandable_switch_setting_card import ExpandableSwitchSettingCard
 from app.card.comboboxsettingcard2 import ComboBoxSettingCard2
+from app.card.spinboxsettingcard1 import SpinBoxSettingCard1
 from module.config import cfg
 from app.common.mascot import Mascot
 from app.components.mascot_dialog import add_mascot
 from module.localization import tr
+import os
 import sys
 from app.content.keys import build_keys
+
+
+class DownloadCacheCard(PushSettingCard):
+    """Where downloaded chunks wait (an update's new files, a pre-download): the game folder by default,
+    or a folder on another disk with more room."""
+
+    def __init__(self, parent=None):
+        super().__init__(tr("选择…"), FIF.FOLDER, tr("下载缓存位置"), "", parent)
+        from app.overview.widgets import LinkButton
+        self.resetButton = LinkButton(tr("恢复默认"), self, size=13)
+        self.resetButton.clicked.connect(lambda: self.setFolder(""))
+        self.hBoxLayout.insertWidget(self.hBoxLayout.indexOf(self.button), self.resetButton)
+        self.hBoxLayout.insertSpacing(self.hBoxLayout.indexOf(self.button), 12)
+        self.clicked.connect(self.choose)
+        self._show(cfg.get_value("download_cache_dir") or "")
+
+    def _show(self, folder):
+        self.setContent(tr("{folder}（更改后，已预下载的内容需要重新下载）").format(folder=folder) if folder else
+                        tr("游戏文件夹里的 .nanafey-chunks（默认）。磁盘空间不够时，可以换到别的磁盘"))
+        self.resetButton.setVisible(bool(folder))
+
+    def choose(self):
+        folder = QFileDialog.getExistingDirectory(self.window(), tr("选择下载缓存位置"),
+                                                  cfg.get_value("download_cache_dir") or "")
+        if folder:
+            self.setFolder(os.path.normpath(folder))
+
+    def setFolder(self, folder):
+        if (cfg.get_value("download_cache_dir") or "") == folder:
+            return
+        cfg.set_value("download_cache_dir", folder)
+        self._show(folder)
 
 
 def build(host):
@@ -154,6 +188,21 @@ def build(host):
         tr("自动更新超过这个时间就先停下，已下载的部分会保留，下次继续"),
         parent=host.card_parent,
     )
+    from module.hna import game_files as files
+    host.downloadThreadsCard = SpinBoxSettingCard1(
+        "download_threads", FIF.SPEED_HIGH, tr("下载线程数"),
+        tr("更新、修复和预下载时同时下载的分块数。网络或硬盘较慢时可以调低"),
+        default=files.DEFAULT_THREADS, minimum=files.THREADS_RANGE[0], maximum=files.THREADS_RANGE[1],
+        parent=host.card_parent,
+    )
+    host.downloadSpeedLimitCard = SpinBoxSettingCard1(
+        "download_speed_limit", FIF.SPEED_MEDIUM, tr("下载限速（MB/s）"),
+        tr("所有下载合计不超过这个速度；0 表示不限速。下一次下载开始时生效"),
+        default=0, minimum=files.SPEED_RANGE[0], maximum=files.SPEED_RANGE[1],
+        parent=host.card_parent,
+    )
+    host.downloadSpeedLimitCard.spinBox.setSpecialValueText(tr("不限速"))
+    host.downloadCacheCard = DownloadCacheCard(host.card_parent)
     host.launcherPathCard = PushSettingCard(
         tr('修改'),
         FIF.GAME,

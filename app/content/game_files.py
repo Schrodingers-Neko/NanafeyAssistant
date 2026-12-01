@@ -316,7 +316,8 @@ class GameFilesService(QObject):
         latest = self._latest
 
         def work(progress, cancelled):
-            return game_files.run_update(status.folder, latest(), progress=progress, cancelled=cancelled)
+            return game_files.run_update(status.folder, latest(), progress=progress, cancelled=cancelled,
+                                         settings=game_files.download_settings(cfg))
         self._start("update", work, tr("正在准备更新"))
 
     def predownload(self):
@@ -327,7 +328,7 @@ class GameFilesService(QObject):
 
         def work(progress, cancelled):
             return game_files.run_predownload(status.folder, status.server, pre, latest(), progress=progress,
-                                              cancelled=cancelled)
+                                              cancelled=cancelled, settings=game_files.download_settings(cfg))
         self._start("predownload", work, tr("正在准备预下载"))
 
     def verify(self):
@@ -358,6 +359,7 @@ class GameFilesService(QObject):
 
         def work(progress, cancelled):
             return game_files.run_repair(folder, problems, remote, cancelled=cancelled,
+                                         settings=game_files.download_settings(cfg),
                                          progress=lambda done, total: progress((done, total)))
         self._start("repair", work, tr("正在准备修复"))
 

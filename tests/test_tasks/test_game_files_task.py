@@ -31,7 +31,7 @@ def test_update_game_reports_each_outcome(monkeypatch, notes):
     monkeypatch.setattr(game_files, "check", lambda config: (status(), "main", None))
     seen = {}
 
-    def run_update(folder, remote, *, progress, cancelled):
+    def run_update(folder, remote, *, progress, cancelled, settings=None):
         seen["remote"], seen["cancelled"] = remote, cancelled()
         progress("download", 1, 2, 1)
         return UpdateResult(version="0.76.0")
@@ -49,7 +49,7 @@ def test_update_game_reports_each_outcome(monkeypatch, notes):
 def test_the_time_limit_stops_the_update_and_keeps_the_run_going(monkeypatch, notes):
     monkeypatch.setattr(game_files, "check", lambda config: (status(), "main", None))
 
-    def run_update(folder, remote, *, progress, cancelled):
+    def run_update(folder, remote, *, progress, cancelled, settings=None):
         assert cancelled()  # The limit has passed already.
         return UpdateResult(version="0.76.0", cancelled=True)
 

@@ -247,3 +247,86 @@ def test_a_game_started_during_the_download_stops_the_update_before_the_swap(tmp
                            cache=str(cache), get=server(), refuse=lambda: "game_running")
     assert result.error == "game_running" and not result.updated
     assert snapshot(game) == before and (cache / "b2").is_file()  # Downloads are kept for the next try.
+
+
+# ── Download settings: threads, speed limit, cache location ─────────────────────────────────────────
+
+class _Config(dict):
+    def get_value(self, key, default=None):
+        return self.get(key, default)
+
+
+def test_download_settings_are_read_safely(tmp_path):
+    read = game_files.download_settings
+    assert read(_Config()) == game_files.DownloadSettings(8, 0, "")
+    assert read(_Config(download_threads=99, download_speed_limit=5, download_cache_dir=str(tmp_path))) == \
+        game_files.DownloadSettings(32, 5 * 1024 * 1024, str(tmp_path))
+    assert read(_Config(download_threads="x", download_speed_limit=-3, download_cache_dir="relative")) == \
+        game_files.DownloadSettings(8, 0, "")
+
+
+def test_a_chosen_cache_gets_one_folder_per_game_and_falls_back_when_unusable(tmp_path, monkeypatch):
+    game_a, game_b = tmp_path / "A", tmp_path / "B"
+    root = tmp_path / "cache"
+    a = game_files.cache_folder(str(game_a), str(root))
+    assert os.path.dirname(a) == str(root) and a != game_files.cache_folder(str(game_b), str(root))
+    assert game_files.cache_folder(str(game_a)) == os.path.join(str(game_a), game_files.CACHE)
+    settings = game_files.DownloadSettings(4, 0, str(root))
+    assert game_files._cache_for(str(game_a), settings) == a and os.path.isdir(a)
+    blocked = tmp_path / "file"
+    blocked.write_text("not a folder")
+    fallback = game_files._cache_for(str(game_a), game_files.DownloadSettings(4, 0, str(blocked)))
+    assert fallback == os.path.join(str(game_a), game_files.CACHE)
+
+
+def test_update_gets_the_threads_and_a_limited_download(tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(game_files, "ensure_idle", lambda: None)
+    monkeypatch.setattr(game_files, "installed_records", lambda folder, remote, get=None: ({}, ()))
+    monkeypatch.setattr(game_files.update, "update",
+                        lambda *args, **kwargs: seen.update(kwargs) or update.UpdateResult(version="1"))
+    remote = SimpleNamespace(assets=(), manifest=None, plugins=(), version="1")
+    settings = game_files.DownloadSettings(3, 2 * 1024 * 1024, str(tmp_path / "cache"))
+    game_files.run_update(str(tmp_path / "game"), remote, settings=settings)
+    assert seen["workers"] == 3 and seen["get"].limiter.rate == 2 * 1024 * 1024
+    assert seen["cache"].startswith(str(tmp_path / "cache"))
+    game_files.run_update(str(tmp_path / "game"), remote)
+    assert seen["workers"] == game_files.DEFAULT_THREADS and seen["get"] is None
+
+
+def test_the_rate_limiter_keeps_threads_under_the_limit():
+    from module.hna.sophon.throttle import RateLimiter
+    clock = {"now": 0.0}
+    slept = []
+
+    def sleep(seconds):
+        slept.append(seconds)
+        clock["now"] += seconds
+
+    limiter = RateLimiter(1000, clock=lambda: clock["now"], sleep=sleep)
+    assert limiter.take(1000)          # A full second's worth is there at the start.
+    assert limiter.take(500)           # Then it has to wait about half a second.
+    assert 0.45 <= sum(slept) <= 0.55
+    assert not limiter.take(1000, cancelled=lambda: True)  # Cancel doesn't wait it out.
+
+
+def test_limited_get_streams_and_returns_a_response():
+    from module.hna.sophon.throttle import limited_get
+    body = b"x" * 200_000
+    closed = []
+    fake = SimpleNamespace(status_code=200, iter_content=lambda size: (body[i:i + size] for i in range(0, len(body), size)),
+                           close=lambda: closed.append(True))
+    get = limited_get(10 ** 9, base=lambda url, params=None, timeout=None, stream=False: fake)
+    response = get("https://cdn/chunk", timeout=5)
+    assert response.status_code == 200 and response.content == body and closed == [True]
+
+
+def test_space_is_checked_per_disk_when_the_cache_is_elsewhere(tmp_path, monkeypatch):
+    free = {"game": 100, "cache": 1000}
+    space = lambda path: SimpleNamespace(free=free["cache" if "cache" in str(path) else "game"])  # noqa: E731
+    monkeypatch.setattr(update, "SPACE_MARGIN", 0)
+    monkeypatch.setattr(update, "_same_disk", lambda a, b: False)
+    assert update._room(tmp_path / "game", tmp_path / "cache", 90, 900, space)
+    assert not update._room(tmp_path / "game", tmp_path / "cache", 101, 10, space)
+    monkeypatch.setattr(update, "_same_disk", lambda a, b: True)
+    assert not update._room(tmp_path / "game", tmp_path / "cache", 90, 900, space)

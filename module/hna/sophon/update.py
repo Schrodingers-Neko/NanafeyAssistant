@@ -308,6 +308,22 @@ def _swap(folder, staging, pairs, remove):
         return "rollback_failed" if broken else "swap_failed"
 
 
+def _same_disk(a, b):
+    try:
+        return os.stat(a).st_dev == os.stat(b).st_dev
+    except OSError:
+        return os.path.splitdrive(os.path.abspath(a))[0].lower() == os.path.splitdrive(os.path.abspath(b))[0].lower()
+
+
+def _room(folder, cache, stage_bytes, download_bytes, free_space):
+    """Enough free space for the staged files (next to the game) and the downloads (in the cache)?
+    The cache can live on another disk (Settings → 下载缓存位置)."""
+    if _same_disk(folder, cache):
+        return free_space(folder).free >= stage_bytes + download_bytes + SPACE_MARGIN
+    return (free_space(folder).free >= stage_bytes + SPACE_MARGIN
+            and free_space(cache).free >= download_bytes + SPACE_MARGIN)
+
+
 def update(folder, assets: tuple[Asset, ...], manifest: BuildManifest, plugins: tuple[Plugin, ...] = (), *,
            version, old_md5=None, old_assets=(), cache, get=None, workers=8, progress=None,
            cancelled=_never, free_space=shutil.disk_usage, clear_cache=True, refuse=lambda: "") -> UpdateResult:
@@ -328,7 +344,7 @@ def update(folder, assets: tuple[Asset, ...], manifest: BuildManifest, plugins: 
         plan = plan_update(folder, assets, plugins, old_md5=old_md5, cache=cache, progress=progress,
                            cancelled=cancelled)
         try:
-            if free_space(folder).free < plan.stage_bytes + plan.download_bytes + SPACE_MARGIN:
+            if not _room(folder, cache, plan.stage_bytes, plan.download_bytes, free_space):
                 result.error = "no_space"
                 return result
         except OSError:

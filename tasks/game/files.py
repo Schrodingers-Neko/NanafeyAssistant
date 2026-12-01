@@ -103,7 +103,8 @@ def update_game(config=cfg, *, limit=None):
     limit = time_limit(config) if limit is None else limit
     try:
         remote = game_files.fetch_remote(status.server, main)
-        result = game_files.run_update(folder, remote, progress=_Reporter("更新游戏"),
+        result = game_files.run_update(folder, remote, settings=game_files.download_settings(config),
+                                       progress=_Reporter("更新游戏"),
                                        cancelled=_cancelled(time.monotonic() + limit))
     except game_files.Busy as error:
         text = BUSY_TEXT.get(error.args[0], error.args[0])
@@ -161,7 +162,8 @@ def predownload_game(config=cfg, *, limit=None):
     limit = time_limit(config) if limit is None else limit
     try:
         installed = game_files.fetch_remote(status.server, main)
-        result = game_files.run_predownload(folder, status.server, pre, installed, progress=_Reporter("预下载"),
+        result = game_files.run_predownload(folder, status.server, pre, installed,
+                                            settings=game_files.download_settings(config), progress=_Reporter("预下载"),
                                             cancelled=_cancelled(time.monotonic() + limit))
     except game_files.Busy as error:
         log.warning(f"{BUSY_TEXT.get(error.args[0], error.args[0])}，本次跳过预下载")

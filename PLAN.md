@@ -388,8 +388,12 @@ ran from `main.py` on the real install (up to date, nothing to pre-download). A 
 (`game_files.files_lock`, in the cache folder, released by the OS if the holder dies) keeps the window
 and a scheduled run from updating, repairing or pre-downloading the same folder at once. Also fixed: the
 logger had no `exception()`, so the error paths of the HNAUnlocker installer card and the game-files jobs
-would have crashed instead of reporting. Still to do: download threads / speed limit / cache location
-settings, fresh install (step 8). An
+would have crashed instead of reporting. **Download settings (2026-12-01):** Settings → 游戏 → 游戏文件 has
+download threads (1–32, default 8), a speed limit shared by all threads (MB/s, 0 = none; a token bucket
+that streams each chunk) and the chunk cache's location (default `.nanafey-chunks` in the game folder; a
+chosen folder gets one subfolder per game folder, falls back to the game folder if it can't be created,
+and the update's space check then counts the staged files and the downloads on their own disks). Still
+to do: fresh install (step 8). An
 update between two real versions can only be tried on the next game release.
 
 **Testing reality:** verify and repair can be tried on the real install now. Update can only be tried
