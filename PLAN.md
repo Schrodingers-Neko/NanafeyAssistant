@@ -229,7 +229,8 @@ saved accounts.
   runs (it waits until it exits), once per session. Home shows "updating HNAUnlocker…" and Start Game
   waits; the Settings card and Home's "update to x.y.z" note remain for the cases it skips.
 - Open: account switching (step 6): the client's registry key is known, but it doesn't store a UID
-  under the value M7A reads, so account identity can't be verified yet.
+  under the value M7A reads, so account identity can't be verified yet. Launching with a Miyoushe/HoYoLAB
+  auth ticket would decide the account up front instead (M5 step 1, spike S7).
 
 ### M3 — Fufu-style Home and design
 
@@ -401,9 +402,52 @@ the official release.
 
 ### M5 — Accounts, check-in, gacha, daily note (mostly placeholders)
 
-1. Add **genshin.py**. HoYoLAB/Miyoushe login: QR, password (Geetest captcha opened in the user's
-   browser from a local page, avoiding QtWebEngine), and SMS. Store cookies encrypted with M7A's
-   `utils/encryption.py`.
+1. **Miyoushe / HoYoLAB sign-in, linked to game accounts** (plan of 2026-11-30, from comparing M7A's
+   game accounts with Fufu's `Services/Account`, `LoginQrWindow` and `AuthTicket`):
+   - **Two records, one link.**
+     - A *game account* (exists, `module/accounts`) stays the unit everything runs on. It's keyed by
+       game UID and server, and holds the registry login snapshot (`login.reg`), the optional client
+       password (`secret.bin`, DPAPI) and the per-account `plan.yaml` / `state.yaml`. Automation,
+       rotation and identity checks keep working on it.
+     - A *passport* is a Miyoushe (CN) or HoYoLAB (global) sign-in: `stuid`, `mid`, tokens (`stoken`,
+       `ltoken`, `cookie_token`, …), profile (nickname, avatar, frame) and a cached role list. It's
+       listed in `passports.yaml` with its secrets in `passports/<id>.bin` (DPAPI, like `secret.bin`).
+       A CN passport only pairs with the CN client, a HoYoLAB one with the global client.
+     - A game account gets an optional `passport:` field. It's linked automatically when a passport's
+       role list has a role with the same UID and server, or by hand (the role list for Nexus Anima may
+       not exist before release). A role with no game account can be added as one with a click.
+   - **What the user sees.** The sidebar avatar and the account lists show the linked passport's real
+     avatar (cached on disk) and nickname; without a link, or when the fetch fails, the blue initials
+     avatar stays. The Accounts page lists game accounts as today, each with a "Miyoushe/HoYoLAB" chip
+     when linked, plus a "Sign-ins" section: passports with Sign in, Refresh and Sign out, and their
+     Nexus Anima roles.
+   - **Logging into the game, in order of preference.**
+     1. Auth ticket: when the account has a linked passport and tickets are issued for `abc_cn` (S7),
+        get one (`createAuthTicketByGameBiz` for CN, `createAuthTicketBySToken` for global) and launch
+        with `login_auth_ticket=<ticket>`. The account is decided up front, so this doesn't depend on
+        reading the UID from the registry (S2).
+     2. Otherwise the registry snapshot write-back (today's switching).
+     3. Otherwise the client's own login page with the saved password.
+     After a run whose identity was confirmed, the snapshot is refreshed as today, so a ticket login
+     also leaves a fresh snapshot to fall back on.
+   - **Expiry.** Refresh the way Fufu's `TokenRefreshService` does: check `ltoken` / `cookie_token`,
+     and get new web cookies from `stoken` + `mid`. When `stoken` itself has expired, mark the passport
+     "sign in again", notify once, and fall back to the snapshot or password; a run only fails over it
+     for tasks that need the passport (check-in and the like).
+   - **Where features attach.** Per game role, run during account rotation through the linked passport:
+     check-in, daily note, data center, gacha history via an auth key. Per passport: Miyoushe
+     community check-in.
+   - **Order of work.**
+     1. Now (doesn't depend on the game): passport sign-in (QR and SMS for CN; password with the
+        Geetest captcha opened in the user's browser from a local page for HoYoLAB, avoiding
+        QtWebEngine), profile and avatar, manual linking, token refresh.
+     2. Spike S7, alongside: does `getUserGameRolesByCookie` return beta roles for `abc_cn`, and does
+        `createAuthTicketByGameBiz` issue tickets for it?
+     3. If tickets work: ticket-based switching with snapshot fallback (this closes M2 step 6 without
+        S2), then automatic linking from roles.
+     4. After the official release: check-in, daily note, data center and gacha history on the link.
+   - **Library.** genshin.py (MIT) as planned, after checking it covers CN QR login, profile info and
+     auth tickets; port the gaps from Fufu's C#, which does all three (and the device fingerprint).
 2. **Placeholder pages** reading "Available after the official release" for daily check-in,
    community check-in, the reward calendar, daily note, data center and calculator.
 3. **Gacha log:** re-target M7A's `module/gacha` (records, stats, UIGF export) to Nexus Anima pool
@@ -447,6 +491,7 @@ the official release.
 | S2 | Nexus Anima's registry value names for the login session and graphics settings. **Partly answered:** key `HKCU\Software\miHoYo\ABC` (CN beta), login session `MIHOYOSDK_ADL_PROD_CN_h3123967166`, Unity `Screenmanager *` values for resolution. Still unknown: where the client keeps the logged-in UID. | M2 |
 | S3 | Gacha endpoint and where the auth key lives (game web cache?). **Answered for the CN beta (2026-11-30): there is none to recover.** The history screen is drawn by the game, not a web page: opening and scrolling it wrote nothing to `webCaches` (`data_2` unchanged since 26 Nov), started no web view, and the game's only new HTTPS connection was to `abc-log-upload.mihoyo.com` (telemetry); the records come over the game server's UDP connection. Star Rail's method (cached `getGachaLog?authkey=…` in `data_2`, as M7A and Star Rail Station do) can't apply. Revisit at the official release: an official web history page or a Miyoushe/HoYoLAB key for `abc_cn` (`genAuthKey`) would make it possible. | M5 |
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
+| S7 | Does Miyoushe already know the beta? Does `getUserGameRolesByCookie` return roles for `abc_cn`, and does `createAuthTicketByGameBiz` (`login_auth_ticket=` launch, as Fufu does for Genshin) work for it? A yes to tickets closes M2 step 6 without S2. | M2, M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
 | S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |
 
