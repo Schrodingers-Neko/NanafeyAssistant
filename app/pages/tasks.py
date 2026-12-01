@@ -12,7 +12,7 @@ from app.overview.style import accent, brand, primary_button_qss, text_color, to
 from app.overview.widgets import ElidedLabel, IconTile, LinkButton, Pill
 from module.localization import tr
 from module.search import normalize
-from .common import STATUS_TONES, bare_switch, icon_of, is_evernight, secondary, style_primary
+from .common import STATUS_TONES, bare_switch, icon_of, secondary, style_primary
 
 GROUPS = ("每天", "每周", "按月和其他")
 # Task progress values the header can edit or reset, and their labels. Filled in with Nexus Anima tasks (M7).
@@ -107,12 +107,12 @@ class TaskRow(QWidget):
             painter.setBrush(QColor(c, c, c, 15 if self._selected else 8))
             painter.drawRoundedRect(QRectF(self.rect()), 6, 6)
         if self._selected:
-            painter.setBrush(accent(is_evernight()))
+            painter.setBrush(accent())
             painter.drawRoundedRect(QRectF(0, self.height() / 2 - 9, 3, 18), 1.5, 1.5)
         if self._overridden:
             # 名称后的小圆点；名称标签占满一列，圆点跟在文字后面。
             x = self.nameLabel.x() + min(self.nameLabel.width(), self.nameLabel.fontMetrics().horizontalAdvance(self.nameLabel.text())) + 9
-            painter.setBrush(brand(is_evernight()))
+            painter.setBrush(brand())
             painter.drawEllipse(QRectF(x - 3, self.nameLabel.geometry().center().y() - 2.5, 6, 6))
 
 
@@ -240,9 +240,6 @@ class ProgressRow(QWidget):
 
     def setValue(self, value):
         self.value.setText(_progress_text(self.key, value))
-        for button in (self.editButton, self.resetButton):
-            if button is not None:
-                button.setEvernight(is_evernight())
 
 
 class TaskHeader(SimpleCardWidget):
@@ -339,14 +336,13 @@ class TaskHeader(SimpleCardWidget):
             self.mainLayout.addWidget(self.actions, 0, Qt.AlignmentFlag.AlignTop)
 
     def restyle(self):
-        evernight = is_evernight()
-        self.tile.setIcon(icon_of(self.task.icon), "accent", evernight=evernight)
-        style_primary(self.runButton, evernight)
+        self.tile.setIcon(icon_of(self.task.icon), "accent")
+        style_primary(self.runButton)
 
     def refresh(self):
         status = self.model.status(self.task.id)
         available = self.model.available(self.task.id)
-        self.statusPill.setPill(status.text, STATUS_TONES.get(status.kind, "neutral"), evernight=is_evernight())
+        self.statusPill.setPill(status.text, STATUS_TONES.get(status.kind, "neutral"))
         self.joinSwitch.blockSignals(True)
         self.joinSwitch.setChecked(self.model.enabled(self.task.id))
         self.joinSwitch.blockSignals(False)

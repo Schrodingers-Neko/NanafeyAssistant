@@ -9,7 +9,7 @@ from qfluentwidgets import (CaptionLabel, FluentIcon, LineEdit, PrimaryPushButto
                             isDarkTheme, qconfig)
 
 from app.overview.style import animations_enabled
-from app.pages.common import Divider, border_color, is_evernight, secondary, style_primary
+from app.pages.common import Divider, border_color, secondary, style_primary
 from module.localization import tr
 from .rail import RADIUS, StepRail
 from .steps import DonePage, GameStep, NotifyStep, RunModeStep, ScheduleStep, TasksStep
@@ -255,9 +255,8 @@ class SetupDialog(QWidget):
             self.nextButton.setEnabled(page.nextEnabled())
 
     def _restyle(self, *_):
-        evernight = is_evernight()
         for button in (self.nextButton, self.runButton):
-            style_primary(button, evernight)
+            style_primary(button)
         for page in (*self.steps, self.donePage):
             if page is self.currentStep() and self._index >= 0:
                 page.enter()

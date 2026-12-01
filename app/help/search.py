@@ -9,7 +9,7 @@ from qfluentwidgets import CaptionLabel, ScrollArea, SubtitleLabel, isDarkTheme,
 from app.common.mascot import Mascot, load_mascot
 from app.overview.style import accent, css, text_color
 from app.overview.widgets import LinkButton
-from app.pages.common import Divider, is_evernight, secondary
+from app.pages.common import Divider, secondary
 from module.localization import tr
 from . import style
 
@@ -56,7 +56,7 @@ class HitRow(QWidget):
         self.titleLabel.setText(self.hit.section.title)
         self.titleLabel.setStyleSheet(f"color: {css(text_color())}; background: transparent;")
         self.snippetLabel.setStyleSheet(f"color: {css(text_color(secondary=True))}; background: transparent;")
-        self.snippetLabel.setText(marked(self.hit.snippet, self.hit.matches, css(accent(is_evernight()))))
+        self.snippetLabel.setText(marked(self.hit.snippet, self.hit.matches, css(accent())))
         self.snippetLabel.setVisible(bool(self.hit.snippet))
 
     def enterEvent(self, event):
@@ -120,7 +120,6 @@ class EmptyState(QWidget):
         self.suggestionRow.addStretch(1)
         for word in suggestions[:6]:
             button = LinkButton(word, self, size=13)
-            button.setEvernight(is_evernight())
             button.clicked.connect(lambda checked=False, w=word: self.suggestionClicked.emit(w))
             self.suggestionRow.addWidget(button)
             self.buttons.append(button)
@@ -130,8 +129,7 @@ class EmptyState(QWidget):
 
     def paintEvent(self, event):
         if self._pixmap is None:
-            self._pixmap = load_mascot(Mascot.SEARCH, self.MASCOT_HEIGHT, self.devicePixelRatioF(),
-                                       evernight=is_evernight())
+            self._pixmap = load_mascot(Mascot.SEARCH, self.MASCOT_HEIGHT, self.devicePixelRatioF())
         if self._pixmap is None or self._pixmap.isNull():
             return
         ratio = self._pixmap.devicePixelRatio() or 1

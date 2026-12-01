@@ -99,11 +99,10 @@ class StatCard(OverviewCard):
         self.unitLabel.setText(unit)
         self.unitLabel.setVisible(bool(unit))
 
-    def setNote(self, text, link_text="", target=None, *, evernight=False):
+    def setNote(self, text, link_text="", target=None):
         self.noteLabel.setFullText(text)
         self._target = target
         self.noteLink.setText(link_text)
-        self.noteLink.setEvernight(evernight)
         self.noteLink.setVisible(bool(link_text and target))
 
 
@@ -114,7 +113,6 @@ class PowerCard(StatCard):
         super().__init__(icon, parent)
         self._reading = None
         self._now = None
-        self._evernight = False
         self._elapsed = QElapsedTimer()
         self._timer = QTimer(self, singleShot=True)
         self._timer.setTimerType(Qt.TimerType.PreciseTimer)
@@ -123,16 +121,16 @@ class PowerCard(StatCard):
         self.badge.hide()
         self.valueRow.addWidget(self.badge, 0, Qt.AlignmentFlag.AlignVCenter)
 
-    def setReading(self, reading, now, *, unavailable=False, evernight=False):
+    def setReading(self, reading, now, *, unavailable=False):
         known = not unavailable and reading is not None and reading.value is not None
         self._reading = reading if known else None
-        self._now, self._evernight = now, evernight
+        self._now = now
         self._elapsed.start()
         self.setToolTip(tr("按上次记录的数值和每 6 分钟恢复 1 点估算，可能和游戏里差几点") if known else "")
         self._refresh()
         if not known:
             self.setValue("—", f"/ {getattr(reading, 'maximum', POWER_CAP)}")
-            self.meter.setFraction(0, brand(evernight))
+            self.meter.setFraction(0, brand())
             self.setNote(tr("暂时读不到开拓力") if unavailable else tr("运行一次清体力后显示"))
 
     def _refresh(self):
@@ -145,15 +143,15 @@ class PowerCard(StatCard):
         value = power_now(reading, now)
         left = next_power_in(reading, now)
         self.setValue(str(value), f"/ {reading.maximum}")
-        self.meter.setFraction(value / max(1, reading.maximum), brand(self._evernight))
+        self.meter.setFraction(value / max(1, reading.maximum), brand())
         note = tr("{time} 时为 {value}").format(time=format_when(reading.read_at, now), value=reading.value)
         if reading.value < reading.maximum:
             note = tr("约{time} 回满").format(time=format_when(reading.full_at, now)) + " · " + note
         self.setNote(note)
         if left is None:
-            self.badge.setFull(tr("已回满"), evernight=self._evernight)
+            self.badge.setFull(tr("已回满"))
             return
-        self.badge.setCountdown(math.ceil(left), 1 - left / SECONDS_PER_POWER, evernight=self._evernight)
+        self.badge.setCountdown(math.ceil(left), 1 - left / SECONDS_PER_POWER)
         if self.isVisible():
             self._timer.start(int(left * 1000) % 1000 + 10)  # 正好在跳秒之后
 
@@ -169,19 +167,18 @@ class PowerCard(StatCard):
 class PlanRow(QWidget):
     clicked = Signal(str)
 
-    def __init__(self, item, name_width, *, evernight=False, last=False, parent=None):
+    def __init__(self, item, name_width, *, last=False, parent=None):
         super().__init__(parent)
         self.item = item
         self._hover = False
         self._last = last
-        self._evernight = evernight
         self.setFixedHeight(40)
         if item.link:
             self.setCursor(Qt.CursorShape.PointingHandCursor)
         kind = PLAN_TONES.get(item.status, "neutral")
         muted = item.status in ("disabled", "unsupported")
         self.tile = IconTile(self)
-        self.tile.setIcon(resolve_icon(item.icon), "accent" if kind == "accent" else "neutral", evernight=evernight)
+        self.tile.setIcon(resolve_icon(item.icon), "accent" if kind == "accent" else "neutral")
         self.nameLabel = StrongBodyLabel(item.name, self)
         setFont(self.nameLabel, 14, QFont.Weight.DemiBold)
         self.nameLabel.setFixedWidth(name_width)
@@ -190,7 +187,7 @@ class PlanRow(QWidget):
         self.summaryLabel = secondary(ElidedLabel(self, size=13))
         self.summaryLabel.setFullText(item.summary)
         self.pill = Pill(self, height=22)
-        self.pill.setPill(item.status_text, kind, evernight=evernight)
+        self.pill.setPill(item.status_text, kind)
         self.chevron = IconWidget(CHEVRON, self)
         self.chevron.setFixedSize(10, 10)
         self.chevron.setVisible(bool(item.link))
@@ -225,7 +222,7 @@ class PlanRow(QWidget):
         painter.setPen(Qt.PenStyle.NoPen)
         rect = QRectF(self.rect()).adjusted(4, 2, -4, -2)
         if self.item.status == "running":
-            painter.setBrush(with_alpha(accent(self._evernight), 0.08))
+            painter.setBrush(with_alpha(accent(), 0.08))
             painter.drawRoundedRect(rect, 6, 6)
         if self._hover and self.item.link:
             painter.setBrush(QColor(255, 255, 255, 12) if isDarkTheme() else QColor(0, 0, 0, 9))
@@ -267,7 +264,6 @@ class PlanCard(OverviewCard):
         self.rows = []
         self._items = ()
         self._unavailable = False
-        self._evernight = False
         self._showFolded = False
         self.retranslateUi()
 
@@ -276,10 +272,9 @@ class PlanCard(OverviewCard):
         self.subtitleLabel.setFullText(tr("按当前设置，已完成和未开启的会自动跳过"))
         self._rebuild()
 
-    def setItems(self, items, *, unavailable=False, evernight=False):
+    def setItems(self, items, *, unavailable=False):
         self._items = tuple(items or ())
         self._unavailable = unavailable
-        self._evernight = evernight
         self._rebuild()
 
     def _toggleFolded(self):
@@ -299,13 +294,12 @@ class PlanCard(OverviewCard):
         name_width = max([metrics.horizontalAdvance(item.name) for item in items] or [0]) + 6
         name_width = max(72, min(name_width, 168))
         for index, item in enumerate(shown):
-            row = PlanRow(item, name_width, evernight=self._evernight, last=index == len(shown) - 1, parent=self)
+            row = PlanRow(item, name_width, last=index == len(shown) - 1, parent=self)
             row.clicked.connect(self._emitLink)
             self.rowsLayout.addWidget(row)
             self.rows.append(row)
         self.emptyLabel.setText(tr("暂时读不到完整运行清单") if self._unavailable else tr("完整运行没有要执行的项目"))
         self.emptyLabel.setVisible(not shown)
-        self.foldLink.setEvernight(self._evernight)
         if self._showFolded:
             self.foldLink.setText(tr("收起未开启的项目"))
         else:
@@ -320,10 +314,10 @@ STEP_GLYPHS = {
 
 
 class StepRow(QWidget):
-    def __init__(self, step, *, evernight=False, parent=None):
+    def __init__(self, step, *, parent=None):
         super().__init__(parent)
         icon, kind = STEP_GLYPHS.get(step.status, (FIF.REMOVE, "neutral"))
-        light, dark = self._colors(kind, evernight)
+        light, dark = self._colors(kind)
         self.glyph = IconWidget(icon.colored(light, dark), self)
         self.glyph.setFixedSize(12, 12)
         self.nameLabel = ElidedLabel(self, size=13)
@@ -337,11 +331,11 @@ class StepRow(QWidget):
         layout.addWidget(self.timeLabel)
 
     @staticmethod
-    def _colors(kind, evernight):
+    def _colors(kind):
         from .style import LIGHT, DARK
         if kind == "accent":
-            return QColor(LIGHT.evernight_accent if evernight else LIGHT.deep_pink), \
-                QColor(DARK.evernight_accent if evernight else DARK.deep_pink)
+            return QColor(LIGHT.deep), \
+                QColor(DARK.deep)
         if kind in ("success", "error", "warning"):
             return QColor(getattr(LIGHT, kind)), QColor(getattr(DARK, kind))
         return QColor(138, 138, 138), QColor(160, 160, 160)
@@ -383,13 +377,12 @@ class LastRunCard(OverviewCard):
         self.titleLabel.setText(tr("上次运行"))
         self.logLink.setText(tr("查看日志") + " ›")
 
-    def setRun(self, run, now, *, unavailable=False, evernight=False):
+    def setRun(self, run, now, *, unavailable=False):
         for row in self._steps:
             self.stepsLayout.removeWidget(row)
             row.hide()
             row.deleteLater()
         self._steps = []
-        self.logLink.setEvernight(evernight)
         if run is None:
             self._link = None
             self.resultPill.hide()
@@ -399,7 +392,7 @@ class LastRunCard(OverviewCard):
             self.errorLabel.hide()
             return
         self._link = run.link
-        self.resultPill.setPill(result_label(run.status), RESULT_TONES.get(run.status, "neutral"), evernight=evernight)
+        self.resultPill.setPill(result_label(run.status), RESULT_TONES.get(run.status, "neutral"))
         self.resultPill.show()
         self.logLink.setVisible(bool(run.link))
         parts = []
@@ -412,7 +405,7 @@ class LastRunCard(OverviewCard):
             parts.append(tr("{trigger}触发").format(trigger=trigger_label(run.trigger)))
         self.metaLabel.setFullText(" · ".join(part for part in parts if part))
         for step in run.steps[:self.MAX_STEPS]:
-            row = StepRow(step, evernight=evernight, parent=self)
+            row = StepRow(step, parent=self)
             self.stepsLayout.addWidget(row)
             self._steps.append(row)
         hidden = len(run.steps) - self.MAX_STEPS
@@ -454,13 +447,12 @@ class ShortcutsCard(OverviewCard):
         self.titleLabel.setText(tr("快捷启动"))
         self.editLink.setText(tr("编辑"))
 
-    def setShortcuts(self, shortcuts, *, hidden=False, unavailable=False, evernight=False, editable=True):
+    def setShortcuts(self, shortcuts, *, hidden=False, unavailable=False, editable=True):
         for button in self._buttons:
             self.grid.removeWidget(button)
             button.hide()
             button.deleteLater()
         self._buttons = []
-        self.editLink.setEvernight(evernight)
         self.editLink.setVisible(editable and not unavailable)
         shortcuts = tuple(shortcuts or ())
         self._buttons = [self._makeButton(shortcut) for shortcut in shortcuts]
@@ -513,11 +505,10 @@ class ShortcutsCard(OverviewCard):
 class CheckItem(QWidget):
     clicked = Signal(str)
 
-    def __init__(self, check, *, evernight=False, parent=None):
+    def __init__(self, check, *, parent=None):
         super().__init__(parent)
         self.check = check
         self._kind = CHECK_TONES.get(check.level, "info")
-        self._evernight = evernight
         icon = {"error": InfoBarIcon.ERROR, "warning": InfoBarIcon.WARNING}.get(self._kind, InfoBarIcon.INFORMATION)
         self.iconWidget = IconWidget(icon, self)
         self.iconWidget.setFixedSize(16, 16)
@@ -527,7 +518,6 @@ class CheckItem(QWidget):
         self.descriptionLabel = secondary(CaptionLabel(check.description, self))
         self.descriptionLabel.setWordWrap(True)
         self.link = LinkButton(tr("去设置"), self, size=13)
-        self.link.setEvernight(evernight)
         self.link.setVisible(bool(check.link))
         self.link.clicked.connect(lambda: self.clicked.emit(check.link))
         text = QVBoxLayout()
@@ -545,7 +535,7 @@ class CheckItem(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(tone(self._kind, self._evernight)[0])
+        painter.setBrush(tone(self._kind)[0])
         painter.drawRoundedRect(QRectF(self.rect()), 6, 6)
 
 
@@ -567,14 +557,14 @@ class ChecksCard(OverviewCard):
     def retranslateUi(self):
         self.titleLabel.setText(tr("建议检查"))
 
-    def setChecks(self, checks, *, unavailable=False, evernight=False):
+    def setChecks(self, checks, *, unavailable=False):
         for item in self._items:
             self.itemsLayout.removeWidget(item)
             item.hide()
             item.deleteLater()
         self._items = []
         for check in tuple(checks or ()):
-            item = CheckItem(check, evernight=evernight, parent=self)
+            item = CheckItem(check, parent=self)
             item.clicked.connect(self._emitLink)
             self.itemsLayout.addWidget(item)
             self._items.append(item)

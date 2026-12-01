@@ -1,11 +1,11 @@
-"""抽卡记录页的字号、配色和数字格式。颜色跟随主题和长夜彩蛋，每次绘制时重新取值。"""
+"""抽卡记录页的字号、配色和数字格式。颜色跟随主题，每次绘制时重新取值。"""
 from datetime import datetime
 
 from PySide6.QtGui import QColor, QFont
 from qfluentwidgets import getFont, isDarkTheme
 
 from app.overview.style import accent, palette, text_color, with_alpha
-from app.pages.common import border_color, is_evernight
+from app.pages.common import border_color
 
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 
@@ -21,19 +21,15 @@ def strong(size):
     return getFont(size, QFont.Weight.DemiBold)
 
 
-def evernight():
-    return is_evernight()
-
-
 def link():
     """链接和强调文字。"""
-    return accent(is_evernight())
+    return accent()
 
 
 def series():
     """柱、条和进度这类数据图形的颜色。"""
     colors = palette()
-    return QColor(colors.evernight_accent if is_evernight() else colors.chart_series)
+    return QColor(colors.chart_series)
 
 
 def series_track():
@@ -71,9 +67,7 @@ def hover_fill():
 
 def selected_colors():
     """选中的卡池胶囊：和主按钮同色。返回 (底色, 文字)。"""
-    if is_evernight():
-        return (QColor("#ec8087"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#ba3032"), QColor("#ffffff"))
-    return (QColor("#f5a3c7"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#c93a76"), QColor("#ffffff"))
+    return (QColor("#6cc0eb"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#2674b3"), QColor("#ffffff"))
 
 
 def chip_surface(hover=False):

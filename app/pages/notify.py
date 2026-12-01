@@ -15,7 +15,7 @@ from app.overview.style import accent, format_when, text_color, tone
 from app.overview.widgets import IconTile, LinkButton
 from module.channel_catalog import CHANNEL_BY_ID
 from module.localization import tr
-from .common import Divider, bare_switch, border_color, icon_of, is_evernight, secondary, style_primary, surface_color
+from .common import Divider, bare_switch, border_color, icon_of, secondary, style_primary, surface_color
 
 VISIBLE_TILES = 11
 
@@ -150,7 +150,7 @@ class ProviderTile(QWidget):
         painter.drawRoundedRect(rect, 6, 6)
         if self._added:
             painter.setOpacity(0.55)
-        color = accent(is_evernight()) if self._accent else text_color()
+        color = accent() if self._accent else text_color()
         size = 20
         self._icon.icon(color=color).paint(painter, int((self.width() - size) / 2), 14, size, size)
         painter.setPen(color)
@@ -334,7 +334,7 @@ class ChannelDialog(MessageBoxBase):
         added = channel_id in {row.channel.id for row in model.added()}
         self.editors, self.errors = {}, {}
         tile = IconTile(self.widget, size=36, icon_size=18)
-        tile.setIcon(icon_of(channel.icon), "accent", evernight=is_evernight())
+        tile.setIcon(icon_of(channel.icon), "accent")
         title = SubtitleLabel((tr("编辑 {name}") if added else tr("添加 {name}")).format(name=tr(channel.name)), self.widget)
         header = QHBoxLayout()
         header.setSpacing(12)
@@ -342,7 +342,6 @@ class ChannelDialog(MessageBoxBase):
         header.addWidget(title, 1)
         if channel.tutorial:
             tutorial = LinkButton(tr("查看教程"), self.widget, size=13)
-            tutorial.setEvernight(is_evernight())
             tutorial.clicked.connect(lambda: self.model.tutorial(channel_id))
             header.addWidget(tutorial)
         self.viewLayout.addLayout(header)
@@ -391,7 +390,7 @@ class ChannelDialog(MessageBoxBase):
         test.addWidget(self.testResult, 1)
         self.viewLayout.addLayout(test)
         self.yesButton.setText(tr("保存"))
-        style_primary(self.yesButton, is_evernight())
+        style_primary(self.yesButton)
         self.cancelButton.setText(tr("取消"))
         self.widget.setMinimumWidth(540)
         model.testFinished.connect(self._tested)

@@ -8,7 +8,6 @@ from app.common.mascot import Mascot, load_mascot
 from app.overview.star_track import paint_background, paint_star_track
 from app.overview.style import text_color
 from app.overview.widgets import Pill
-from app.pages.common import is_evernight
 
 RADIUS = 9  # 与对话框的圆角对齐
 
@@ -52,18 +51,16 @@ class UpdateBanner(QWidget):
         layout.addStretch(1)
 
     def setVersions(self, current, target):
-        evernight = is_evernight()
-        surface = QColor(0, 0, 0, 72) if isDarkTheme() or evernight else QColor(255, 255, 255, 235)
-        self.currentPill.setPill(current, "neutral", evernight=evernight, surface=surface)
-        self.targetPill.setPill(target, "accent", evernight=evernight, surface=surface)
+        surface = QColor(0, 0, 0, 72) if isDarkTheme() else QColor(255, 255, 255, 235)
+        self.currentPill.setPill(current, "neutral", surface=surface)
+        self.targetPill.setPill(target, "accent", surface=surface)
         self.versions.setVisible(bool(current and target))
 
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
         rect = QRectF(self.rect())
-        evernight = is_evernight()
-        mode = "evernight" if evernight else "dark" if isDarkTheme() else "light"
+        mode = "dark" if isDarkTheme() else "light"
         path = QPainterPath()
         path.moveTo(0, rect.height())
         path.lineTo(0, RADIUS)
@@ -77,6 +74,6 @@ class UpdateBanner(QWidget):
         paint_background(painter, rect, mode)
         paint_star_track(painter, rect, mode, center, fade_from=min(rect.width() * 0.42, 300))
         ratio = self.devicePixelRatioF()
-        pixmap = load_mascot(Mascot.GIFT, self.height() - 8, ratio, evernight=evernight)
+        pixmap = load_mascot(Mascot.GIFT, self.height() - 8, ratio)
         width, height = pixmap.width() / ratio, pixmap.height() / ratio
         painter.drawPixmap(QPointF(center - width / 2, rect.height() - height), pixmap)

@@ -5,7 +5,7 @@ from qfluentwidgets import (BodyLabel, CaptionLabel, LineEdit, MessageBoxBase, P
                             StrongBodyLabel, SubtitleLabel)
 
 from app.common.mascot import Mascot, load_mascot
-from app.pages.common import NoticeStrip, is_evernight, secondary, style_primary
+from app.pages.common import NoticeStrip, secondary, style_primary
 from module.localization import tr
 from .account_list import server_text
 from .avatar import Avatar
@@ -33,7 +33,7 @@ class AccountDialog(MessageBoxBase):
         self.mascotLabel = None
         if pose is not None:
             self.mascotLabel = QLabel(self.widget)
-            self.mascotLabel.setPixmap(load_mascot(pose, MASCOT_HEIGHT, self.devicePixelRatioF(), evernight=is_evernight()))
+            self.mascotLabel.setPixmap(load_mascot(pose, MASCOT_HEIGHT, self.devicePixelRatioF()))
             head.addWidget(self.mascotLabel, 0, Qt.AlignmentFlag.AlignTop)
         self.form = QVBoxLayout()
         self.form.setSpacing(8)
@@ -42,7 +42,7 @@ class AccountDialog(MessageBoxBase):
         self.widget.setMinimumWidth(width)
         self.yesButton.setText(yes)
         self.cancelButton.setText(tr("取消"))
-        style_primary(self.yesButton, is_evernight())
+        style_primary(self.yesButton)
 
     def setText(self, text):
         self.textLabel.setText(text)
@@ -55,7 +55,7 @@ class AccountDialog(MessageBoxBase):
 
     def addNotice(self, text, kind="warning"):
         notice = NoticeStrip(self.widget, kind=kind)
-        notice.setKind(kind, is_evernight())
+        notice.setKind(kind)
         notice.setText(text)
         self.form.addWidget(notice)
         return notice

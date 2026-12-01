@@ -7,7 +7,7 @@ from qfluentwidgets import BodyLabel, CaptionLabel, ComboBox, SimpleCardWidget, 
 from app.overview.style import accent, with_alpha
 from app.overview.widgets import ElidedLabel, IconTile
 from app.pages import style
-from app.pages.common import Divider, bare_switch, border_color, icon_of, is_evernight, secondary, surface_color
+from app.pages.common import Divider, bare_switch, border_color, icon_of, secondary, surface_color
 from app.pages.run_mode import ChoiceCard
 
 
@@ -19,7 +19,7 @@ def focus_ring(painter, rect, radius):
 
 def paint_choice(painter, rect, selected, hover, radius=8):
     """选中时浅强调色底加描边，和运行方式的大卡片一致。"""
-    color = accent(is_evernight())
+    color = accent()
     if selected:
         gradient = QLinearGradient(rect.topLeft(), rect.bottomLeft())
         gradient.setColorAt(0, with_alpha(color, 0.16 if isDarkTheme() else 0.09))
@@ -129,7 +129,7 @@ class TaskTile(QWidget):
         self.toggled.emit(self.taskId, on)
 
     def restyle(self):
-        self.tile.setIcon(self._icon, "accent" if self.isChecked() else "neutral", evernight=is_evernight())
+        self.tile.setIcon(self._icon, "accent" if self.isChecked() else "neutral")
         self.update()
 
     def enterEvent(self, event):

@@ -12,7 +12,7 @@ from app.common.theme_assets import application_icon_path
 from app.overview.greeting import MascotWidget
 from app.overview.star_track import COLORS, paint_background, paint_star_track, rgba
 from app.overview.widgets import LinkButton, Pill
-from app.pages.common import is_evernight, secondary, style_primary
+from app.pages.common import secondary, style_primary
 from module.localization import tr
 
 LOGO = 60
@@ -74,13 +74,11 @@ class AboutHeader(QWidget):
         self.restyle()
 
     def restyle(self, *_):
-        evernight = is_evernight()
-        self.logo.setPixmap(QIcon(application_icon_path(evernight)).pixmap(QSize(LOGO, LOGO), self.devicePixelRatioF()))
-        surface = QColor(0, 0, 0, 72) if isDarkTheme() or evernight else QColor(255, 255, 255, 235)
-        self.versionPill.setPill(self._version, "accent", evernight=evernight, surface=surface)
-        style_primary(self.updateButton, evernight)
-        self.changelogButton.setEvernight(evernight)
-        self.mascot.setPose(Mascot.FULL, evernight=evernight)
+        self.logo.setPixmap(QIcon(application_icon_path()).pixmap(QSize(LOGO, LOGO), self.devicePixelRatioF()))
+        surface = QColor(0, 0, 0, 72) if isDarkTheme() else QColor(255, 255, 255, 235)
+        self.versionPill.setPill(self._version, "accent", surface=surface)
+        style_primary(self.updateButton)
+        self.mascot.setPose(Mascot.FULL)
         self._place()
         self.update()
 
@@ -97,7 +95,7 @@ class AboutHeader(QWidget):
         painter = QPainter(self)
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
         rect = QRectF(self.rect())
-        mode = "evernight" if is_evernight() else "dark" if isDarkTheme() else "light"
+        mode = "dark" if isDarkTheme() else "light"
         path = QPainterPath()
         path.addRoundedRect(rect.adjusted(0.5, 0.5, -0.5, -0.5), 12, 12)
         painter.save()

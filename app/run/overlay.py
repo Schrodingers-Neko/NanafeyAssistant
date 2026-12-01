@@ -10,7 +10,6 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QFrame, QLabel
 from qfluentwidgets import qconfig
 
-from app.common.accent import accent_html
 from module.config import cfg
 from module.localization import tr
 
@@ -65,22 +64,22 @@ class GameLogOverlay(QWidget):
                 border-radius: 16px;
             }
             QLabel#gameLogOverlayTitle {
-                color: rgba(255, 244, 250, 240);
+                color: rgba(244, 250, 255, 240);
                 font-size: 14px;
                 font-weight: 700;
             }
             QLabel#gameLogOverlayBadge {
-                color: rgb(41, 22, 34);
-                background-color: rgba(241, 140, 185, 220);
+                color: rgb(14, 34, 50);
+                background-color: rgba(54, 148, 213, 220);
                 border-radius: 9px;
                 padding: 1px 8px;
                 font-size: 11px;
                 font-weight: 700;
             }
             QLabel#gameLogOverlayUpdateBadge {
-                color: rgba(255, 244, 250, 240);
-                background-color: rgba(241, 140, 185, 70);
-                border: 1px solid rgba(241, 140, 185, 190);
+                color: rgba(244, 250, 255, 240);
+                background-color: rgba(54, 148, 213, 70);
+                border: 1px solid rgba(54, 148, 213, 190);
                 border-radius: 9px;
                 padding: 1px 8px;
                 font-size: 11px;
@@ -99,7 +98,7 @@ class GameLogOverlay(QWidget):
                 background-color: transparent;
             }
             QLabel#gameLogOverlayHotkey {
-                color: rgba(255, 244, 250, 240);
+                color: rgba(244, 250, 255, 240);
                 font-size: 12px;
                 background-color: transparent;
             }
@@ -167,7 +166,7 @@ class GameLogOverlay(QWidget):
         self.hide()
 
     def _updateAccent(self):
-        self.panel.setStyleSheet(accent_html(self._panel_style))
+        self.panel.setStyleSheet(self._panel_style)
 
     def retranslateUi(self):
         """刷新现有浮窗的文案，不重建窗口或清空任务日志。"""

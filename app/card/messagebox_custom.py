@@ -6,12 +6,10 @@ from qfluentwidgets import (MessageBox, LineEdit, ComboBox, EditableComboBox, Da
                             isDarkTheme, PrimaryPushSettingCard, InfoBar, InfoBarPosition, PushButton, CheckBox, SimpleCardWidget,
                             TextBrowser, setCustomStyleSheet)
 from app.components.ascii_spin_box import AsciiSpinBox
-from app.common.accent import accent_html
 from app.common.mascot import Mascot
 from app.components.mascot_dialog import add_mascot
 from app.components.update_banner import UpdateBanner
 from app.overview.style import primary_button_qss
-from app.pages.common import is_evernight
 from qfluentwidgets import FluentIcon as FIF
 from typing import Optional
 from app.common.scroll_dialog import (SplitFadeDialogMixin, available_host_size,
@@ -258,7 +256,7 @@ class MessageBoxAnnouncement(MessageBoxImage):
 
 class MessageBoxHtml(MessageBox):
     def __init__(self, title: str, content: str, parent=None):
-        content = accent_html(content)
+        content = content
         super().__init__(title, content, parent)
 
         self.buttonLayout.removeWidget(self.yesButton)
@@ -282,8 +280,8 @@ class MessageBoxHtml(MessageBox):
 
 
 def style_card_button(card):
-    """设置卡上的主按钮换成和其他页面一致的深粉。"""
-    light, dark = primary_button_qss(is_evernight())
+    """设置卡上的主按钮换成和其他页面一致的深蓝。"""
+    light, dark = primary_button_qss()
     disabled = ("QPushButton:disabled { background-color: rgba(255, 255, 255, 0.16); border: none; color: rgba(255, 255, 255, 0.43); }"
                 if isDarkTheme() else
                 "QPushButton:disabled { background-color: rgb(205, 205, 205); border: none; color: rgba(255, 255, 255, 0.9); }")
@@ -308,7 +306,7 @@ class MessageBoxHtmlUpdate(SplitFadeDialogMixin, MessageBox):
     historyCancelled = Signal()
 
     def __init__(self, title: str, content: str, parent=None):
-        content = accent_html(content)
+        content = content
         super().__init__(title, content, parent)
 
         self.buttonLayout.removeWidget(self.yesButton)
@@ -404,10 +402,10 @@ class MessageBoxHtmlUpdate(SplitFadeDialogMixin, MessageBox):
         self._history_sections = (VersionNote(target, clean_release_body(latest_note)),)
         self.historyStatusLabel.setText(tr("正在加载历史更新记录……"))
         self.historyStatusLabel.show()
-        self.fullHistoryLabel.setText(accent_html(
-            '<style>a {color: #f18cb9; font-weight: bold;}</style>'
+        self.fullHistoryLabel.setText(
+            '<style>a {color: #3694d5; font-weight: bold;}</style>'
             '<a href="' + html.escape(changelog_url(target), quote=True) + '">'
-            + html.escape(tr("查看完整更新日志")) + '</a>'))
+            + html.escape(tr("查看完整更新日志")) + '</a>')
         self.fullHistoryLabel.show()
         # 在打开前预留高度，补充历史记录时不移动更新卡片和底部按钮。
         self._scroll.setFixedHeight(self._scroll.maximumHeight())
@@ -446,8 +444,8 @@ class MessageBoxHtmlUpdate(SplitFadeDialogMixin, MessageBox):
             f"### {section.version}\n\n{section.markdown}"
             for section in self._history_sections[:self._history_limit]
         )
-        self.contentLabel.setText(accent_html(
-            '<style>a {color: #f18cb9; font-weight: bold;}</style>' + markdown.markdown(body)))
+        self.contentLabel.setText(
+            '<style>a {color: #3694d5; font-weight: bold;}</style>' + markdown.markdown(body))
         remaining = len(self._history_sections) - self._history_limit
         if remaining > 0:
             self.moreHistoryButton.setText(tr("继续显示更早的更新记录（还有 {count} 份）").format(count=remaining))
@@ -488,7 +486,7 @@ class MessageBoxTutorial(MessageBox):
             line-height: 1.6;
         }
         h3 {
-            color: #f18cb9;
+            color: #3694d5;
             margin-top: 8px;
             margin-bottom: 4px;
         }
@@ -499,7 +497,7 @@ class MessageBoxTutorial(MessageBox):
             padding-bottom: 4px;
         }
         a {
-            color: #f18cb9;
+            color: #3694d5;
             font-weight: bold;
         }
         code {
@@ -517,8 +515,8 @@ class MessageBoxTutorial(MessageBox):
             margin-bottom: 4px;
         }
         .tip {
-            background-color: rgba(241, 140, 185, 0.1);
-            border-left: 3px solid #f18cb9;
+            background-color: rgba(54, 148, 213, 0.1);
+            border-left: 3px solid #3694d5;
             padding: 8px 12px;
             margin: 8px 0;
             border-radius: 0 4px 4px 0;
@@ -541,7 +539,7 @@ class MessageBoxTutorial(MessageBox):
 
         # 创建 TextBrowser 显示教程
         self.tutorialBrowser = TextBrowser(self)
-        self.tutorialBrowser.setText(accent_html(full_html))
+        self.tutorialBrowser.setText(full_html)
         self.tutorialBrowser.setOpenExternalLinks(True)
         self.tutorialBrowser.anchorClicked.connect(self._open_url)
         self.tutorialBrowser.setMinimumHeight(400)

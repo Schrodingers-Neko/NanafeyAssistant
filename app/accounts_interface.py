@@ -12,7 +12,7 @@ from .accounts.dialogs import (AddAccountDialog, ClearLoginDialog, CredentialsDi
                                RenameDialog)
 from .accounts.empty import EmptyAccounts
 from .accounts.panel import AccountPanel
-from .pages.common import NoticeStrip, is_evernight, refresh_on_restore, secondary, shared, style_primary
+from .pages.common import NoticeStrip, refresh_on_restore, secondary, shared, style_primary
 
 PANEL_WIDTH = 356
 
@@ -126,7 +126,7 @@ class AccountsInterface(QWidget):
         self.refresh()
 
     def _restyle(self, *_):
-        style_primary(self.runAllButton, is_evernight())
+        style_primary(self.runAllButton)
         if self.isVisible():
             self.refresh()
         self.update()
@@ -151,7 +151,7 @@ class AccountsInterface(QWidget):
         infos = self.model.accounts()
         active, reason = self.model.active(), self.model.unsupported_reason()
         problems = self.model.problems()
-        self.notice.setKind("warning", is_evernight())
+        self.notice.setKind("warning")
         self.notice.setText("\n".join(problems))
         self.notice.setAction(tr("打开账号文件夹"))
         self.notice.setVisible(bool(problems))

@@ -1,10 +1,10 @@
-"""各页自绘控件共用的字号、配色和小图形。颜色跟随主题和长夜彩蛋，每次绘制时重新取值。"""
+"""各页自绘控件共用的字号、配色和小图形。颜色跟随主题，每次绘制时重新取值。"""
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QPainterPath, QPen
 from qfluentwidgets import getFont, isDarkTheme
 
 from app.overview.style import accent, palette, text_color, tone, with_alpha
-from .common import border_color, is_evernight
+from .common import border_color
 
 MONO = ("Cascadia Mono", "Consolas", "Menlo", "DejaVu Sans Mono", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC")
 
@@ -25,13 +25,9 @@ def mono(size, weight=QFont.Weight.Normal):
     return result
 
 
-def evernight():
-    return is_evernight()
-
-
 def link():
     """链接和强调文字。"""
-    return accent(is_evernight())
+    return accent()
 
 
 def primary():
@@ -65,14 +61,12 @@ def inset_fill():
 
 def solid():
     """实心强调色和它上面的文字颜色，和主按钮一致。"""
-    if is_evernight():
-        return (QColor("#ec8087"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#ba3032"), QColor("#ffffff"))
-    return (QColor("#f5a3c7"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#c93a76"), QColor("#ffffff"))
+    return (QColor("#6cc0eb"), QColor("#1b1b1b")) if isDarkTheme() else (QColor("#2674b3"), QColor("#ffffff"))
 
 
 def status_colors(kind):
     """状态的 (底色, 前景色)。"""
-    return tone(kind, is_evernight())
+    return tone(kind)
 
 
 def status_line(kind):
@@ -81,7 +75,7 @@ def status_line(kind):
     named = {"success": colors.success, "warning": colors.warning, "error": colors.error, "info": colors.info}
     if kind in named:
         return QColor(named[kind])
-    return accent(is_evernight()) if kind == "accent" else faint()
+    return accent() if kind == "accent" else faint()
 
 
 def stroke(color, width=1.6):

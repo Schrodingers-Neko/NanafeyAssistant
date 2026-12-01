@@ -74,7 +74,7 @@ CHOICES = {
     'log_level': {'INFO': '简洁', 'DEBUG': '详细'},
     'notify_level': {'all': '推送所有通知', 'error': '仅推送错误通知'},
     'ocr_gpu_acceleration': {'auto': '自动', 'gpu': 'GPU', 'onnx_dml': 'ONNXRuntime（DirectML）', 'cpu': 'CPU', 'openvino_cpu': 'OpenVINO（CPU）', 'onnx_cpu': 'ONNXRuntime（CPU）'},
-    'ui_theme': {'auto': '跟随系统', 'light': '浅色', 'dark': '深色', 'evernight': '长夜'},
+    'ui_theme': {'auto': '跟随系统', 'light': '浅色', 'dark': '深色'},
     'update_source': {'GitHub': '海外源', 'MirrorChyan': 'Mirror 酱'},
     'window_memory': {'size': '记忆窗口大小', 'position': '记忆窗口位置', 'size_and_position': '记忆窗口大小和位置', 'none': '都不记忆'},
 }

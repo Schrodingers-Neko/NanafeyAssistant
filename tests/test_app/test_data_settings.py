@@ -8,7 +8,7 @@ from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import QApplication
 from qfluentwidgets import FluentIcon, FluentWindow, PushButton, Theme, qconfig, setTheme, setThemeColor
 
-from app.common.design_tokens import MARCH7TH_PINK
+from app.common.design_tokens import BRAND_COLOR
 
 from utils import data_migration, paths
 
@@ -50,7 +50,7 @@ def test_settings_and_migration_notices(qtbot, tmp_path, monkeypatch):
         window.setMicaEffectEnabled(False)
         window.setWindowIcon(QIcon(application_icon_path()))
         window.setWindowTitle("三月七小助手")
-        setThemeColor(MARCH7TH_PINK, save=False)
+        setThemeColor(BRAND_COLOR, save=False)
         page = SettingInterface(window)
         window.addSubInterface(page, FluentIcon.SETTING, "设置")
         window.resize(1080, 660)

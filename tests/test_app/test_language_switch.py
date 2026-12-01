@@ -120,13 +120,10 @@ def window(qtbot, monkeypatch, tmp_path, request):
     config['auto_detect_game_hotkeys_enable'] = False
     monkeypatch.setattr('app.card.autostart_setting_card.AutostartSettingCard.refreshState', lambda *_: None)
     monkeypatch.setattr('utils.uac_free.is_enabled', lambda: False)
-    config['evernight_unlocked'] = False
     # These tests drive Overview's greeting, logo and cards, so open it like a user who picked it at startup.
     config['startup_page'] = 'overview'
     # set_value 被替换为 Mock，重建的设置页会显示配置里的语言；固定初值，避免开发者本机的 ui_language 让切换落空。
     config['ui_language'] = 'auto'
-    if config.get('ui_theme') == 'evernight':
-        config['ui_theme'] = 'auto'
     options = dict(getattr(request, 'param', {}))
     real_tray = options.pop('test_tray', False)
     config.update(options)

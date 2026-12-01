@@ -10,7 +10,6 @@ from PySide6.QtGui import QFontMetricsF
 from PySide6.QtWidgets import QApplication
 from qfluentwidgets import PushButton, getFont, qconfig
 
-from app.common.design_tokens import EVERNIGHT_RED
 from module import localization
 from module.config import cfg
 from tests.test_app.test_language_switch import window, switch_language

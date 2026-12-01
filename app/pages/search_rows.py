@@ -9,7 +9,7 @@ from qfluentwidgets import CaptionLabel, getFont, isDarkTheme
 from app.overview.style import accent, css, text_color
 from app.overview.widgets import ElidedLabel, IconTile
 from module.search import normalize
-from .common import icon_of, is_evernight, secondary
+from .common import icon_of, secondary
 
 
 def highlight(text, query, color):
@@ -73,10 +73,9 @@ class ResultRow(QWidget):
         self.restyle()
 
     def restyle(self):
-        evernight = is_evernight()
-        self.tile.setIcon(icon_of(self.result.icon), "accent" if self._selected else "neutral", evernight=evernight)
+        self.tile.setIcon(icon_of(self.result.icon), "accent" if self._selected else "neutral")
         self.nameLabel.setText(f'<span style="color:{css(text_color())}">'
-                               f'{highlight(self.result.name, self._query, css(accent(evernight)))}</span>')
+                               f'{highlight(self.result.name, self._query, css(accent()))}</span>')
 
     def setSelected(self, selected):
         if self._selected != bool(selected):
@@ -106,5 +105,5 @@ class ResultRow(QWidget):
         painter.setBrush(QColor(c, c, c, 14 if self._selected else 8))
         painter.drawRoundedRect(QRectF(self.rect()).adjusted(4, 1, -4, -1), 6, 6)
         if self._selected:
-            painter.setBrush(accent(is_evernight()))
+            painter.setBrush(accent())
             painter.drawRoundedRect(QRectF(4, self.height() / 2 - 9, 3, 18), 1.5, 1.5)

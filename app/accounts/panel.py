@@ -3,7 +3,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout
 from qfluentwidgets import BodyLabel, CaptionLabel, FluentIcon, IconWidget, SimpleCardWidget, StrongBodyLabel
 
-from app.pages.common import Divider, NoticeStrip, bare_switch, is_evernight, secondary
+from app.pages.common import Divider, NoticeStrip, bare_switch, secondary
 from module.localization import tr
 from .account_list import AccountList
 
@@ -63,7 +63,7 @@ class AccountPanel(SimpleCardWidget):
         self.switch.setChecked(enabled)
         self.switch.blockSignals(False)
         self.switch.setEnabled(not reason or enabled)
-        self.notice.setKind("info", is_evernight())
+        self.notice.setKind("info")
         self.notice.setText(reason)
         self.notice.setVisible(bool(reason))
         self.noticeRow.setContentsMargins(12, 0, 12, 12 if reason else 0)

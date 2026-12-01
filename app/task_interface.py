@@ -14,7 +14,7 @@ from module.localization import tr
 from module.logger import log
 from app.content.account_model import AccountModel
 from .accounts.editing import EditingAccount
-from .pages.common import NoticeStrip, SectionView, is_evernight, secondary, shared
+from .pages.common import NoticeStrip, SectionView, secondary, shared
 from .pages.decorations import CardDecorations
 from .pages.tasks import ChecksCard, TaskHeader, TaskListPanel
 
@@ -72,11 +72,11 @@ class TaskPage(ScrollArea):
         try:
             self.header.refresh()
             notice = model.notice(task_id)
-            self.notice.setKind("warning", is_evernight())
+            self.notice.setKind("warning")
             self.notice.setText(notice)
             self.notice.setVisible(bool(notice))
             estimate = model.estimate(task_id)
-            self.estimate.setKind("info", is_evernight())
+            self.estimate.setKind("info")
             self.estimate.setVisible(estimate is not None)
             if estimate is not None:
                 self.estimate.setText(estimate.text)

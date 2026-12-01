@@ -94,19 +94,20 @@ def test_fixed_themes_stop_qt_following_the_system_color_scheme(window, monkeypa
     requested = []
     hints = Mock(setColorScheme=requested.append)
     monkeypatch.setattr(check_theme_change, 'QApplication', Mock(instance=lambda: Mock(styleHints=lambda: hints)))
-    monkeypatch.setattr(window._evernight, 'selected', False)
     for preference, expected in [('light', Qt.ColorScheme.Light), ('dark', Qt.ColorScheme.Dark),
                                  ('auto', Qt.ColorScheme.Unknown)]:
         cfg.config['ui_theme'] = preference
         check_theme_change.applyTheme(window)
         assert requested[-1] == expected, preference
-    cfg.config['ui_theme'] = 'evernight'
-    window._evernight.selected = True
+    cfg.config['ui_theme'] = 'evernight'  # The removed theme: saved configs follow the system now.
     check_theme_change.applyTheme(window)
-    assert requested[-1] == Qt.ColorScheme.Dark
+    assert requested[-1] == Qt.ColorScheme.Unknown
+    cfg.config['ui_theme'] = 'dark'
+    check_theme_change.applyTheme(window)
     # 系统主题事件不改动固定主题请求的配色。
     check_theme_change.applyTheme(window, Theme.LIGHT)
-    assert requested == [Qt.ColorScheme.Light, Qt.ColorScheme.Dark, Qt.ColorScheme.Unknown, Qt.ColorScheme.Dark]
+    assert requested == [Qt.ColorScheme.Light, Qt.ColorScheme.Dark, Qt.ColorScheme.Unknown,
+                         Qt.ColorScheme.Unknown, Qt.ColorScheme.Dark]
 
 
 def test_external_config_reload_applies_theme_and_updates_setting(window, monkeypatch):
@@ -127,7 +128,7 @@ def test_overview_refresh_allows_window_to_apply_external_settings(qtbot, tmp_pa
 
     # Arm the real window's file watcher before replacing a complete settings file.
     path = tmp_path / "config.yaml"
-    config = dict(cfg.config, ui_theme="light", evernight_unlocked=False, overview_show_mascot=True)
+    config = dict(cfg.config, ui_theme="light", overview_show_mascot=True)
     with path.open("w", encoding="utf-8") as stream:
         cfg.yaml.dump(config, stream)
     monkeypatch.setattr(cfg, "config", config.copy())

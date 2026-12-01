@@ -7,7 +7,7 @@ from qfluentwidgets import BodyLabel, CaptionLabel, isDarkTheme, qconfig, setFon
 from app.overview.greeting import MascotWidget
 from app.overview.star_track import COLORS, paint_star_track
 from app.pages import style
-from app.pages.common import is_evernight, secondary
+from app.pages.common import secondary
 
 WIDTH = 252
 MASCOT_MAX_WIDTH = 220  # 压扁变宽时也不超出左栏
@@ -133,7 +133,6 @@ class StepRail(QWidget):
         self.textLabel.setText(text)
 
     def setPose(self, pose, *, bounce=False):
-        """长夜月缺几个姿势，向导全程用三月七。"""
         if self.mascot.pose() is not pose:
             self.mascot.setPose(pose)
             if bounce:
@@ -161,7 +160,7 @@ class StepRail(QWidget):
         self._place()
 
     def _mode(self):
-        return "evernight" if is_evernight() else "dark" if isDarkTheme() else "light"
+        return "dark" if isDarkTheme() else "light"
 
     def _background(self):
         ratio = self.devicePixelRatioF() or 1.0

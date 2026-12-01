@@ -12,7 +12,7 @@ from app.common.mascot import Mascot
 from app.gacha.chips import Chip
 from app.overview.widgets import ElidedLabel, IconTile, LinkButton
 from app.pages import style
-from app.pages.common import Divider, NoticeStrip, bare_switch, icon_of, is_evernight, secondary
+from app.pages.common import Divider, NoticeStrip, bare_switch, icon_of, secondary
 from module.localization import tr
 from .widgets import CandidateRow, Choice, ElidedComboBox, FieldRow, Group, Notes, PowerTile, TaskTile
 
@@ -80,7 +80,7 @@ class Step(QWidget):
         self.leadLabel.setVisible(bool(lead))
 
     def showError(self, text):
-        self.errorStrip.setKind("error", is_evernight())
+        self.errorStrip.setKind("error")
         self.errorStrip.setText(text)
         self.errorStrip.setVisible(bool(text))
         self.errorRow.setContentsMargins(0, 8 if text else 0, 28, 12 if text else 0)
@@ -271,7 +271,7 @@ class LocalGame(QWidget):
         self.searchCard.setVisible(searching)
         self.ring.setVisible(searching)
         self.retryButton.setEnabled(not searching)
-        self.missing.setKind("warning", is_evernight())
+        self.missing.setKind("warning")
         self.missing.setText(tr("没有自动找到游戏，请选择安装目录里的 NexusAnima.exe。也可以先跳过，以后在「设置 › 运行方式」设置。"))
         self.missing.setVisible(not searching and not items)
         for row in self.rows:
@@ -316,7 +316,7 @@ class LocalGame(QWidget):
         item = self.model.inspect(path)
         problem = self.model.check_game(item.path)
         if problem:
-            self.missing.setKind("error", is_evernight())
+            self.missing.setKind("error")
             self.missing.setText(problem)
             self.missing.show()
             return
@@ -464,7 +464,7 @@ class TasksStep(Step):
         current = self.model.match_preset(shown)
         for key, chip in self.chips.items():
             chip.setChecked(key == current)
-        self.estimateStrip.setKind("info", is_evernight())
+        self.estimateStrip.setKind("info")
         self.estimateStrip.setText(self.model.estimate(shown))
 
     def _applyPreset(self, preset):
@@ -583,7 +583,7 @@ class ScheduleStep(Step):
                 "login": tr("登录后大约半分钟开始，小助手会最小化到托盘。今天已经做完的任务会自动跳过。")}.get(plan.mode, "")
         if plan.mode == "daily" and self.info.other_schedules:
             hint = tr("{hint}另外还有 {count} 个启用的定时计划，可以在「运行」页调整。").format(hint=hint, count=self.info.other_schedules)
-        self.hint.setKind("info", is_evernight())
+        self.hint.setKind("info")
         self.hint.setText(hint)
         self.hint.setVisible(bool(hint))
         self.showError("")
@@ -669,13 +669,11 @@ class SummaryLine(QWidget):
         layout.addWidget(self.editButton)
 
     def setRow(self, row):
-        self.tile.setIcon(icon_of(STEP_ICONS.get(row.step)), "accent" if row.kind == "success" else "neutral",
-                          evernight=is_evernight())
+        self.tile.setIcon(icon_of(STEP_ICONS.get(row.step)), "accent" if row.kind == "success" else "neutral")
         self.titleLabel.setText(row.title)
         self.textLabel.setFullText(row.text)
         color = style.status_line("warning") if row.kind == "warning" else style.primary()
         self.textLabel.setTextColor(color, color)
-        self.editButton.setEvernight(is_evernight())
 
 
 class DonePage(Step):
@@ -717,8 +715,6 @@ class DonePage(Step):
     def enter(self):
         for line, row in zip(self.lines, self.model.summary()):
             line.setRow(row)
-        for button in self.links:
-            button.setEvernight(is_evernight())
 
     def pose(self):
         return Mascot.STAMP

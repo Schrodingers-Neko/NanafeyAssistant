@@ -10,7 +10,7 @@ from app.overview.widgets import LinkButton, Pill
 from module.localization import tr
 from module.logger import log
 from module.settings_registry import SETTINGS
-from .common import header_of, is_evernight
+from .common import header_of
 
 
 def _layout_of(layout, widget):
@@ -95,12 +95,9 @@ class _Badge(QObject):
         self._updateReset()
 
     def restyle(self):
-        evernight = is_evernight()
         own = self._override is not None
-        self.pill.setPill(tr("本账号独有") if own else tr("已修改"), "info" if own else "accent", evernight=evernight)
+        self.pill.setPill(tr("本账号独有") if own else tr("已修改"), "info" if own else "accent")
         self.resetButton.setText(tr("恢复共享") if own else tr("恢复默认"))
-        self.resetButton.setEvernight(evernight)
-        self.docButton.setEvernight(evernight)
 
     def _openDoc(self):
         window = self.owner.window

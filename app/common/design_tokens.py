@@ -2,33 +2,30 @@
 from dataclasses import dataclass
 
 
-MARCH7TH_PINK = '#f18cb9'
-EVERNIGHT_RED = '#ba3032'
+BRAND_COLOR = '#3694d5'
 
 
 @dataclass(frozen=True)
 class Palette:
-    brand_pink: str
-    deep_pink: str
+    brand: str
+    deep: str
     sky_blue: str
     success: str
     warning: str
     error: str
     info: str
     chart_series: str
-    evernight_accent: str
-    evernight_button: str
 
 
 LIGHT = Palette(
-    brand_pink=MARCH7TH_PINK, deep_pink='#c93a76', sky_blue='#64b5ec',
+    brand=BRAND_COLOR, deep='#2674b3', sky_blue='#64b5ec',
     success='#0f7b0f', warning='#9d5d00', error='#c42b1c', info='#005fb8',
-    chart_series='#d4508c', evernight_accent=EVERNIGHT_RED, evernight_button=EVERNIGHT_RED,
+    chart_series='#2f86c8',
 )
 DARK = Palette(
-    brand_pink='#f5a3c7', deep_pink='#f5a3c7', sky_blue='#7cc3f2',
+    brand='#6cc0eb', deep='#6cc0eb', sky_blue='#7cc3f2',
     success='#6ccb5f', warning='#fce100', error='#ff99a4', info='#99c9ff',
-    chart_series='#dc6299', evernight_accent='#e0656d', evernight_button='#ec8087',
+    chart_series='#5ab4e4',
 )
 
 GRID = 4

@@ -5,7 +5,7 @@ from qfluentwidgets import BodyLabel, FluentIcon, PrimaryPushButton, SimpleCardW
 
 from app.common.mascot import Mascot, load_mascot
 from app.pages import style
-from app.pages.common import is_evernight, secondary, style_primary
+from app.pages.common import secondary, style_primary
 from module.localization import tr
 
 MASCOT_HEIGHT = 200
@@ -89,8 +89,7 @@ class EmptyAccounts(QWidget):
         self.addButton.setText(tr("添加账号"))
 
     def restyle(self, *_):
-        evernight = is_evernight()
-        self.mascot.setPixmap(load_mascot(Mascot.OK, MASCOT_HEIGHT, self.devicePixelRatioF(), evernight=evernight))
+        self.mascot.setPixmap(load_mascot(Mascot.OK, MASCOT_HEIGHT, self.devicePixelRatioF()))
         for step in self.steps:
             step.restyle()
-        style_primary(self.addButton, evernight)
+        style_primary(self.addButton)

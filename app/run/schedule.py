@@ -11,7 +11,7 @@ from app.components.mascot_dialog import add_mascot
 from app.overview.style import format_when, with_alpha
 from app.overview.widgets import ElidedLabel, Pill
 from app.pages import style
-from app.pages.common import Divider, bare_switch, is_evernight, popup_menu, secondary, style_primary
+from app.pages.common import Divider, bare_switch, popup_menu, secondary, style_primary
 from module.localization import tr
 
 CHIP_HEIGHT, CHIP_GAP, HEADER = 24, 4, 40
@@ -219,12 +219,11 @@ class ScheduleRow(QWidget):
         color = style.primary() if item.enabled else style.faint()
         self.nameLabel.setTextColor(color, color)
         self.detailLabel.setFullText(item.detail)
-        evernight = is_evernight()
         self.accountPill.setVisible(bool(item.account_text))
-        self.accountPill.setPill(item.account_text, "warning" if item.account_problem else "neutral", evernight=evernight)
+        self.accountPill.setPill(item.account_text, "warning" if item.account_problem else "neutral")
         self.accountPill.setToolTip(item.account_problem)
         self.nextPill.setVisible(item.next)
-        self.nextPill.setPill(tr("下次：{time}").format(time=format_when(item.next_at, now)) if item.next else "", "accent", evernight=evernight)
+        self.nextPill.setPill(tr("下次：{time}").format(time=format_when(item.next_at, now)) if item.next else "", "accent")
         for button, text in ((self.runButton, tr("立即运行")), (self.editButton, tr("编辑")), (self.moreButton, tr("更多"))):
             button.setToolTip(text)
             button.setAccessibleName(text)
@@ -342,7 +341,7 @@ class SchedulePage(QWidget):
         self.refresh()
 
     def _restyle(self, *_):
-        style_primary(self.addButton, is_evernight())
+        style_primary(self.addButton)
         self.refresh()
 
     def _modelChanged(self):

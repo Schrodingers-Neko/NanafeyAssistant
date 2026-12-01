@@ -24,7 +24,7 @@ def disclaimer(self):
     html_style = """
 <style>
 a {
-    color: #f18cb9;
+    color: #3694d5;
     font-weight: bold;
 }
 </style>

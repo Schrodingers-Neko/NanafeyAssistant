@@ -10,7 +10,6 @@ from qfluentwidgets import BodyLabel, DropDownPushButton, FluentIcon as FIF, Pri
     isDarkTheme, setCustomStyleSheet
 
 from app.common.mascot import Mascot, load_mascot
-from app.components.image_crossfade import ImageCrossFade
 from module.localization import tr
 from module.overview.snapshot import PHASE_NAMES
 
@@ -55,7 +54,6 @@ class MascotWidget(QWidget):
         self._max_width = max_width
         self._pose = Mascot.FULL
         self._override = None
-        self._evernight = False
         self._ratio = 0.0
         self._pixmap = QPixmap()
         self._squash = self._squash_start = 0.0
@@ -65,9 +63,9 @@ class MascotWidget(QWidget):
         self.animation.setDuration(BOUNCE_MS)
         self.animation.valueChanged.connect(self._advance)
 
-    def setPose(self, pose, *, evernight=False):
-        if (pose, evernight) != (self._pose, self._evernight) or self._pixmap.isNull():
-            self._pose, self._evernight = pose, evernight
+    def setPose(self, pose):
+        if pose != self._pose or self._pixmap.isNull():
+            self._pose = pose
             self._reload()
 
     def setOverride(self, pose):
@@ -82,10 +80,10 @@ class MascotWidget(QWidget):
         pose = self.pose()
         ratio = self.devicePixelRatioF() or 1.0
         self._ratio = ratio
-        pixmap = load_mascot(pose, MASCOT_HEIGHT, ratio, evernight=self._evernight)
+        pixmap = load_mascot(pose, MASCOT_HEIGHT, ratio)
         if not pixmap.isNull() and pixmap.width() / ratio > self._max_width:
             height = int(MASCOT_HEIGHT * self._max_width / (pixmap.width() / ratio))
-            pixmap = load_mascot(pose, height, ratio, evernight=self._evernight)
+            pixmap = load_mascot(pose, height, ratio)
         self._pixmap = pixmap
         # 压扁时变宽，弹起时变高，两侧和上方留出余量。
         self.setFixedSize(self.imageSize().width() + 2 * self._sideRoom(),
@@ -142,95 +140,6 @@ class MascotWidget(QWidget):
         painter.drawPixmap(QPointF(-size.width() / 2, -size.height()), self._pixmap)
 
 
-class LogoHint(QLabel):
-    """连点 LOGO 时的提示，从小人左侧往上飘（沿用旧主页横幅上的写法）。"""
-
-    def __init__(self, parent, anchor):
-        super().__init__(parent)
-        self._anchor = anchor
-        self.setTextFormat(Qt.TextFormat.PlainText)
-        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.setStyleSheet('color: #ff91c1; font-family: "Sans Serif Collection", "Microsoft YaHei UI", '
-                           '"PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 18px; font-weight: 600;')
-        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self._progress = 0.0
-        self._text_path = QPainterPath()
-        self._outline_path = QPainterPath()
-        self._shadow_path = QPainterPath()
-        self._motion = QEasingCurve(QEasingCurve.Type.OutCubic)
-        self.animation = QVariantAnimation(self)
-        self.animation.setStartValue(0.0)
-        self.animation.setEndValue(1.0)
-        self.animation.setDuration(5000)
-        self.animation.valueChanged.connect(self._advance)
-        self.animation.finished.connect(self.hide)
-        parent.installEventFilter(self)
-        self.retranslateUi()
-        self.hide()
-
-    def retranslateUi(self):
-        text = tr('别晃啦！本姑娘头好晕( ꩜ ᯅ ꩜;)')
-        if text != self.text():
-            self.setText(text)
-            if self.animation.state() != QAbstractAnimation.State.Stopped:
-                self._prepareText()
-                self.update()
-
-    def _prepareText(self):
-        self.ensurePolished()
-        path = QPainterPath()
-        path.addText(0, 0, self.font(), self.text())
-        bounds = path.boundingRect()
-        self._text_path = path.translated(-bounds.left(), -bounds.top())
-        stroke = QPainterPathStroker()
-        stroke.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
-        stroke.setWidth(2.3)
-        self._outline_path = stroke.createStroke(self._text_path)
-        stroke.setWidth(4.0)
-        self._shadow_path = stroke.createStroke(self._text_path).united(self._text_path).translated(0, 2.0)
-
-    def play(self):
-        self.animation.stop()
-        self.retranslateUi()
-        self._prepareText()
-        self.setGeometry(self.parentWidget().rect())
-        self._advance(0.0)
-        self.show()
-        self.raise_()
-        self.animation.start()
-
-    def dismiss(self):
-        self.animation.stop()
-        self.hide()
-
-    def _advance(self, progress):
-        self._progress = float(progress)
-        self.update()
-
-    def textRect(self):
-        bounds = self._text_path.boundingRect()
-        travel = self._motion.valueForProgress(self._progress)
-        start_y, end_y = self.height() * 0.80, self.height() * 0.16
-        center_y = start_y + (end_y - start_y) * travel
-        right = self._anchor()
-        x = (self.width() - bounds.width()) / 2 if right is None else right - bounds.width()
-        x = max(12.0, min(x, self.width() - bounds.width() - 12.0))
-        return QRectF(x, max(0.0, center_y - bounds.height() / 2), bounds.width(), bounds.height())
-
-    def paintEvent(self, event):
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setOpacity(1.0 - self._progress)
-        painter.translate(self.textRect().topLeft())
-        painter.fillPath(self._shadow_path, QColor(30, 10, 25, 115))
-        painter.fillPath(self._outline_path, QColor('#622640'))
-        painter.fillPath(self._text_path, QColor('#ff91c1'))
-
-    def eventFilter(self, watched, event):
-        if event.type() == QEvent.Type.Resize:
-            self.setGeometry(watched.rect())
-        return super().eventFilter(watched, event)
-
 
 class GreetingCard(QWidget):
     actionTriggered = Signal(object, object)  # Button、被点的控件
@@ -239,7 +148,6 @@ class GreetingCard(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("overviewGreeting")
-        self._evernight = False
         self._background_path = None
         self._background = QImage()
         self._cover = (QSize(), QImage())
@@ -264,9 +172,6 @@ class GreetingCard(QWidget):
         self.buttonLayout.setContentsMargins(0, 0, 0, 0)
         self.buttonLayout.setSpacing(8)
         self.mascot = MascotWidget(self)
-        self.crossfade = ImageCrossFade(self)
-        self.logoHint = LogoHint(self, self._hintRight)
-        self.logoHint.animation.finished.connect(lambda: self.mascot.setOverride(None))
 
         self.vBox = QVBoxLayout(self)
         self.vBox.setContentsMargins(28, 20, 28, 20)
@@ -285,8 +190,7 @@ class GreetingCard(QWidget):
         self.customContextMenuRequested.connect(lambda pos: self.menuRequested.emit(self.mapToGlobal(pos)))
 
     # ---------- 数据 ----------
-    def render(self, greeting, *, show_mascot=True, background="", evernight=False):
-        self._evernight = evernight
+    def render(self, greeting, *, show_mascot=True, background=""):
         if greeting is None:
             state, badge, title, description, pose, buttons, phase = (
                 "ready", tr("总览"), tr("暂时读不到运行状态"), tr("稍后会自动重试。"), "chibi_full", (), None)
@@ -294,21 +198,21 @@ class GreetingCard(QWidget):
             state, badge, title, description = greeting.state, greeting.badge, greeting.title, greeting.description
             pose, buttons, phase = greeting.mascot, greeting.buttons, greeting.phase
         self._state = state
-        surface = QColor(0, 0, 0, 72) if (isDarkTheme() or evernight) else QColor(255, 255, 255, 235)
-        self.pill.setPill(badge, GREETING_TONES.get(state, "neutral"), evernight=evernight, surface=surface)
+        surface = QColor(0, 0, 0, 72) if (isDarkTheme()) else QColor(255, 255, 255, 235)
+        self.pill.setPill(badge, GREETING_TONES.get(state, "neutral"), surface=surface)
         self.titleLabel.setFullText(title)
         self.descriptionLabel.setText(description)
         running = state == "running" and phase in PHASES
         self.phaseBox.setVisible(running)
         if running:
-            self.phaseProgress.setPhase(phase, [tr(PHASE_NAMES[name]) for name in PHASES], evernight=evernight)
+            self.phaseProgress.setPhase(phase, [tr(PHASE_NAMES[name]) for name in PHASES])
         self._setButtons(tuple(buttons))
         self.mascot.setVisible(show_mascot)
         try:
             pose = Mascot(pose)
         except ValueError:
             pose = Mascot.FULL
-        self.mascot.setPose(pose, evernight=evernight)
+        self.mascot.setPose(pose)
         self._setBackground(background)
         self._relayout()
         self.update()
@@ -332,7 +236,7 @@ class GreetingCard(QWidget):
         return "primary"
 
     def _setButtons(self, buttons):
-        key = (tuple((b.id, b.text, b.link, b.target) for b in buttons), self._evernight)
+        key = tuple((b.id, b.text, b.link, b.target) for b in buttons)
         if key == self._buttons_key:
             for widget in self._buttons:
                 if isinstance(widget, LinkButton):
@@ -357,7 +261,6 @@ class GreetingCard(QWidget):
         parent = self.buttonBox
         if category == "link":
             widget = LinkButton(button.text + " ›", parent, size=14)
-            widget.setEvernight(self._evernight)
             widget.setFixedHeight(32)
             return widget
         if button.id == "choose_task":
@@ -370,45 +273,18 @@ class GreetingCard(QWidget):
         if category == "secondary":
             return PushButton(button.text, parent)
         if category == "danger":
-            light, dark = tinted_button_qss(self._evernight)
-            color = QColor("#ba3032" if self._evernight else "#c93a76")
-            dark_color = QColor("#e0656d" if self._evernight else "#f5a3c7")
+            light, dark = tinted_button_qss()
+            color = QColor("#2674b3")
+            dark_color = QColor("#6cc0eb")
             widget = PushButton(FIF.CLOSE.colored(color, dark_color), button.text, parent)
             setCustomStyleSheet(widget, light, dark)
             return widget
         widget = PrimaryPushButton(ICONS.get(button.id, FIF.PLAY), button.text, parent)
-        light, dark = primary_button_qss(self._evernight)
+        light, dark = primary_button_qss()
         setCustomStyleSheet(widget, light, dark)
         return widget
 
-    # ---------- 长夜与彩蛋 ----------
-    def setEvernightMode(self, active, animate=False):
-        if animate and self.isVisible() and active != self._evernight:
-            previous = self._surfaceImage()
-            self._evernight = active
-            self.crossfade.play(previous, self._clipPath())
-            self.mascot.bounce()
-        else:
-            self.crossfade.finish()
-            self._evernight = active
-        self.update()
-
-    def playLogoHint(self):
-        if not self.mascot.isHidden():
-            self.mascot.setOverride(Mascot.DIZZY)
-        self.logoHint.play()
-
-    def dismissLogoHint(self):
-        self.logoHint.dismiss()
-        self.mascot.setOverride(None)
-
     # ---------- 布局与绘制 ----------
-    def _hintRight(self):
-        """提示文字的右端贴着小人左侧，像是她在说话；没有小人时居中。"""
-        if not self.mascot.isHidden():
-            return self.mascot.x() + self.mascot.imageRect().x() - 4
-        return None
-
     def _mascotCenter(self):
         if not self.mascot.isHidden():
             return self.mascot.x() + self.mascot.width() / 2
@@ -429,8 +305,6 @@ class GreetingCard(QWidget):
         self._relayout()
 
     def _mode(self):
-        if self._evernight:
-            return "evernight"
         return "dark" if isDarkTheme() else "light"
 
     def _clipPath(self):
@@ -462,19 +336,6 @@ class GreetingCard(QWidget):
             return
         paint_background(painter, rect, mode)
         paint_star_track(painter, rect, mode, self._mascotCenter(), fade_from=min(rect.width() * 0.46, 520))
-
-    def _surfaceImage(self):
-        ratio = self.devicePixelRatioF() or 1.0
-        image = QImage(max(1, round(self.width() * ratio)), max(1, round(self.height() * ratio)),
-                       QImage.Format.Format_ARGB32_Premultiplied)
-        image.setDevicePixelRatio(ratio)
-        image.fill(Qt.GlobalColor.transparent)
-        painter = QPainter(image)
-        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
-        painter.setClipPath(self._clipPath())
-        self._paintSurface(painter)
-        painter.end()
-        return image
 
     def paintEvent(self, event):
         painter = QPainter(self)

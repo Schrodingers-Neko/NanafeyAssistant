@@ -22,7 +22,7 @@ _EXTRA = {
         " "
         "scheduled_run_enable window_x "
         "window_height auto_update log_retention_days "
-        "window_width evernight_unlocked scheduled_on_conflict game_title_name game_process_name "
+        "window_width scheduled_on_conflict game_title_name game_process_name "
         "hnaunlocker_path launcher_title_name update_game_timeout update_via_launcher"
     ),
 }

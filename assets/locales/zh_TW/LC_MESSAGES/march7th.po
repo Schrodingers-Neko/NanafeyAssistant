@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:692
+#: app/main_window.py:527
 msgid "设置"
 msgstr "設定"
 
@@ -26,7 +26,7 @@ msgstr "首頁"
 msgid "帮助"
 msgstr "幫助"
 
-#: app/setup/steps.py:706
+#: app/setup/steps.py:704
 msgid "使用教程"
 msgstr "使用教學"
 
@@ -42,11 +42,11 @@ msgstr "更新日誌"
 msgid "抽卡记录"
 msgstr "抽卡紀錄"
 
-#: app/main_window.py:671
+#: app/main_window.py:500
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:746
+#: app/main_window.py:580
 msgid "启动游戏"
 msgstr "啟動遊戲"
 
@@ -268,7 +268,7 @@ msgstr "郵件"
 msgid "支援"
 msgstr "支援"
 
-#: app/overview_interface.py:119
+#: app/overview_interface.py:106
 msgid "每日实训"
 msgstr "每日實訓"
 
@@ -614,7 +614,7 @@ msgstr "任務完成後"
 msgid "“退出”指退出游戏，不再建议使用循环模式，请改用日志界面的定时运行功能"
 msgstr "「退出」指退出遊戲，不再建議使用循環模式，請改用日誌介面的排程執行功能"
 
-#: app/card/messagebox_custom.py:1327
+#: app/card/messagebox_custom.py:1325
 msgid "无"
 msgstr "無"
 
@@ -688,11 +688,11 @@ msgstr "選擇關閉視窗時的預設行為，也可以在關閉時由對話框
 msgid "询问"
 msgstr "詢問"
 
-#: app/card/messagebox_custom.py:1399
+#: app/card/messagebox_custom.py:1397
 msgid "最小化到托盘"
 msgstr "縮小至系統匣"
 
-#: app/card/messagebox_custom.py:1400
+#: app/card/messagebox_custom.py:1398
 msgid "关闭程序"
 msgstr "關閉程式"
 
@@ -800,7 +800,7 @@ msgstr "加入群組"
 msgid "QQ群"
 msgstr "QQ 群"
 
-#: app/content/game_files.py:405
+#: app/content/game_files.py:406
 msgid "检查更新"
 msgstr "檢查更新"
 
@@ -878,15 +878,15 @@ msgstr ""
 "如果喜歡本專案，可以贊助送作者一杯咖啡☕\n"
 "您的支持就是作者開發和維護專案的動力🚀"
 
-#: app/main_window.py:736
+#: app/main_window.py:570
 msgid "显示主界面"
 msgstr "顯示主介面"
 
-#: app/main_window.py:741
+#: app/main_window.py:575
 msgid "完整运行"
 msgstr "完整運行"
 
-#: app/card/messagebox_custom.py:597
+#: app/card/messagebox_custom.py:595
 msgid "退出"
 msgstr "退出"
 
@@ -894,31 +894,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任務正在運行"
 
-#: app/main_window.py:928
+#: app/main_window.py:760
 msgid "请先停止当前任务后再启动新任务"
 msgstr "請先停止目前任務後再啟動新任務"
 
-#: app/main_window.py:1333
+#: app/main_window.py:1165
 msgid "配置已更新"
 msgstr "設定已更新"
 
-#: app/main_window.py:1334
+#: app/main_window.py:1166
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "偵測到設定檔變化，已自動重新載入"
 
-#: app/main_window.py:1345
+#: app/main_window.py:1177
 msgid "配置加载失败"
 msgstr "設定載入失敗"
 
-#: app/main_window.py:1600
+#: app/main_window.py:1431
 msgid "启动成功(＾∀＾●)"
 msgstr "啟動成功(＾∀＾●)"
 
-#: app/main_window.py:1524
+#: app/main_window.py:1355
 msgid "启动失败"
 msgstr "啟動失敗"
 
-#: app/main_window.py:1610
+#: app/main_window.py:1441
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "遊戲路徑設定錯誤(╥╯﹏╰╥)"
 
@@ -943,7 +943,7 @@ msgstr "下載成功後，將自動啟動雲·星穹鐵道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在啟動遊戲(❁´◡`❁)"
 
-#: app/main_window.py:1426
+#: app/main_window.py:1258
 msgid "程序已最小化到托盘"
 msgstr "程式已縮小至系統匣"
 
@@ -1007,19 +1007,19 @@ msgstr "詳細"
 msgid "游戏路径"
 msgstr "遊戲路徑"
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:248
 msgid "修改"
 msgstr "修改"
 
-#: app/card/messagebox_custom.py:1393
+#: app/card/messagebox_custom.py:1391
 msgid "关闭确认"
 msgstr "關閉確認"
 
-#: app/card/messagebox_custom.py:1394
+#: app/card/messagebox_custom.py:1392
 msgid "您希望如何处理程序?"
 msgstr "您希望如何處理程式?"
 
-#: app/card/messagebox_custom.py:1403
+#: app/card/messagebox_custom.py:1401
 msgid "记住我的选择,下次不再询问"
 msgstr "記住我的選擇，下次不再詢問"
 
@@ -1116,7 +1116,7 @@ msgstr "暫無已使用兌換碼"
 msgid "已使用兑换码"
 msgstr "已使用兌換碼"
 
-#: app/card/messagebox_custom.py:477
+#: app/card/messagebox_custom.py:475
 msgid "关闭"
 msgstr "關閉"
 
@@ -1392,23 +1392,23 @@ msgstr "通知"
 msgid "添加"
 msgstr "新增"
 
-#: app/overview/cards.py:455
+#: app/overview/cards.py:448
 msgid "编辑"
 msgstr "編輯"
 
-#: app/card/messagebox_custom.py:1272
+#: app/card/messagebox_custom.py:1270
 msgid "删除"
 msgstr "刪除"
 
-#: app/pages/tasks.py:263
+#: app/pages/tasks.py:260
 msgid "立即运行"
 msgstr "立即運行"
 
-#: app/run/schedule.py:335
+#: app/run/schedule.py:334
 msgid "跳过需要运行的任务"
 msgstr "跳過需要運行的任務"
 
-#: app/run/schedule.py:335
+#: app/run/schedule.py:334
 msgid "停止正在运行的任务"
 msgstr "停止正在運行的任務"
 
@@ -1482,55 +1482,55 @@ msgstr "週六"
 msgid "周日"
 msgstr "週日"
 
-#: app/card/messagebox_custom.py:195
+#: app/card/messagebox_custom.py:193
 msgid "下次一定"
 msgstr "下次一定"
 
-#: app/card/messagebox_custom.py:254
+#: app/card/messagebox_custom.py:252
 msgid "收到"
 msgstr "收到"
 
-#: app/card/messagebox_custom.py:342
+#: app/card/messagebox_custom.py:340
 msgid "立即更新"
 msgstr "立即更新"
 
-#: app/card/messagebox_custom.py:344
+#: app/card/messagebox_custom.py:342
 msgid "开源渠道"
 msgstr "開源管道"
 
-#: app/card/messagebox_custom.py:345
+#: app/card/messagebox_custom.py:343
 msgid "直接从 GitHub 下载并更新"
 msgstr "直接從 GitHub 下載並更新"
 
-#: app/card/messagebox_custom.py:351
+#: app/card/messagebox_custom.py:349
 msgid "Mirror酱 服务 ⚡"
 msgstr "Mirror醬 服務 ⚡"
 
-#: app/card/messagebox_custom.py:352
+#: app/card/messagebox_custom.py:350
 msgid "Mirror酱 用户可以通过 CDK 高速更新（支持任意版本间增量更新）"
 msgstr "Mirror醬 用戶可以透過 CDK 高速更新（支援任意版本間增量更新）"
 
-#: app/card/messagebox_custom.py:589
+#: app/card/messagebox_custom.py:587
 msgid "手动下载"
 msgstr "手動下載"
 
-#: app/card/messagebox_custom.py:590
+#: app/card/messagebox_custom.py:588
 msgid "好的"
 msgstr "好的"
 
-#: app/card/messagebox_custom.py:598
+#: app/card/messagebox_custom.py:596
 msgid "我已知晓"
 msgstr "我已知曉"
 
-#: app/card/messagebox_custom.py:672
+#: app/card/messagebox_custom.py:670
 msgid "获取最新兑换码"
 msgstr "獲取最新兌換碼"
 
-#: app/card/messagebox_custom.py:673
+#: app/card/messagebox_custom.py:671
 msgid "查看已使用兑换码"
 msgstr "查看已使用兌換碼"
 
-#: app/card/messagebox_custom.py:674
+#: app/card/messagebox_custom.py:672
 msgid "清空已使用兑换码"
 msgstr "清空已使用兌換碼"
 
@@ -1542,19 +1542,19 @@ msgstr "未執行"
 msgid "重置时间"
 msgstr "重置時間"
 
-#: app/card/messagebox_custom.py:717
+#: app/card/messagebox_custom.py:715
 msgid "设置为当前时间"
 msgstr "設定為目前時間"
 
-#: app/card/messagebox_custom.py:790
+#: app/card/messagebox_custom.py:788
 msgid "说明：清体力是根据选择的副本类型来判断，副本名称也会用于双倍活动"
 msgstr "說明：清體力是根據選擇的副本類型來判斷，副本名稱也會用於雙倍活動"
 
-#: app/card/messagebox_custom.py:809
+#: app/card/messagebox_custom.py:807
 msgid "输入错误"
 msgstr "輸入錯誤"
 
-#: app/card/messagebox_custom.py:810
+#: app/card/messagebox_custom.py:808
 msgid "\"{type}\"的输入\"{input_text}\"不在可选项中，请重新选择"
 msgstr "\"{type}\"的輸入\"{input_text}\"不在可選項中，請重新選擇"
 
@@ -1582,7 +1582,7 @@ msgstr "飾品提取"
 msgid "历战余响"
 msgstr "歷戰餘響"
 
-#: app/card/messagebox_custom.py:911
+#: app/card/messagebox_custom.py:909
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "說明：{ } 中的內容會在實際發送時被替換，\\n 代表換行"
 
@@ -1598,51 +1598,51 @@ msgstr "秘技 1 次"
 msgid "秘技 2 次"
 msgstr "秘技 2 次"
 
-#: app/card/messagebox_custom.py:939
+#: app/card/messagebox_custom.py:937
 msgid "{index}号位"
 msgstr "{index}號位"
 
-#: app/card/messagebox_custom.py:962
+#: app/card/messagebox_custom.py:960
 msgid "每个队伍只允许一名角色配置为“秘技 / 开怪”"
 msgstr "每個隊伍只允許一名角色設定為「秘技 / 開怪」"
 
-#: app/card/messagebox_custom.py:978
+#: app/card/messagebox_custom.py:976
 msgid "第{i}号位角色\"{char_text}\"不在可选项中，请重新选择"
 msgstr "第{i}號位角色\"{char_text}\"不在可選項中，請重新選擇"
 
-#: app/card/messagebox_custom.py:990
+#: app/card/messagebox_custom.py:988
 msgid "第{i}号位秘技\"{tech_text}\"不在可选项中，请重新选择"
 msgstr "第{i}號位秘技\"{tech_text}\"不在可選項中，請重新選擇"
 
-#: app/card/messagebox_custom.py:1068
+#: app/card/messagebox_custom.py:1066
 msgid "第{i}个好友角色\"{char_text}\"不在可选项中，请重新选择"
 msgstr "第{i}個好友角色\"{char_text}\"不在可選項中，請重新選擇"
 
-#: app/card/messagebox_custom.py:1123
+#: app/card/messagebox_custom.py:1121
 msgid "体力计划会在清体力前优先执行，未勾选保留时，完成后会自动从列表中删除"
 msgstr "體力計畫會在清體力前優先執行，未勾選保留時，完成後會自動從列表中刪除"
 
-#: app/card/messagebox_custom.py:1128
+#: app/card/messagebox_custom.py:1126
 msgid "保留体力计划"
 msgstr "保留體力計畫"
 
-#: app/card/messagebox_custom.py:1160
+#: app/card/messagebox_custom.py:1158
 msgid "添加计划"
 msgstr "新增計畫"
 
-#: app/card/messagebox_custom.py:1199
+#: app/card/messagebox_custom.py:1197
 msgid "无法添加"
 msgstr "無法新增"
 
-#: app/card/messagebox_custom.py:1200
+#: app/card/messagebox_custom.py:1198
 msgid "已达到最大计划数量"
 msgstr "已達到最大計畫數量"
 
-#: app/card/messagebox_custom.py:1346
+#: app/card/messagebox_custom.py:1344
 msgid "第{i}个计划的副本类型无效"
 msgstr "第{i}個計畫的副本類型無效"
 
-#: app/card/messagebox_custom.py:1359
+#: app/card/messagebox_custom.py:1357
 msgid "第{i}个计划的副本名称\"{input_text}\"不在可选项中，请重新选择"
 msgstr "第{i}個計畫的副本名稱\"{input_text}\"不在可選項中，請重新選擇"
 
@@ -1663,7 +1663,7 @@ msgstr "選擇米哈遊啟動器路徑"
 msgid "脚本或程序路径"
 msgstr "腳本或程式路徑"
 
-#: app/gacha/cards.py:293
+#: app/gacha/cards.py:292
 msgid "抽"
 msgstr "抽"
 
@@ -1757,7 +1757,7 @@ msgstr "清體力"
 msgid "混沌回忆"
 msgstr "混沌回憶"
 
-#: app/card/messagebox_custom.py:1055
+#: app/card/messagebox_custom.py:1053
 msgid ""
 "说明：左侧选择角色后，在右侧对应的文本框中填写好友名称。\n"
 "例如好友名称为“持明上網”，填写“持明上”也可以匹配成功，\n"
@@ -1812,7 +1812,7 @@ msgstr "觸屏模式更新"
 msgid "批量使用兑换码，每行一个，自动过滤空格等无效字符"
 msgstr "批量使用兌換碼，每行一個，自動過濾空格等無效字元"
 
-#: app/card/comboboxsettingcard2.py:82
+#: app/card/comboboxsettingcard2.py:64
 msgid "打开日志文件夹"
 msgstr "開啟日誌資料夾"
 
@@ -2707,7 +2707,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1189
+#: app/main_window.py:1021
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -2813,11 +2813,11 @@ msgstr "截圖失敗(╥╯﹏╰╥)"
 msgid "无法获取游戏窗口截图，请确认游戏窗口已打开"
 msgstr "無法獲取遊戲窗口截圖，請確認遊戲窗口已打開"
 
-#: app/tools_interface.py:113
+#: app/tools_interface.py:112
 msgid "截图来源"
 msgstr "截圖來源"
 
-#: app/tools_interface.py:113
+#: app/tools_interface.py:112
 msgid "请选择截图方式"
 msgstr "請選擇截圖方式"
 
@@ -2829,7 +2829,7 @@ msgstr "捕獲遊戲窗口"
 msgid "手动选择图片"
 msgstr "手動選擇圖片"
 
-#: app/card/messagebox_custom.py:1274
+#: app/card/messagebox_custom.py:1272
 msgid "上移"
 msgstr "上移"
 
@@ -2853,7 +2853,7 @@ msgstr "開啟後會在螢幕上即時繪製檢測範圍框（透明懸浮窗）
 msgid "为特定的副本配置队伍"
 msgstr "爲特定的副本配置隊伍"
 
-#: app/card/messagebox_custom.py:1471
+#: app/card/messagebox_custom.py:1469
 msgid "当没有匹配到任何规则时，默认出战队伍："
 msgstr "當沒有匹配到任何規則時，默認出戰隊伍："
 
@@ -3571,7 +3571,7 @@ msgstr "打開模擬宇宙目錄（停止維護）"
 msgid "打开模拟宇宙项目主页（停止维护）"
 msgstr "打開模擬宇宙項目主頁（停止維護）"
 
-#: app/run/cards.py:318
+#: app/run/cards.py:315
 msgid "在游戏内显示日志"
 msgstr "在遊戲內顯示日誌"
 
@@ -3698,18 +3698,18 @@ msgstr "添加菜單項"
 msgid "菜单项名称"
 msgstr "菜單項名稱"
 
-#: app/card/messagebox_custom.py:1263
+#: app/card/messagebox_custom.py:1261
 msgid "名称："
 msgstr "名稱："
 
 msgid "添加卡片"
 msgstr "添加卡片"
 
-#: app/accounts/detail.py:262
+#: app/accounts/detail.py:260
 msgid "恢复默认"
 msgstr "恢復默認"
 
-#: app/warp_interface.py:336
+#: app/warp_interface.py:335
 msgid "确定"
 msgstr "確定"
 
@@ -3791,7 +3791,7 @@ msgstr "衝職級"
 msgid "晋升点封顶档"
 msgstr "晉升點封頂檔"
 
-#: app/pages/tasks.py:274
+#: app/pages/tasks.py:271
 msgid "快捷配置"
 msgstr "快捷配置"
 
@@ -3879,7 +3879,7 @@ msgstr "旅程焦點通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次執行時發送帶有旅程焦點截圖的通知"
 
-#: app/main_window.py:672
+#: app/main_window.py:501
 msgid "流程编排"
 msgstr "流程編排"
 
@@ -3995,7 +3995,7 @@ msgstr "版本號"
 msgid "使用说明"
 msgstr "使用說明"
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:240
 msgid "保存"
 msgstr "保存"
 
@@ -4239,7 +4239,7 @@ msgstr "請輸入按鍵名"
 msgid "ZIP 文件 (*.zip)"
 msgstr "ZIP 文件 (*.zip)"
 
-#: app/warp_interface.py:329
+#: app/warp_interface.py:328
 msgid "导出成功"
 msgstr "導出成功"
 
@@ -4402,7 +4402,7 @@ msgstr "流程說明"
 msgid "结果"
 msgstr "結果"
 
-#: app/accounts/detail.py:426
+#: app/accounts/detail.py:422
 msgid "失败"
 msgstr "失敗"
 
@@ -4410,7 +4410,7 @@ msgstr "失敗"
 msgid "条件"
 msgstr "條件"
 
-#: app/accounts/detail.py:426
+#: app/accounts/detail.py:422
 msgid "成功"
 msgstr "成功"
 
@@ -4452,11 +4452,11 @@ msgstr "我已了解，繼續開啟"
 msgid "终末地 MaaEnd"
 msgstr "終末地 MaaEnd"
 
-#: app/run/schedule.py:336
+#: app/run/schedule.py:335
 msgid "继续后续任务"
 msgstr "繼續後續任務"
 
-#: app/run/schedule.py:336
+#: app/run/schedule.py:335
 msgid "停止后续任务"
 msgstr "停止後續任務"
 
@@ -4476,7 +4476,7 @@ msgstr "正在清理臨時文件..."
 msgid "正在启动新版本..."
 msgstr "正在啓動新版本..."
 
-#: app/warp_interface.py:311
+#: app/warp_interface.py:310
 msgid "更新失败"
 msgstr "更新失敗"
 
@@ -4608,7 +4608,7 @@ msgstr "請檢查日誌後重試"
 msgid "正在解压更新包..."
 msgstr "正在解壓更新包..."
 
-#: app/main_window.py:471
+#: app/main_window.py:392
 msgid "检测到新版本：{version}"
 msgstr "檢測到新版本：{version}"
 
@@ -4740,11 +4740,11 @@ msgstr "Fate[UBW]角色聯動躍遷"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光錐聯動躍遷"
 
-#: app/main_window.py:1541
+#: app/main_window.py:1372
 msgid "游戏已在运行"
 msgstr "遊戲已在運行"
 
-#: app/main_window.py:1542
+#: app/main_window.py:1373
 msgid "无需重复启动游戏"
 msgstr "無需重複啟動遊戲"
 
@@ -4884,11 +4884,11 @@ msgstr "圖片文件不存在，請重新選擇"
 msgid "图片条件需要选择模板图片"
 msgstr "圖片條件需要選擇模板圖片"
 
-#: app/warp_interface.py:321
+#: app/warp_interface.py:320
 msgid "导入失败"
 msgstr "導入失敗"
 
-#: app/warp_interface.py:331
+#: app/warp_interface.py:330
 msgid "导出失败"
 msgstr "導出失敗"
 
@@ -4998,15 +4998,15 @@ msgstr "請在「設定」→「程式」中設定正確的遊戲路徑"
 msgid "快捷键：{hotkey}（可在设置中修改）"
 msgstr "快捷鍵：{hotkey}（可在設置中修改）"
 
-#: app/card/messagebox_custom.py:1261
+#: app/card/messagebox_custom.py:1259
 msgid "类型："
 msgstr "類型："
 
-#: app/card/messagebox_custom.py:1265
+#: app/card/messagebox_custom.py:1263
 msgid "次数："
 msgstr "次數："
 
-#: app/card/messagebox_custom.py:1560
+#: app/card/messagebox_custom.py:1558
 msgid "队伍："
 msgstr "隊伍："
 
@@ -5075,7 +5075,7 @@ msgstr "執行完成（＾∀＾●）"
 msgid "执行出错"
 msgstr "執行發生錯誤"
 
-#: app/main_window.py:1212
+#: app/main_window.py:1044
 msgid "语言切换失败"
 msgstr "語言切換失敗"
 
@@ -5224,11 +5224,11 @@ msgstr "請先點擊「修改」填寫 Mirror 醬 CDK"
 msgid "已暂停"
 msgstr "已暫停"
 
-#: app/run/overlay.py:196
+#: app/run/overlay.py:195
 msgid "按下 {stop} 停止 · {pause} 暂停"
 msgstr "按下 {stop} 停止 · {pause} 暫停"
 
-#: app/overview/greeting.py:368
+#: app/overview/greeting.py:271
 msgid "继续任务"
 msgstr "繼續任務"
 
@@ -5236,7 +5236,7 @@ msgstr "繼續任務"
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "暫停/繼續任務（全域熱鍵，支援背景）"
 
-#: app/run/overlay.py:200
+#: app/run/overlay.py:199
 msgid "按下 {stop} 停止任务"
 msgstr "按下 {stop} 停止任務"
 
@@ -5533,7 +5533,7 @@ msgstr "不開啟圖形介面時必須選擇一項任務，將在命令列視窗
 msgid "登录后自动启动，点击「配置」进行详细设置；无人值守可能需要自行配置 Windows 自动登录"
 msgstr "登入後自動啟動，按一下「設定」進行詳細設定；無人值守時可能需要自行設定 Windows 自動登入"
 
-#: app/run/overlay.py:196
+#: app/run/overlay.py:195
 msgid "按下 {stop} 停止 · {pause} 继续"
 msgstr "按下 {stop} 停止 · {pause} 繼續"
 
@@ -5566,27 +5566,27 @@ msgstr "HoYoPlay"
 msgid "选择启动器路径"
 msgstr "選擇啟動器路徑"
 
-#: app/card/messagebox_custom.py:371
+#: app/card/messagebox_custom.py:369
 msgid "显示更早的更新记录"
 msgstr "顯示更早的更新記錄"
 
-#: app/card/messagebox_custom.py:405
+#: app/card/messagebox_custom.py:403
 msgid "正在加载历史更新记录……"
 msgstr "正在載入歷史更新記錄……"
 
-#: app/card/messagebox_custom.py:410
+#: app/card/messagebox_custom.py:408
 msgid "查看完整更新日志"
 msgstr "查看完整更新記錄"
 
-#: app/card/messagebox_custom.py:424
+#: app/card/messagebox_custom.py:422
 msgid "以下为已收录的更新记录，部分历史版本可能未收录"
 msgstr "以下為已收錄的更新記錄，部分舊版可能尚未收錄"
 
-#: app/card/messagebox_custom.py:426
+#: app/card/messagebox_custom.py:424
 msgid "已加载 {count} 份版本更新记录"
 msgstr "已載入 {count} 份版本更新記錄"
 
-#: app/card/messagebox_custom.py:453
+#: app/card/messagebox_custom.py:451
 msgid "继续显示更早的更新记录（还有 {count} 份）"
 msgstr "繼續顯示更早的更新記錄（還有 {count} 份）"
 
@@ -5631,7 +5631,7 @@ msgstr ""
 msgid "游戏内日志"
 msgstr "遊戲內記錄"
 
-#: app/run/schedule.py:227
+#: app/run/schedule.py:226
 msgid "下次：{time}"
 msgstr "下次：{time}"
 
@@ -5959,7 +5959,7 @@ msgstr "未連線"
 msgid "请以管理员身份运行小助手"
 msgstr "請以系統管理員身分執行小助手"
 
-#: app/main_window.py:431
+#: app/main_window.py:342
 msgid "桌面分身"
 msgstr "桌面分身"
 
@@ -5979,7 +5979,7 @@ msgstr "等待分身登出逾時"
 msgid "会话身份已变化，请在 Windows 中检查分身"
 msgstr "工作階段身分已變更，請在 Windows 中檢查分身"
 
-#: app/tools_interface.py:103
+#: app/tools_interface.py:102
 msgid "打开"
 msgstr "開啟"
 
@@ -5995,7 +5995,7 @@ msgstr "重新連線"
 msgid "隐藏"
 msgstr "隱藏"
 
-#: app/main_window.py:1002
+#: app/main_window.py:834
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "請先結束主桌面的任務再連線至分身"
 
@@ -6007,7 +6007,7 @@ msgstr "正在啟動小助手…"
 msgid "等待分身中的小助手启动超时"
 msgstr "等待分身中的小助手啟動逾時"
 
-#: app/tools_interface.py:102
+#: app/tools_interface.py:101
 msgid "在独立的 Windows 桌面中运行小助手和游戏"
 msgstr "在獨立的 Windows 桌面中執行小助手與遊戲"
 
@@ -6097,31 +6097,31 @@ msgstr "登出分身"
 msgid "隐藏窗口"
 msgstr "隱藏視窗"
 
-#: app/main_window.py:433
+#: app/main_window.py:344
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "這是執行在桌面分身中的小助手。分身內固定使用前景模式，不調整畫質和解析度，也不執行任務完成後的關機等操作"
 
-#: app/main_window.py:1055
+#: app/main_window.py:887
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（執行中）"
 
-#: app/main_window.py:915
+#: app/main_window.py:747
 msgid "桌面分身运行中"
 msgstr "桌面分身執行中"
 
-#: app/main_window.py:1063
+#: app/main_window.py:895
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任務、排程和設定已交給分身內的小助手。為避免衝突，主介面暫停操作，登出分身後自動恢復。"
 
-#: app/main_window.py:916
+#: app/main_window.py:748
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主介面暫停期間無法啟動任務，請在分身內的小助手中執行"
 
-#: app/main_window.py:1064
+#: app/main_window.py:896
 msgid "打开分身窗口"
 msgstr "開啟分身視窗"
 
-#: app/tools_interface.py:102
+#: app/tools_interface.py:101
 msgid "分身正在运行，打开窗口可查看分身画面或注销分身"
 msgstr "分身正在執行，開啟視窗可查看分身畫面或登出分身"
 
@@ -6875,7 +6875,7 @@ msgstr "背包已滿時自動分解遺器"
 msgid "遇到遗器满包时分解四星及以下遗器"
 msgstr "遺器背包已滿時，分解四星及以下遺器"
 
-#: app/card/messagebox_custom.py:1132
+#: app/card/messagebox_custom.py:1130
 msgid "完成计划后继续清体力"
 msgstr "完成計畫後繼續清體力"
 
@@ -7093,11 +7093,9 @@ msgstr "策略優先"
 msgid "图鉴优先"
 msgstr "圖鑑優先"
 
-#: app/components/evey_animation.py:21
 msgid "忆灵「长夜」"
 msgstr "憶靈「長夜」"
 
-#: app/overview/greeting.py:172
 msgid "别晃啦！本姑娘头好晕( ꩜ ᯅ ꩜;)"
 msgstr "別晃啦！本姑娘頭好暈( ꩜ ᯅ ꩜;)"
 
@@ -7134,27 +7132,26 @@ msgstr "查看排查方法"
 msgid "后台操作模式已移至「游戏连接」"
 msgstr "背景操作模式已移至「遊戲連線」"
 
-#: app/card/comboboxsettingcard2.py:42
+#: app/card/comboboxsettingcard2.py:41
 msgid "界面主题"
 msgstr "介面主題"
 
-#: app/card/comboboxsettingcard2.py:42
+#: app/card/comboboxsettingcard2.py:41
 msgid "选择应用的显示主题"
 msgstr "選擇應用程式的顯示主題"
 
-#: app/card/comboboxsettingcard2.py:43
+#: app/card/comboboxsettingcard2.py:42
 msgid "跟随系统"
 msgstr "跟隨系統"
 
-#: app/card/comboboxsettingcard2.py:43
+#: app/card/comboboxsettingcard2.py:42
 msgid "浅色"
 msgstr "淺色"
 
-#: app/card/comboboxsettingcard2.py:43
+#: app/card/comboboxsettingcard2.py:42
 msgid "深色"
 msgstr "深色"
 
-#: app/card/comboboxsettingcard2.py:57
 msgid "长夜"
 msgstr "長夜"
 
@@ -7531,7 +7528,7 @@ msgstr "開拓力計畫 · {count} 項"
 msgid "余烬兑换"
 msgstr "餘燼兌換"
 
-#: app/run/cards.py:380
+#: app/run/cards.py:377
 msgid "停止"
 msgstr "停止"
 
@@ -7581,7 +7578,7 @@ msgstr "差分宇宙固定次數"
 msgid "差分宇宙积分奖励"
 msgstr "差分宇宙積分獎勵"
 
-#: app/accounts/detail.py:427
+#: app/accounts/detail.py:423
 msgid "已停止"
 msgstr "已停止"
 
@@ -7589,7 +7586,7 @@ msgstr "已停止"
 msgid "已完成"
 msgstr "已完成"
 
-#: app/run/cards.py:321
+#: app/run/cards.py:318
 msgid "开始完整运行"
 msgstr "開始完整執行"
 
@@ -7639,7 +7636,7 @@ msgstr "顯示 Q 版角色"
 msgid "晚上好，开拓者"
 msgstr "晚安，開拓者"
 
-#: app/content/game_files.py:423
+#: app/content/game_files.py:424
 msgid "暂停"
 msgstr "暫停"
 
@@ -7881,95 +7878,95 @@ msgstr "暫時無法讀取執行計畫。"
 msgid "计划次数为零"
 msgstr "計畫次數為零"
 
-#: app/overview/cards.py:275
+#: app/overview/cards.py:271
 msgid "完整运行将执行"
 msgstr "完整執行項目"
 
-#: app/overview/cards.py:276
+#: app/overview/cards.py:272
 msgid "按当前设置，已完成和未开启的会自动跳过"
 msgstr "依目前設定，自動略過已完成或未啟用的項目"
 
-#: app/overview/cards.py:383
+#: app/overview/cards.py:377
 msgid "上次运行"
 msgstr "上次執行"
 
-#: app/overview/cards.py:454
+#: app/overview/cards.py:447
 msgid "快捷启动"
 msgstr "快速啟動"
 
-#: app/overview/cards.py:529
+#: app/overview/cards.py:520
 msgid "去设置"
 msgstr "前往設定"
 
-#: app/overview/cards.py:568
+#: app/overview/cards.py:558
 msgid "建议检查"
 msgstr "建議檢查"
 
-#: app/overview/cards.py:581
+#: app/overview/cards.py:571
 msgid "暂时无法检查设置"
 msgstr "目前無法檢查設定"
 
-#: app/overview/cards.py:306
+#: app/overview/cards.py:301
 msgid "暂时读不到完整运行清单"
 msgstr "目前無法讀取完整執行清單"
 
-#: app/overview/cards.py:306
+#: app/overview/cards.py:301
 msgid "完整运行没有要执行的项目"
 msgstr "完整執行沒有要執行的項目"
 
-#: app/overview/cards.py:310
+#: app/overview/cards.py:304
 msgid "收起未开启的项目"
 msgstr "收合未啟用的項目"
 
-#: app/overview/cards.py:384
+#: app/overview/cards.py:378
 msgid "查看日志"
 msgstr "檢視日誌"
 
-#: app/overview/cards.py:470
+#: app/overview/cards.py:462
 msgid "暂时读不到快捷启动"
 msgstr "目前無法讀取快速啟動"
 
-#: app/overview/cards.py:397
+#: app/overview/cards.py:390
 msgid "暂时读不到运行记录"
 msgstr "目前無法讀取執行記錄"
 
-#: app/overview/cards.py:397
+#: app/overview/cards.py:390
 msgid "还没有运行记录，完成一次运行后会显示每一项的结果"
 msgstr "還沒有執行記錄，完成一次執行後會顯示各項結果"
 
-#: app/overview/cards.py:419
+#: app/overview/cards.py:412
 msgid "以及另外 {count} 项"
 msgstr "以及另外 {count} 項"
 
-#: app/overview/cards.py:474
+#: app/overview/cards.py:466
 msgid "还没有快捷启动，点「编辑」添加常用操作"
 msgstr "還沒有快速啟動，點選「編輯」新增常用操作"
 
-#: app/overview/cards.py:474
+#: app/overview/cards.py:466
 msgid "还没有快捷启动"
 msgstr "還沒有快速啟動"
 
-#: app/overview/cards.py:312
+#: app/overview/cards.py:306
 msgid "显示未开启的 {count} 项"
 msgstr "顯示未啟用的 {count} 項"
 
-#: app/overview/cards.py:410
+#: app/overview/cards.py:403
 msgid "用时 {duration}"
 msgstr "耗時 {duration}"
 
-#: app/overview/cards.py:412
+#: app/overview/cards.py:405
 msgid "{trigger}触发"
 msgstr "觸發方式：{trigger}"
 
-#: app/overview/greeting.py:292
+#: app/overview/greeting.py:196
 msgid "总览"
 msgstr "總覽"
 
-#: app/overview/greeting.py:292
+#: app/overview/greeting.py:196
 msgid "暂时读不到运行状态"
 msgstr "目前無法讀取執行狀態"
 
-#: app/overview/greeting.py:292
+#: app/overview/greeting.py:196
 msgid "稍后会自动重试。"
 msgstr "稍後會自動重試。"
 
@@ -7977,7 +7974,7 @@ msgstr "稍後會自動重試。"
 msgid "相机"
 msgstr "相機"
 
-#: app/main_window.py:669
+#: app/main_window.py:498
 msgid "运行"
 msgstr "執行"
 
@@ -8053,91 +8050,91 @@ msgstr "{minutes} 分鐘"
 msgid "{hours} 小时"
 msgstr "{hours} 小時"
 
-#: app/overview_interface.py:120
+#: app/overview_interface.py:107
 msgid "本周周常"
 msgstr "本週週常"
 
-#: app/overview_interface.py:121
+#: app/overview_interface.py:108
 msgid "下次定时运行"
 msgstr "下次排程執行"
 
-#: app/overview_interface.py:204
+#: app/overview_interface.py:188
 msgid "管理定时"
 msgstr "管理排程"
 
-#: app/overview_interface.py:158
+#: app/overview_interface.py:142
 msgid "暂时读不到每日实训"
 msgstr "目前無法讀取每日實訓"
 
-#: app/overview_interface.py:177
+#: app/overview_interface.py:161
 msgid "暂时读不到周常进度"
 msgstr "目前無法讀取週常進度"
 
-#: app/overview_interface.py:194
+#: app/overview_interface.py:178
 msgid "暂时读不到定时计划"
 msgstr "目前無法讀取排程"
 
-#: app/overview_interface.py:197
+#: app/overview_interface.py:181
 msgid "未安排"
 msgstr "未排程"
 
-#: app/overview_interface.py:198
+#: app/overview_interface.py:182
 msgid "还没有定时运行"
 msgstr "還沒有排程執行"
 
-#: app/overview_interface.py:198
+#: app/overview_interface.py:182
 msgid "添加定时"
 msgstr "新增排程"
 
-#: app/overview_interface.py:295
+#: app/overview_interface.py:279
 msgid "更换问候区背景"
 msgstr "更換問候區背景"
 
-#: app/overview/cards.py:136
+#: app/overview/cards.py:134
 msgid "暂时读不到开拓力"
 msgstr "目前無法讀取開拓力"
 
-#: app/overview/cards.py:136
+#: app/overview/cards.py:134
 msgid "运行一次清体力后显示"
 msgstr "執行一次清體力後顯示"
 
-#: app/overview_interface.py:170
+#: app/overview_interface.py:154
 msgid "今天还没有完成"
 msgstr "今天還沒有完成"
 
-#: app/overview_interface.py:181
+#: app/overview_interface.py:165
 msgid "/ {count} 项"
 msgstr "／{count} 項"
 
-#: app/overview_interface.py:187
+#: app/overview_interface.py:171
 msgid "本周的都完成了"
 msgstr "本週的都完成了"
 
-#: app/overview_interface.py:187
+#: app/overview_interface.py:171
 msgid "没有开启每周任务"
 msgstr "沒有啟用每週任務"
 
-#: app/overview_interface.py:297
+#: app/overview_interface.py:281
 msgid "恢复默认背景"
 msgstr "還原預設背景"
 
-#: app/overview_interface.py:300
+#: app/overview_interface.py:284
 msgid "隐藏 Q 版小人"
 msgstr "隱藏 Q 版小人"
 
-#: app/overview_interface.py:166
+#: app/overview_interface.py:150
 msgid "{time} 完成"
 msgstr "{time} 完成"
 
-#: app/overview_interface.py:185
+#: app/overview_interface.py:169
 msgid "剩余：{names}"
 msgstr "剩餘：{names}"
 
-#: app/overview/cards.py:151
+#: app/overview/cards.py:149
 msgid "约{time} 回满"
 msgstr "約 {time} 回滿"
 
-#: app/overview_interface.py:168
+#: app/overview_interface.py:152
 msgid "今天还差 {points} 活跃度"
 msgstr "今天還差 {points} 活躍度"
 
@@ -8149,7 +8146,7 @@ msgstr "設定寫入已暫停，請在恢復後再儲存。"
 msgid "操作类型"
 msgstr "操作類型"
 
-#: app/main_window.py:668
+#: app/main_window.py:497
 msgid "任务"
 msgstr "任務"
 
@@ -8263,7 +8260,7 @@ msgstr "切換更新源會檢查更新"
 msgid "刷什么"
 msgstr "刷什麼"
 
-#: app/pages/tasks.py:258
+#: app/pages/tasks.py:255
 msgid "加入完整运行"
 msgstr "加入完整執行"
 
@@ -9024,7 +9021,7 @@ msgstr "前往任務頁 ›"
 msgid "副本"
 msgstr "副本"
 
-#: app/pages/notify.py:386
+#: app/pages/notify.py:385
 msgid "发送测试"
 msgstr "傳送測試"
 
@@ -9054,7 +9051,7 @@ msgstr "在這臺電腦上執行 PC 版遊戲，支援全部任務。"
 msgid "差分宇宙今日已完成"
 msgstr "差分宇宙今日已完成"
 
-#: app/pages/decorations.py:100
+#: app/pages/decorations.py:99
 msgid "已修改"
 msgstr "已修改"
 
@@ -9078,7 +9075,7 @@ msgstr "開機自啟"
 msgid "当前系统不支持这种运行方式"
 msgstr "當前系統不支援這種執行方式"
 
-#: app/pages/tasks.py:375
+#: app/pages/tasks.py:371
 msgid "当前运行方式不支持这项任务，或者已有任务正在运行"
 msgstr "當前執行方式不支援這項任務，或者已有任務正在執行"
 
@@ -9122,11 +9119,11 @@ msgstr "換個說法試試，比如用功能的名字，或者下面這些常用
 msgid "换个说法试试：{words}"
 msgstr "換個說法試試：{words}"
 
-#: app/help/search.py:189
+#: app/help/search.py:187
 msgid "搜索「{query}」"
 msgstr "搜尋「{query}」"
 
-#: app/main_window.py:1134
+#: app/main_window.py:966
 msgid "搜索功能、设置、帮助"
 msgstr "搜尋功能、設定、幫助"
 
@@ -9138,7 +9135,7 @@ msgstr "搜尋設定"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜尋設定、任務、幫助和工具"
 
-#: app/main_window.py:1135
+#: app/main_window.py:967
 msgid "搜索（Ctrl+K）"
 msgstr "搜尋（Ctrl+K）"
 
@@ -9177,7 +9174,7 @@ msgstr "查看教學"
 msgid "检查更新的时机、下载来源和代理。"
 msgstr "檢查更新的時機、下載來源和代理。"
 
-#: app/pages/notify.py:480
+#: app/pages/notify.py:479
 msgid "正在发送测试消息……"
 msgstr "正在傳送測試訊息……"
 
@@ -9189,7 +9186,7 @@ msgstr "正在測試"
 msgid "每个任务做什么，在「任务」页设置。"
 msgstr "每個任務做什麼，在「任務」頁設定。"
 
-#: app/pages/decorations.py:127
+#: app/pages/decorations.py:124
 msgid "没有恢复默认"
 msgstr "沒有恢復預設"
 
@@ -9201,7 +9198,7 @@ msgstr "沒有找到「{query}」"
 msgid "没有找到相关设置。"
 msgstr "沒有找到相關設定。"
 
-#: app/pages/notify.py:488
+#: app/pages/notify.py:487
 msgid "测试消息已发出，请确认是否收到"
 msgstr "測試訊息已發出，請確認是否收到"
 
@@ -9225,7 +9222,7 @@ msgstr "熱鍵"
 msgid "版本信息、项目主页和社区。"
 msgstr "版本資訊、專案主頁和社群。"
 
-#: app/pages/tasks.py:375
+#: app/pages/tasks.py:371
 msgid "现在无法运行"
 msgstr "現在無法執行"
 
@@ -9237,7 +9234,7 @@ msgstr "畫面"
 msgid "界面语言、主题、总览的问候区，以及关闭和记忆窗口的方式。"
 msgstr "介面語言、主題、總覽的問候區，以及關閉和記憶視窗的方式。"
 
-#: app/pages/common.py:317
+#: app/pages/common.py:309
 msgid "等 {count} 项"
 msgstr "等 {count} 項"
 
@@ -9249,11 +9246,11 @@ msgstr "篩選任務"
 msgid "编辑 {name}"
 msgstr "編輯 {name}"
 
-#: app/pages/notify.py:363
+#: app/pages/notify.py:362
 msgid "自动绑定单聊用户"
 msgstr "自動繫結單聊使用者"
 
-#: app/pages/notify.py:363
+#: app/pages/notify.py:362
 msgid "自动绑定群聊"
 msgstr "自動繫結群聊"
 
@@ -9269,7 +9266,7 @@ msgstr "設定、賬號、執行記錄和日誌都放在資料資料夾裡，可
 msgid "请到对应应用里确认是否收到"
 msgstr "請到對應應用裡確認是否收到"
 
-#: app/pages/decorations.py:127
+#: app/pages/decorations.py:124
 msgid "请在这张卡片上手动修改"
 msgstr "請在這張卡片上手動修改"
 
@@ -9281,7 +9278,7 @@ msgstr "輸入功能、設定或問題裡的詞。用平時的說法也行，比
 msgid "还没有添加渠道。从下面选一个你常用的，填好后点「测试」确认能收到。"
 msgstr "還沒有新增渠道。從下面選一個你常用的，填好後點「測試」確認能收到。"
 
-#: app/pages/notify.py:358
+#: app/pages/notify.py:357
 msgid "这个渠道不需要填写任何内容。"
 msgstr "這個渠道不需要填寫任何內容。"
 
@@ -9307,7 +9304,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "隨時停止、暫停任務或切換自動對話的全域性快捷鍵，小助手在後臺時也能用。"
 
-#: app/main_window.py:1611
+#: app/main_window.py:1442
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "請在「設定 → 執行方式 → 遊戲路徑」中選擇正確的遊戲檔案"
 
@@ -9410,7 +9407,7 @@ msgstr "試試其他關鍵字："
 msgid "换个说法，或者少输入几个字试试。"
 msgstr "請換個說法，或試著減少關鍵字。"
 
-#: app/help/search.py:190
+#: app/help/search.py:188
 msgid "找到 {count} 个相关小节"
 msgstr "找到 {count} 個相關小節"
 
@@ -9426,19 +9423,19 @@ msgstr "測試版"
 msgid "这个版本的说明暂时无法显示。"
 msgstr "暫時無法顯示這個版本的更新說明。"
 
-#: app/help/side.py:254
+#: app/help/side.py:252
 msgid "没找到答案？"
 msgstr "找不到答案嗎？"
 
-#: app/help/side.py:263
+#: app/help/side.py:260
 msgid "换个说法搜索，或带上日志去 QQ 群提问"
 msgstr "換個關鍵字搜尋，或帶著日誌到 QQ 群組提問"
 
-#: app/help/side.py:255
+#: app/help/side.py:253
 msgid "打开常见问题"
 msgstr "開啟常見問題"
 
-#: app/help/side.py:265
+#: app/help/side.py:262
 msgid "QQ 群"
 msgstr "QQ 群組"
 
@@ -9774,55 +9771,55 @@ msgstr "共 {count} 個五星，這裡顯示最近 {shown} 個"
 msgid "共 {count} 个五星 · 表格中可按星级、名称筛选"
 msgstr "共 {count} 個五星 · 可在明細表依星級或名稱篩選"
 
-#: app/gacha/cards.py:282
+#: app/gacha/cards.py:281
 msgid "还没有记录"
 msgstr "還沒有紀錄"
 
-#: app/gacha/cards.py:283
+#: app/gacha/cards.py:282
 msgid "{start} 至 {end}"
 msgstr "{start} 至 {end}"
 
-#: app/gacha/cards.py:285
+#: app/gacha/cards.py:284
 msgid "总抽数"
 msgstr "總抽數"
 
-#: app/gacha/cards.py:287
+#: app/gacha/cards.py:286
 msgid "最近一次：{date}"
 msgstr "最近一次：{date}"
 
-#: app/gacha/cards.py:289
+#: app/gacha/cards.py:288
 msgid "还没有五星"
 msgstr "還沒有五星"
 
-#: app/gacha/cards.py:290
+#: app/gacha/cards.py:289
 msgid "五星"
 msgstr "五星"
 
-#: app/gacha/cards.py:291
+#: app/gacha/cards.py:290
 msgid "出率 {rate}"
 msgstr "出現率 {rate}"
 
-#: app/gacha/cards.py:293
+#: app/gacha/cards.py:292
 msgid "平均出金"
 msgstr "平均出五星抽數"
 
-#: app/gacha/cards.py:294
+#: app/gacha/cards.py:293
 msgid "最快 {fast} 抽 · 最慢 {slow} 抽"
 msgstr "最快 {fast} 抽 · 最慢 {slow} 抽"
 
-#: app/gacha/cards.py:296
+#: app/gacha/cards.py:295
 msgid "出过五星后显示"
 msgstr "取得五星後顯示"
 
-#: app/gacha/cards.py:298
+#: app/gacha/cards.py:297
 msgid "平均每 {pulls} 抽一个四星"
 msgstr "平均每 {pulls} 抽出現一個四星"
 
-#: app/gacha/cards.py:300
+#: app/gacha/cards.py:299
 msgid "还没有四星"
 msgstr "還沒有四星"
 
-#: app/gacha/cards.py:301
+#: app/gacha/cards.py:300
 msgid "四星"
 msgstr "四星"
 
@@ -9950,131 +9947,131 @@ msgstr "匯入 / 匯出"
 msgid "更多操作"
 msgstr "更多操作"
 
-#: app/warp_interface.py:179
+#: app/warp_interface.py:178
 msgid "UID {uid}"
 msgstr "UID {uid}"
 
-#: app/warp_interface.py:181
+#: app/warp_interface.py:180
 msgid "还没有数据"
 msgstr "還沒有資料"
 
-#: app/warp_interface.py:201
+#: app/warp_interface.py:200
 msgid "有 {count} 个抽卡记录文件没能读取，记录暂时不会显示："
 msgstr "有 {count} 個躍遷紀錄檔案無法讀取，暫時無法顯示這些紀錄："
 
-#: app/warp_interface.py:206
+#: app/warp_interface.py:205
 msgid "还有 {count} 个"
 msgstr "還有 {count} 個"
 
-#: app/warp_interface.py:208
+#: app/warp_interface.py:207
 msgid "打开所在文件夹"
 msgstr "開啟所在資料夾"
 
-#: app/warp_interface.py:229
+#: app/warp_interface.py:228
 msgid "只获取新记录"
 msgstr "只取得新紀錄"
 
-#: app/warp_interface.py:230
+#: app/warp_interface.py:229
 msgid "重新获取全部记录"
 msgstr "重新取得全部紀錄"
 
-#: app/warp_interface.py:233
+#: app/warp_interface.py:232
 msgid "导入 UIGF / SRGF 文件…"
 msgstr "匯入 UIGF / SRGF 檔案…"
 
-#: app/warp_interface.py:236
+#: app/warp_interface.py:235
 msgid "导出 UIGF"
 msgstr "匯出 UIGF"
 
-#: app/warp_interface.py:238
+#: app/warp_interface.py:237
 msgid "导出全部 {count} 个 UID（UIGF）"
 msgstr "匯出全部 {count} 個 UID（UIGF）"
 
-#: app/warp_interface.py:239
+#: app/warp_interface.py:238
 msgid "导出 SRGF"
 msgstr "匯出 SRGF"
 
-#: app/warp_interface.py:239
+#: app/warp_interface.py:238
 msgid "导出 Excel"
 msgstr "匯出 Excel"
 
-#: app/warp_interface.py:246
+#: app/warp_interface.py:245
 msgid "复制抽卡链接"
 msgstr "複製躍遷紀錄連結"
 
-#: app/warp_interface.py:249
+#: app/warp_interface.py:248
 msgid "更新一次记录后可以复制"
 msgstr "更新一次紀錄後即可複製"
 
-#: app/warp_interface.py:252
+#: app/warp_interface.py:251
 msgid "打开数据文件夹"
 msgstr "開啟資料存放位置"
 
-#: app/warp_interface.py:254
+#: app/warp_interface.py:253
 msgid "清空这个 UID 的记录…"
 msgstr "清空這個 UID 的紀錄…"
 
-#: app/warp_interface.py:259
+#: app/warp_interface.py:258
 msgid "UID {uid} · {count} 抽"
 msgstr "UID {uid} · {count} 抽"
 
-#: app/warp_interface.py:280
+#: app/warp_interface.py:279
 msgid "不能从游戏更新"
 msgstr "無法從遊戲更新"
 
-#: app/warp_interface.py:288
+#: app/warp_interface.py:287
 msgid "正在更新…"
 msgstr "正在更新…"
 
-#: app/warp_interface.py:293
+#: app/warp_interface.py:292
 msgid "正在获取跃迁记录…"
 msgstr "正在取得躍遷紀錄…"
 
-#: app/warp_interface.py:299
+#: app/warp_interface.py:298
 msgid "{title}：{text}"
 msgstr "{title}：{text}"
 
-#: app/warp_interface.py:306
+#: app/warp_interface.py:305
 msgid "UID {uid} 新增 {count} 条记录"
 msgstr "UID {uid} 新增 {count} 筆紀錄"
 
-#: app/warp_interface.py:307
+#: app/warp_interface.py:306
 msgid "UID {uid} 没有新记录"
 msgstr "UID {uid} 沒有新紀錄"
 
-#: app/warp_interface.py:308
+#: app/warp_interface.py:307
 msgid "抽卡记录已更新"
 msgstr "躍遷紀錄已更新"
 
-#: app/warp_interface.py:319
+#: app/warp_interface.py:318
 msgid "导入成功"
 msgstr "匯入成功"
 
-#: app/warp_interface.py:319
+#: app/warp_interface.py:318
 msgid "UID {uids}"
 msgstr "UID {uids}"
 
-#: app/warp_interface.py:348
+#: app/warp_interface.py:347
 msgid "已清空"
 msgstr "已清空"
 
-#: app/warp_interface.py:348
+#: app/warp_interface.py:347
 msgid "UID {uid} 的记录已清空，原文件的备份留在数据文件夹里"
 msgstr "已清空 UID {uid} 的紀錄，原始檔案的備份保存在資料目錄中"
 
-#: app/warp_interface.py:350
+#: app/warp_interface.py:349
 msgid "清空失败"
 msgstr "清空失敗"
 
-#: app/warp_interface.py:356
+#: app/warp_interface.py:355
 msgid "复制失败"
 msgstr "複製失敗"
 
-#: app/warp_interface.py:358
+#: app/warp_interface.py:357
 msgid "已复制抽卡链接"
 msgstr "已複製躍遷紀錄連結"
 
-#: app/warp_interface.py:358
+#: app/warp_interface.py:357
 msgid "链接里有临时登录凭据，只发给你信任的工具"
 msgstr "連結含有臨時登入憑證，請只提供給信任的工具"
 
@@ -10082,7 +10079,7 @@ msgstr "連結含有臨時登入憑證，請只提供給信任的工具"
 msgid "{count} 个账号"
 msgstr "{count} 個帳號"
 
-#: app/accounts/detail.py:447
+#: app/accounts/detail.py:443
 msgid "{day} 日"
 msgstr "{day} 日"
 
@@ -10154,7 +10151,7 @@ msgstr "下次定時：{time} {name}"
 msgid "不参与轮流"
 msgstr "不參與輪流"
 
-#: app/run/cards.py:363
+#: app/run/cards.py:360
 msgid "不执行完成后操作"
 msgstr "不執行完成後操作"
 
@@ -10202,7 +10199,7 @@ msgstr "從目前遊戲登入匯入"
 msgid "任务或账号操作正在运行，请稍后再试"
 msgstr "任務或帳號操作正在執行，請稍後再試"
 
-#: app/accounts/detail.py:357
+#: app/accounts/detail.py:353
 msgid "任务方案"
 msgstr "任務方案"
 
@@ -10230,7 +10227,7 @@ msgstr "任務頁和總覽改為檢視、編輯這個帳號；遊戲沒在執行
 msgid "会删除它的登录快照、保存的密码、独立方案和完成状态。抽卡记录和运行记录不受影响，游戏账号本身也不受影响。"
 msgstr "會刪除它的登入快照、儲存的密碼、獨立方案和完成狀態。躍遷紀錄和執行紀錄不受影響，遊戲帳號本身也不受影響。"
 
-#: app/accounts/detail.py:244
+#: app/accounts/detail.py:243
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr "使用 Windows 加密儲存在本機，僅目前 Windows 使用者可以解密"
 
@@ -10238,11 +10235,11 @@ msgstr "使用 Windows 加密儲存在本機，僅目前 Windows 使用者可以
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密。自动输入密码有一定风险，需要验证码时仍要你自己处理。"
 msgstr "使用 Windows 加密儲存在本機，僅目前 Windows 使用者可以解密。自動輸入密碼有一定風險，需要驗證碼時仍要你自己處理。"
 
-#: app/accounts/detail.py:257
+#: app/accounts/detail.py:255
 msgid "使用「运行方式」里设置的游戏路径"
 msgstr "使用「執行方式」裡設定的遊戲路徑"
 
-#: app/accounts/detail.py:358
+#: app/accounts/detail.py:354
 msgid "使用哪套任务设置"
 msgstr "使用哪套任務設定"
 
@@ -10258,7 +10255,7 @@ msgstr "資訊"
 msgid "修改备注名"
 msgstr "修改暱稱"
 
-#: app/run/cards.py:323
+#: app/run/cards.py:320
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "停止整輪；箭頭裡可以只跳過目前帳號"
 
@@ -10266,7 +10263,7 @@ msgstr "停止整輪；箭頭裡可以只跳過目前帳號"
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "先新增至少一個帳號，再開啟多帳號輪流"
 
-#: app/run/cards.py:363
+#: app/run/cards.py:360
 msgid "全部完成后：{action}"
 msgstr "全部完成後：{action}"
 
@@ -10282,11 +10279,11 @@ msgstr "全部帳號"
 msgid "全部账号轮流"
 msgstr "全部帳號輪流"
 
-#: app/accounts/detail.py:361
+#: app/accounts/detail.py:357
 msgid "共享方案"
 msgstr "共享方案"
 
-#: app/accounts/detail.py:309
+#: app/accounts/detail.py:306
 msgid "共享方案：{value}"
 msgstr "共享方案：{value}"
 
@@ -10298,7 +10295,7 @@ msgstr "共享方案：{value}。將滑鼠移到卡片上可以恢復共享"
 msgid "关闭助手"
 msgstr "關閉助手"
 
-#: app/accounts/detail.py:266
+#: app/accounts/detail.py:263
 msgid "其他服务器的刷新时间换算成本机时间后可能不同"
 msgstr "不同伺服器的重置時間換算為本機時間後可能不同"
 
@@ -10334,11 +10331,11 @@ msgstr "切換要檢視和編輯的帳號"
 msgid "切换账号"
 msgstr "切換帳號"
 
-#: app/accounts/detail.py:237
+#: app/accounts/detail.py:236
 msgid "切换账号时写回游戏的登录信息 · 上次保存于{time}"
 msgstr "切換帳號時寫回遊戲的登入資訊 · 上次儲存於{time}"
 
-#: app/run/schedule.py:423
+#: app/run/schedule.py:422
 msgid "删除…"
 msgstr "刪除…"
 
@@ -10346,7 +10343,7 @@ msgstr "刪除…"
 msgid "删除「{name}」？"
 msgstr "刪除「{name}」？"
 
-#: app/run/schedule.py:405
+#: app/run/schedule.py:404
 msgid "删除定时计划"
 msgstr "刪除定時計畫"
 
@@ -10405,7 +10402,7 @@ msgstr "國際服"
 msgid "在游戏里换一个账号，再添加一次；全部添加好后打开多账号轮流"
 msgstr "在遊戲裡換一個帳號，再新增一次；全部新增好後開啟多帳號輪流"
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:248
 msgid "填写账号密码"
 msgstr "填寫帳號密碼"
 
@@ -10413,7 +10410,7 @@ msgstr "填寫帳號密碼"
 msgid "备注名"
 msgstr "暱稱"
 
-#: app/run/schedule.py:421
+#: app/run/schedule.py:420
 msgid "复制一份"
 msgstr "複製一份"
 
@@ -10471,7 +10468,7 @@ msgstr "密碼"
 msgid "差分宇宙队伍类型"
 msgstr "差分宇宙隊伍類型"
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:244
 msgid "已保存"
 msgstr "已儲存"
 
@@ -10499,7 +10496,7 @@ msgstr "已啟用 {count} 個定時執行計畫"
 msgid "已有任务在运行"
 msgstr "已有任務在執行"
 
-#: app/run/schedule.py:333
+#: app/run/schedule.py:332
 msgid "已有任务在运行时"
 msgstr "已有任務在執行時"
 
@@ -10507,7 +10504,7 @@ msgstr "已有任務在執行時"
 msgid "已经保存过，会更新它的登录快照"
 msgstr "已經儲存過，會更新它的登入快照"
 
-#: app/run/cards.py:384
+#: app/run/cards.py:381
 msgid "已运行 {time}"
 msgstr "已執行 {time}"
 
@@ -10537,11 +10534,11 @@ msgstr "目前執行方式不支援按帳號執行"
 msgid "待执行"
 msgstr "待執行"
 
-#: app/run/cards.py:364
+#: app/run/cards.py:361
 msgid "恢复"
 msgstr "恢復"
 
-#: app/accounts/detail.py:310
+#: app/accounts/detail.py:307
 msgid "恢复共享"
 msgstr "恢復共享"
 
@@ -10608,7 +10605,7 @@ msgstr "收尾中"
 msgid "无法读写账号文件或登录信息：{error}"
 msgstr "無法讀寫帳號檔案或登入資訊：{error}"
 
-#: app/accounts/detail.py:236
+#: app/accounts/detail.py:235
 msgid "时间未知"
 msgstr "時間未知"
 
@@ -10616,11 +10613,11 @@ msgstr "時間未知"
 msgid "昨天"
 msgstr "昨天"
 
-#: app/run/schedule.py:228
+#: app/run/schedule.py:227
 msgid "更多"
 msgstr "更多"
 
-#: app/accounts/detail.py:469
+#: app/accounts/detail.py:465
 msgid "最近 7 天"
 msgstr "最近 7 天"
 
@@ -10632,11 +10629,11 @@ msgstr "未儲存帳號"
 msgid "未完成"
 msgstr "未完成"
 
-#: app/run/cards.py:364
+#: app/run/cards.py:361
 msgid "本次不执行"
 msgstr "本次不執行"
 
-#: app/pages/decorations.py:100
+#: app/pages/decorations.py:99
 msgid "本账号独有"
 msgstr "此帳號專用"
 
@@ -10676,7 +10673,7 @@ msgstr "正在處理帳號操作，請稍後再試"
 msgid "正在暂停"
 msgstr "正在暫停"
 
-#: app/main_window.py:967
+#: app/main_window.py:799
 msgid "正在查看「{name}」"
 msgstr "正在檢視「{name}」"
 
@@ -10704,15 +10701,15 @@ msgstr "每個帳號使用自己的任務方案和完成狀態，定時執行按
 msgid "每个账号有自己的登录和任务方案，可以按顺序轮流运行"
 msgstr "每個帳號有自己的登入和任務方案，可以按順序輪流執行"
 
-#: app/run/cards.py:337
+#: app/run/cards.py:334
 msgid "没有任务在运行"
 msgstr "沒有任務在執行"
 
-#: app/accounts/detail.py:427
+#: app/accounts/detail.py:423
 msgid "没有完整运行"
 msgstr "沒有完整執行"
 
-#: app/pages/decorations.py:118
+#: app/pages/decorations.py:115
 msgid "没有恢复共享"
 msgstr "沒有恢復共享"
 
@@ -10728,11 +10725,11 @@ msgstr "沒有偵測到帳號登入"
 msgid "没有登录快照"
 msgstr "沒有登入快照"
 
-#: app/run/schedule.py:332
+#: app/run/schedule.py:331
 msgid "添加后，到点会自动运行任务、流程或外部程序"
 msgstr "新增後，到時會自動執行任務、流程或外部程式"
 
-#: app/run/schedule.py:330
+#: app/run/schedule.py:329
 msgid "添加定时计划"
 msgstr "新增定時計畫"
 
@@ -10764,7 +10761,7 @@ msgstr "清除遊戲登入資訊？"
 msgid "游戏仍在运行"
 msgstr "遊戲仍在執行"
 
-#: app/accounts/detail.py:260
+#: app/accounts/detail.py:258
 msgid "游戏客户端"
 msgstr "遊戲客戶端"
 
@@ -10776,23 +10773,23 @@ msgstr "遊戲目前登入的帳號"
 msgid "游戏或任务仍在运行，请结束后再切换登录"
 msgstr "遊戲或任務仍在執行，請結束後再切換登入"
 
-#: app/accounts/detail.py:266
+#: app/accounts/detail.py:263
 msgid "游戏每日刷新时间"
 msgstr "遊戲每日重置時間"
 
-#: app/accounts/detail.py:240
+#: app/accounts/detail.py:239
 msgid "游戏登录快照"
 msgstr "遊戲登入快照"
 
-#: app/accounts/detail.py:470
+#: app/accounts/detail.py:466
 msgid "点击某天查看当次运行"
 msgstr "點選某天檢視當次執行"
 
-#: app/accounts/detail.py:362
+#: app/accounts/detail.py:358
 msgid "独立方案"
 msgstr "獨立方案"
 
-#: app/accounts/detail.py:359
+#: app/accounts/detail.py:355
 msgid "独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"
 msgstr "獨立方案沿用共享方案，只儲存這個帳號修改過的設定。共享方案更新時，其餘設定也會更新。"
 
@@ -10800,7 +10797,7 @@ msgstr "獨立方案沿用共享方案，只儲存這個帳號修改過的設定
 msgid "用时 {time}"
 msgstr "用時 {time}"
 
-#: app/accounts/detail.py:230
+#: app/accounts/detail.py:229
 msgid "登录"
 msgstr "登入"
 
@@ -10812,7 +10809,7 @@ msgstr "登入資訊寫入失敗"
 msgid "登录已保存"
 msgstr "登入已儲存"
 
-#: app/accounts/detail.py:234
+#: app/accounts/detail.py:233
 msgid "登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。"
 msgstr "登入已過期。在遊戲裡重新登入這個帳號，完全進入遊戲後點「重新儲存」。"
 
@@ -10828,11 +10825,11 @@ msgstr "登入的 UID 與指定帳號不符"
 msgid "登录过期"
 msgstr "登入過期"
 
-#: app/accounts/detail.py:243
+#: app/accounts/detail.py:242
 msgid "登录过期时自动填写账号密码"
 msgstr "登入過期時自動填寫帳號密碼"
 
-#: app/run/schedule.py:405
+#: app/run/schedule.py:404
 msgid "确定删除「{name}」吗？"
 msgstr "確定刪除「{name}」嗎？"
 
@@ -10848,7 +10845,7 @@ msgstr "等待中"
 msgid "管理账号与轮流顺序"
 msgstr "管理帳號與輪流順序"
 
-#: app/run/cards.py:375
+#: app/run/cards.py:372
 msgid "继续"
 msgstr "繼續"
 
@@ -10860,7 +10857,7 @@ msgstr "繼續執行：{task}"
 msgid "编辑定时计划"
 msgstr "編輯定時計畫"
 
-#: app/accounts/detail.py:385
+#: app/accounts/detail.py:381
 msgid "编辑此账号的任务"
 msgstr "編輯此帳號的任務"
 
@@ -10880,7 +10877,7 @@ msgstr "警告和錯誤"
 msgid "计划未能启动，请查看运行日志"
 msgstr "計畫未能啟動，請檢視執行日誌"
 
-#: app/main_window.py:1558
+#: app/main_window.py:1389
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "請為這個帳號設定同一伺服器的遊戲路徑"
 
@@ -10892,7 +10889,7 @@ msgstr "請先啟動遊戲並登入要新增的帳號，進入遊戲後點選「
 msgid "请先完全进入游戏（看到角色）再添加。否则读到的是上一个账号的 UID，保存的登录和账号会对不上。"
 msgstr "請先完全進入遊戲（看到角色）再新增。否則讀到的是上一個帳號的 UID，儲存的登入和帳號會對不上。"
 
-#: app/pages/decorations.py:118
+#: app/pages/decorations.py:115
 msgid "请在账号页的任务方案里恢复"
 msgstr "請在帳號頁的任務方案裡恢復"
 
@@ -10956,11 +10953,11 @@ msgstr "逾時"
 msgid "超时 {minutes} 分钟"
 msgstr "逾時 {minutes} 分鐘"
 
-#: app/accounts/detail.py:269
+#: app/accounts/detail.py:266
 msgid "跟随设置（{hour}:00）"
 msgstr "跟隨設定（{hour}:00）"
 
-#: app/run/cards.py:320
+#: app/run/cards.py:317
 msgid "跳过当前账号"
 msgstr "跳過目前帳號"
 
@@ -10988,7 +10985,7 @@ msgstr "輪流執行：開"
 msgid "运行未完成"
 msgstr "執行未完成"
 
-#: app/navigation.py:78
+#: app/navigation.py:77
 msgid "运行记录"
 msgstr "執行紀錄"
 
@@ -11004,7 +11001,7 @@ msgstr "執行程序已結束"
 msgid "还有 {count} 项"
 msgstr "還有 {count} 項"
 
-#: app/accounts/detail.py:232
+#: app/accounts/detail.py:231
 msgid "还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。"
 msgstr "還沒有儲存登入。在遊戲裡登入這個帳號，完全進入遊戲後點「儲存」。"
 
@@ -11016,11 +11013,11 @@ msgstr "還沒有儲存帳號"
 msgid "还没有启用的计划"
 msgstr "還沒有啟用的計畫"
 
-#: app/accounts/detail.py:380
+#: app/accounts/detail.py:376
 msgid "还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。"
 msgstr "還沒有和共享方案不同的設定。在任務頁修改的內容只對這個帳號生效。"
 
-#: app/run/schedule.py:331
+#: app/run/schedule.py:330
 msgid "还没有定时计划"
 msgstr "還沒有定時計畫"
 
@@ -11032,15 +11029,15 @@ msgstr "還沒有執行紀錄"
 msgid "这个账号改过，和共享方案不同"
 msgstr "這個帳號改過，和共享方案不同"
 
-#: app/accounts/detail.py:259
+#: app/accounts/detail.py:257
 msgid "这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。"
 msgstr "這個帳號是{server}，和「執行方式」裡的遊戲客戶端不同，需要單獨選擇。"
 
-#: app/accounts/detail.py:378
+#: app/accounts/detail.py:374
 msgid "这个账号有 {count} 项独立设置，切回独立方案后会恢复。"
 msgstr "這個帳號有 {count} 項獨立設定，切回獨立方案後會恢復。"
 
-#: app/navigation.py:78
+#: app/navigation.py:77
 msgid "这条运行记录已清理"
 msgstr "這條執行紀錄已清理"
 
@@ -11052,7 +11049,7 @@ msgstr "這裡儲存的是本機客戶端的登入快照，切換帳號時不用
 msgid "退出游戏"
 msgstr "退出遊戲"
 
-#: app/accounts/detail.py:265
+#: app/accounts/detail.py:262
 msgid "选择…"
 msgstr "選擇…"
 
@@ -11060,11 +11057,11 @@ msgstr "選擇…"
 msgid "选择游戏客户端"
 msgstr "選擇遊戲客戶端"
 
-#: app/accounts/detail.py:426
+#: app/accounts/detail.py:422
 msgid "部分完成"
 msgstr "部分完成"
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:240
 msgid "重新保存"
 msgstr "重新儲存"
 
@@ -11080,7 +11077,7 @@ msgstr "重新偵測"
 msgid "重要信息"
 msgstr "重要資訊"
 
-#: app/run/schedule.py:334
+#: app/run/schedule.py:333
 msgid "链式任务失败后"
 msgstr "鏈式任務失敗後"
 
@@ -11096,15 +11093,15 @@ msgstr "需要先完成首次使用確認"
 msgid "需要设置游戏路径"
 msgstr "需要設定遊戲路徑"
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:244
 msgid "需要重新保存"
 msgstr "需要重新儲存"
 
-#: app/run/cards.py:357
+#: app/run/cards.py:354
 msgid "（{index} / {total}）"
 msgstr "（{index} / {total}）"
 
-#: app/accounts/detail.py:239
+#: app/accounts/detail.py:238
 msgid "，运行结束后自动更新"
 msgstr "，執行結束後自動更新"
 
@@ -11259,7 +11256,7 @@ msgstr "僅支援清體力、每日實訓、領取獎勵和歷戰餘響"
 msgid "只有 Windows 通知"
 msgstr "僅 Windows 通知"
 
-#: app/main_window.py:826
+#: app/main_window.py:660
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「設定 › 高階」重新開啟精靈"
 
@@ -11409,7 +11406,7 @@ msgstr "依目前選擇，每天約 {daily}（依常見配置估算）。"
 msgid "按当前选择，每天大约 {daily}，周常每周另外 {weekly}（按常见配置估算）。"
 msgstr "依目前選擇，每天約 {daily}，每週任務另需 {weekly}（依常見配置估算）。"
 
-#: app/setup/steps.py:687
+#: app/setup/steps.py:685
 msgid "接下来点「开始完整运行」就可以，以后改主意随时再调。"
 msgstr "接下來點「開始完整執行」即可，之後隨時都能調整。"
 
@@ -11421,7 +11418,7 @@ msgstr "支援全部任務。可在前景執行，也能設為背景執行，同
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:824
+#: app/main_window.py:658
 msgid "无法保存设置"
 msgstr "無法儲存設定"
 
@@ -11429,7 +11426,7 @@ msgstr "無法儲存設定"
 msgid "无法保存设置：{error}"
 msgstr "無法儲存設定：{error}"
 
-#: app/main_window.py:805
+#: app/main_window.py:639
 msgid "无法打开首次配置向导"
 msgstr "無法開啟首次設定精靈"
 
@@ -11593,7 +11590,7 @@ msgstr "微調各項任務"
 msgid "花 1 分钟，设好每天要做的事"
 msgstr "花 1 分鐘，設好每天要做的事"
 
-#: app/setup/steps.py:687
+#: app/setup/steps.py:685
 msgid "设置好了"
 msgstr "設定完成"
 
@@ -11629,7 +11626,7 @@ msgstr "貨幣戰爭積分"
 msgid "跑完之后"
 msgstr "執行完畢後"
 
-#: app/setup/steps.py:706
+#: app/setup/steps.py:704
 msgid "边挂机边用电脑"
 msgstr "掛機時繼續使用電腦"
 
@@ -11641,7 +11638,7 @@ msgstr "執行前請確認"
 msgid "运行方式已保存，界面刷新失败：{error}"
 msgstr "執行方式已儲存，介面重新整理失敗：{error}"
 
-#: app/setup/steps.py:701
+#: app/setup/steps.py:699
 msgid "还想多了解一点？"
 msgstr "還想多瞭解一點？"
 
@@ -11763,7 +11760,7 @@ msgstr "崩壞：因緣精靈啟動器與助手，免費開源"
 msgid "发现新版本"
 msgstr "發現新版本"
 
-#: app/card/messagebox_custom.py:324
+#: app/card/messagebox_custom.py:322
 msgid "更新日志 |･ω･)"
 msgstr "更新日誌 |･ω･)"
 
@@ -11771,15 +11768,15 @@ msgstr "更新日誌 |･ω･)"
 msgid "SRGF 格式 (*.json)"
 msgstr "SRGF 格式 (*.json)"
 
-#: app/overview/cards.py:131
+#: app/overview/cards.py:129
 msgid "按上次记录的数值和每 6 分钟恢复 1 点估算，可能和游戏里差几点"
 msgstr "按上次記錄的數值和每 6 分鐘恢復 1 點估算，可能和遊戲裡差幾點"
 
-#: app/overview/cards.py:149
+#: app/overview/cards.py:147
 msgid "{time} 时为 {value}"
 msgstr "{time} 時為 {value}"
 
-#: app/overview/cards.py:154
+#: app/overview/cards.py:152
 msgid "已回满"
 msgstr "已回滿"
 
@@ -11878,7 +11875,7 @@ msgstr "按清單裡的副本和次數刷，排在培養目標和預設副本前
 msgid "中途接管"
 msgstr "中途接管"
 
-#: app/overview/cards.py:472
+#: app/overview/cards.py:464
 msgid "当前连接方式没有可用的快捷启动"
 msgstr "目前的連線方式沒有可用的快速啟動"
 
@@ -12030,35 +12027,35 @@ msgstr "重新安裝"
 msgid "HNAUnlocker 程序"
 msgstr "HNAUnlocker 程式"
 
-#: app/content/hna_setup.py:86
+#: app/content/hna_setup.py:88
 msgid "无法读取 HNAUnlocker 状态"
 msgstr "無法讀取 HNAUnlocker 狀態"
 
-#: app/content/hna_setup.py:96
+#: app/content/hna_setup.py:98
 msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
 msgstr "正在安裝 HNAUnlocker，首次安裝可能還需要下載 Microsoft 執行階段，請稍候"
 
-#: app/content/hna_setup.py:98
+#: app/content/hna_setup.py:100
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
 msgstr "正在下載 HNAUnlocker 安裝程式：{done:.1f} / {total:.1f} MB"
 
-#: app/content/hna_setup.py:101
+#: app/content/hna_setup.py:103
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
 msgstr "正在下載 HNAUnlocker 安裝程式：{done:.1f} MB"
 
-#: app/content/hna_setup.py:112
+#: app/content/hna_setup.py:114
 msgid "HNAUnlocker 安装失败"
 msgstr "HNAUnlocker 安裝失敗"
 
-#: app/content/hna_setup.py:115
+#: app/content/hna_setup.py:117
 msgid "HNAUnlocker 已安装"
 msgstr "HNAUnlocker 已安裝"
 
-#: app/content/hna_setup.py:120
+#: app/content/hna_setup.py:122
 msgid "安装 HNAUnlocker"
 msgstr "安裝 HNAUnlocker"
 
-#: app/content/hna_setup.py:121
+#: app/content/hna_setup.py:123
 msgid ""
 "将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
 "\n"
@@ -12068,7 +12065,7 @@ msgstr ""
 "\n"
 "HNAUnlocker 會修改遊戲程序，可能違反遊戲的使用者協議。安裝期間請保持網路連線，不要關閉助手。"
 
-#: app/content/hna_setup.py:140
+#: app/content/hna_setup.py:142
 msgid "正在准备安装 HNAUnlocker"
 msgstr "正在準備安裝 HNAUnlocker"
 
@@ -12156,7 +12153,7 @@ msgstr "選擇開啟助手時顯示的頁面"
 msgid "助手总览"
 msgstr "助手總覽"
 
-#: app/home/widgets.py:315
+#: app/home/widgets.py:317
 msgid "暂无内容"
 msgstr "暫無內容"
 
@@ -12184,7 +12181,7 @@ msgstr "HNAUnlocker 設定"
 msgid "开始游戏"
 msgstr "開始遊戲"
 
-#: app/home/widgets.py:377
+#: app/home/widgets.py:379
 msgid "刷新主页内容"
 msgstr "重新整理首頁內容"
 
@@ -12228,7 +12225,7 @@ msgstr "緊湊"
 msgid "常驻展开"
 msgstr "常駐展開"
 
-#: app/home/widgets.py:378
+#: app/home/widgets.py:380
 msgid "兑换码提醒：游戏正式上线后提供"
 msgstr "兌換碼提醒：遊戲正式上線後提供"
 
@@ -12260,7 +12257,7 @@ msgstr "遊戲伺服器"
 msgid "自动（跟随客户端）"
 msgstr "自動（跟隨用戶端）"
 
-#: app/home/widgets.py:288
+#: app/home/widgets.py:290
 msgid "国际服暂无资讯，显示国服内容"
 msgstr "國際服暫無資訊，顯示國服內容"
 
@@ -12396,23 +12393,23 @@ msgstr "無法連線官方伺服器，請檢查網路後重試（{error}）"
 msgid "发生意外错误：{error}"
 msgstr "發生意外錯誤：{error}"
 
-#: app/content/game_files.py:405
+#: app/content/game_files.py:406
 msgid "游戏版本"
 msgstr "遊戲版本"
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:407
 msgid "校验"
 msgstr "校驗"
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:407
 msgid "校验游戏文件"
 msgstr "校驗遊戲檔案"
 
-#: app/content/game_files.py:449
+#: app/content/game_files.py:450
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr "檢查遊戲檔案是否缺失或損壞，並從官方伺服器修復"
 
-#: app/content/game_files.py:445
+#: app/content/game_files.py:446
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr "發現 {count} 個檔案缺失或損壞，修復最多需要下載 {size}"
 
@@ -12444,11 +12441,11 @@ msgstr "已是最新版本 {version}"
 msgid "可预下载 {version}"
 msgstr "可預先下載 {version}"
 
-#: app/content/game_files.py:432
+#: app/content/game_files.py:433
 msgid "继续更新"
 msgstr "繼續更新"
 
-#: app/content/game_files.py:434
+#: app/content/game_files.py:435
 msgid "预下载"
 msgstr "預先下載"
 
@@ -12600,7 +12597,7 @@ msgstr "暫停預先下載"
 msgid "预下载 {version}"
 msgstr "預先下載 {version}"
 
-#: app/main_window.py:1529
+#: app/main_window.py:1360
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修復遊戲檔案，完成後再啟動遊戲"
 
@@ -12746,11 +12743,11 @@ msgstr "HNAUnlocker 未套用 · 點擊套用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "遊戲正在執行，但 HNAUnlocker 沒有附加到遊戲"
 
-#: app/main_window.py:1577
+#: app/main_window.py:1408
 msgid "结束游戏？"
 msgstr "結束遊戲？"
 
-#: app/main_window.py:1577
+#: app/main_window.py:1408
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "將關閉正在執行的遊戲，未儲存的進度可能會遺失。"
 
@@ -12770,19 +12767,19 @@ msgstr "在設定中安裝 HNAUnlocker {version}"
 msgid "HNAUnlocker {version} 可用，点击前往设置更新"
 msgstr "HNAUnlocker {version} 可用，點擊前往設定更新"
 
-#: app/content/hna_setup.py:79
+#: app/content/hna_setup.py:81
 msgid "正在自动更新 HNAUnlocker，请稍候"
 msgstr "正在自動更新 HNAUnlocker，請稍候"
 
-#: app/content/hna_setup.py:200
+#: app/content/hna_setup.py:202
 msgid "HNAUnlocker 自动更新失败"
 msgstr "HNAUnlocker 自動更新失敗"
 
-#: app/content/hna_setup.py:201
+#: app/content/hna_setup.py:203
 msgid "可在「设置 → 游戏与启动 → HNAUnlocker 程序」中手动更新"
 msgstr "可在「設定 → 遊戲與啟動 → HNAUnlocker 程式」中手動更新"
 
-#: app/content/hna_setup.py:207
+#: app/content/hna_setup.py:209
 msgid "HNAUnlocker 已自动更新到 {version}"
 msgstr "HNAUnlocker 已自動更新到 {version}"
 
@@ -12794,7 +12791,7 @@ msgstr "正在更新 HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "正在把 HNAUnlocker 更新到 Nanafey 附帶的版本"
 
-#: app/main_window.py:1524
+#: app/main_window.py:1355
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "正在更新 HNAUnlocker，完成後再啟動遊戲"
 

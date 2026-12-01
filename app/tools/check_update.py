@@ -148,7 +148,7 @@ class UpdateThread(QThread):
             clean_note = _parse_release_body(raw_note)
             self.title = tr("发现新版本")
             self.content = (
-                '<style>a {color: #f18cb9; font-weight: bold;}</style>'
+                '<style>a {color: #3694d5; font-weight: bold;}</style>'
                 + markdown.markdown(clean_note)
             )
             self.updateSignal.emit(UpdateStatus.UPDATE_AVAILABLE)

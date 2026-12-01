@@ -1,8 +1,6 @@
-"""Application icon for the current theme."""
+"""The application icon."""
 
 
-def application_icon_path(evernight=False):
-    """Keep the original March 7th icon until the Easter egg is displayed."""
-    if not evernight:
-        return './assets/logo/March7th.ico'
-    return './assets/logo/evernight/icon.ico'
+def application_icon_path():
+    """The Nanafey "N" placeholder icon (a release icon replaces this file, not this function)."""
+    return './assets/logo/March7th.ico'

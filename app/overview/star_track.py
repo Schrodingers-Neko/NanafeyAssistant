@@ -1,5 +1,5 @@
 """问候区背景：渐变底色和星轨图形（椭圆轨道、虚线轨道、透视铁轨、渐变星球、四角星、冰晶、星座连线）。
-全部由程序绘制，颜色按浅色、深色、长夜三种外观给出。"""
+全部由程序绘制，颜色按浅色、深色两种外观给出。"""
 import math
 
 from PySide6.QtCore import QPointF, QRectF, Qt
@@ -7,21 +7,15 @@ from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPen, QPain
 
 COLORS = {
     "light": {
-        "stops": ("#fdeef5", "#f7eefa", "#eef4fd"), "glow": (241, 140, 185, 64), "orbit": (233, 126, 175, 120),
+        "stops": ("#ebf5fc", "#eff0fb", "#ecf8f4"), "glow": (54, 148, 213, 64), "orbit": (54, 148, 213, 120),
         "dashed": (100, 181, 236, 150), "rail": (126, 116, 160, 95), "planet": ("#cbe9fb", "#5daee8"),
-        "stars": ("#f18cb9", "#b49ae0"), "crystal": "#64b5ec", "constellation": (96, 96, 130, 120),
+        "stars": ("#3694d5", "#b49ae0"), "crystal": "#64b5ec", "constellation": (96, 96, 130, 120),
         "border": (0, 0, 0, 16),
     },
     "dark": {
-        "stops": ("#2d2232", "#282339", "#202636"), "glow": (245, 163, 199, 44), "orbit": (245, 163, 199, 86),
+        "stops": ("#1d2a36", "#222739", "#1d2d31"), "glow": (108, 192, 235, 44), "orbit": (108, 192, 235, 86),
         "dashed": (124, 195, 242, 104), "rail": (255, 255, 255, 46), "planet": ("#b6def9", "#4b9bd6"),
-        "stars": ("#f5a3c7", "#bba6ee"), "crystal": "#7cc3f2", "constellation": (255, 255, 255, 96),
-        "border": (255, 255, 255, 22),
-    },
-    "evernight": {
-        "stops": ("#1c1a2c", "#251a2f", "#321a2b"), "glow": (224, 101, 109, 50), "orbit": (224, 101, 109, 100),
-        "dashed": (156, 164, 232, 92), "rail": (255, 255, 255, 42), "planet": ("#f5b3b8", "#a8344a"),
-        "stars": ("#e0656d", "#c8b8f2"), "crystal": "#a3b5ee", "constellation": (255, 255, 255, 96),
+        "stars": ("#6cc0eb", "#bba6ee"), "crystal": "#7cc3f2", "constellation": (255, 255, 255, 96),
         "border": (255, 255, 255, 22),
     },
 }

@@ -19,7 +19,7 @@ from app.gacha.chips import PoolBar
 from app.gacha.detail import DetailView
 from app.gacha.empty import EmptyState
 from app.overview.widgets import ElidedLabel
-from app.pages.common import NoticeStrip, is_evernight, secondary, shared, style_primary
+from app.pages.common import NoticeStrip, secondary, shared, style_primary
 from module.gacha.store import GachaStore
 from module.gacha.summary import load_summary
 from module.localization import tr
@@ -125,9 +125,8 @@ class WarpInterface(QWidget):
             self._buildMenus()
 
     def _restyle(self, *args):
-        evernight = is_evernight()
-        style_primary(self.updateButton, evernight)
-        self.notice.setKind("warning", evernight)
+        style_primary(self.updateButton)
+        self.notice.setKind("warning")
         self.emptyState.restyle()
         self.dashboard.refresh()
         self.detail.restyle()

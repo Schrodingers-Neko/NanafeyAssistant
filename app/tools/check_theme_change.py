@@ -7,15 +7,13 @@ import darkdetect
 from module.config import cfg
 
 # 自动模式交还给系统（Unknown），其余偏好固定 Qt 配色。
-_QT_COLOR_SCHEMES = {'light': Qt.ColorScheme.Light, 'dark': Qt.ColorScheme.Dark,
-                     'evernight': Qt.ColorScheme.Dark}
+_QT_COLOR_SCHEMES = {'light': Qt.ColorScheme.Light, 'dark': Qt.ColorScheme.Dark}
 
 
-def current_theme_preference(window):
-    if window is not None and window._evernight.selected:
-        return 'evernight'
+def current_theme_preference(window=None):
+    """'light', 'dark' or 'auto'. Anything else (e.g. the removed 'evernight' theme) follows the system."""
     preference = cfg.get_value('ui_theme', 'auto')
-    return 'auto' if preference == 'evernight' else preference
+    return preference if preference in ('light', 'dark') else 'auto'
 
 
 def applyTheme(window, theme=None):
@@ -30,7 +28,7 @@ def applyTheme(window, theme=None):
         app = QApplication.instance()
         if app is not None:
             app.styleHints().setColorScheme(_QT_COLOR_SCHEMES.get(preference, Qt.ColorScheme.Unknown))
-        theme = {'light': Theme.LIGHT, 'dark': Theme.DARK, 'evernight': Theme.DARK}.get(preference)
+        theme = {'light': Theme.LIGHT, 'dark': Theme.DARK}.get(preference)
         if theme is None:
             theme = Theme.DARK if darkdetect.isDark() else Theme.LIGHT
     # setTheme() 会刷新全部控件的样式，即使传入的主题没有变化。

@@ -33,16 +33,16 @@ def css(color):
     return f"rgba({color.red()}, {color.green()}, {color.blue()}, {color.alphaF():.3f})"
 
 
-def accent(evernight=False):
-    """链接和强调文字的颜色。浅色下用深粉，白底上的对比度才够。"""
+def accent():
+    """链接和强调文字的颜色。浅色下用深蓝，白底上的对比度才够。"""
     colors = palette()
-    return QColor(colors.evernight_accent if evernight else colors.deep_pink)
+    return QColor(colors.deep)
 
 
-def brand(evernight=False):
+def brand():
     """进度条、插画等非文字元素用的品牌色。"""
     colors = palette()
-    return QColor(colors.evernight_accent if evernight else colors.brand_pink)
+    return QColor(colors.brand)
 
 
 def bar_success():
@@ -59,12 +59,12 @@ def track_color():
     return QColor(255, 255, 255, 34) if isDarkTheme() else QColor(0, 0, 0, 20)
 
 
-def tone(kind, evernight=False):
+def tone(kind):
     """胶囊和提示块的 (底色, 前景色)。kind 取 success、accent、warning、error、info、neutral。"""
     dark = isDarkTheme()
     colors = palette()
     if kind == "accent":
-        color = accent(evernight)
+        color = accent()
         return with_alpha(color, 0.18 if dark else 0.10), color
     named = {"success": (colors.success, "#dff6dd"), "warning": (colors.warning, "#fff4ce"),
              "error": (colors.error, "#fde7e9"), "info": (colors.info, "#e5f1fb")}
@@ -120,16 +120,13 @@ def _button_qss(selector, background, hover, pressed, foreground, pressed_foregr
             f" color: {pressed_foreground}; }}")
 
 
-def primary_button_qss(evernight=False):
-    """实心主按钮：浅色深粉配白字，深色亮粉配深色字。返回 (浅色, 深色) 两份 QSS。"""
-    if evernight:
-        return (_button_qss("PrimaryPushButton", "#ba3032", "#a92b2d", "#962628", "#ffffff", "#f3d6d6"),
-                _button_qss("PrimaryPushButton", "#ec8087", "#f0959b", "#df7078", "#1b1b1b", "#3a2224"))
-    return (_button_qss("PrimaryPushButton", "#c93a76", "#b8336b", "#a42d5f", "#ffffff", "#f6d9e6"),
-            _button_qss("PrimaryPushButton", "#f5a3c7", "#f7b4d2", "#e894b9", "#1b1b1b", "#3a2430"))
+def primary_button_qss():
+    """实心主按钮：浅色深蓝配白字，深色亮蓝配深色字。返回 (浅色, 深色) 两份 QSS。"""
+    return (_button_qss("PrimaryPushButton", "#2674b3", "#22689f", "#1d5a8b", "#ffffff", "#d7e8f5"),
+            _button_qss("PrimaryPushButton", "#6cc0eb", "#84cbef", "#5ab4e4", "#1b1b1b", "#1b3242"))
 
 
-def tinted_button_qss(evernight=False):
+def tinted_button_qss():
     """「停止」这类醒目但不是主操作的按钮。返回 (浅色, 深色) 两份 QSS。"""
     def build(rgb, foreground):
         r, g, b = rgb
@@ -137,6 +134,4 @@ def tinted_button_qss(evernight=False):
                 f" border: 1px solid rgba({r}, {g}, {b}, 0.35); color: {foreground}; }}"
                 f"PushButton:hover {{ background-color: rgba({r}, {g}, {b}, 0.18); }}"
                 f"PushButton:pressed {{ background-color: rgba({r}, {g}, {b}, 0.24); }}")
-    if evernight:
-        return build((186, 48, 50), "#ba3032"), build((224, 101, 109), "#e0656d")
-    return build((201, 58, 118), "#c93a76"), build((245, 163, 199), "#f5a3c7")
+    return build((38, 116, 179), "#2674b3"), build((108, 192, 235), "#6cc0eb")

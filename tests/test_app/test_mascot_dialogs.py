@@ -5,7 +5,6 @@ from PySide6.QtCore import QPoint, QRect, Qt, QTimer
 from PySide6.QtWidgets import QDialog, QScrollArea, QWidget
 from qfluentwidgets import MessageBox, qconfig, setThemeColor
 
-from app.common.design_tokens import EVERNIGHT_RED
 from app.common.mascot import Mascot, mascot_path
 from app.components.mascot_dialog import add_mascot
 from module import localization

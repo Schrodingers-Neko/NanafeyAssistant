@@ -26,7 +26,6 @@ class OverviewInterface(ScrollArea):
         self.setObjectName("homeInterface")
         self.model = None
         self._snapshot = None
-        self._evernight = False
         self._wide = None
         self.view = QWidget(self)
         self.view.setObjectName("view")
@@ -96,22 +95,10 @@ class OverviewInterface(ScrollArea):
 
     def retranslateUi(self):
         self._retranslateStatic()
-        self.greeting.logoHint.retranslateUi()
         if self.model is not None:
             self.model.refresh()
         else:
             self._rerender()
-
-    def setEvernightMode(self, active, animate=False):
-        self._evernight = active
-        self.greeting.setEvernightMode(active, animate=animate)
-        self._rerender()
-
-    def playLogoHint(self):
-        self.greeting.playLogoHint()
-
-    def dismissLogoHint(self):
-        self.greeting.dismissLogoHint()
 
     # ---------- 显示 ----------
     def _retranslateStatic(self):
@@ -134,20 +121,17 @@ class OverviewInterface(ScrollArea):
         if snapshot is None:
             return
         unavailable = set(snapshot.unavailable)
-        evernight = self._evernight
         now = snapshot.now
-        self.greeting.render(snapshot.greeting, show_mascot=snapshot.show_mascot, background=snapshot.background,
-                             evernight=evernight)
-        self.powerCard.setReading(snapshot.power, now, unavailable="power" in unavailable, evernight=evernight)
+        self.greeting.render(snapshot.greeting, show_mascot=snapshot.show_mascot, background=snapshot.background)
+        self.powerCard.setReading(snapshot.power, now, unavailable="power" in unavailable)
         self._renderDaily(snapshot.daily, now, "daily" in unavailable)
         self._renderWeekly(snapshot.weekly, "weekly" in unavailable)
         self._renderSchedule(snapshot.schedule, now, "schedule" in unavailable)
-        self.planCard.setItems(snapshot.plan, unavailable="plan" in unavailable, evernight=evernight)
-        self.lastRunCard.setRun(snapshot.last_run, now, unavailable="last_run" in unavailable, evernight=evernight)
+        self.planCard.setItems(snapshot.plan, unavailable="plan" in unavailable)
+        self.lastRunCard.setRun(snapshot.last_run, now, unavailable="last_run" in unavailable)
         self.shortcutsCard.setShortcuts(snapshot.shortcuts, hidden=snapshot.shortcuts_hidden,
-                                        unavailable="shortcuts" in unavailable,
-                                        evernight=evernight, editable=self._canEditShortcuts())
-        self.checksCard.setChecks(snapshot.checks, unavailable="checks" in unavailable, evernight=evernight)
+                                        unavailable="shortcuts" in unavailable, editable=self._canEditShortcuts())
+        self.checksCard.setChecks(snapshot.checks, unavailable="checks" in unavailable)
         self.checksCard.setVisible(bool(snapshot.checks) or "checks" in unavailable)
 
     def _renderDaily(self, daily, now, unavailable):
@@ -160,7 +144,7 @@ class OverviewInterface(ScrollArea):
         target = daily.target or 500
         activity = daily.activity
         card.setValue("—" if activity is None else str(activity), f"/ {target}")
-        color = bar_success() if daily.completed else brand(self._evernight)
+        color = bar_success() if daily.completed else brand()
         card.meter.setFraction((activity or 0) / target, color)
         if daily.completed:
             card.setNote(tr("{time} 完成").format(time=format_when(daily.completed_at, now)))
@@ -195,13 +179,13 @@ class OverviewInterface(ScrollArea):
             return
         if schedule is None:
             card.setValue(tr("未安排"))
-            card.setNote(tr("还没有定时运行"), tr("添加定时"), "run:schedule", evernight=self._evernight)
+            card.setNote(tr("还没有定时运行"), tr("添加定时"), "run:schedule")
             return
         card.setValue(format_when(schedule.at, now))
         steps = list(schedule.names)
         if schedule.post_action and schedule.post_action != "None":
             steps.append(post_action_label(schedule.post_action))
-        card.setNote(" → ".join(steps) + " ·", tr("管理定时"), "run:schedule", evernight=self._evernight)
+        card.setNote(" → ".join(steps) + " ·", tr("管理定时"), "run:schedule")
 
     # ---------- 布局 ----------
     def resizeEvent(self, event):

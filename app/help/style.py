@@ -1,9 +1,8 @@
-"""帮助阅读器的字号、行高和配色。颜色跟随主题和长夜彩蛋，每次绘制或重建时重新取值。"""
+"""帮助阅读器的字号、行高和配色。颜色跟随主题，每次绘制或重建时重新取值。"""
 from PySide6.QtGui import QColor, QFont
 from qfluentwidgets import getFont, isDarkTheme
 
 from app.overview.style import accent, tone, with_alpha
-from app.pages.common import is_evernight
 
 READING_WIDTH = 680
 BODY = 14
@@ -13,7 +12,7 @@ MONO_FAMILIES = ["Cascadia Mono", "Consolas", "Microsoft YaHei UI", "Microsoft Y
 CALLOUT_TONES = {"info": "info", "tip": "success", "warning": "warning", "danger": "error", "declaration": "neutral"}
 
 # 代码块在浅色和深色主题下都用深色底，和效果图一致。
-CODE_COLORS = {"plain": "#e9e6ef", "comment": "#8f8aa0", "keyword": "#f5a3c7", "string": "#a5d6a7",
+CODE_COLORS = {"plain": "#e9e6ef", "comment": "#8f8aa0", "keyword": "#6cc0eb", "string": "#a5d6a7",
                "number": "#f2c27b"}
 CODE_BACKGROUND = {False: ("#1f1d24", "#1f1d24"), True: ("#1a181e", "#35323c")}
 
@@ -35,7 +34,7 @@ def line_height(size, ratio=LINE):
 
 
 def link_color():
-    return accent(is_evernight())
+    return accent()
 
 
 def muted():
@@ -64,8 +63,6 @@ def blend(base, top, amount):
 
 
 def code_color(kind):
-    if kind == "keyword" and is_evernight():
-        return QColor("#ec8087")
     return QColor(CODE_COLORS.get(kind, CODE_COLORS["plain"]))
 
 
@@ -75,7 +72,7 @@ def code_background():
 
 
 def callout_colors(kind):
-    return tone(CALLOUT_TONES.get(kind, "info"), is_evernight())
+    return tone(CALLOUT_TONES.get(kind, "info"))
 
 
 def success():

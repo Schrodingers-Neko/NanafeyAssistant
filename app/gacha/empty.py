@@ -8,7 +8,7 @@ from app.common.design_tokens import PAGE_MARGIN
 from app.common.icon import UiIcon
 from app.common.mascot import Mascot, load_mascot
 from app.overview.style import tone
-from app.pages.common import is_evernight, secondary, style_primary
+from app.pages.common import secondary, style_primary
 from module.localization import tr
 
 MASCOT_HEIGHT = 230
@@ -23,7 +23,7 @@ class StepNumber(QWidget):
         self.setFixedSize(22, 22)
 
     def paintEvent(self, event):
-        background, foreground = tone("accent", is_evernight())
+        background, foreground = tone("accent")
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
@@ -127,10 +127,9 @@ class EmptyState(QWidget):
         self.updateButton.setEnabled(enabled)
 
     def restyle(self):
-        evernight = is_evernight()
-        style_primary(self.updateButton, evernight)
+        style_primary(self.updateButton)
         ratio = self.devicePixelRatioF() or 1.0
-        self.mascot.setPixmap(load_mascot(Mascot.SEARCH, MASCOT_HEIGHT, ratio, evernight=evernight))
+        self.mascot.setPixmap(load_mascot(Mascot.SEARCH, MASCOT_HEIGHT, ratio))
         for row, label in self.steps:
             row.update()
 

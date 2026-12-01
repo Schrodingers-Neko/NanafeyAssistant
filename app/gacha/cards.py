@@ -238,7 +238,6 @@ class FiveCard(Card):
 
     def refresh(self):
         self.heading.refresh()
-        self.detailsButton.setEvernight(style.evernight())
 
 
 class Dashboard(ScrollArea):

@@ -4,20 +4,19 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from app.common.mascot import load_mascot
 from app.common.scroll_dialog import build_scroll_area
-from app.pages.common import is_evernight, style_primary
+from app.pages.common import style_primary
 
 MASCOT_HEIGHT = 108
 MIN_WIDTH = 420
 
 
 def add_mascot(box, pose, *, height=MASCOT_HEIGHT):
-    """小人放在文字右侧，站在按钮栏上沿。长夜主题里有对应的图时是长夜月。"""
+    """小人放在文字右侧，站在按钮栏上沿。"""
     text = getattr(box, "textLayout", None)
     if not isinstance(text, QVBoxLayout):
         return box
-    evernight = is_evernight()
     ratio = box.devicePixelRatioF() or 1.0
-    pixmap = load_mascot(pose, height, ratio, evernight=evernight)
+    pixmap = load_mascot(pose, height, ratio)
     width = round(pixmap.width() / ratio)
     box.mascotLabel = QLabel(box.widget)
     box.mascotLabel.setPixmap(pixmap)
@@ -44,5 +43,5 @@ def add_mascot(box, pose, *, height=MASCOT_HEIGHT):
     size = box.widget.size()
     box.widget.setFixedSize(max(MIN_WIDTH, size.width() + width + 24),
                             max(size.height(), height + 20 + box.buttonGroup.maximumHeight()))
-    style_primary(box.yesButton, evernight)
+    style_primary(box.yesButton)
     return box

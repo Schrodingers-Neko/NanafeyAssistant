@@ -6,7 +6,7 @@ from PySide6.QtCore import QUrl, Qt
 from PySide6.QtGui import QDesktopServices, QTextDocument
 from qfluentwidgets import FluentIcon, Theme, qconfig, setTheme, setThemeColor
 
-from app.common.design_tokens import DARK, EVERNIGHT_RED, LIGHT, MARCH7TH_PINK
+from app.common.design_tokens import DARK, LIGHT, BRAND_COLOR
 from app.help.richtext import RichText
 from app.help_interface import HelpInterface
 from module import localization
@@ -135,13 +135,12 @@ def test_theme_and_accent_rebuild_links_and_inline_settings(reader, monkeypatch)
     icon = Mock(wraps=FluentIcon.SETTING.icon)
     monkeypatch.setattr(FluentIcon.SETTING, "icon", icon)
     try:
-        setThemeColor(MARCH7TH_PINK, save=False)
+        setThemeColor(BRAND_COLOR, save=False)
         setTheme(Theme.LIGHT, save=False)
         assert reader.showDocument("Background")
         page = reader.currentPage()
-        assert link_colors(page) == {LIGHT.deep_pink}
-        for change, expected in ((lambda: setTheme(Theme.DARK, save=False), DARK.deep_pink),
-                                 (lambda: setThemeColor(EVERNIGHT_RED, save=False), DARK.evernight_accent)):
+        assert link_colors(page) == {LIGHT.deep}
+        for change, expected in ((lambda: setTheme(Theme.DARK, save=False), DARK.deep),):
             icon.reset_mock()
             change()
             assert link_colors(page) == {expected}

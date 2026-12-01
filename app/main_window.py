@@ -1,10 +1,9 @@
 from utils.desktop_twin import in_desktop_twin
-from PySide6.QtCore import Qt, QSize, QPoint, QFileSystemWatcher, Signal, QObject, QTimer, QThread, QSignalBlocker, QEvent, QVariantAnimation
+from PySide6.QtCore import Qt, QSize, QPoint, QFileSystemWatcher, Signal, QObject, QTimer, QThread, QSignalBlocker, QEvent
 from PySide6.QtGui import QAction, QKeySequence, QPainter, QShortcut
-from PySide6.QtWidgets import QApplication, QSystemTrayIcon, QLabel, QHBoxLayout, QVBoxLayout, QGraphicsEffect, QWidget
+from PySide6.QtWidgets import QApplication, QSystemTrayIcon, QLabel, QHBoxLayout, QVBoxLayout
 
-from .components.evey_decoration import EveyControlDecoration, EveyTitleDecoration
-from .common.accent import MARCH7TH_PINK, EVERNIGHT_RED, set_accent_color
+from .common.design_tokens import BRAND_COLOR
 
 from qfluentwidgets import NavigationItemPosition, FluentWindow, SplashScreen, isDarkTheme, setThemeColor, themeColor, qconfig
 from qfluentwidgets import FluentIcon as FIF
@@ -25,11 +24,8 @@ from .content.run_controller import RunController
 from .content.setup_model import SetupModel
 from .run_interface import RunInterface
 from .common.signal_bus import signalBus
-from .common.evernight import EvernightEasterEgg
-from .common.evernight_artwork import evernight_artwork
 from .common.theme_assets import application_icon_path
 from .common.window_icon import set_application_icon
-from .components.evey_animation import EveyAnimation
 
 from .tools.check_update import checkUpdate
 from .tools.check_theme_change import checkThemeChange, applyTheme
@@ -122,80 +118,6 @@ class ClickableLabel(QLabel):
         super().mousePressEvent(event)
 
 
-class LogoShakeEffect(QGraphicsEffect):
-    """Rotate only the artwork, keeping the logo's layout and hit area fixed."""
-    def __init__(self, parent):
-        super().__init__(parent)
-        self.angle = 0.0
-        self.timeline = QVariantAnimation(self)
-        self.timeline.setDuration(440)
-        self.timeline.setKeyValues([(0.0, 0.0), (0.16, -14.0), (0.34, 12.0),
-                                    (0.54, -8.0), (0.74, 5.0), (1.0, 0.0)])
-        self.timeline.valueChanged.connect(self._advance)
-
-    def shake(self):
-        self.timeline.stop()
-        self.timeline.start()
-
-    def _advance(self, angle):
-        self.angle = angle
-        self.update()
-
-    def boundingRectFor(self, rect):
-        return rect.adjusted(-4, -4, 4, 4)
-
-    def draw(self, painter):
-        offset = QPoint()
-        pixmap = self.sourcePixmap(Qt.CoordinateSystem.LogicalCoordinates, offset,
-                                   QGraphicsEffect.PixmapPadMode.NoPad)
-        center = self.sourceBoundingRect().center()
-        painter.save()
-        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        painter.translate(center)
-        painter.rotate(self.angle)
-        painter.translate(-center)
-        painter.drawPixmap(offset, pixmap)
-        painter.restore()
-
-
-class EasterEggClickFilter(QObject):
-    clicked = Signal()
-
-    def __init__(self, logo):
-        super().__init__(logo)
-        self.logo = logo
-        self.shake_effect = LogoShakeEffect(logo)
-        logo.setGraphicsEffect(self.shake_effect)
-        self.hit_target = QWidget(logo.parentWidget())
-        self.hit_target.setObjectName('logoClickTarget')
-        self.hit_target.setFixedSize(48, 48)
-        self.hit_target.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.hit_target.installEventFilter(self)
-        logo.installEventFilter(self)
-        self._position_target()
-
-    def _position_target(self):
-        self.hit_target.move(max(0, self.logo.x() - (self.hit_target.width() - self.logo.width()) // 2),
-                             max(0, self.logo.y() - (self.hit_target.height() - self.logo.height()) // 2))
-        self.hit_target.raise_()
-
-    def eventFilter(self, obj, event):
-        if obj is self.logo and event.type() in (QEvent.Type.Move, QEvent.Type.Resize):
-            self._position_target()
-        if (event.type() in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonDblClick,
-                             QEvent.Type.MouseButtonRelease)
-                and event.button() == Qt.MouseButton.LeftButton):
-            # 只记录完整点击；吞掉双击，避免快速连点 LOGO 使窗口最大化。
-            if (event.type() == QEvent.Type.MouseButtonRelease
-                    and obj.rect().contains(event.position().toPoint())):
-                self.shake_effect.shake()
-                self.clicked.emit()
-            return True
-        if event.type() == QEvent.Type.MouseMove and event.buttons() & Qt.MouseButton.LeftButton:
-            return True
-        return super().eventFilter(obj, event)
-
-
 # 所有设置卡和任务卡都能完整显示的最小窗口尺寸（含 48px 的图标侧栏），以及首次打开时的默认宽度。
 MIN_WINDOW_WIDTH = 1128
 DEFAULT_WINDOW_WIDTH = 1320
@@ -210,15 +132,6 @@ _NEVER_EXPAND = 1 << 20
 def minimum_window_width():
     return MIN_WINDOW_WIDTH
 DEFAULT_WINDOW_HEIGHT = 758
-
-
-class NavIconDecoration(EveyControlDecoration):
-    """侧栏展开后按钮变宽，装饰只贴着图标那一格。"""
-
-    def _position(self):
-        rect = self._control.geometry()
-        rect.setWidth(min(rect.width(), 40))
-        self.setGeometry(rect.adjusted(*self._outsets))
 
 
 class MainWindow(FluentWindow):
@@ -256,10 +169,6 @@ class MainWindow(FluentWindow):
         self._reload_after_setup = False
         self.detected_update_version = None
         self.updateVersionBadge = None
-        self._evernight = EvernightEasterEgg()
-        self._evernight_active = False
-        self._evey_animation = None
-        self._evernight.selected = self._load_evernight_selection()
 
         self.initWindow()
 
@@ -269,8 +178,6 @@ class MainWindow(FluentWindow):
         self.initNavigation()
         self.initSystemTray()
         qconfig.themeChanged.connect(self._on_theme_changed)
-        if self._evernight.selected:
-            self._on_theme_changed()
 
         if self.start_minimized_to_tray:
             self.hide()
@@ -324,7 +231,7 @@ class MainWindow(FluentWindow):
         # 要求 PySideSix-Frameless-Window>=0.7.0
         # self.setMicaEffectEnabled(False)
 
-        setThemeColor(MARCH7TH_PINK, lazy=True)
+        setThemeColor(BRAND_COLOR, lazy=True)
         applyTheme(self)
 
         # 禁用最大化
@@ -364,15 +271,11 @@ class MainWindow(FluentWindow):
         gap = SIDEBAR_COMPACT_WIDTH + TITLE_TEXT_GAP - icon_right - 2 * layout.spacing()
         layout.insertSpacing(layout.indexOf(self.titleBar.iconLabel) + 1, max(0, gap))
         self.windowIconChanged.connect(self._showTitleLogo)  # After Fluent's own 18 px copy.
-        easter_egg_click = EasterEggClickFilter(self.titleBar.iconLabel)
-        easter_egg_click.clicked.connect(self._on_logo_clicked)
         set_application_icon(self, application_icon_path(), 'Nanafey Assistant')
         self._showTitleLogo()
         self.setWindowTitle("Nanafey Assistant")
         # 分离系统窗口标题与应用内标题栏文本
         self._refreshWindowTitleBar()
-
-        self._evey_title_decoration = EveyTitleDecoration(self.titleBar)
 
         # 创建启动画面
         self.splashScreen = SplashScreen(self.windowIcon(), self)
@@ -421,7 +324,7 @@ class MainWindow(FluentWindow):
         return f"{self._assistant_name()} {cfg.version}"
 
     def _assistant_name(self):
-        return 'Evernight Assistant' if self._evernight_active else 'Nanafey Assistant'
+        return 'Nanafey Assistant'
 
     def _refreshDesktopTwinBadge(self):
         """分身内的小助手在标题栏标出身份，透过分身画面也能和主桌面的小助手区分开。"""
@@ -500,111 +403,24 @@ class MainWindow(FluentWindow):
             except Exception:
                 pass
 
-    @staticmethod
-    def _prepare_evernight():
-        try:
-            evernight_artwork()
-        except OSError as error:
-            log.warning(f'无法加载长夜主题：{error}')
-            return False
-        return True
-
-    def _load_evernight_selection(self):
-        if not self._evernight.unlocked and cfg.get_value('evernight_unlocked') is True:
-            self._evernight = EvernightEasterEgg(unlocked=True)
-        return (self._evernight.unlocked and cfg.get_value('ui_theme') == 'evernight'
-                and self._prepare_evernight())
-
-    def _apply_ui_theme(self, evernight_selected):
-        selection_changed = evernight_selected != self._evernight.selected
-        previous_palette = qconfig.theme
-        self._evernight.selected = evernight_selected
-        applyTheme(self)
-        # 深色和长夜共用调色板，切换时 Qt 可能不发出 themeChanged。
-        if selection_changed and qconfig.theme == previous_palette:
-            self._on_theme_changed()
-
-    def set_ui_theme(self, preference, *, unlock_evernight=False):
+    def set_ui_theme(self, preference):
         if cfg.writes_suspended:
             return False
-        selected = preference == 'evernight'
-        if selected and (not self._evernight.unlocked or not self._prepare_evernight()):
-            return False
-
-        values = {'ui_theme': preference}
-        if unlock_evernight:
-            values['evernight_unlocked'] = True
-        previous = {key: cfg.config[key] for key in values if key in cfg.config}
+        previous = cfg.config.get('ui_theme')
         try:
-            if unlock_evernight:
-                cfg.set_values(values)
-            else:
-                cfg.set_value('ui_theme', preference)
+            cfg.set_value('ui_theme', preference)
         except OSError as error:
-            for key in values.keys() - previous.keys():
-                cfg.config.pop(key, None)
-            cfg.config.update(previous)
+            if previous is None:
+                cfg.config.pop('ui_theme', None)
+            else:
+                cfg.config['ui_theme'] = previous
             log.warning(f'无法保存界面主题：{error}')
             return False
-
-        self._apply_ui_theme(selected)
+        applyTheme(self)
         return True
 
     def _on_theme_changed(self):
-        selected = self._evernight.selected
-        if not selected and self._evey_animation is not None:
-            self._evey_animation.close()  # closed 回调按当前主题统一刷新。
-            return
-        # 首次动画到中点时替换角色，动画继续；之后随主题即时切换。
-        active = (selected and self._evernight.animation_played
-                  and (self._evey_animation is None
-                       or self._evey_animation.timeline.currentValue() >= 0.5))
-        if active != self._evernight_active:
-            self._evernight_active = active
-            set_accent_color(EVERNIGHT_RED if active else MARCH7TH_PINK)
-            self.setWindowTitle(self._assistant_name())
-            self._refreshDesktopTwinIndicators()
-            set_application_icon(self, application_icon_path(active), self._assistant_name())
-        self._evey_title_decoration.setActive(active)
-        self.settingInterface.themeCard.setEvernightMode(active)
-        self._evey_settings_decoration.setActive(active)
-        self.homeInterface.setEvernightMode(active, animate=self._evey_animation is not None)
-        self._refreshWindowTitleBar()
-        # 先让深色三月七界面重绘，再播放首次替换动画。
-        if selected and not self._evernight.animation_played:
-            QTimer.singleShot(0, self._play_evey_animation)
-
-    def _on_logo_clicked(self):
-        result = self._evernight.record_click()
-        if result == 'warning':
-            self.homeInterface.playLogoHint()
-            return
-        if result != 'unlocked':
-            return
-        self.homeInterface.dismissLogoHint()
-        if not self.set_ui_theme('evernight', unlock_evernight=True):
-            self._evernight.unlocked = False
-            return
-        self.settingInterface.themeCard.showEvernightOption()
-
-    def _play_evey_animation(self):
-        if not self.isVisible() or self.isMinimized():
-            return
-        if not self._evernight.consume_animation(self._evernight.selected):
-            return
-        animation = EveyAnimation(self)
-        self._evey_animation = animation
-        animation.midpointReached.connect(self._on_theme_changed)
-        animation.closed.connect(self._on_evey_animation_closed)
-        if animation.sprite.isNull():
-            animation.close()  # A missing intro alone need not prevent the prepared theme from working.
-        else:
-            animation.play()
-
-    def _on_evey_animation_closed(self):
-        self._evey_animation = None
-        if not self._evernight_active or not self._evernight.selected:
-            self._on_theme_changed()
+        self._refreshWindowTitleBar()  # The update badge follows the accent colour.
 
     def _on_update_version_badge_clicked(self):
         if self.detected_update_version:
@@ -711,9 +527,6 @@ class MainWindow(FluentWindow):
             routeKey=self.settingInterface.objectName(), icon=FIF.SETTING, text=tr('设置'),
             onClick=lambda: self.switchTo(self.settingInterface), position=NavigationItemPosition.BOTTOM
         )
-        self._evey_settings_decoration = NavIconDecoration(
-            self.navigationInterface.widget('settingInterface'),
-            'evey-decoration-upright.png', (-4, -9, 4, 3))
         self._searchShortcut = QShortcut(QKeySequence('Ctrl+K'), self)
         self._searchShortcut.activated.connect(self.openSearch)
         self.applySidebarStyle()
@@ -878,8 +691,6 @@ class MainWindow(FluentWindow):
             self._defer_startup_checks = False
             checkUpdate(self, flag=True)
             checkAnnouncement(self)
-        if self._evernight.unlocked and not self._evernight.animation_played:
-            QTimer.singleShot(0, self._play_evey_animation)
         self.updateHomeVideo()
 
     def _show_main_window(self):
@@ -1325,7 +1136,7 @@ class MainWindow(FluentWindow):
             log.info("[config-watch] 重新加载配置文件并刷新界面")
             cfg._load_config(None, save=False)
             self.homeInterface.model.request_refresh()
-            self._apply_ui_theme(self._load_evernight_selection())
+            applyTheme(self)
 
             # 重新初始化通知器
             try:

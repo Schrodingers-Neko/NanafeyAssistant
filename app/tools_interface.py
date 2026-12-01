@@ -11,7 +11,7 @@ from module.config import cfg
 from module.localization import tr
 from utils.desktop_twin import in_desktop_twin
 from .overview.widgets import Pill
-from .pages.common import is_evernight, secondary
+from .pages.common import secondary
 from .toolbox.cards import ScreenshotCard, ToolCard, ToolGrid
 
 
@@ -92,8 +92,7 @@ class ToolsInterface(ScrollArea):
         self._restyle()
 
     def _restyle(self, *_):
-        evernight = is_evernight()
-        self.twinPill.setPill(tr('运行中'), 'success', evernight=evernight)
+        self.twinPill.setPill(tr('运行中'), 'success')
 
     def _refreshDesktopTwinCard(self):
         active = self._desktop_twin_hosting

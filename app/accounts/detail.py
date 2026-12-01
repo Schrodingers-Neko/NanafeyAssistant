@@ -10,7 +10,7 @@ from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIco
 from app.overview.style import format_when
 from app.overview.widgets import ElidedLabel, LinkButton, Pill
 from app.pages import style
-from app.pages.common import Divider, NoticeStrip, bare_switch, icon_of, is_evernight, popup_menu, secondary
+from app.pages.common import Divider, NoticeStrip, bare_switch, icon_of, popup_menu, secondary
 from module.localization import tr
 from .account_list import account_line, server_text
 from .avatar import Avatar
@@ -152,7 +152,7 @@ class HeaderCard(SimpleCardWidget):
         self.nameLabel.setFullText(info.name)
         self.lineLabel.setFullText(account_line(info))
         self.planPill.setPill(tr("任务方案：独立") if info.plan == "independent" else tr("任务方案：共享"),
-                              "neutral", evernight=is_evernight())
+                              "neutral")
         if active:
             self.switchButton.setIcon(FluentIcon.PEOPLE)
             self.switchButton.setText(tr("正在使用") if current else tr("切换到此账号"))
@@ -226,7 +226,6 @@ class LoginGroup(Group):
 
     def setAccount(self, info, *, active, default_hour, now=None):
         now = now or datetime.now()
-        evernight = is_evernight()
         self.titleLabel.setText(tr("登录"))
         if info.login == "missing":
             text = tr("还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。")
@@ -245,9 +244,8 @@ class LoginGroup(Group):
         states = {"saved": ("success", tr("已保存")), "unreadable": ("warning", tr("需要重新保存")), "none": ("neutral", "")}
         kind, text = states.get(info.credentials, states["none"])
         self.credentialsPill.setVisible(bool(text))
-        self.credentialsPill.setPill(text, kind, evernight=evernight)
+        self.credentialsPill.setPill(text, kind)
         self.credentialsButton.setText(tr("修改") if self._saved else tr("填写账号密码"))
-        self.credentialsButton.setEvernight(evernight)
         self.autoSwitch.blockSignals(True)
         self.autoSwitch.setChecked(bool(info.auto_login and self._saved))
         self.autoSwitch.blockSignals(False)
@@ -260,7 +258,6 @@ class LoginGroup(Group):
         self.clientRow.setTexts(tr("游戏客户端"), text)
         self.clientRow.descriptionLabel.setToolTip(info.game_path if own else "")
         self.clearPathButton.setText(tr("恢复默认"))
-        self.clearPathButton.setEvernight(evernight)
         self.clearPathButton.setVisible(own)
         self.pathButton.setText(tr("选择…"))
         self.hourRow.setTexts(tr("游戏每日刷新时间"), tr("其他服务器的刷新时间换算成本机时间后可能不同"))
@@ -308,7 +305,6 @@ class DiffRow(QWidget):
         self.valueLabel.setFullText(diff.value_text)
         self.sharedLabel.setFullText(tr("共享方案：{value}").format(value=diff.shared_text))
         self.restoreButton.setText(tr("恢复共享"))
-        self.restoreButton.setEvernight(is_evernight())
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -497,7 +493,7 @@ class AccountDetail(ScrollArea):
     def setAccount(self, info, *, active, current, busy, diffs, default_hour):
         self.header.setAccount(info, active=active, current=current, busy=busy)
         failed = active and info.status.kind in ("failed", "partial") and bool(info.status.reason)
-        self.problem.setKind("error" if info.status.kind == "failed" else "warning", is_evernight())
+        self.problem.setKind("error" if info.status.kind == "failed" else "warning")
         self.problem.setText(info.status.reason if failed else "")
         self.problem.setVisible(bool(failed))
         self.login.setAccount(info, active=active, default_hour=default_hour)

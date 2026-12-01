@@ -8,7 +8,7 @@ from qfluentwidgets import (BodyLabel, CaptionLabel, CardWidget, FluentIcon as F
 from app.common.mascot import Mascot, load_mascot
 from app.overview.star_track import paint_background, paint_star_track
 from app.overview.widgets import IconTile
-from app.pages.common import SECONDARY, is_evernight, secondary
+from app.pages.common import SECONDARY, secondary
 
 RADIUS = 8
 CARD_HEIGHT = 152
@@ -61,7 +61,7 @@ class ToolCard(SimpleCardWidget):
 
     def restyle(self, *_):
         enabled = self.isEnabled()
-        self.tile.setIcon(self._icon, "accent" if enabled else "neutral", evernight=is_evernight())
+        self.tile.setIcon(self._icon, "accent" if enabled else "neutral")
         faint = (QColor(0, 0, 0, 92), QColor(255, 255, 255, 92))
         self.titleLabel.setTextColor(*((QColor(0, 0, 0), QColor(255, 255, 255)) if enabled else faint))
         self.contentLabel.setTextColor(*(SECONDARY if enabled else faint))
@@ -93,7 +93,7 @@ class ArtPanel(QWidget):
         ratio = self.devicePixelRatioF()
         rect = QRectF(self.rect())
         center = rect.width() / 2 + max(0.0, (rect.width() - 200) / 4)
-        mode = "evernight" if is_evernight() else "dark" if isDarkTheme() else "light"
+        mode = "dark" if isDarkTheme() else "light"
         layer = QImage(round(rect.width() * ratio), round(rect.height() * ratio),
                        QImage.Format.Format_ARGB32_Premultiplied)
         layer.setDevicePixelRatio(ratio)
@@ -123,7 +123,7 @@ class ArtPanel(QWidget):
         if not self.isEnabled():
             painter.setOpacity(0.5)
         painter.drawImage(0, 0, layer)
-        pixmap = load_mascot(self._pose, self._height, ratio, evernight=is_evernight())
+        pixmap = load_mascot(self._pose, self._height, ratio)
         width, height = pixmap.width() / ratio, pixmap.height() / ratio
         painter.drawPixmap(QPointF(center - width / 2, rect.height() - height), pixmap)
 

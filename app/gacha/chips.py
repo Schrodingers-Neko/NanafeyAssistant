@@ -81,7 +81,7 @@ class Chip(QAbstractButton):
         radius = rect.height() / 2
         if self.isChecked() and self._soft:
             # 筛选用的胶囊：选中时浅色底加强调色文字，不和主按钮抢视线。
-            background, foreground = tone("accent", style.evernight())
+            background, foreground = tone("accent")
             if self._hover or self.isDown():
                 background = with_alpha(foreground, background.alphaF() + 0.06)
             painter.setPen(QPen(with_alpha(foreground, 0.45), 1))

@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from qfluentwidgets import isDarkTheme
 
 from app.overview.style import tone
-from app.pages.common import Chevron, border_color, is_evernight, surface_color
+from app.pages.common import Chevron, border_color, surface_color
 from module.docs.formats import version_content
 from module.docs.model import Text
 from module.localization import tr
@@ -24,7 +24,7 @@ class TagPill(QWidget):
         self.setFixedSize(round(width) + 18, 22)
 
     def paintEvent(self, event):
-        background, foreground = tone(self._kind, is_evernight())
+        background, foreground = tone(self._kind)
         painter = QPainter(self)
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
@@ -43,7 +43,7 @@ class QuestionMark(QWidget):
         self.setFixedSize(22, 22)
 
     def paintEvent(self, event):
-        background, foreground = tone("accent", is_evernight())
+        background, foreground = tone("accent")
         painter = QPainter(self)
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
         painter.setPen(Qt.PenStyle.NoPen)

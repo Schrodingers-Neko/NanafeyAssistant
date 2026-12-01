@@ -31,13 +31,12 @@ def page(qtbot):
     host.hide()
 
 
-@pytest.mark.parametrize("theme", ["light", "dark", "evernight"])
+@pytest.mark.parametrize("theme", ["light", "dark"])
 @pytest.mark.parametrize("state", ["ready", "running", "completed", "failed", "setup", "stopped"])
 def test_sample_renders(page, state, theme):
     previous = qconfig.get(qconfig.themeMode)
     try:
         setTheme(Theme.LIGHT if theme == "light" else Theme.DARK, save=False)
-        page.setEvernightMode(theme == "evernight")
         snapshot = sample_snapshot(state)
         page.render(snapshot)
         QApplication.processEvents()

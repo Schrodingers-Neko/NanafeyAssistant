@@ -11,7 +11,7 @@ pytestmark = pytest.mark.skipif(
 
 
 LONG_CHANGELOG = (
-    '<style>a {color: #f18cb9; font-weight: bold;}</style>'
+    '<style>a {color: #3694d5; font-weight: bold;}</style>'
     '<h2>v2026.9.25 更新日志</h2><ul>'
     + ''.join(f'<li>第 {i} 条很长很长的更新内容，用于把弹窗撑到超出窗口高度</li>' for i in range(200))
     + '</ul><p>详见 <a href="https://github.com">GitHub</a></p>'

@@ -6,7 +6,7 @@ from qfluentwidgets import (CaptionLabel, FluentIcon, InfoBar, InfoBarPosition, 
                             TransparentToolButton, setFont)
 
 from app.navigation import highlight
-from app.pages.common import NoticeStrip, is_evernight, secondary
+from app.pages.common import NoticeStrip, secondary
 from module.docs.catalog import DOCUMENTS, current_version, source_for, website_url
 from module.docs.formats import release_for_anchor, split_faq
 from module.docs.model import Heading, Text
@@ -176,7 +176,7 @@ class DocPage(ScrollArea):
         for table in self.findChildren(TableView):
             table.refresh()
         for notice in self.findChildren(NoticeStrip):
-            notice.setKind("warning", is_evernight())
+            notice.setKind("warning")
         self.dirty = False
         self.update()
 

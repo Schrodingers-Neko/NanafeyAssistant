@@ -9,7 +9,7 @@ from qfluentwidgets import isDarkTheme, setFont
 from app.common.mascot import Mascot, load_mascot
 from app.overview.style import accent, brand, css, text_color, tone, with_alpha
 from app.overview.widgets import LinkButton
-from app.pages.common import border_color, icon_of, is_evernight
+from app.pages.common import border_color, icon_of
 from module.localization import tr
 from . import style
 
@@ -64,12 +64,11 @@ class DocItem(QWidget):
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
         c = 255 if isDarkTheme() else 0
-        evernight = is_evernight()
         if self._selected or self._hover:
             painter.setBrush(QColor(c, c, c, 16 if self._selected else 9))
             painter.drawRoundedRect(QRectF(self.rect()), 5, 5)
         if self._selected:
-            painter.setBrush(accent(evernight))
+            painter.setBrush(accent())
             painter.drawRoundedRect(QRectF(0, self.height() / 2 - 8, 3, 16), 1.5, 1.5)
         self._icon.icon(color=text_color()).paint(painter, QRect(12, (self.height() - 16) // 2, 16, 16))
         badge_width = 0
@@ -77,7 +76,7 @@ class DocItem(QWidget):
             font = style.font(11, QFont.Weight.DemiBold)
             badge_width = round(QFontMetricsF(font).horizontalAdvance(self._badge)) + 14
             rect = QRectF(self.width() - badge_width - 8, (self.height() - 18) / 2, badge_width, 18)
-            background, foreground = tone("accent", evernight)
+            background, foreground = tone("accent")
             painter.setBrush(background)
             painter.drawRoundedRect(rect, 9, 9)
             painter.setPen(foreground)
@@ -196,20 +195,19 @@ class TocView(QWidget):
         line_x = 10.5
         painter.setPen(QPen(border_color(), 1))
         painter.drawLine(QPointF(line_x, 2), QPointF(line_x, self.height() - 2))
-        evernight = is_evernight()
         for index, (depth, title, anchor) in enumerate(self._entries):
             top = index * self.ROW
             current = anchor == self._current
             if current:
                 painter.setPen(Qt.PenStyle.NoPen)
-                painter.setBrush(brand(evernight))
+                painter.setBrush(brand())
                 painter.drawRoundedRect(QRectF(line_x - 1, top + 5, 2.5, self.ROW - 10), 1.2, 1.2)
             size = 13 if depth == 0 else 12
             weight = QFont.Weight.DemiBold if current else QFont.Weight.Normal
             font = style.font(size, weight)
             painter.setFont(font)
             if current:
-                painter.setPen(accent(evernight))
+                painter.setPen(accent())
             elif index == self._hover:
                 painter.setPen(text_color())
             else:
@@ -256,8 +254,7 @@ class SupportCard(QWidget):
         self.restyle()
 
     def restyle(self):
-        evernight = is_evernight()
-        color = css(accent(evernight))
+        color = css(accent())
         self.titleLabel.setStyleSheet(f"color: {css(text_color())}; background: transparent;")
         self.bodyLabel.setStyleSheet(f"color: {css(text_color(secondary=True))}; background: transparent;")
         text = html.escape(tr("换个说法搜索，或带上日志去 QQ 群提问"))
@@ -267,7 +264,6 @@ class SupportCard(QWidget):
             if escaped and escaped in text:
                 text = text.replace(escaped, f'<a href="{key}" style="color: {color}; text-decoration: none;">{escaped}</a>', 1)
         self.bodyLabel.setText(text)
-        self.faqButton.setEvernight(evernight)
         self._pixmap = None
         self.update()
 
@@ -280,16 +276,15 @@ class SupportCard(QWidget):
         rect = QRectF(self.rect())
         path = QPainterPath()
         path.addRoundedRect(rect, 10, 10)
-        evernight = is_evernight()
         dark = isDarkTheme()
         gradient = QLinearGradient(rect.topLeft(), rect.bottomRight())
-        pink = with_alpha(brand(evernight), 0.16 if dark else 0.16)
+        pink = with_alpha(brand(), 0.16 if dark else 0.16)
         sky = QColor(124, 195, 242, 34) if dark else QColor(100, 181, 236, 40)
         gradient.setColorAt(0, pink)
         gradient.setColorAt(1, sky)
         painter.fillPath(path, gradient)
         if self._pixmap is None:
-            self._pixmap = load_mascot(Mascot.SERIOUS, self.MASCOT_HEIGHT, self.devicePixelRatioF(), evernight=evernight)
+            self._pixmap = load_mascot(Mascot.SERIOUS, self.MASCOT_HEIGHT, self.devicePixelRatioF())
         if self._pixmap is not None and not self._pixmap.isNull():
             ratio = self._pixmap.devicePixelRatio() or 1
             width = self._pixmap.width() / ratio

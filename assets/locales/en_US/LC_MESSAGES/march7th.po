@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:692
+#: app/main_window.py:527
 msgid "设置"
 msgstr "Settings"
 
@@ -26,7 +26,7 @@ msgstr "Home"
 msgid "帮助"
 msgstr "Help"
 
-#: app/setup/steps.py:706
+#: app/setup/steps.py:704
 msgid "使用教程"
 msgstr "Usage Guide"
 
@@ -42,11 +42,11 @@ msgstr "Changelog"
 msgid "抽卡记录"
 msgstr "Warp"
 
-#: app/main_window.py:671
+#: app/main_window.py:500
 msgid "工具箱"
 msgstr "Toolbox"
 
-#: app/main_window.py:746
+#: app/main_window.py:580
 msgid "启动游戏"
 msgstr "Launch"
 
@@ -289,7 +289,7 @@ msgstr "Mail"
 msgid "支援"
 msgstr "Support"
 
-#: app/overview_interface.py:119
+#: app/overview_interface.py:106
 msgid "每日实训"
 msgstr "Daily Training"
 
@@ -649,7 +649,7 @@ msgstr ""
 "'Exit' means exit game. Loop mode not recommended, use Scheduled Tasks in "
 "Log interface instead."
 
-#: app/card/messagebox_custom.py:1327
+#: app/card/messagebox_custom.py:1325
 msgid "无"
 msgstr "None"
 
@@ -723,11 +723,11 @@ msgstr "Choose default behavior when closing window, or ask every time"
 msgid "询问"
 msgstr "Ask"
 
-#: app/card/messagebox_custom.py:1399
+#: app/card/messagebox_custom.py:1397
 msgid "最小化到托盘"
 msgstr "Minimize to Tray"
 
-#: app/card/messagebox_custom.py:1400
+#: app/card/messagebox_custom.py:1398
 msgid "关闭程序"
 msgstr "Exit Program"
 
@@ -846,7 +846,7 @@ msgstr "Join Group Chat"
 msgid "QQ群"
 msgstr "QQ Group"
 
-#: app/content/game_files.py:405
+#: app/content/game_files.py:406
 msgid "检查更新"
 msgstr "Check for Updates"
 
@@ -926,15 +926,15 @@ msgstr ""
 "If you like it, consider buying the author a coffee ☕\n"
 "Your support powers development! 🚀"
 
-#: app/main_window.py:736
+#: app/main_window.py:570
 msgid "显示主界面"
 msgstr "Show Main Interface"
 
-#: app/main_window.py:741
+#: app/main_window.py:575
 msgid "完整运行"
 msgstr "Full Run"
 
-#: app/card/messagebox_custom.py:597
+#: app/card/messagebox_custom.py:595
 msgid "退出"
 msgstr "Exit"
 
@@ -942,31 +942,31 @@ msgstr "Exit"
 msgid "任务正在运行"
 msgstr "Task Running"
 
-#: app/main_window.py:928
+#: app/main_window.py:760
 msgid "请先停止当前任务后再启动新任务"
 msgstr "Please stop current task before starting new one"
 
-#: app/main_window.py:1333
+#: app/main_window.py:1165
 msgid "配置已更新"
 msgstr "Config Updated"
 
-#: app/main_window.py:1334
+#: app/main_window.py:1166
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "Config file change detected, reloaded automatically"
 
-#: app/main_window.py:1345
+#: app/main_window.py:1177
 msgid "配置加载失败"
 msgstr "Config Load Failed"
 
-#: app/main_window.py:1600
+#: app/main_window.py:1431
 msgid "启动成功(＾∀＾●)"
 msgstr "Process started (＾∀＾●)"
 
-#: app/main_window.py:1524
+#: app/main_window.py:1355
 msgid "启动失败"
 msgstr "Start Failed"
 
-#: app/main_window.py:1610
+#: app/main_window.py:1441
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "Game path config error (╥╯﹏╰╥)"
 
@@ -991,7 +991,7 @@ msgstr "Will auto start Cloud StarRail after download"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "Launching Game (❁´◡`❁)"
 
-#: app/main_window.py:1426
+#: app/main_window.py:1258
 msgid "程序已最小化到托盘"
 msgstr "Program minimized to tray"
 
@@ -1055,19 +1055,19 @@ msgstr "Detailed"
 msgid "游戏路径"
 msgstr "Game Path"
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:248
 msgid "修改"
 msgstr "Modify"
 
-#: app/card/messagebox_custom.py:1393
+#: app/card/messagebox_custom.py:1391
 msgid "关闭确认"
 msgstr "Close Confirmation"
 
-#: app/card/messagebox_custom.py:1394
+#: app/card/messagebox_custom.py:1392
 msgid "您希望如何处理程序?"
 msgstr "How do you want to handle the program?"
 
-#: app/card/messagebox_custom.py:1403
+#: app/card/messagebox_custom.py:1401
 msgid "记住我的选择,下次不再询问"
 msgstr "Remember my choice, don't ask again"
 
@@ -1172,7 +1172,7 @@ msgstr "No used redemption codes"
 msgid "已使用兑换码"
 msgstr "Used Redemption Codes"
 
-#: app/card/messagebox_custom.py:477
+#: app/card/messagebox_custom.py:475
 msgid "关闭"
 msgstr "Close"
 
@@ -1449,23 +1449,23 @@ msgstr "Notify"
 msgid "添加"
 msgstr "Add"
 
-#: app/overview/cards.py:455
+#: app/overview/cards.py:448
 msgid "编辑"
 msgstr "Edit"
 
-#: app/card/messagebox_custom.py:1272
+#: app/card/messagebox_custom.py:1270
 msgid "删除"
 msgstr "Del"
 
-#: app/pages/tasks.py:263
+#: app/pages/tasks.py:260
 msgid "立即运行"
 msgstr "Run Now"
 
-#: app/run/schedule.py:335
+#: app/run/schedule.py:334
 msgid "跳过需要运行的任务"
 msgstr "Skip required task"
 
-#: app/run/schedule.py:335
+#: app/run/schedule.py:334
 msgid "停止正在运行的任务"
 msgstr "Stop running task"
 
@@ -1539,57 +1539,57 @@ msgstr "Sat"
 msgid "周日"
 msgstr "Sun"
 
-#: app/card/messagebox_custom.py:195
+#: app/card/messagebox_custom.py:193
 msgid "下次一定"
 msgstr "Next Time"
 
-#: app/card/messagebox_custom.py:254
+#: app/card/messagebox_custom.py:252
 msgid "收到"
 msgstr "Confirmed"
 
-#: app/card/messagebox_custom.py:342
+#: app/card/messagebox_custom.py:340
 msgid "立即更新"
 msgstr "Update Now"
 
-#: app/card/messagebox_custom.py:344
+#: app/card/messagebox_custom.py:342
 msgid "开源渠道"
 msgstr "Open Source Channel"
 
-#: app/card/messagebox_custom.py:345
+#: app/card/messagebox_custom.py:343
 msgid "直接从 GitHub 下载并更新"
 msgstr "Download & Update from GitHub"
 
-#: app/card/messagebox_custom.py:351
+#: app/card/messagebox_custom.py:349
 msgid "Mirror酱 服务 ⚡"
 msgstr "MirrorChan Service ⚡"
 
-#: app/card/messagebox_custom.py:352
+#: app/card/messagebox_custom.py:350
 msgid "Mirror酱 用户可以通过 CDK 高速更新（支持任意版本间增量更新）"
 msgstr ""
 "High-speed update via CDK for MirrorChan users (Incremental update "
 "supported)"
 
-#: app/card/messagebox_custom.py:589
+#: app/card/messagebox_custom.py:587
 msgid "手动下载"
 msgstr "Manual Download"
 
-#: app/card/messagebox_custom.py:590
+#: app/card/messagebox_custom.py:588
 msgid "好的"
 msgstr "OK"
 
-#: app/card/messagebox_custom.py:598
+#: app/card/messagebox_custom.py:596
 msgid "我已知晓"
 msgstr "I Understand"
 
-#: app/card/messagebox_custom.py:672
+#: app/card/messagebox_custom.py:670
 msgid "获取最新兑换码"
 msgstr "Get Latest Codes"
 
-#: app/card/messagebox_custom.py:673
+#: app/card/messagebox_custom.py:671
 msgid "查看已使用兑换码"
 msgstr "View Used Codes"
 
-#: app/card/messagebox_custom.py:674
+#: app/card/messagebox_custom.py:672
 msgid "清空已使用兑换码"
 msgstr "Clear Used Codes"
 
@@ -1601,20 +1601,20 @@ msgstr "Not run yet"
 msgid "重置时间"
 msgstr "Reset Time"
 
-#: app/card/messagebox_custom.py:717
+#: app/card/messagebox_custom.py:715
 msgid "设置为当前时间"
 msgstr "Set to Current Time"
 
-#: app/card/messagebox_custom.py:790
+#: app/card/messagebox_custom.py:788
 msgid "说明：清体力是根据选择的副本类型来判断，副本名称也会用于双倍活动"
 msgstr ""
 "Note: Power clear based on Dungeon Type. Name also used for double events."
 
-#: app/card/messagebox_custom.py:809
+#: app/card/messagebox_custom.py:807
 msgid "输入错误"
 msgstr "Input Error"
 
-#: app/card/messagebox_custom.py:810
+#: app/card/messagebox_custom.py:808
 msgid "\"{type}\"的输入\"{input_text}\"不在可选项中，请重新选择"
 msgstr "Input \"{input_text}\" for \"{type}\" invalid, please re-select"
 
@@ -1642,7 +1642,7 @@ msgstr "Ornament Extraction"
 msgid "历战余响"
 msgstr "Echo of War"
 
-#: app/card/messagebox_custom.py:911
+#: app/card/messagebox_custom.py:909
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "Note: { } content replaced on send, \\n is newline"
 
@@ -1658,53 +1658,53 @@ msgstr "Technique x1"
 msgid "秘技 2 次"
 msgstr "Technique x2"
 
-#: app/card/messagebox_custom.py:939
+#: app/card/messagebox_custom.py:937
 msgid "{index}号位"
 msgstr "Pos {index}"
 
-#: app/card/messagebox_custom.py:962
+#: app/card/messagebox_custom.py:960
 msgid "每个队伍只允许一名角色配置为“秘技 / 开怪”"
 msgstr "Only one character per team can be 'Technique / Start'"
 
-#: app/card/messagebox_custom.py:978
+#: app/card/messagebox_custom.py:976
 msgid "第{i}号位角色\"{char_text}\"不在可选项中，请重新选择"
 msgstr "Pos {i} character \"{char_text}\" invalid, re-select"
 
-#: app/card/messagebox_custom.py:990
+#: app/card/messagebox_custom.py:988
 msgid "第{i}号位秘技\"{tech_text}\"不在可选项中，请重新选择"
 msgstr "Pos {i} technique \"{tech_text}\" invalid, re-select"
 
-#: app/card/messagebox_custom.py:1068
+#: app/card/messagebox_custom.py:1066
 msgid "第{i}个好友角色\"{char_text}\"不在可选项中，请重新选择"
 msgstr "Friend Chara {i} \"{char_text}\" invalid, re-select"
 
-#: app/card/messagebox_custom.py:1123
+#: app/card/messagebox_custom.py:1121
 msgid "体力计划会在清体力前优先执行，未勾选保留时，完成后会自动从列表中删除"
 msgstr ""
 "Power Plans run before spending Power. Unless Keep Power Plan is selected, "
 "completed plans are deleted automatically."
 
-#: app/card/messagebox_custom.py:1128
+#: app/card/messagebox_custom.py:1126
 msgid "保留体力计划"
 msgstr "Keep Power Plan"
 
-#: app/card/messagebox_custom.py:1160
+#: app/card/messagebox_custom.py:1158
 msgid "添加计划"
 msgstr "Add Plan"
 
-#: app/card/messagebox_custom.py:1199
+#: app/card/messagebox_custom.py:1197
 msgid "无法添加"
 msgstr "Cannot Add"
 
-#: app/card/messagebox_custom.py:1200
+#: app/card/messagebox_custom.py:1198
 msgid "已达到最大计划数量"
 msgstr "Max plans reached"
 
-#: app/card/messagebox_custom.py:1346
+#: app/card/messagebox_custom.py:1344
 msgid "第{i}个计划的副本类型无效"
 msgstr "Plan {i} Dungeon Type invalid"
 
-#: app/card/messagebox_custom.py:1359
+#: app/card/messagebox_custom.py:1357
 msgid "第{i}个计划的副本名称\"{input_text}\"不在可选项中，请重新选择"
 msgstr "Plan {i} Dungeon Name \"{input_text}\" invalid, re-select"
 
@@ -1725,7 +1725,7 @@ msgstr "Select HoYoPlay Path"
 msgid "脚本或程序路径"
 msgstr "Script/Program Path"
 
-#: app/gacha/cards.py:293
+#: app/gacha/cards.py:292
 msgid "抽"
 msgstr "pulls"
 
@@ -1819,7 +1819,7 @@ msgstr "Spend Power"
 msgid "混沌回忆"
 msgstr "Memory of Chaos"
 
-#: app/card/messagebox_custom.py:1055
+#: app/card/messagebox_custom.py:1053
 msgid ""
 "说明：左侧选择角色后，在右侧对应的文本框中填写好友名称。\n"
 "例如好友名称为“持明上網”，填写“持明上”也可以匹配成功，\n"
@@ -1876,7 +1876,7 @@ msgstr ""
 "Use redemption codes in bulk, one per line. Invalid characters like spaces "
 "will be filtered automatically"
 
-#: app/card/comboboxsettingcard2.py:82
+#: app/card/comboboxsettingcard2.py:64
 msgid "打开日志文件夹"
 msgstr "Open Log Folder"
 
@@ -2771,7 +2771,7 @@ msgstr "Wuthering Waves ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1189
+#: app/main_window.py:1021
 msgid "更新成功"
 msgstr "Update Successful"
 
@@ -2882,11 +2882,11 @@ msgstr ""
 "Unable to capture the game window screenshot. Please make sure the game "
 "window is open."
 
-#: app/tools_interface.py:113
+#: app/tools_interface.py:112
 msgid "截图来源"
 msgstr "Screenshot Source"
 
-#: app/tools_interface.py:113
+#: app/tools_interface.py:112
 msgid "请选择截图方式"
 msgstr "Please choose a screenshot method"
 
@@ -2898,7 +2898,7 @@ msgstr "Capture game window"
 msgid "手动选择图片"
 msgstr "Choose image manually"
 
-#: app/card/messagebox_custom.py:1274
+#: app/card/messagebox_custom.py:1272
 msgid "上移"
 msgstr "Up"
 
@@ -2926,7 +2926,7 @@ msgstr ""
 msgid "为特定的副本配置队伍"
 msgstr "Configure teams for specific dungeons"
 
-#: app/card/messagebox_custom.py:1471
+#: app/card/messagebox_custom.py:1469
 msgid "当没有匹配到任何规则时，默认出战队伍："
 msgstr "Default team when no rules match: "
 
@@ -3661,7 +3661,7 @@ msgstr "Open Simulated Universe Dir (Stop Maintain)"
 msgid "打开模拟宇宙项目主页（停止维护）"
 msgstr "Open Simulated Universe Project Homepage (Stop Maintain)"
 
-#: app/run/cards.py:318
+#: app/run/cards.py:315
 msgid "在游戏内显示日志"
 msgstr "Show Log in Game"
 
@@ -3791,18 +3791,18 @@ msgstr "Add Menu Item"
 msgid "菜单项名称"
 msgstr "Menu Item Name"
 
-#: app/card/messagebox_custom.py:1263
+#: app/card/messagebox_custom.py:1261
 msgid "名称："
 msgstr "Name:"
 
 msgid "添加卡片"
 msgstr "Add Card"
 
-#: app/accounts/detail.py:262
+#: app/accounts/detail.py:260
 msgid "恢复默认"
 msgstr "Restore Defaults"
 
-#: app/warp_interface.py:336
+#: app/warp_interface.py:335
 msgid "确定"
 msgstr "Confirm"
 
@@ -3894,7 +3894,7 @@ msgstr "Rank Climb"
 msgid "晋升点封顶档"
 msgstr "Promotion Cap"
 
-#: app/pages/tasks.py:274
+#: app/pages/tasks.py:271
 msgid "快捷配置"
 msgstr "Quick Preset"
 
@@ -3990,7 +3990,7 @@ msgstr "Journey Highlights Notification"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "Send notification with Journey Highlights screenshot every run"
 
-#: app/main_window.py:672
+#: app/main_window.py:501
 msgid "流程编排"
 msgstr "Workflow"
 
@@ -4106,7 +4106,7 @@ msgstr "Version"
 msgid "使用说明"
 msgstr "Usage"
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:240
 msgid "保存"
 msgstr "Save"
 
@@ -4353,7 +4353,7 @@ msgstr "Please enter key name"
 msgid "ZIP 文件 (*.zip)"
 msgstr "ZIP Files (*.zip)"
 
-#: app/warp_interface.py:329
+#: app/warp_interface.py:328
 msgid "导出成功"
 msgstr "Export Successful"
 
@@ -4516,7 +4516,7 @@ msgstr "Workflow Description"
 msgid "结果"
 msgstr "Result"
 
-#: app/accounts/detail.py:426
+#: app/accounts/detail.py:422
 msgid "失败"
 msgstr "Failed"
 
@@ -4524,7 +4524,7 @@ msgstr "Failed"
 msgid "条件"
 msgstr "Condition"
 
-#: app/accounts/detail.py:426
+#: app/accounts/detail.py:422
 msgid "成功"
 msgstr "Success"
 
@@ -4568,11 +4568,11 @@ msgstr "I understand, enable it"
 msgid "终末地 MaaEnd"
 msgstr "MaaEnd"
 
-#: app/run/schedule.py:336
+#: app/run/schedule.py:335
 msgid "继续后续任务"
 msgstr "Continue Remaining Tasks"
 
-#: app/run/schedule.py:336
+#: app/run/schedule.py:335
 msgid "停止后续任务"
 msgstr "Stop Remaining Tasks"
 
@@ -4592,7 +4592,7 @@ msgstr "Cleaning up temporary files..."
 msgid "正在启动新版本..."
 msgstr "Launching new version..."
 
-#: app/warp_interface.py:311
+#: app/warp_interface.py:310
 msgid "更新失败"
 msgstr "Update failed"
 
@@ -4735,7 +4735,7 @@ msgstr "Please check the log and retry"
 msgid "正在解压更新包..."
 msgstr "Extracting update package..."
 
-#: app/main_window.py:471
+#: app/main_window.py:392
 msgid "检测到新版本：{version}"
 msgstr "Update available: {version}"
 
@@ -4871,11 +4871,11 @@ msgstr "Fate[UBW] Character Collab Warp"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] Light Cone Collab Warp"
 
-#: app/main_window.py:1541
+#: app/main_window.py:1372
 msgid "游戏已在运行"
 msgstr "Game Already Running"
 
-#: app/main_window.py:1542
+#: app/main_window.py:1373
 msgid "无需重复启动游戏"
 msgstr "There is no need to launch it again"
 
@@ -5019,11 +5019,11 @@ msgstr "Image file does not exist; please select again"
 msgid "图片条件需要选择模板图片"
 msgstr "Image condition requires a template image"
 
-#: app/warp_interface.py:321
+#: app/warp_interface.py:320
 msgid "导入失败"
 msgstr "Import Failed"
 
-#: app/warp_interface.py:331
+#: app/warp_interface.py:330
 msgid "导出失败"
 msgstr "Export Failed"
 
@@ -5140,15 +5140,15 @@ msgstr "Please configure the correct Game Path in Settings → Program"
 msgid "快捷键：{hotkey}（可在设置中修改）"
 msgstr "Hotkey: {hotkey} (Configurable in Settings)"
 
-#: app/card/messagebox_custom.py:1261
+#: app/card/messagebox_custom.py:1259
 msgid "类型："
 msgstr "Type:"
 
-#: app/card/messagebox_custom.py:1265
+#: app/card/messagebox_custom.py:1263
 msgid "次数："
 msgstr "Count:"
 
-#: app/card/messagebox_custom.py:1560
+#: app/card/messagebox_custom.py:1558
 msgid "队伍："
 msgstr "Team: "
 
@@ -5217,7 +5217,7 @@ msgstr "Completed(＾∀＾●)"
 msgid "执行出错"
 msgstr "Execution Failed"
 
-#: app/main_window.py:1212
+#: app/main_window.py:1044
 msgid "语言切换失败"
 msgstr "Failed to switch language"
 
@@ -5369,11 +5369,11 @@ msgstr "Please click 'Modify' to enter your Mirror Chan CDK"
 msgid "已暂停"
 msgstr "Paused"
 
-#: app/run/overlay.py:196
+#: app/run/overlay.py:195
 msgid "按下 {stop} 停止 · {pause} 暂停"
 msgstr "Press {stop} to stop · {pause} to pause"
 
-#: app/overview/greeting.py:368
+#: app/overview/greeting.py:271
 msgid "继续任务"
 msgstr "Resume Task"
 
@@ -5381,7 +5381,7 @@ msgstr "Resume Task"
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "Pause/Resume Task (Global Hotkey, Background)"
 
-#: app/run/overlay.py:200
+#: app/run/overlay.py:199
 msgid "按下 {stop} 停止任务"
 msgstr "Press {stop} to stop"
 
@@ -5718,7 +5718,7 @@ msgstr ""
 "settings. Unattended use may require you to set up Windows automatic sign-in"
 " yourself"
 
-#: app/run/overlay.py:196
+#: app/run/overlay.py:195
 msgid "按下 {stop} 停止 · {pause} 继续"
 msgstr "Press {stop} to stop · {pause} to resume"
 
@@ -5755,29 +5755,29 @@ msgstr "HoYoPlay"
 msgid "选择启动器路径"
 msgstr "Select Launcher Path"
 
-#: app/card/messagebox_custom.py:371
+#: app/card/messagebox_custom.py:369
 msgid "显示更早的更新记录"
 msgstr "Show earlier release notes"
 
-#: app/card/messagebox_custom.py:405
+#: app/card/messagebox_custom.py:403
 msgid "正在加载历史更新记录……"
 msgstr "Loading earlier release notes..."
 
-#: app/card/messagebox_custom.py:410
+#: app/card/messagebox_custom.py:408
 msgid "查看完整更新日志"
 msgstr "View full changelog"
 
-#: app/card/messagebox_custom.py:424
+#: app/card/messagebox_custom.py:422
 msgid "以下为已收录的更新记录，部分历史版本可能未收录"
 msgstr ""
 "The available release notes are listed below. Some older versions may be "
 "missing"
 
-#: app/card/messagebox_custom.py:426
+#: app/card/messagebox_custom.py:424
 msgid "已加载 {count} 份版本更新记录"
 msgstr "Loaded release notes for {count} versions"
 
-#: app/card/messagebox_custom.py:453
+#: app/card/messagebox_custom.py:451
 msgid "继续显示更早的更新记录（还有 {count} 份）"
 msgstr "Show more earlier release notes ({count} remaining)"
 
@@ -5828,7 +5828,7 @@ msgstr ""
 msgid "游戏内日志"
 msgstr "In-Game Log"
 
-#: app/run/schedule.py:227
+#: app/run/schedule.py:226
 msgid "下次：{time}"
 msgstr "Next: {time}"
 
@@ -6180,7 +6180,7 @@ msgstr "Disconnected"
 msgid "请以管理员身份运行小助手"
 msgstr "Run the assistant as an administrator"
 
-#: app/main_window.py:431
+#: app/main_window.py:342
 msgid "桌面分身"
 msgstr "Desktop Twin"
 
@@ -6200,7 +6200,7 @@ msgstr "Desktop Twin sign-out timed out"
 msgid "会话身份已变化，请在 Windows 中检查分身"
 msgstr "The session identity changed. Check Desktop Twin in Windows."
 
-#: app/tools_interface.py:103
+#: app/tools_interface.py:102
 msgid "打开"
 msgstr "Open"
 
@@ -6216,7 +6216,7 @@ msgstr "Reconnect"
 msgid "隐藏"
 msgstr "Hide"
 
-#: app/main_window.py:1002
+#: app/main_window.py:834
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 "Finish the task on the main desktop before connecting to Desktop Twin."
@@ -6229,7 +6229,7 @@ msgstr "Opening Nanafey Assistant…"
 msgid "等待分身中的小助手启动超时"
 msgstr "Nanafey Assistant took too long to open in Desktop Twin."
 
-#: app/tools_interface.py:102
+#: app/tools_interface.py:101
 msgid "在独立的 Windows 桌面中运行小助手和游戏"
 msgstr "Run Nanafey Assistant and the game on a separate Windows desktop."
 
@@ -6337,39 +6337,39 @@ msgstr "Sign Out"
 msgid "隐藏窗口"
 msgstr "Hide Window"
 
-#: app/main_window.py:433
+#: app/main_window.py:344
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr ""
 "This assistant is running inside Desktop Twin. It always uses foreground "
 "mode here, doesn't change graphics or resolution, and skips after-task "
 "actions such as shutdown."
 
-#: app/main_window.py:1055
+#: app/main_window.py:887
 msgid "桌面分身（运行中）"
 msgstr "Desktop Twin (running)"
 
-#: app/main_window.py:915
+#: app/main_window.py:747
 msgid "桌面分身运行中"
 msgstr "Desktop Twin is running"
 
-#: app/main_window.py:1063
+#: app/main_window.py:895
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 "Tasks, scheduled tasks and settings are now handled by the assistant inside "
 "Desktop Twin. To avoid conflicts, this window is paused until you sign out "
 "of Desktop Twin."
 
-#: app/main_window.py:916
+#: app/main_window.py:748
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 "Tasks can't start here while the main window is paused. Run them from the "
 "assistant inside Desktop Twin."
 
-#: app/main_window.py:1064
+#: app/main_window.py:896
 msgid "打开分身窗口"
 msgstr "Open Desktop Twin"
 
-#: app/tools_interface.py:102
+#: app/tools_interface.py:101
 msgid "分身正在运行，打开窗口可查看分身画面或注销分身"
 msgstr "Desktop Twin is running. Open its window to watch it or sign out."
 
@@ -7256,7 +7256,7 @@ msgid "遇到遗器满包时分解四星及以下遗器"
 msgstr ""
 "Salvage relics rated 4 stars or below when the relic inventory is full."
 
-#: app/card/messagebox_custom.py:1132
+#: app/card/messagebox_custom.py:1130
 msgid "完成计划后继续清体力"
 msgstr "Continue farming after the plan"
 
@@ -7495,11 +7495,9 @@ msgstr "Strategy first"
 msgid "图鉴优先"
 msgstr "Uncollected entries first"
 
-#: app/components/evey_animation.py:21
 msgid "忆灵「长夜」"
 msgstr "Memosprite: Evey"
 
-#: app/overview/greeting.py:172
 msgid "别晃啦！本姑娘头好晕( ꩜ ᯅ ꩜;)"
 msgstr "Stop shaking me! I'm getting dizzy! ( ꩜ ᯅ ꩜;)"
 
@@ -7541,27 +7539,26 @@ msgstr "Troubleshooting"
 msgid "后台操作模式已移至「游戏连接」"
 msgstr "Background mode moved to Game connection"
 
-#: app/card/comboboxsettingcard2.py:42
+#: app/card/comboboxsettingcard2.py:41
 msgid "界面主题"
 msgstr "App theme"
 
-#: app/card/comboboxsettingcard2.py:42
+#: app/card/comboboxsettingcard2.py:41
 msgid "选择应用的显示主题"
 msgstr "Choose the application's appearance"
 
-#: app/card/comboboxsettingcard2.py:43
+#: app/card/comboboxsettingcard2.py:42
 msgid "跟随系统"
 msgstr "Follow system"
 
-#: app/card/comboboxsettingcard2.py:43
+#: app/card/comboboxsettingcard2.py:42
 msgid "浅色"
 msgstr "Light"
 
-#: app/card/comboboxsettingcard2.py:43
+#: app/card/comboboxsettingcard2.py:42
 msgid "深色"
 msgstr "Dark"
 
-#: app/card/comboboxsettingcard2.py:57
 msgid "长夜"
 msgstr "Long Night"
 
@@ -7971,7 +7968,7 @@ msgstr "Power plan · {count} entries"
 msgid "余烬兑换"
 msgstr "Embers Exchange"
 
-#: app/run/cards.py:380
+#: app/run/cards.py:377
 msgid "停止"
 msgstr "Stop"
 
@@ -8021,7 +8018,7 @@ msgstr "Divergent Universe run quota"
 msgid "差分宇宙积分奖励"
 msgstr "Divergent Universe point rewards"
 
-#: app/accounts/detail.py:427
+#: app/accounts/detail.py:423
 msgid "已停止"
 msgstr "Stopped"
 
@@ -8029,7 +8026,7 @@ msgstr "Stopped"
 msgid "已完成"
 msgstr "Completed"
 
-#: app/run/cards.py:321
+#: app/run/cards.py:318
 msgid "开始完整运行"
 msgstr "Start full run"
 
@@ -8079,7 +8076,7 @@ msgstr "Show chibi mascot"
 msgid "晚上好，开拓者"
 msgstr "Good evening, Trailblazer"
 
-#: app/content/game_files.py:423
+#: app/content/game_files.py:424
 msgid "暂停"
 msgstr "Pause"
 
@@ -8329,95 +8326,95 @@ msgstr "The run plan is temporarily unavailable."
 msgid "计划次数为零"
 msgstr "Zero runs scheduled"
 
-#: app/overview/cards.py:275
+#: app/overview/cards.py:271
 msgid "完整运行将执行"
 msgstr "Full Run checklist"
 
-#: app/overview/cards.py:276
+#: app/overview/cards.py:272
 msgid "按当前设置，已完成和未开启的会自动跳过"
 msgstr "Completed and disabled tasks are skipped automatically."
 
-#: app/overview/cards.py:383
+#: app/overview/cards.py:377
 msgid "上次运行"
 msgstr "Last run"
 
-#: app/overview/cards.py:454
+#: app/overview/cards.py:447
 msgid "快捷启动"
 msgstr "Shortcuts"
 
-#: app/overview/cards.py:529
+#: app/overview/cards.py:520
 msgid "去设置"
 msgstr "Open settings"
 
-#: app/overview/cards.py:568
+#: app/overview/cards.py:558
 msgid "建议检查"
 msgstr "Settings to check"
 
-#: app/overview/cards.py:581
+#: app/overview/cards.py:571
 msgid "暂时无法检查设置"
 msgstr "Settings are temporarily unavailable"
 
-#: app/overview/cards.py:306
+#: app/overview/cards.py:301
 msgid "暂时读不到完整运行清单"
 msgstr "The Full Run checklist is temporarily unavailable"
 
-#: app/overview/cards.py:306
+#: app/overview/cards.py:301
 msgid "完整运行没有要执行的项目"
 msgstr "No tasks to run in Full Run"
 
-#: app/overview/cards.py:310
+#: app/overview/cards.py:304
 msgid "收起未开启的项目"
 msgstr "Hide disabled tasks"
 
-#: app/overview/cards.py:384
+#: app/overview/cards.py:378
 msgid "查看日志"
 msgstr "View log"
 
-#: app/overview/cards.py:470
+#: app/overview/cards.py:462
 msgid "暂时读不到快捷启动"
 msgstr "Shortcuts are temporarily unavailable"
 
-#: app/overview/cards.py:397
+#: app/overview/cards.py:390
 msgid "暂时读不到运行记录"
 msgstr "Run history is temporarily unavailable"
 
-#: app/overview/cards.py:397
+#: app/overview/cards.py:390
 msgid "还没有运行记录，完成一次运行后会显示每一项的结果"
 msgstr "After the first run, each task’s result will appear here."
 
-#: app/overview/cards.py:419
+#: app/overview/cards.py:412
 msgid "以及另外 {count} 项"
 msgstr "and {count} more"
 
-#: app/overview/cards.py:474
+#: app/overview/cards.py:466
 msgid "还没有快捷启动，点「编辑」添加常用操作"
 msgstr "Select Edit to add your first shortcut."
 
-#: app/overview/cards.py:474
+#: app/overview/cards.py:466
 msgid "还没有快捷启动"
 msgstr "No shortcuts yet"
 
-#: app/overview/cards.py:312
+#: app/overview/cards.py:306
 msgid "显示未开启的 {count} 项"
 msgstr "Show disabled tasks ({count})"
 
-#: app/overview/cards.py:410
+#: app/overview/cards.py:403
 msgid "用时 {duration}"
 msgstr "Took {duration}"
 
-#: app/overview/cards.py:412
+#: app/overview/cards.py:405
 msgid "{trigger}触发"
 msgstr "Trigger: {trigger}"
 
-#: app/overview/greeting.py:292
+#: app/overview/greeting.py:196
 msgid "总览"
 msgstr "Overview"
 
-#: app/overview/greeting.py:292
+#: app/overview/greeting.py:196
 msgid "暂时读不到运行状态"
 msgstr "Run status is temporarily unavailable"
 
-#: app/overview/greeting.py:292
+#: app/overview/greeting.py:196
 msgid "稍后会自动重试。"
 msgstr "Trying again shortly."
 
@@ -8425,7 +8422,7 @@ msgstr "Trying again shortly."
 msgid "相机"
 msgstr "Camera"
 
-#: app/main_window.py:669
+#: app/main_window.py:498
 msgid "运行"
 msgstr "Run"
 
@@ -8501,91 +8498,91 @@ msgstr "{minutes} min"
 msgid "{hours} 小时"
 msgstr "{hours} hr"
 
-#: app/overview_interface.py:120
+#: app/overview_interface.py:107
 msgid "本周周常"
 msgstr "Weekly tasks"
 
-#: app/overview_interface.py:121
+#: app/overview_interface.py:108
 msgid "下次定时运行"
 msgstr "Next scheduled run"
 
-#: app/overview_interface.py:204
+#: app/overview_interface.py:188
 msgid "管理定时"
 msgstr "Manage schedule"
 
-#: app/overview_interface.py:158
+#: app/overview_interface.py:142
 msgid "暂时读不到每日实训"
 msgstr "Daily Training is temporarily unavailable"
 
-#: app/overview_interface.py:177
+#: app/overview_interface.py:161
 msgid "暂时读不到周常进度"
 msgstr "Weekly progress is temporarily unavailable"
 
-#: app/overview_interface.py:194
+#: app/overview_interface.py:178
 msgid "暂时读不到定时计划"
 msgstr "The schedule is temporarily unavailable"
 
-#: app/overview_interface.py:197
+#: app/overview_interface.py:181
 msgid "未安排"
 msgstr "Unscheduled"
 
-#: app/overview_interface.py:198
+#: app/overview_interface.py:182
 msgid "还没有定时运行"
 msgstr "No runs scheduled"
 
-#: app/overview_interface.py:198
+#: app/overview_interface.py:182
 msgid "添加定时"
 msgstr "Add schedule"
 
-#: app/overview_interface.py:295
+#: app/overview_interface.py:279
 msgid "更换问候区背景"
 msgstr "Change greeting background"
 
-#: app/overview/cards.py:136
+#: app/overview/cards.py:134
 msgid "暂时读不到开拓力"
 msgstr "Trailblaze Power is temporarily unavailable"
 
-#: app/overview/cards.py:136
+#: app/overview/cards.py:134
 msgid "运行一次清体力后显示"
 msgstr "Run Spend Power once to see your balance"
 
-#: app/overview_interface.py:170
+#: app/overview_interface.py:154
 msgid "今天还没有完成"
 msgstr "Not completed today"
 
-#: app/overview_interface.py:181
+#: app/overview_interface.py:165
 msgid "/ {count} 项"
 msgstr "/ {count}"
 
-#: app/overview_interface.py:187
+#: app/overview_interface.py:171
 msgid "本周的都完成了"
 msgstr "All done this week"
 
-#: app/overview_interface.py:187
+#: app/overview_interface.py:171
 msgid "没有开启每周任务"
 msgstr "No weekly tasks enabled"
 
-#: app/overview_interface.py:297
+#: app/overview_interface.py:281
 msgid "恢复默认背景"
 msgstr "Restore default background"
 
-#: app/overview_interface.py:300
+#: app/overview_interface.py:284
 msgid "隐藏 Q 版小人"
 msgstr "Hide chibi mascot"
 
-#: app/overview_interface.py:166
+#: app/overview_interface.py:150
 msgid "{time} 完成"
 msgstr "Completed at {time}"
 
-#: app/overview_interface.py:185
+#: app/overview_interface.py:169
 msgid "剩余：{names}"
 msgstr "Remaining: {names}"
 
-#: app/overview/cards.py:151
+#: app/overview/cards.py:149
 msgid "约{time} 回满"
 msgstr "Full around {time}"
 
-#: app/overview_interface.py:168
+#: app/overview_interface.py:152
 msgid "今天还差 {points} 活跃度"
 msgstr "{points} Activity points to go today"
 
@@ -8597,7 +8594,7 @@ msgstr "Saving settings is paused. Try again after it resumes."
 msgid "操作类型"
 msgstr "Action Type"
 
-#: app/main_window.py:668
+#: app/main_window.py:497
 msgid "任务"
 msgstr "Task"
 
@@ -8713,7 +8710,7 @@ msgstr "Changing the update source checks for updates"
 msgid "刷什么"
 msgstr "What to farm"
 
-#: app/pages/tasks.py:258
+#: app/pages/tasks.py:255
 msgid "加入完整运行"
 msgstr "Include in full run"
 
@@ -9501,7 +9498,7 @@ msgstr "Go to Task page ›"
 msgid "副本"
 msgstr "Stage"
 
-#: app/pages/notify.py:386
+#: app/pages/notify.py:385
 msgid "发送测试"
 msgstr "Send test"
 
@@ -9535,7 +9532,7 @@ msgstr "Run the PC game on this computer with support for all tasks."
 msgid "差分宇宙今日已完成"
 msgstr "Divergent Universe completions today"
 
-#: app/pages/decorations.py:100
+#: app/pages/decorations.py:99
 msgid "已修改"
 msgstr "Modified"
 
@@ -9559,7 +9556,7 @@ msgstr "Start at login"
 msgid "当前系统不支持这种运行方式"
 msgstr "This operating system does not support this run mode"
 
-#: app/pages/tasks.py:375
+#: app/pages/tasks.py:371
 msgid "当前运行方式不支持这项任务，或者已有任务正在运行"
 msgstr ""
 "This run mode does not support the task, or another task is already running"
@@ -9606,11 +9603,11 @@ msgstr "Try the feature name or one of these common searches."
 msgid "换个说法试试：{words}"
 msgstr "Try another term: {words}"
 
-#: app/help/search.py:189
+#: app/help/search.py:187
 msgid "搜索「{query}」"
 msgstr "Search for “{query}”"
 
-#: app/main_window.py:1134
+#: app/main_window.py:966
 msgid "搜索功能、设置、帮助"
 msgstr "Search features, settings, and help"
 
@@ -9622,7 +9619,7 @@ msgstr "Search settings"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "Search settings, tasks, help, and tools"
 
-#: app/main_window.py:1135
+#: app/main_window.py:967
 msgid "搜索（Ctrl+K）"
 msgstr "Search (Ctrl+K)"
 
@@ -9663,7 +9660,7 @@ msgstr ""
 "Choose when to check for updates, where to download them, and which proxy to"
 " use."
 
-#: app/pages/notify.py:480
+#: app/pages/notify.py:479
 msgid "正在发送测试消息……"
 msgstr "Sending test message…"
 
@@ -9675,7 +9672,7 @@ msgstr "Testing"
 msgid "每个任务做什么，在「任务」页设置。"
 msgstr "Choose what each task does on the Task page."
 
-#: app/pages/decorations.py:127
+#: app/pages/decorations.py:124
 msgid "没有恢复默认"
 msgstr "Default could not be restored"
 
@@ -9687,7 +9684,7 @@ msgstr "No results for “{query}”"
 msgid "没有找到相关设置。"
 msgstr "No matching settings found."
 
-#: app/pages/notify.py:488
+#: app/pages/notify.py:487
 msgid "测试消息已发出，请确认是否收到"
 msgstr "Test message sent. Check that it arrived."
 
@@ -9711,7 +9708,7 @@ msgstr "Hotkeys"
 msgid "版本信息、项目主页和社区。"
 msgstr "Version information, project homepage, and community."
 
-#: app/pages/tasks.py:375
+#: app/pages/tasks.py:371
 msgid "现在无法运行"
 msgstr "Cannot run now"
 
@@ -9725,7 +9722,7 @@ msgstr ""
 "Change the language, theme, overview greeting, and how the window closes or "
 "remembers its position."
 
-#: app/pages/common.py:317
+#: app/pages/common.py:309
 msgid "等 {count} 项"
 msgstr "and more ({count} total)"
 
@@ -9737,11 +9734,11 @@ msgstr "Filter tasks"
 msgid "编辑 {name}"
 msgstr "Edit {name}"
 
-#: app/pages/notify.py:363
+#: app/pages/notify.py:362
 msgid "自动绑定单聊用户"
 msgstr "Bind direct-message recipient"
 
-#: app/pages/notify.py:363
+#: app/pages/notify.py:362
 msgid "自动绑定群聊"
 msgstr "Bind group chat"
 
@@ -9759,7 +9756,7 @@ msgstr ""
 msgid "请到对应应用里确认是否收到"
 msgstr "Check the receiving app for the message"
 
-#: app/pages/decorations.py:127
+#: app/pages/decorations.py:124
 msgid "请在这张卡片上手动修改"
 msgstr "Edit this setting on the card"
 
@@ -9775,7 +9772,7 @@ msgstr ""
 "No channels added yet. Choose one below, fill in its details, and select "
 "Test to check delivery."
 
-#: app/pages/notify.py:358
+#: app/pages/notify.py:357
 msgid "这个渠道不需要填写任何内容。"
 msgstr "No information is needed for this channel."
 
@@ -9807,7 +9804,7 @@ msgstr ""
 "Global hotkeys let you stop or pause tasks and toggle auto-dialogue, even "
 "while the assistant is in the background."
 
-#: app/main_window.py:1611
+#: app/main_window.py:1442
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 "Select the correct game executable under Settings → Run Mode → Game Path."
@@ -9913,7 +9910,7 @@ msgstr "Try searching for"
 msgid "换个说法，或者少输入几个字试试。"
 msgstr "Try different or fewer keywords."
 
-#: app/help/search.py:190
+#: app/help/search.py:188
 msgid "找到 {count} 个相关小节"
 msgstr "Matching sections: {count}"
 
@@ -9929,19 +9926,19 @@ msgstr "Beta"
 msgid "这个版本的说明暂时无法显示。"
 msgstr "The notes for this version are temporarily unavailable."
 
-#: app/help/side.py:254
+#: app/help/side.py:252
 msgid "没找到答案？"
 msgstr "Need help?"
 
-#: app/help/side.py:263
+#: app/help/side.py:260
 msgid "换个说法搜索，或带上日志去 QQ 群提问"
 msgstr "Try other keywords, or share your Log in the QQ group."
 
-#: app/help/side.py:255
+#: app/help/side.py:253
 msgid "打开常见问题"
 msgstr "Open FAQ"
 
-#: app/help/side.py:265
+#: app/help/side.py:262
 msgid "QQ 群"
 msgstr "QQ group"
 
@@ -10296,55 +10293,55 @@ msgstr "Showing the latest {shown} of {count} 5★ results"
 msgid "共 {count} 个五星 · 表格中可按星级、名称筛选"
 msgstr "5★ total: {count} · Filter by rarity or name in Details"
 
-#: app/gacha/cards.py:282
+#: app/gacha/cards.py:281
 msgid "还没有记录"
 msgstr "No records yet"
 
-#: app/gacha/cards.py:283
+#: app/gacha/cards.py:282
 msgid "{start} 至 {end}"
 msgstr "{start} to {end}"
 
-#: app/gacha/cards.py:285
+#: app/gacha/cards.py:284
 msgid "总抽数"
 msgstr "Total warps"
 
-#: app/gacha/cards.py:287
+#: app/gacha/cards.py:286
 msgid "最近一次：{date}"
 msgstr "Latest: {date}"
 
-#: app/gacha/cards.py:289
+#: app/gacha/cards.py:288
 msgid "还没有五星"
 msgstr "No 5★ yet"
 
-#: app/gacha/cards.py:290
+#: app/gacha/cards.py:289
 msgid "五星"
 msgstr "5-star"
 
-#: app/gacha/cards.py:291
+#: app/gacha/cards.py:290
 msgid "出率 {rate}"
 msgstr "{rate} rate"
 
-#: app/gacha/cards.py:293
+#: app/gacha/cards.py:292
 msgid "平均出金"
 msgstr "Warps per 5★"
 
-#: app/gacha/cards.py:294
+#: app/gacha/cards.py:293
 msgid "最快 {fast} 抽 · 最慢 {slow} 抽"
 msgstr "Min {fast} · Max {slow}"
 
-#: app/gacha/cards.py:296
+#: app/gacha/cards.py:295
 msgid "出过五星后显示"
 msgstr "Shown after your first 5★"
 
-#: app/gacha/cards.py:298
+#: app/gacha/cards.py:297
 msgid "平均每 {pulls} 抽一个四星"
 msgstr "{pulls} warps per 4★"
 
-#: app/gacha/cards.py:300
+#: app/gacha/cards.py:299
 msgid "还没有四星"
 msgstr "No 4★ yet"
 
-#: app/gacha/cards.py:301
+#: app/gacha/cards.py:300
 msgid "四星"
 msgstr "4-star"
 
@@ -10482,133 +10479,133 @@ msgstr "Import / Export"
 msgid "更多操作"
 msgstr "More actions"
 
-#: app/warp_interface.py:179
+#: app/warp_interface.py:178
 msgid "UID {uid}"
 msgstr "UID {uid}"
 
-#: app/warp_interface.py:181
+#: app/warp_interface.py:180
 msgid "还没有数据"
 msgstr "No data yet"
 
-#: app/warp_interface.py:201
+#: app/warp_interface.py:200
 msgid "有 {count} 个抽卡记录文件没能读取，记录暂时不会显示："
 msgstr ""
 "Unreadable Warp files: {count}. Their records are unavailable for now."
 
-#: app/warp_interface.py:206
+#: app/warp_interface.py:205
 msgid "还有 {count} 个"
 msgstr "{count} more"
 
-#: app/warp_interface.py:208
+#: app/warp_interface.py:207
 msgid "打开所在文件夹"
 msgstr "Open containing folder"
 
-#: app/warp_interface.py:229
+#: app/warp_interface.py:228
 msgid "只获取新记录"
 msgstr "Get new records only"
 
-#: app/warp_interface.py:230
+#: app/warp_interface.py:229
 msgid "重新获取全部记录"
 msgstr "Fetch all records again"
 
-#: app/warp_interface.py:233
+#: app/warp_interface.py:232
 msgid "导入 UIGF / SRGF 文件…"
 msgstr "Import UIGF / SRGF file…"
 
-#: app/warp_interface.py:236
+#: app/warp_interface.py:235
 msgid "导出 UIGF"
 msgstr "Export UIGF"
 
-#: app/warp_interface.py:238
+#: app/warp_interface.py:237
 msgid "导出全部 {count} 个 UID（UIGF）"
 msgstr "Export all {count} UIDs (UIGF)"
 
-#: app/warp_interface.py:239
+#: app/warp_interface.py:238
 msgid "导出 SRGF"
 msgstr "Export SRGF"
 
-#: app/warp_interface.py:239
+#: app/warp_interface.py:238
 msgid "导出 Excel"
 msgstr "Export to Excel"
 
-#: app/warp_interface.py:246
+#: app/warp_interface.py:245
 msgid "复制抽卡链接"
 msgstr "Copy Warp history link"
 
-#: app/warp_interface.py:249
+#: app/warp_interface.py:248
 msgid "更新一次记录后可以复制"
 msgstr "Update records once to copy the link"
 
-#: app/warp_interface.py:252
+#: app/warp_interface.py:251
 msgid "打开数据文件夹"
 msgstr "Open data folder"
 
-#: app/warp_interface.py:254
+#: app/warp_interface.py:253
 msgid "清空这个 UID 的记录…"
 msgstr "Clear records for this UID…"
 
-#: app/warp_interface.py:259
+#: app/warp_interface.py:258
 msgid "UID {uid} · {count} 抽"
 msgstr "UID {uid} · Warps: {count}"
 
-#: app/warp_interface.py:280
+#: app/warp_interface.py:279
 msgid "不能从游戏更新"
 msgstr "Cannot update from the game"
 
-#: app/warp_interface.py:288
+#: app/warp_interface.py:287
 msgid "正在更新…"
 msgstr "Updating…"
 
-#: app/warp_interface.py:293
+#: app/warp_interface.py:292
 msgid "正在获取跃迁记录…"
 msgstr "Fetching Warp records…"
 
-#: app/warp_interface.py:299
+#: app/warp_interface.py:298
 msgid "{title}：{text}"
 msgstr "{title}: {text}"
 
-#: app/warp_interface.py:306
+#: app/warp_interface.py:305
 msgid "UID {uid} 新增 {count} 条记录"
 msgstr "UID {uid} · New records: {count}"
 
-#: app/warp_interface.py:307
+#: app/warp_interface.py:306
 msgid "UID {uid} 没有新记录"
 msgstr "No new records for UID {uid}"
 
-#: app/warp_interface.py:308
+#: app/warp_interface.py:307
 msgid "抽卡记录已更新"
 msgstr "Warp records updated"
 
-#: app/warp_interface.py:319
+#: app/warp_interface.py:318
 msgid "导入成功"
 msgstr "Import complete"
 
-#: app/warp_interface.py:319
+#: app/warp_interface.py:318
 msgid "UID {uids}"
 msgstr "UID {uids}"
 
-#: app/warp_interface.py:348
+#: app/warp_interface.py:347
 msgid "已清空"
 msgstr "Records cleared"
 
-#: app/warp_interface.py:348
+#: app/warp_interface.py:347
 msgid "UID {uid} 的记录已清空，原文件的备份留在数据文件夹里"
 msgstr ""
 "Records for UID {uid} have been cleared. A backup is in the data folder."
 
-#: app/warp_interface.py:350
+#: app/warp_interface.py:349
 msgid "清空失败"
 msgstr "Could not clear records"
 
-#: app/warp_interface.py:356
+#: app/warp_interface.py:355
 msgid "复制失败"
 msgstr "Could not copy"
 
-#: app/warp_interface.py:358
+#: app/warp_interface.py:357
 msgid "已复制抽卡链接"
 msgstr "Warp history link copied"
 
-#: app/warp_interface.py:358
+#: app/warp_interface.py:357
 msgid "链接里有临时登录凭据，只发给你信任的工具"
 msgstr ""
 "This link contains temporary sign-in credentials. Share it only with tools "
@@ -10618,7 +10615,7 @@ msgstr ""
 msgid "{count} 个账号"
 msgstr "Accounts: {count}"
 
-#: app/accounts/detail.py:447
+#: app/accounts/detail.py:443
 msgid "{day} 日"
 msgstr "Day {day}"
 
@@ -10696,7 +10693,7 @@ msgstr "Next: {time} {name}"
 msgid "不参与轮流"
 msgstr "Outside rotation"
 
-#: app/run/cards.py:363
+#: app/run/cards.py:360
 msgid "不执行完成后操作"
 msgstr "Skip finish action"
 
@@ -10744,7 +10741,7 @@ msgstr "Import current login"
 msgid "任务或账号操作正在运行，请稍后再试"
 msgstr "A task or account operation is in progress. Try again shortly."
 
-#: app/accounts/detail.py:357
+#: app/accounts/detail.py:353
 msgid "任务方案"
 msgstr "Task plan"
 
@@ -10776,7 +10773,7 @@ msgstr ""
 "Deletes the login snapshot, saved password, independent plan and progress. "
 "The game account, Warp history and run history are kept."
 
-#: app/accounts/detail.py:244
+#: app/accounts/detail.py:243
 msgid "使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密"
 msgstr "Encrypted on this PC. Only the current Windows user can decrypt it."
 
@@ -10786,11 +10783,11 @@ msgstr ""
 "Windows encrypts this on this PC for the current user. Autofill carries a "
 "risk. Enter any verification code yourself."
 
-#: app/accounts/detail.py:257
+#: app/accounts/detail.py:255
 msgid "使用「运行方式」里设置的游戏路径"
 msgstr "Use the game path from Run mode"
 
-#: app/accounts/detail.py:358
+#: app/accounts/detail.py:354
 msgid "使用哪套任务设置"
 msgstr "Choose the task settings to use"
 
@@ -10806,7 +10803,7 @@ msgstr "Info"
 msgid "修改备注名"
 msgstr "Rename"
 
-#: app/run/cards.py:323
+#: app/run/cards.py:320
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "Stop the rotation. Use the arrow to skip only this account."
 
@@ -10814,7 +10811,7 @@ msgstr "Stop the rotation. Use the arrow to skip only this account."
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "Add at least one account before enabling rotation"
 
-#: app/run/cards.py:363
+#: app/run/cards.py:360
 msgid "全部完成后：{action}"
 msgstr "After all runs: {action}"
 
@@ -10830,11 +10827,11 @@ msgstr "All accounts"
 msgid "全部账号轮流"
 msgstr "All accounts in rotation"
 
-#: app/accounts/detail.py:361
+#: app/accounts/detail.py:357
 msgid "共享方案"
 msgstr "Shared plan"
 
-#: app/accounts/detail.py:309
+#: app/accounts/detail.py:306
 msgid "共享方案：{value}"
 msgstr "Shared plan: {value}"
 
@@ -10846,7 +10843,7 @@ msgstr "Shared plan: {value}. Hover over the card to restore it."
 msgid "关闭助手"
 msgstr "Close assistant"
 
-#: app/accounts/detail.py:266
+#: app/accounts/detail.py:263
 msgid "其他服务器的刷新时间换算成本机时间后可能不同"
 msgstr "Other servers may reset at a different local time"
 
@@ -10882,11 +10879,11 @@ msgstr "Choose an account to view and edit"
 msgid "切换账号"
 msgstr "Switch account"
 
-#: app/accounts/detail.py:237
+#: app/accounts/detail.py:236
 msgid "切换账号时写回游戏的登录信息 · 上次保存于{time}"
 msgstr "Restored when switching accounts · Last saved {time}"
 
-#: app/run/schedule.py:423
+#: app/run/schedule.py:422
 msgid "删除…"
 msgstr "Delete…"
 
@@ -10894,7 +10891,7 @@ msgstr "Delete…"
 msgid "删除「{name}」？"
 msgstr "Delete {name}?"
 
-#: app/run/schedule.py:405
+#: app/run/schedule.py:404
 msgid "删除定时计划"
 msgstr "Delete schedule"
 
@@ -10955,7 +10952,7 @@ msgstr ""
 "Sign in to the next account and add it here. Enable rotation when all "
 "accounts are saved."
 
-#: app/accounts/detail.py:249
+#: app/accounts/detail.py:248
 msgid "填写账号密码"
 msgstr "Enter login details"
 
@@ -10963,7 +10960,7 @@ msgstr "Enter login details"
 msgid "备注名"
 msgstr "Nickname"
 
-#: app/run/schedule.py:421
+#: app/run/schedule.py:420
 msgid "复制一份"
 msgstr "Duplicate"
 
@@ -11022,7 +11019,7 @@ msgstr "Password"
 msgid "差分宇宙队伍类型"
 msgstr "Divergent Universe team type"
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:244
 msgid "已保存"
 msgstr "Saved"
 
@@ -11050,7 +11047,7 @@ msgstr "Active timed schedules: {count}"
 msgid "已有任务在运行"
 msgstr "A task is already running"
 
-#: app/run/schedule.py:333
+#: app/run/schedule.py:332
 msgid "已有任务在运行时"
 msgstr "If a task is running"
 
@@ -11058,7 +11055,7 @@ msgstr "If a task is running"
 msgid "已经保存过，会更新它的登录快照"
 msgstr "Already saved. Its login snapshot will be updated."
 
-#: app/run/cards.py:384
+#: app/run/cards.py:381
 msgid "已运行 {time}"
 msgstr "Elapsed: {time}"
 
@@ -11088,11 +11085,11 @@ msgstr "This run mode does not support account selection"
 msgid "待执行"
 msgstr "Pending"
 
-#: app/run/cards.py:364
+#: app/run/cards.py:361
 msgid "恢复"
 msgstr "Restore"
 
-#: app/accounts/detail.py:310
+#: app/accounts/detail.py:307
 msgid "恢复共享"
 msgstr "Restore shared"
 
@@ -11163,7 +11160,7 @@ msgstr "Finishing"
 msgid "无法读写账号文件或登录信息：{error}"
 msgstr "Could not access account files or login data: {error}"
 
-#: app/accounts/detail.py:236
+#: app/accounts/detail.py:235
 msgid "时间未知"
 msgstr "Unknown time"
 
@@ -11171,11 +11168,11 @@ msgstr "Unknown time"
 msgid "昨天"
 msgstr "Yesterday"
 
-#: app/run/schedule.py:228
+#: app/run/schedule.py:227
 msgid "更多"
 msgstr "More"
 
-#: app/accounts/detail.py:469
+#: app/accounts/detail.py:465
 msgid "最近 7 天"
 msgstr "Last 7 days"
 
@@ -11187,11 +11184,11 @@ msgstr "Unsaved account"
 msgid "未完成"
 msgstr "Incomplete"
 
-#: app/run/cards.py:364
+#: app/run/cards.py:361
 msgid "本次不执行"
 msgstr "Skip this time"
 
-#: app/pages/decorations.py:100
+#: app/pages/decorations.py:99
 msgid "本账号独有"
 msgstr "Account only"
 
@@ -11232,7 +11229,7 @@ msgstr "An account operation is in progress. Try again shortly."
 msgid "正在暂停"
 msgstr "Pausing"
 
-#: app/main_window.py:967
+#: app/main_window.py:799
 msgid "正在查看「{name}」"
 msgstr "Viewing {name}"
 
@@ -11262,15 +11259,15 @@ msgstr ""
 msgid "每个账号有自己的登录和任务方案，可以按顺序轮流运行"
 msgstr "Each account has its own login and plan. Run them in order."
 
-#: app/run/cards.py:337
+#: app/run/cards.py:334
 msgid "没有任务在运行"
 msgstr "No task running"
 
-#: app/accounts/detail.py:427
+#: app/accounts/detail.py:423
 msgid "没有完整运行"
 msgstr "No full runs"
 
-#: app/pages/decorations.py:118
+#: app/pages/decorations.py:115
 msgid "没有恢复共享"
 msgstr "Shared plan not restored"
 
@@ -11286,11 +11283,11 @@ msgstr "No signed-in account found"
 msgid "没有登录快照"
 msgstr "No login snapshot"
 
-#: app/run/schedule.py:332
+#: app/run/schedule.py:331
 msgid "添加后，到点会自动运行任务、流程或外部程序"
 msgstr "Schedules run tasks, workflows or programs at the time you choose."
 
-#: app/run/schedule.py:330
+#: app/run/schedule.py:329
 msgid "添加定时计划"
 msgstr "Add schedule"
 
@@ -11322,7 +11319,7 @@ msgstr "Clear game login?"
 msgid "游戏仍在运行"
 msgstr "Game still running"
 
-#: app/accounts/detail.py:260
+#: app/accounts/detail.py:258
 msgid "游戏客户端"
 msgstr "Game client"
 
@@ -11334,23 +11331,23 @@ msgstr "Account signed in to the game"
 msgid "游戏或任务仍在运行，请结束后再切换登录"
 msgstr "Close the game or finish the task before switching logins."
 
-#: app/accounts/detail.py:266
+#: app/accounts/detail.py:263
 msgid "游戏每日刷新时间"
 msgstr "Daily reset time"
 
-#: app/accounts/detail.py:240
+#: app/accounts/detail.py:239
 msgid "游戏登录快照"
 msgstr "Game login snapshot"
 
-#: app/accounts/detail.py:470
+#: app/accounts/detail.py:466
 msgid "点击某天查看当次运行"
 msgstr "Select a day to view its run"
 
-#: app/accounts/detail.py:362
+#: app/accounts/detail.py:358
 msgid "独立方案"
 msgstr "Independent plan"
 
-#: app/accounts/detail.py:359
+#: app/accounts/detail.py:355
 msgid "独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"
 msgstr ""
 "An independent plan inherits shared settings. It saves only your changes and"
@@ -11360,7 +11357,7 @@ msgstr ""
 msgid "用时 {time}"
 msgstr "Took {time}"
 
-#: app/accounts/detail.py:230
+#: app/accounts/detail.py:229
 msgid "登录"
 msgstr "Login"
 
@@ -11372,7 +11369,7 @@ msgstr "Could not write login data"
 msgid "登录已保存"
 msgstr "Login saved"
 
-#: app/accounts/detail.py:234
+#: app/accounts/detail.py:233
 msgid "登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。"
 msgstr ""
 "Login expired. Sign in again, wait until your character appears, then select"
@@ -11390,11 +11387,11 @@ msgstr "Signed-in UID does not match the selected account"
 msgid "登录过期"
 msgstr "Login expired"
 
-#: app/accounts/detail.py:243
+#: app/accounts/detail.py:242
 msgid "登录过期时自动填写账号密码"
 msgstr "Autofill login when it expires"
 
-#: app/run/schedule.py:405
+#: app/run/schedule.py:404
 msgid "确定删除「{name}」吗？"
 msgstr "Delete {name}?"
 
@@ -11410,7 +11407,7 @@ msgstr "Waiting"
 msgid "管理账号与轮流顺序"
 msgstr "Manage accounts and rotation"
 
-#: app/run/cards.py:375
+#: app/run/cards.py:372
 msgid "继续"
 msgstr "Resume"
 
@@ -11422,7 +11419,7 @@ msgstr "Resuming: {task}"
 msgid "编辑定时计划"
 msgstr "Edit schedule"
 
-#: app/accounts/detail.py:385
+#: app/accounts/detail.py:381
 msgid "编辑此账号的任务"
 msgstr "Edit account tasks"
 
@@ -11442,7 +11439,7 @@ msgstr "Warnings and errors"
 msgid "计划未能启动，请查看运行日志"
 msgstr "Schedule could not start. See the run log."
 
-#: app/main_window.py:1558
+#: app/main_window.py:1389
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "Choose a game path for this account’s server"
 
@@ -11458,7 +11455,7 @@ msgstr ""
 "Wait until your character appears before adding the account. Otherwise the "
 "previous UID could be saved with this login."
 
-#: app/pages/decorations.py:118
+#: app/pages/decorations.py:115
 msgid "请在账号页的任务方案里恢复"
 msgstr "Restore this in the account’s task plan"
 
@@ -11522,11 +11519,11 @@ msgstr "Timeout"
 msgid "超时 {minutes} 分钟"
 msgstr "Timeout: {minutes} min"
 
-#: app/accounts/detail.py:269
+#: app/accounts/detail.py:266
 msgid "跟随设置（{hour}:00）"
 msgstr "Use settings ({hour}:00)"
 
-#: app/run/cards.py:320
+#: app/run/cards.py:317
 msgid "跳过当前账号"
 msgstr "Skip current account"
 
@@ -11554,7 +11551,7 @@ msgstr "Rotation on"
 msgid "运行未完成"
 msgstr "Run incomplete"
 
-#: app/navigation.py:78
+#: app/navigation.py:77
 msgid "运行记录"
 msgstr "Run history"
 
@@ -11571,7 +11568,7 @@ msgstr "Run process exited"
 msgid "还有 {count} 项"
 msgstr "{count} more"
 
-#: app/accounts/detail.py:232
+#: app/accounts/detail.py:231
 msgid "还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。"
 msgstr ""
 "No login saved. Sign in to this account and select Save once your character "
@@ -11585,11 +11582,11 @@ msgstr "No saved accounts"
 msgid "还没有启用的计划"
 msgstr "No active schedules"
 
-#: app/accounts/detail.py:380
+#: app/accounts/detail.py:376
 msgid "还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。"
 msgstr "No differences yet. Changes made in Tasks apply only to this account."
 
-#: app/run/schedule.py:331
+#: app/run/schedule.py:330
 msgid "还没有定时计划"
 msgstr "No schedules yet"
 
@@ -11601,19 +11598,19 @@ msgstr "No run history yet"
 msgid "这个账号改过，和共享方案不同"
 msgstr "Changed for this account"
 
-#: app/accounts/detail.py:259
+#: app/accounts/detail.py:257
 msgid "这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。"
 msgstr ""
 "This account uses {server}, a different server from the client in Run mode. "
 "Select its client separately."
 
-#: app/accounts/detail.py:378
+#: app/accounts/detail.py:374
 msgid "这个账号有 {count} 项独立设置，切回独立方案后会恢复。"
 msgstr ""
 "This account has {count} overrides. Switching back to its independent plan "
 "will restore them."
 
-#: app/navigation.py:78
+#: app/navigation.py:77
 msgid "这条运行记录已清理"
 msgstr "This run record has been removed"
 
@@ -11627,7 +11624,7 @@ msgstr ""
 msgid "退出游戏"
 msgstr "Exit game"
 
-#: app/accounts/detail.py:265
+#: app/accounts/detail.py:262
 msgid "选择…"
 msgstr "Choose…"
 
@@ -11635,11 +11632,11 @@ msgstr "Choose…"
 msgid "选择游戏客户端"
 msgstr "Choose game client"
 
-#: app/accounts/detail.py:426
+#: app/accounts/detail.py:422
 msgid "部分完成"
 msgstr "Partially completed"
 
-#: app/accounts/detail.py:241
+#: app/accounts/detail.py:240
 msgid "重新保存"
 msgstr "Save again"
 
@@ -11655,7 +11652,7 @@ msgstr "Check again"
 msgid "重要信息"
 msgstr "Important"
 
-#: app/run/schedule.py:334
+#: app/run/schedule.py:333
 msgid "链式任务失败后"
 msgstr "If a chained task fails"
 
@@ -11671,15 +11668,15 @@ msgstr "Complete the first-run confirmation first"
 msgid "需要设置游戏路径"
 msgstr "Game path required"
 
-#: app/accounts/detail.py:245
+#: app/accounts/detail.py:244
 msgid "需要重新保存"
 msgstr "Save again on this PC"
 
-#: app/run/cards.py:357
+#: app/run/cards.py:354
 msgid "（{index} / {total}）"
 msgstr "({index}/{total})"
 
-#: app/accounts/detail.py:239
+#: app/accounts/detail.py:238
 msgid "，运行结束后自动更新"
 msgstr ". Updates after each run."
 
@@ -11849,7 +11846,7 @@ msgstr ""
 msgid "只有 Windows 通知"
 msgstr "Windows only"
 
-#: app/main_window.py:826
+#: app/main_window.py:660
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "Reopen the wizard in Settings › Advanced."
 
@@ -12013,7 +12010,7 @@ msgstr "About {daily} per day on a typical setup."
 msgid "按当前选择，每天大约 {daily}，周常每周另外 {weekly}（按常见配置估算）。"
 msgstr "About {daily} a day, plus {weekly} a week on a typical setup."
 
-#: app/setup/steps.py:687
+#: app/setup/steps.py:685
 msgid "接下来点「开始完整运行」就可以，以后改主意随时再调。"
 msgstr ""
 "Select Start full run when you’re ready. You can change these settings "
@@ -12028,7 +12025,7 @@ msgstr ""
 msgid "新手"
 msgstr "Beginner"
 
-#: app/main_window.py:824
+#: app/main_window.py:658
 msgid "无法保存设置"
 msgstr "Couldn’t save settings"
 
@@ -12036,7 +12033,7 @@ msgstr "Couldn’t save settings"
 msgid "无法保存设置：{error}"
 msgstr "Couldn’t save settings: {error}"
 
-#: app/main_window.py:805
+#: app/main_window.py:639
 msgid "无法打开首次配置向导"
 msgstr "Couldn’t open setup"
 
@@ -12212,7 +12209,7 @@ msgstr "Edit tasks"
 msgid "花 1 分钟，设好每天要做的事"
 msgstr "Set up your daily routine in a minute."
 
-#: app/setup/steps.py:687
+#: app/setup/steps.py:685
 msgid "设置好了"
 msgstr "You’re all set"
 
@@ -12248,7 +12245,7 @@ msgstr "Currency Wars points"
 msgid "跑完之后"
 msgstr "After the run"
 
-#: app/setup/steps.py:706
+#: app/setup/steps.py:704
 msgid "边挂机边用电脑"
 msgstr "Use your PC during runs"
 
@@ -12260,7 +12257,7 @@ msgstr "Before you start"
 msgid "运行方式已保存，界面刷新失败：{error}"
 msgstr "Run mode saved. Couldn’t refresh the interface: {error}"
 
-#: app/setup/steps.py:701
+#: app/setup/steps.py:699
 msgid "还想多了解一点？"
 msgstr "Learn more"
 
@@ -12391,7 +12388,7 @@ msgstr "A free, open-source launcher and assistant for Honkai: Nexus Anima"
 msgid "发现新版本"
 msgstr "Update available"
 
-#: app/card/messagebox_custom.py:324
+#: app/card/messagebox_custom.py:322
 msgid "更新日志 |･ω･)"
 msgstr "Changelog |･ω･)"
 
@@ -12399,17 +12396,17 @@ msgstr "Changelog |･ω･)"
 msgid "SRGF 格式 (*.json)"
 msgstr "SRGF files (*.json)"
 
-#: app/overview/cards.py:131
+#: app/overview/cards.py:129
 msgid "按上次记录的数值和每 6 分钟恢复 1 点估算，可能和游戏里差几点"
 msgstr ""
 "Estimated from the last recorded value at 1 point every 6 minutes. It may "
 "differ from the game by a few points"
 
-#: app/overview/cards.py:149
+#: app/overview/cards.py:147
 msgid "{time} 时为 {value}"
 msgstr "{value} at {time}"
 
-#: app/overview/cards.py:154
+#: app/overview/cards.py:152
 msgid "已回满"
 msgstr "Full"
 
@@ -12519,7 +12516,7 @@ msgstr ""
 msgid "中途接管"
 msgstr "Mid-takeover"
 
-#: app/overview/cards.py:472
+#: app/overview/cards.py:464
 msgid "当前连接方式没有可用的快捷启动"
 msgstr "No shortcuts for this connection"
 
@@ -12690,37 +12687,37 @@ msgstr "Reinstall"
 msgid "HNAUnlocker 程序"
 msgstr "HNAUnlocker program"
 
-#: app/content/hna_setup.py:86
+#: app/content/hna_setup.py:88
 msgid "无法读取 HNAUnlocker 状态"
 msgstr "Couldn't read the HNAUnlocker status"
 
-#: app/content/hna_setup.py:96
+#: app/content/hna_setup.py:98
 msgid "正在安装 HNAUnlocker，首次安装可能还需要下载 Microsoft 运行时，请稍候"
 msgstr ""
 "Installing HNAUnlocker. A first install may also download Microsoft "
 "runtimes, please wait"
 
-#: app/content/hna_setup.py:98
+#: app/content/hna_setup.py:100
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} / {total:.1f} MB"
 msgstr "Downloading the HNAUnlocker installer: {done:.1f} / {total:.1f} MB"
 
-#: app/content/hna_setup.py:101
+#: app/content/hna_setup.py:103
 msgid "正在下载 HNAUnlocker 安装程序：{done:.1f} MB"
 msgstr "Downloading the HNAUnlocker installer: {done:.1f} MB"
 
-#: app/content/hna_setup.py:112
+#: app/content/hna_setup.py:114
 msgid "HNAUnlocker 安装失败"
 msgstr "HNAUnlocker installation failed"
 
-#: app/content/hna_setup.py:115
+#: app/content/hna_setup.py:117
 msgid "HNAUnlocker 已安装"
 msgstr "HNAUnlocker installed"
 
-#: app/content/hna_setup.py:120
+#: app/content/hna_setup.py:122
 msgid "安装 HNAUnlocker"
 msgstr "Install HNAUnlocker"
 
-#: app/content/hna_setup.py:121
+#: app/content/hna_setup.py:123
 msgid ""
 "将从 GitHub 下载 HNAUnlocker {version} 的官方安装程序（约 {size} MB），校验无误后安装到这台电脑。如果缺少 Microsoft .NET 8 或 Windows App 运行时，安装程序会一并下载安装。\n"
 "\n"
@@ -12730,7 +12727,7 @@ msgstr ""
 "\n"
 "HNAUnlocker modifies the game process, which may violate the game's terms of service. Stay online and keep the assistant open during the installation."
 
-#: app/content/hna_setup.py:140
+#: app/content/hna_setup.py:142
 msgid "正在准备安装 HNAUnlocker"
 msgstr "Preparing to install HNAUnlocker"
 
@@ -12832,7 +12829,7 @@ msgstr "Choose the page shown when the assistant opens"
 msgid "助手总览"
 msgstr "Assistant overview"
 
-#: app/home/widgets.py:315
+#: app/home/widgets.py:317
 msgid "暂无内容"
 msgstr "Nothing here yet"
 
@@ -12860,7 +12857,7 @@ msgstr "HNAUnlocker settings"
 msgid "开始游戏"
 msgstr "Start game"
 
-#: app/home/widgets.py:377
+#: app/home/widgets.py:379
 msgid "刷新主页内容"
 msgstr "Refresh home content"
 
@@ -12907,7 +12904,7 @@ msgstr "Compact"
 msgid "常驻展开"
 msgstr "Always expanded"
 
-#: app/home/widgets.py:378
+#: app/home/widgets.py:380
 msgid "兑换码提醒：游戏正式上线后提供"
 msgstr "Redeem code reminders: available after the official release"
 
@@ -12942,7 +12939,7 @@ msgstr "Game server"
 msgid "自动（跟随客户端）"
 msgstr "Auto (follow the client)"
 
-#: app/home/widgets.py:288
+#: app/home/widgets.py:290
 msgid "国际服暂无资讯，显示国服内容"
 msgstr "No global news yet; showing China server news"
 
@@ -13092,25 +13089,25 @@ msgstr ""
 msgid "发生意外错误：{error}"
 msgstr "Unexpected error: {error}"
 
-#: app/content/game_files.py:405
+#: app/content/game_files.py:406
 msgid "游戏版本"
 msgstr "Game version"
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:407
 msgid "校验"
 msgstr "Verify"
 
-#: app/content/game_files.py:406
+#: app/content/game_files.py:407
 msgid "校验游戏文件"
 msgstr "Verify game files"
 
-#: app/content/game_files.py:449
+#: app/content/game_files.py:450
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr ""
 "Check for missing or damaged game files and repair them from the official "
 "server"
 
-#: app/content/game_files.py:445
+#: app/content/game_files.py:446
 msgid "发现 {count} 个文件缺失或损坏，修复最多需要下载 {size}"
 msgstr ""
 "{count} files are missing or damaged; repairing downloads up to {size}"
@@ -13143,11 +13140,11 @@ msgstr "Up to date ({version})"
 msgid "可预下载 {version}"
 msgstr "{version} can be pre-downloaded"
 
-#: app/content/game_files.py:432
+#: app/content/game_files.py:433
 msgid "继续更新"
 msgstr "Resume update"
 
-#: app/content/game_files.py:434
+#: app/content/game_files.py:435
 msgid "预下载"
 msgstr "Pre-download"
 
@@ -13303,7 +13300,7 @@ msgstr "Pause the pre-download"
 msgid "预下载 {version}"
 msgstr "Pre-download {version}"
 
-#: app/main_window.py:1529
+#: app/main_window.py:1360
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 "Game files are being updated or repaired. Start the game when that's done"
@@ -13466,11 +13463,11 @@ msgstr "HNAUnlocker not applied · Click to apply"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "The game is running, but HNAUnlocker isn't attached to it"
 
-#: app/main_window.py:1577
+#: app/main_window.py:1408
 msgid "结束游戏？"
 msgstr "End the game?"
 
-#: app/main_window.py:1577
+#: app/main_window.py:1408
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "The running game will be closed. Unsaved progress may be lost."
 
@@ -13492,20 +13489,20 @@ msgstr "Install HNAUnlocker {version} in Settings"
 msgid "HNAUnlocker {version} 可用，点击前往设置更新"
 msgstr "HNAUnlocker {version} is available. Click to update it in Settings"
 
-#: app/content/hna_setup.py:79
+#: app/content/hna_setup.py:81
 msgid "正在自动更新 HNAUnlocker，请稍候"
 msgstr "HNAUnlocker is being updated automatically. Please wait"
 
-#: app/content/hna_setup.py:200
+#: app/content/hna_setup.py:202
 msgid "HNAUnlocker 自动更新失败"
 msgstr "HNAUnlocker couldn't be updated automatically"
 
-#: app/content/hna_setup.py:201
+#: app/content/hna_setup.py:203
 msgid "可在「设置 → 游戏与启动 → HNAUnlocker 程序」中手动更新"
 msgstr ""
 "You can update it yourself in Settings → Game & launch → HNAUnlocker program"
 
-#: app/content/hna_setup.py:207
+#: app/content/hna_setup.py:209
 msgid "HNAUnlocker 已自动更新到 {version}"
 msgstr "HNAUnlocker was updated to {version}"
 
@@ -13517,7 +13514,7 @@ msgstr "Updating HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "Updating HNAUnlocker to the version that comes with Nanafey"
 
-#: app/main_window.py:1524
+#: app/main_window.py:1355
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker is being updated. Start the game when that's done"
 

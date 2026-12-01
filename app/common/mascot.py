@@ -25,16 +25,13 @@ class Mascot(str, Enum):
     BOX = "chibi_box"
 
 
-def mascot_path(pose: Mascot, *, evernight: bool = False) -> str:
+def mascot_path(pose: Mascot) -> str:
     root = "./assets/app/images/mascot"
-    filename = f"{pose.value}.webp"
-    if evernight and Path(root, "evernight", filename).is_file():
-        return f"{root}/evernight/{filename}"
-    return f"{root}/{filename}"
+    return f"{root}/{pose.value}.webp"
 
 
-def load_mascot(pose: Mascot, height: int, dpr: float = 1.0, *, evernight: bool = False) -> QPixmap:
-    path = mascot_path(pose, evernight=evernight)
+def load_mascot(pose: Mascot, height: int, dpr: float = 1.0) -> QPixmap:
+    path = mascot_path(pose)
     if height <= 0 or dpr <= 0:
         return QPixmap()
     key = f"mascot:{Path(path).absolute()}:{height}:{dpr}"

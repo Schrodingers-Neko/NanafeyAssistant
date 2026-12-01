@@ -12,7 +12,7 @@ from app.overview.style import accent, css, text_color, tone, with_alpha
 from module.localization import tr
 from module.logger import log
 from module.search import SYNONYMS, SearchIndex, normalize
-from .pages.common import Divider, border_color, is_evernight, secondary, shared
+from .pages.common import Divider, border_color, secondary, shared
 from .pages.search_rows import ResultRow
 
 GROUP_LABELS = {"setting": "设置", "task": "任务", "doc": "帮助", "tool": "工具", "page": "页面"}
@@ -52,7 +52,7 @@ class FilterPill(QWidget):
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.TextAntialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
         if self._selected:
-            background, foreground = tone("accent", is_evernight())
+            background, foreground = tone("accent")
             painter.setBrush(background)
             painter.drawRoundedRect(QRectF(self.rect()), 14, 14)
         elif self._chip:
@@ -234,7 +234,7 @@ class SearchPopup(QWidget):
         self.input.setStyleSheet(f"QLineEdit {{ background: transparent; border: none; color: {color}; }}")
         for hint in (*self.hints, self.escHint):
             hint.restyle()
-        self.mascot.setPixmap(load_mascot(Mascot.SEARCH, 132, self.devicePixelRatioF(), evernight=is_evernight()))
+        self.mascot.setPixmap(load_mascot(Mascot.SEARCH, 132, self.devicePixelRatioF()))
 
     def paintEvent(self, event):
         painter = QPainter(self)

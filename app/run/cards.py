@@ -8,7 +8,7 @@ from qfluentwidgets import (Action, BodyLabel, FluentIcon, PrimaryPushButton, Pr
 from app.accounts.avatar import paint_avatar
 from app.overview.widgets import ElidedLabel, LinkButton, Pill
 from app.pages import style
-from app.pages.common import Divider, bare_switch, is_evernight, secondary, style_primary
+from app.pages.common import Divider, bare_switch, secondary, style_primary
 from module.localization import tr
 from .stepper import Stepper
 
@@ -236,11 +236,10 @@ class RunCard(SimpleCardWidget):
         self.dot.setStatus(status)
 
     def setPills(self, status_text="", tone="neutral", time_text=""):
-        evernight = is_evernight()
         self.statusPill.setVisible(bool(status_text))
-        self.statusPill.setPill(status_text, tone, evernight=evernight)
+        self.statusPill.setPill(status_text, tone)
         self.timePill.setVisible(bool(time_text))
-        self.timePill.setPill(time_text, "neutral", evernight=evernight)
+        self.timePill.setPill(time_text, "neutral")
 
     def setSubtitle(self, text):
         self.subLabel.setFullText(text)
@@ -268,7 +267,6 @@ class RunCard(SimpleCardWidget):
         self.footLabel.setTextColor(color, color)
         self.footLink.setText(link)
         self.footLink.setVisible(bool(link))
-        self.footLink.setEvernight(is_evernight())
 
 
 class CurrentRunCard(RunCard):
@@ -309,9 +307,8 @@ class CurrentRunCard(RunCard):
         self.restyle()
 
     def restyle(self):
-        evernight = is_evernight()
         for button in (self.stopButton, self.stopSplit, self.startButton):
-            style_primary(button, evernight)
+            style_primary(button)
 
     def retranslateUi(self, *, pause_key="", stop_key=""):
         self._keys = (pause_key, stop_key)
@@ -386,4 +383,4 @@ class CurrentRunCard(RunCard):
     def setElapsed(self, seconds):
         if self.timePill.isVisible() or seconds is not None:
             self.timePill.setVisible(seconds is not None)
-            self.timePill.setPill(self.timeText(seconds), "neutral", evernight=is_evernight())
+            self.timePill.setPill(self.timeText(seconds), "neutral")

@@ -16,7 +16,7 @@ from module.localization import tr
 from module.logger import log
 from module.search import SearchIndex
 from .pages.category_list import CategoryList
-from .pages.common import NoticeStrip, SectionView, border_color, is_evernight, secondary, shared
+from .pages.common import NoticeStrip, SectionView, border_color, secondary, shared
 from .pages.decorations import CardDecorations
 from .pages.notify import ChannelPanel
 from .pages.run_mode import RunModeChooser
@@ -235,7 +235,7 @@ class SettingInterface(QWidget):
             self.showCategory(next(iter(self.pages)))
 
     def _restyle(self, *_):
-        self.hint.setKind("info", is_evernight())
+        self.hint.setKind("info")
         self.update()
 
     def _refreshHints(self):

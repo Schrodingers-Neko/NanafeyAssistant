@@ -16,10 +16,6 @@ STATUS_TONES = {"running": "accent", "pending": "accent", "claim_only": "accent"
 SECONDARY = (QColor(96, 96, 96), QColor(206, 206, 206))
 
 
-def is_evernight():
-    return qconfig.get(qconfig.themeColor).name() == tokens.EVERNIGHT_RED
-
-
 def icon_of(name, default=FluentIcon.APPLICATION):
     """把 "FIF.X" / "UiIcon.X" / "BrandIcon.X" 换成图标枚举。"""
     prefix, _, member = str(name or "").partition(".")
@@ -56,11 +52,11 @@ def bare_switch(parent=None):
     return switch
 
 
-def style_primary(button, evernight=False):
-    """主按钮用深粉配白字（深色主题亮粉配深色字），和总览一致；分体按钮的两半都要改。"""
+def style_primary(button):
+    """主按钮用深蓝配白字（深色主题亮蓝配深色字），和总览一致；分体按钮的两半都要改。"""
     from qfluentwidgets import PrimaryPushButton, setCustomStyleSheet
     from app.overview.style import primary_button_qss
-    light, dark = primary_button_qss(evernight)
+    light, dark = primary_button_qss()
     if isinstance(button, PrimaryPushButton):
         targets = [(button, "PrimaryPushButton")]
     else:
@@ -166,7 +162,6 @@ class NoticeStrip(QWidget):
     def __init__(self, parent=None, *, kind="info", stacked=False):
         super().__init__(parent)
         self._kind = kind
-        self._evernight = False
         self.iconWidget = IconWidget(self)
         self.iconWidget.setFixedSize(16, 16)
         self.textLabel = BodyLabel(self)
@@ -191,12 +186,9 @@ class NoticeStrip(QWidget):
             layout.addWidget(self.actionButton, 0, Qt.AlignmentFlag.AlignVCenter)
         self.setKind(kind)
 
-    def setKind(self, kind, evernight=None):
+    def setKind(self, kind):
         self._kind = kind
-        if evernight is not None:
-            self._evernight = evernight
         self.iconWidget.setIcon(self.ICONS.get(kind, InfoBarIcon.INFORMATION))
-        self.actionButton.setEvernight(self._evernight)
         self.update()
 
     def setText(self, text):
@@ -205,14 +197,14 @@ class NoticeStrip(QWidget):
     def setRatio(self, ratio):
         self.meter.setVisible(ratio is not None)
         if ratio is not None:
-            self.meter.setFraction(ratio, accent(self._evernight))
+            self.meter.setFraction(ratio, accent())
 
     def setAction(self, text):
         self.actionButton.setText(text)
         self.actionButton.setVisible(bool(text))
 
     def paintEvent(self, event):
-        background, foreground = tone(self._kind, self._evernight)
+        background, foreground = tone(self._kind)
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(QPen(with_alpha(foreground, 0.22), 1))

@@ -17,7 +17,7 @@ import os
 import json
 from module.config import cfg
 from module.localization import tr
-from app.pages.common import is_evernight, style_primary
+from app.pages.common import style_primary
 from app.common.schedule import (parse_schedule_time, task_timeout_seconds, task_trigger_mode,
                                  task_weekdays, schedule_weekday_labels, format_task_weekdays)
 
@@ -127,7 +127,7 @@ class AddEditScheduleDialog(MessageBox):
         self.yesButton.setText(tr('确认'))
         self.cancelButton.setText(tr('取消'))
         self.buttonGroup.setMinimumWidth(480)
-        style_primary(self.yesButton, is_evernight())
+        style_primary(self.yesButton)
 
         # 名称
         self.name_edit = LineEdit(self)

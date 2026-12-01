@@ -8,7 +8,6 @@ from module.config import cfg
 from module.localization import tr
 from utils.desktop import open_log_folder
 from ..tools.check_theme_change import applyTheme, current_theme_preference
-from ..components.evey_decoration import EveyControlDecoration
 from app.common.signal_bus import signalBus
 
 
@@ -34,33 +33,16 @@ class ComboBoxSettingCard2(SettingCard):
 
 
 class ComboBoxSettingCardTheme(ComboBoxSettingCard2):
-    """Include Evernight in the theme list once unlocked."""
+    """Follow the system, light or dark; applied at once through the main window when there is one."""
 
     def __init__(self, window):
-        self._window = window if hasattr(window, '_evernight') else None
+        self._window = window if hasattr(window, 'set_ui_theme') else None
         super().__init__(
             'ui_theme', FluentIcon.BRUSH, tr('界面主题'), tr('选择应用的显示主题'),
             texts={tr('跟随系统'): 'auto', tr('浅色'): 'light', tr('深色'): 'dark'},
         )
-        self.eveyDecoration = EveyControlDecoration(
-            self.comboBox, 'evey-decoration-wide.png', (-52, -15, 14, 15))
-        if self._window is None:
-            return
-        self.setEvernightMode(window._evernight_active)
-        if window._evernight.unlocked:
-            self.showEvernightOption()
-
-    def showEvernightOption(self):
         with QSignalBlocker(self.comboBox):
-            index = self.comboBox.findData('evernight')
-            if index < 0:
-                self.comboBox.addItem(tr('长夜'), userData='evernight')
-                index = self.comboBox.count() - 1
-            if self._window._evernight.selected:
-                self.comboBox.setCurrentIndex(index)
-
-    def setEvernightMode(self, active):
-        self.eveyDecoration.setActive(active)
+            self.comboBox.setCurrentIndex(max(0, self.comboBox.findData(current_theme_preference())))
 
     def _onCurrentIndexChanged(self, index):
         if self._window is None:

@@ -9,7 +9,7 @@ from PySide6.QtGui import QAction
 from qfluentwidgets import InfoBar, Theme, qconfig, setTheme, setThemeColor
 
 from app import warp_interface
-from app.common.design_tokens import EVERNIGHT_RED, MARCH7TH_PINK
+from app.common.design_tokens import BRAND_COLOR
 from app.common.mascot import Mascot
 from app.content.gacha_dialogs import Outcome
 from app.content.gacha_model import Column, Role
@@ -337,10 +337,9 @@ def test_live_language_and_three_themes(make_page):
         pairs.extend((page.detail.proxy.headerData(c, Qt.Orientation.Horizontal), name) for c, name in zip(Column, headers))
         for actual, source in pairs:
             assert actual == tr(source) and actual != source
-        for current, accent in ((Theme.LIGHT, MARCH7TH_PINK), (Theme.DARK, MARCH7TH_PINK), (Theme.DARK, EVERNIGHT_RED)):
+        for current in (Theme.LIGHT, Theme.DARK):
             setTheme(current, save=False)
-            setThemeColor(accent, save=False)
-            assert style.evernight() == (accent == EVERNIGHT_RED)
+            setThemeColor(BRAND_COLOR, save=False)
             for mode in ("stats", "details"):
                 page.setMode(mode)
                 assert not page.grab().isNull()

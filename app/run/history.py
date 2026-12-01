@@ -13,7 +13,7 @@ from app.common.schedule import schedule_weekday_labels
 from app.overview.style import format_duration
 from app.overview.widgets import LinkButton
 from app.pages import style
-from app.pages.common import Divider, is_evernight, secondary, style_primary
+from app.pages.common import Divider, secondary, style_primary
 from module.localization import tr
 from .cards import BADGES, RUN_TONES, RunCard, run_text
 from .log_view import LogPanel
@@ -235,7 +235,7 @@ class HistoryPage(QWidget):
         self.refresh()
 
     def _restyle(self, *_):
-        self.mascot.setPixmap(load_mascot(Mascot.OK, 180, self.devicePixelRatioF(), evernight=is_evernight()))
+        self.mascot.setPixmap(load_mascot(Mascot.OK, 180, self.devicePixelRatioF()))
         if self.isVisible() and self._shown is not None:
             self._render(self._shown)
         self.list.viewport().update()

@@ -17,14 +17,13 @@ class Pill(QWidget):
         self._text = ""
         self._kind = "neutral"
         self._dot = dot
-        self._evernight = False
         self._surface = None
         self._font = getFont(12, QFont.Weight.DemiBold if strong else QFont.Weight.Normal)
         self.setFixedHeight(height)
         self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
-    def setPill(self, text, kind="neutral", *, evernight=False, surface=None):
-        self._text, self._kind, self._evernight, self._surface = text or "", kind, evernight, surface
+    def setPill(self, text, kind="neutral", *, surface=None):
+        self._text, self._kind, self._surface = text or "", kind, surface
         self.setFixedWidth(self.sizeHint().width())
         self.update()
 
@@ -41,7 +40,7 @@ class Pill(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        background, foreground = tone(self._kind, self._evernight)
+        background, foreground = tone(self._kind)
         if self._surface is not None:
             background = self._surface
         rect = QRectF(self.rect())
@@ -68,19 +67,18 @@ class RecoveryBadge(QWidget):
         super().__init__(parent)
         self._text = ""
         self._fraction = None
-        self._evernight = False
         self._font = getFont(12)
         self.setFixedHeight(22)
         self.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
 
-    def setCountdown(self, seconds, fraction, *, evernight=False):
-        self._show(f"+1 · {seconds // 60}:{seconds % 60:02d}", max(0.0, min(1.0, fraction)), evernight)
+    def setCountdown(self, seconds, fraction):
+        self._show(f"+1 · {seconds // 60}:{seconds % 60:02d}", max(0.0, min(1.0, fraction)))
 
-    def setFull(self, text, *, evernight=False):
-        self._show(text, None, evernight)
+    def setFull(self, text):
+        self._show(text, None)
 
-    def _show(self, text, fraction, evernight):
-        self._text, self._fraction, self._evernight = text, fraction, evernight
+    def _show(self, text, fraction):
+        self._text, self._fraction = text, fraction
         self.setFixedWidth(self.sizeHint().width())
         self.update()
 
@@ -94,7 +92,7 @@ class RecoveryBadge(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        background, foreground = tone("success" if self._fraction is None else "accent", self._evernight)
+        background, foreground = tone("success" if self._fraction is None else "accent")
         rect = QRectF(self.rect())
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(background)
@@ -119,18 +117,13 @@ class LinkButton(QPushButton):
 
     def __init__(self, text="", parent=None, *, size=13):
         super().__init__(text, parent)
-        self._evernight = False
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFlat(True)
         setFont(self, size)
         self.refreshStyle()
 
-    def setEvernight(self, evernight):
-        self._evernight = evernight
-        self.refreshStyle()
-
     def refreshStyle(self):
-        color = accent(self._evernight)
+        color = accent()
         self.setStyleSheet(
             f"QPushButton {{ background: transparent; border: none; padding: 0px; color: {css(color)}; }}"
             f"QPushButton:hover {{ text-decoration: underline; }}"
@@ -200,10 +193,9 @@ class IconTile(QWidget):
         self._icon_size = icon_size
         self._icon = None
         self._kind = "neutral"
-        self._evernight = False
 
-    def setIcon(self, icon, kind="neutral", *, evernight=False):
-        self._icon, self._kind, self._evernight = icon, kind, evernight
+    def setIcon(self, icon, kind="neutral"):
+        self._icon, self._kind = icon, kind
         self.update()
 
     def paintEvent(self, event):
@@ -211,7 +203,7 @@ class IconTile(QWidget):
         painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
         painter.setPen(Qt.PenStyle.NoPen)
         if self._kind == "accent":
-            color = accent(self._evernight)
+            color = accent()
             painter.setBrush(with_alpha(color, 0.18 if isDarkTheme() else 0.10))
         else:
             color = text_color(secondary=True)
@@ -275,14 +267,12 @@ class PhaseProgress(QWidget):
         self.setFixedHeight(28)
         self._labels = ("", "", "", "")
         self._current = -1
-        self._evernight = False
         self._font = getFont(12)
         self._strong = getFont(12, QFont.Weight.DemiBold)
 
-    def setPhase(self, phase, labels, *, evernight=False):
+    def setPhase(self, phase, labels):
         self._current = PHASES.index(phase) if phase in PHASES else -1
         self._labels = tuple(labels)
-        self._evernight = evernight
         self.update()
 
     def paintEvent(self, event):
@@ -296,13 +286,13 @@ class PhaseProgress(QWidget):
             if index < self._current:
                 color = bar_success()
             elif current:
-                color = accent(self._evernight)
+                color = accent()
             else:
                 color = track_color()
             painter.setPen(Qt.PenStyle.NoPen)
             painter.setBrush(color)
             painter.drawRoundedRect(QRectF(x, 0, width, 4), 2, 2)
             painter.setFont(self._strong if current else self._font)
-            painter.setPen(accent(self._evernight) if current else text_color(secondary=True))
+            painter.setPen(accent() if current else text_color(secondary=True))
             label = self._labels[index] if index < len(self._labels) else ""
             painter.drawText(QRectF(x, 8, width, 18), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, label)

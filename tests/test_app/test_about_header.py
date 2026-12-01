@@ -5,7 +5,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
 from qfluentwidgets import Theme, qconfig, setTheme, setThemeColor
 
-from app.common.design_tokens import EVERNIGHT_RED, MARCH7TH_PINK
+from app.common.design_tokens import BRAND_COLOR
 from app.common.mascot import Mascot, load_mascot
 from app.common.theme_assets import application_icon_path
 from app.content import PageHost
@@ -37,18 +37,17 @@ def test_header_actions_and_theme_assets(qtbot, monkeypatch):
 
     old_theme, old_accent = qconfig.theme, qconfig.get(qconfig.themeColor)
     try:
-        for theme, color, night in ((Theme.LIGHT, MARCH7TH_PINK, False), (Theme.DARK, MARCH7TH_PINK, False),
-                                   (Theme.DARK, EVERNIGHT_RED, True), (Theme.DARK, MARCH7TH_PINK, False)):
+        for theme in (Theme.LIGHT, Theme.DARK):
             setTheme(theme, save=False)
-            setThemeColor(color, save=False)
+            setThemeColor(BRAND_COLOR, save=False)
             image = header.logo.pixmap()
-            expected = QIcon(application_icon_path(night)).pixmap(image.deviceIndependentSize().toSize(),
-                                                                  image.devicePixelRatio())
+            expected = QIcon(application_icon_path()).pixmap(image.deviceIndependentSize().toSize(),
+                                                             image.devicePixelRatio())
             assert image.toImage() == expected.toImage()
             mascot = header.mascot._pixmap
             assert mascot.toImage() == load_mascot(Mascot.FULL, round(mascot.deviceIndependentSize().height()),
-                                                   mascot.devicePixelRatio(), evernight=night).toImage()
-            assert header.versionPill.text() == about.cfg.version and header.versionPill._evernight == night
+                                                   mascot.devicePixelRatio()).toImage()
+            assert header.versionPill.text() == about.cfg.version
     finally:
         setThemeColor(old_accent, save=False)
         setTheme(old_theme, save=False)

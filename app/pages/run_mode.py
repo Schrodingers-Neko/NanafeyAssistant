@@ -11,7 +11,7 @@ from app.overview.widgets import Pill
 from module.localization import tr
 from utils.desktop_twin import in_desktop_twin
 from .style import solid
-from .common import border_color, icon_of, is_evernight, secondary, surface_color
+from .common import border_color, icon_of, secondary, surface_color
 
 TAGS = {"local": ("仅 Windows", "可后台")}
 DETAILS = {"local": "在这台电脑上运行 PC 版游戏，支持全部任务。"}
@@ -90,7 +90,7 @@ class ChoiceCard(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         rect = QRectF(self.rect()).adjusted(1, 1, -1, -1)
-        color = accent(is_evernight())
+        color = accent()
         if self._selected:
             gradient = QLinearGradient(rect.topLeft(), rect.bottomLeft())
             gradient.setColorAt(0, with_alpha(color, 0.16 if isDarkTheme() else 0.09))

@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QApplication, QPushButton, QSystemTrayIcon, QWidge
 from qfluentwidgets import Theme, qconfig, setTheme, setThemeColor
 from ruamel.yaml import YAML
 
-from app.common.design_tokens import EVERNIGHT_RED, MARCH7TH_PINK
+from app.common.design_tokens import BRAND_COLOR
 from app.content import setup_model as setup
 from app.content.backend import options
 from app.content.notify_model import NotifyModel
@@ -169,8 +169,7 @@ def test_languages_themes_and_sizes(panel, qtbot, compiled_locales, lang, monkey
         _, dialog = panel(first=False)
         if lang == "en_US":
             assert dialog.nextButton.text().isascii()
-        for theme, color, size in ((Theme.LIGHT, MARCH7TH_PINK, (1280, 640)), (Theme.DARK, MARCH7TH_PINK, (1680, 960)),
-                                   (Theme.DARK, EVERNIGHT_RED, (1280, 640))):
+        for theme, color, size in ((Theme.LIGHT, BRAND_COLOR, (1280, 640)), (Theme.DARK, BRAND_COLOR, (1680, 960))):
             setTheme(theme)
             setThemeColor(color)
             dialog.parentWidget().resize(*size)
