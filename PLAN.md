@@ -534,6 +534,40 @@ the official release.
       aren't supported without QtWebEngine; the dialog tells those users to set a password for their
       HoYoverse account (account.hoyoverse.com) and sign in with it. The password is sent once and never
       stored or logged. Needs a real HoYoLAB account to try end to end.
+
+      **Sign-in methods, all of them (plan of 2026-12-01).** Every method Nanafey offers ends in a *stoken*
+      (the long-lived token that refreshes the web cookies), so a sign-in keeps working without asking again.
+      Web-page sign-ins only leave web cookies (Fufu's embedded Miyoushe page reads `cookie_token_v2` /
+      `ltoken_v2`, no stoken), which expire and can't be renewed, so they're not used.
+
+      | Method | Server | State | How |
+      |---|---|---|---|
+      | QR code (Miyoushe app) | 国服 | Done | app `createQRLogin` / `queryQRLoginStatus` |
+      | Phone code (SMS) | 国服 | Build | `ma-cn-verifier/verifier/createLoginCaptcha` (mobile and `+86` RSA-encrypted with the CN key, app id `bll8iq97cem8`) → `ma-cn-passport/app/loginByMobileCaptcha` (with the returned `action_type`) → stoken |
+      | Account + password | HoYoLAB | Build | `appLoginByPassword` (above) → stoken; email code on new devices |
+      | Google / Apple / Facebook / Twitter | HoYoLAB | Later, if S11 says yes | HoYoverse's OAuth page in WebView2 → `appLoginByThirdParty` → stoken |
+      | Account + password | 国服 | Not planned | no app endpoint known; the web one gives cookies only, and QR + SMS cover Miyoushe users |
+      | Pasted cookies | either | Not planned | asks users to dig in browser dev tools; no stoken |
+
+      Shared pieces:
+      - **One sign-in dialog** with the server as tabs: 米游社 (扫码 | 短信验证码) and HoYoLAB (账号密码). It
+        replaces today's QR-only dialog; the 添加 menu, the empty page and the sign-ins section open it on
+        the right tab (the empty page gains a HoYoLAB button).
+      - **Captcha in the user's browser.** A one-shot local server (`http.server` on a thread, 127.0.0.1, a
+        random port, a single-use token in the path, gone after the answer or 5 minutes) serves a page that
+        loads Geetest from `static.geetest.com` (v3 `gt.0.5.0.js` for Miyoushe, v4 `gt4.js` against
+        `gcaptcha4.captchami.com` for HoYoLAB) and posts the result back. The dialog waits with
+        "在浏览器中完成验证" and a cancel; the result goes back as `x-rpc-aigis: <session_id>;<base64 json>`.
+        Used when sending the SMS code and when HoYoLAB asks.
+      - **Secrets stay in memory.** Password, phone number and codes are used for the one request and
+        dropped: never saved, never logged, never in an error message (the client's errors already leave
+        request bodies out). Only the resulting tokens are saved, DPAPI-encrypted as today.
+      - **Limits.** SMS: resend after 60 s, the dialog shows Miyoushe's own message when it refuses (too many
+        codes). Password: no retries on a wrong password; a rejected captcha is asked once more, then stops.
+
+      Order: (a) the dialog and the browser captcha page, QR moved into it; (b) Miyoushe SMS, tried live by
+      the user with their phone; (c) HoYoLAB password and email code, tried live with a real HoYoLAB account;
+      (d) step 3 below; (e) spike S11, then third-party HoYoLAB logins if it pays off.
    3. **Keeping sign-ins alive.** Refresh by expiry instead of age (web cookies from the stoken when they
       lapse); "sign in again" once, with a notification, when the stoken itself is refused; SMS-code sign-in
       for Miyoushe as a second way in.
@@ -602,6 +636,7 @@ the official release.
 | S7 | Does Miyoushe already know the beta? **Yes (2026-11-30):** after a Miyoushe QR sign-in, `getUserGameRolesByCookie` lists the user's beta character (`abc_cn`, region `prod_cb301_cn` "幸福测试1服", level 38) next to their other games, and `createAuthTicketByGameBiz` issues a ticket for `abc_cn` just as it does for `bh3_cn` and `hk4e_cn`. **Launch tried (2026-11-30): no.** `NexusAnima.exe login_auth_ticket=<ticket>` (Genshin's form, as Fufu passes it) opened the normal sign-in screen, and the client replaced its saved login value (`MIHOYOSDK_ADL_PROD_CN_h3123967166`) while open; the backup taken first was restored. The official launcher (HYP 1.20.1.392) doesn't pass one either: it starts the beta with only `login_trace_id=<uuid>` (login telemetry, not a credential) and `-force-d3d12`. So ticket login isn't available for the beta; M2 step 6 still needs S2 (or a ticket form in the official release). | M2, M5 |
 | S8 | How can a desktop app sign in to HoYoLAB? Is there a HoYoLAB-app QR flow (no password through Nanafey), or only Fufu's password login (`sg-public-api.hoyoverse.com/account/ma-passport/api/appLoginByPassword`, RSA-encrypted, email code on new devices) and third-party OAuth via `account.hoyoverse.com`? Which captcha does it need, and can it be done in the user's browser? **Answered (2026-12-01): no QR for HoYoLAB.** Fufu, genshin.py and Snap Hutao all do QR only for Miyoushe; genshin.py's `login_with_qrcode` is Chinese-only (`passport-api.miyoushe.com/.../createQRLogin`). HoYoLAB is account + password, by the web endpoint (`sg-public-api.hoyolab.com/account/ma-passport/api/webLoginByPassword`, web cookies only) or the app endpoint (`sg-public-api.hoyoverse.com/account/ma-passport/api/appLoginByPassword`, which returns an stoken, so the sign-in can be refreshed: use this one). Captcha: Geetest v4 via `gcaptcha4.captchami.com`, solvable on a local page in the user's browser (genshin.py runs an aiohttp server on localhost:5000 and opens it with `webbrowser`). New devices get an email code (`ma-verifier` action ticket). Third-party logins come back to an embedded browser only. Not probed live: that would mean sending sign-in attempts. | M5 |
 | S9 | Miyoushe community check-in (米游币 tasks): which endpoints, and does it need a device fingerprint (`getFp`) or a captcha for this client? | M5 |
+| S11 | An embedded browser through WebView2 (the Edge runtime in Windows), for HoYoLAB's Google / Apple / Facebook / Twitter sign-ins: does `pywebview` + `pythonnet` package with PyInstaller, how much does it add (expected a few MB, against ~220 MB unpacked for QtWebEngine: `Qt6WebEngineCore.dll` is 203 MB), how often is the WebView2 runtime missing on Windows 10, and can the OAuth result (`callback_method=deeplink`, `scheme=about:blank`) be read from its navigation events? | M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
 | S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |
 
