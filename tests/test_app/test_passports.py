@@ -259,3 +259,58 @@ def test_the_captcha_flow_opens_the_browser_and_returns_the_answer(qtbot):
     flow.cancel()
     qtbot.waitUntil(lambda: len(answers) == 2, timeout=5000)
     assert answers[1] is None
+
+
+def test_signing_in_with_a_texted_code(qtbot, passports, parent):
+    server = Server({client.LOGIN_CAPTCHA: ok({"action_type": "login_by_mobile_captcha", "countdown": 60}),
+                     client.LOGIN_BY_MOBILE: ok({"token": {"token_type": 1, "token": "v2_stoken"},
+                                                 "user_info": {"aid": "10001", "mid": "mid1"}}),
+                     **SIGNED_IN})
+    model = PassportModel(store=passports, send=server)
+    dialog = PassportSignInDialog(model, parent, send=server, method="sms")
+    signed = []
+    dialog.signedIn.connect(signed.append)
+    page = dialog.smsPage
+    qtbot.waitUntil(lambda: dialog.stack.currentWidget() is page, timeout=2000)
+    assert not dialog.yesButton.isHidden() and not dialog.yesButton.isEnabled() and not page.sendButton.isEnabled()
+    page.phoneEdit.setText("1380000000")
+    assert not page.sendButton.isEnabled()  # 10 digits: not a number yet.
+    page.phoneEdit.setText("13800000000")
+    page.sendButton.click()
+    qtbot.waitUntil(lambda: page.action_type == "login_by_mobile_captcha", timeout=3000)
+    assert page.left == 60 and not page.sendButton.isEnabled() and "60" in page.sendButton.text()
+    page.codeEdit.setText("123456")
+    assert dialog.yesButton.isEnabled()
+    dialog.validate()  # The dialog's 登录 button.
+    qtbot.waitUntil(lambda: bool(signed), timeout=5000)
+    saved = passports.tokens("cn_10001")
+    assert (saved.stuid, saved.mid, saved.stoken) == ("10001", "mid1", "v2_stoken")
+    qtbot.waitUntil(lambda: not model.busy, timeout=5000)
+
+
+def test_a_captcha_before_the_text_goes_through_the_browser_page(qtbot, passports, parent):
+    import json
+    import threading
+    import urllib.request
+    aigis = json.dumps({"session_id": "s1", "data": json.dumps({"gt": "g", "challenge": "c", "success": 1})})
+    answers = [(200, {"retcode": -3101, "message": "需要验证"}, {}, {"x-rpc-aigis": aigis}),
+               (200, ok({"action_type": "login", "countdown": 60}))]
+    sent_headers = []
+
+    def send(method, url, headers, params=None, body=None):
+        sent_headers.append(headers.get("x-rpc-aigis"))
+        return answers.pop(0)
+
+    def solve(url):  # The "browser": answer the captcha on the local page.
+        body = json.dumps({"geetest_challenge": "c", "geetest_validate": "v", "geetest_seccode": "v|jordan"}).encode()
+        threading.Timer(0.1, lambda: urllib.request.urlopen(
+            urllib.request.Request(url + "result", body, {"Content-Type": "application/json"}), timeout=5)).start()
+
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=send), parent, send=send, method="sms",
+                                  open_url=solve)
+    page = dialog.smsPage
+    page.phoneEdit.setText("13800000000")
+    page.sendCode()
+    qtbot.waitUntil(lambda: page.action_type == "login", timeout=6000)
+    assert sent_headers[0] == "" and sent_headers[1].startswith("s1;")  # Sent again with the solved captcha.
+    dialog.reject()

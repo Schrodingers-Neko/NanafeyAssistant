@@ -128,3 +128,39 @@ def test_store_keeps_secrets_encrypted_and_listing_safe(tmp_path):
     assert passports.tokens("../x") is None  # Anything but "<server>_<digits>" is never read.
     with pytest.raises(ValueError):
         passports.save("cn", Tokens("../x", "m", "s"))
+
+
+def test_sms_sign_in_sends_the_number_encrypted_and_returns_tokens():
+    server = Server({
+        client.LOGIN_CAPTCHA: ok({"action_type": "login_by_mobile_captcha", "countdown": 60}),
+        client.LOGIN_BY_MOBILE: ok({"token": {"token_type": 1, "token": "v2_stoken"},
+                                    "user_info": {"aid": "10001", "mid": "mid1"}}),
+    })
+    sent = client.send_sms_code(DEVICE, "13800000000", send=server)
+    assert sent == client.SmsCode("login_by_mobile_captcha", 60)
+    tokens = client.sign_in_with_sms(DEVICE, "13800000000", "123456", sent.action_type, send=server)
+    assert tokens == Tokens("10001", "mid1", "v2_stoken")
+    for _method, url, headers, _params, body in server.sent:
+        assert "13800000000" not in body and "+86" not in body  # Encrypted, never in plain text.
+        assert headers["x-rpc-app_id"] == client.APP_ID_PASSPORT and "Cookie" not in headers
+    assert json.loads(server.sent[1][4])["captcha"] == "123456"
+    assert "13800000000" not in repr(tokens)
+
+
+def test_a_captcha_request_carries_the_aigis_header_back():
+    aigis = json.dumps({"session_id": "s1", "mmt_type": 1, "data": json.dumps({"gt": "g", "challenge": "c"})})
+    server = Server({client.LOGIN_CAPTCHA: [(200, {"retcode": -3101, "message": "需要验证"}, {}, {"x-rpc-aigis": aigis}),
+                                            ok({"action_type": "login"})]})
+    with pytest.raises(client.CaptchaRequired) as caught:
+        client.send_sms_code(DEVICE, "13800000000", send=server)
+    assert caught.value.aigis == aigis and caught.value.code == -3101
+    assert client.send_sms_code(DEVICE, "13800000000", aigis="s1;answer", send=server).action_type == "login"
+    assert server.sent[-1][2]["x-rpc-aigis"] == "s1;answer"
+
+
+def test_a_wrong_code_reports_miyoushes_message_without_the_code():
+    server = Server({client.LOGIN_BY_MOBILE: {"retcode": -3205, "message": "验证码错误"}})
+    with pytest.raises(client.HoyoError) as caught:
+        client.sign_in_with_sms(DEVICE, "13800000000", "654321", "login", send=server)
+    assert "验证码错误" in str(caught.value) and "654321" not in str(caught.value)
+    assert "13800000000" not in str(caught.value)

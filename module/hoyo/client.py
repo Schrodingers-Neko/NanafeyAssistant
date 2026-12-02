@@ -3,8 +3,9 @@
 Ported from FufuLauncher (MIT): the app QR sign-in and token exchange in `LoginQrWindow` /
 `Services/MiHoYo/Passport/PassportClient.cs`, the profile and role calls in
 `Services/Account/UserInfoService.cs`, and `Services/AuthTicket/AuthTicketService.cs`. Plain HTTP, no Qt.
-Every call takes an injectable `send(method, url, headers, params, body) -> (status, json)` so tests run
-offline. Tokens are never logged or put in an exception message.
+Every call takes an injectable `send(method, url, headers, params, body) -> (status, json[, cookies[,
+headers]])` so tests run offline. Tokens, phone numbers, codes and passwords are never logged or put in an
+exception message.
 
 Portions ported from FufuLauncher, Copyright (c) 2025 Dev. CodeCubist, licensed under the MIT License.
 """
@@ -28,6 +29,8 @@ WEB_QR_QUERY = PASSPORT + "/account/ma-cn-passport/web/queryQRLoginStatus"
 COOKIE_TOKEN_BY_STOKEN = PASSPORT + "/account/auth/api/getCookieAccountInfoBySToken"
 LTOKEN_BY_STOKEN = PASSPORT + "/account/auth/api/getLTokenBySToken"
 AUTH_TICKET_BY_GAME_BIZ = PASSPORT + "/account/ma-cn-verifier/app/createAuthTicketByGameBiz"
+LOGIN_CAPTCHA = PASSPORT + "/account/ma-cn-verifier/verifier/createLoginCaptcha"
+LOGIN_BY_MOBILE = PASSPORT + "/account/ma-cn-passport/app/loginByMobileCaptcha"
 USER_FULL_INFO = "https://bbs-api.miyoushe.com/user/wapi/getUserFullInfo"
 GAME_ROLES = "https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie"
 
@@ -41,6 +44,14 @@ APP_ID_GAME_COMBO = "ddxf5dufpuyo"
 # with the connect timeout, so it's kept short: 30 s at most there on a bad network, not 90.
 TIMEOUT = (5, 15)
 QR_EXPIRED = (-3501, -106)
+MOBILE = r"1[3-9]\d{9}"      # A mainland China mobile number (11 digits); +86 is the only area code here
+# Miyoushe's public key for the phone number in a sign-in request (FufuLauncher PassportRsaCrypto, CN).
+CN_PUBLIC_KEY = """-----BEGIN PUBLIC KEY-----
+MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDDvekdPMHN3AYhm/vktJT+YJr7
+cI5DcsNKqdsx5DZX0gDuWFuIjzdwButrIYPNmRJ1G8ybDIF7oDW2eEpm5sMbL9zs
+9ExXCdvqrn51qELbqj0XxtMTIpaCHFSI50PfPpTFV9Xt/hmyVwokoOXFlAEgCn+Q
+CgGs52bFoYMtyi+xEQIDAQAB
+-----END PUBLIC KEY-----"""
 
 
 class HoyoError(RuntimeError):
@@ -49,6 +60,24 @@ class HoyoError(RuntimeError):
     def __init__(self, message, code=None):
         super().__init__(message)
         self.code = code
+
+
+class CaptchaRequired(HoyoError):
+    """The server wants a captcha first. `aigis` is its `x-rpc-aigis` header (module.hoyo.captcha reads it);
+    send the request again with the solved answer."""
+
+    def __init__(self, message, code, aigis):
+        super().__init__(message, code)
+        self.aigis = aigis
+
+
+def rsa_encrypt(text, public_key=CN_PUBLIC_KEY):
+    """Base64 of PKCS#1 v1.5 RSA, how Miyoushe / HoYoverse take phone numbers and passwords."""
+    import base64
+    from Cryptodome.Cipher import PKCS1_v1_5
+    from Cryptodome.PublicKey import RSA
+    cipher = PKCS1_v1_5.new(RSA.import_key(public_key))
+    return base64.b64encode(cipher.encrypt(text.encode("utf-8"))).decode("ascii")
 
 
 @dataclass(frozen=True)
@@ -179,7 +208,8 @@ def default_send(method, url, headers, params=None, body=None):
         payload = response.json()
     except ValueError:
         payload = None
-    return response.status_code, payload, response.cookies.get_dict()
+    return response.status_code, payload, response.cookies.get_dict(), {
+        key.lower(): value for key, value in response.headers.items()}
 
 
 def _call(send, method, url, headers, *, params=None, body=None, what, with_cookies=False):
@@ -191,12 +221,16 @@ def _call(send, method, url, headers, *, params=None, body=None, what, with_cook
         answer = send(method, url, headers, params, body)
         status, payload = answer[0], answer[1]
         cookies = answer[2] if len(answer) > 2 else {}
+        answer_headers = answer[3] if len(answer) > 3 else {}
     except Exception as error:  # Network problems; the message comes from the HTTP library, not our headers.
         raise HoyoError(f"{what}：网络错误（{type(error).__name__}）") from None
     if status != 200 or not isinstance(payload, dict):
         raise HoyoError(f"{what}：HTTP {status}")
     code = payload.get("retcode")
     if code != 0:
+        aigis = (answer_headers or {}).get("x-rpc-aigis")
+        if aigis:
+            raise CaptchaRequired(f"{what}：需要先完成人机验证（{code}）", code, aigis)
         raise HoyoError(f"{what}：{payload.get('message') or '未知错误'}（{code}）", code)
     data = payload.get("data")
     data = data if isinstance(data, dict) else {}
@@ -240,6 +274,45 @@ def poll_qr(device: Device, qr: QrCode, *, send=default_send) -> QrStatus:
     if not (stoken and stuid and mid):
         raise HoyoError("扫码登录：返回的登录信息不完整")
     return QrStatus("confirmed", Tokens(stuid=stuid, mid=mid, stoken=stoken))
+
+
+# ── Sign-in: a code sent to the phone (SMS) ────────────────────────────────────────────────────────
+
+@dataclass(frozen=True)
+class SmsCode:
+    action_type: str        # Sent back with the code
+    countdown: int = 60     # Seconds before another code can be asked for
+
+
+def _sms_headers(device, body, aigis):
+    headers = {key: value for key, value in _passport_headers(device, "", body).items() if key != "Cookie"}
+    headers["x-rpc-aigis"] = aigis or ""
+    return headers
+
+
+def send_sms_code(device: Device, mobile: str, *, aigis="", send=default_send) -> SmsCode:
+    """Ask Miyoushe to text a sign-in code. Raises CaptchaRequired when it wants a captcha first."""
+    body = _json({"area_code": rsa_encrypt("+86"), "mobile": rsa_encrypt(mobile)})
+    data = _call(send, "POST", LOGIN_CAPTCHA, _sms_headers(device, body, aigis), body=body, what="发送验证码")
+    try:
+        countdown = int(data.get("countdown") or 60)
+    except (TypeError, ValueError):
+        countdown = 60
+    return SmsCode(str(data.get("action_type") or "login"), max(1, countdown))
+
+
+def sign_in_with_sms(device: Device, mobile: str, code: str, action_type: str, *, aigis="",
+                     send=default_send) -> Tokens:
+    """Sign in with the texted code. Returns the passport's tokens (stoken, mid, stuid)."""
+    body = _json({"area_code": rsa_encrypt("+86"), "action_type": action_type, "captcha": code,
+                  "mobile": rsa_encrypt(mobile)})
+    data = _call(send, "POST", LOGIN_BY_MOBILE, _sms_headers(device, body, aigis), body=body, what="验证码登录")
+    token = data.get("token") if isinstance(data.get("token"), dict) else {}
+    user = data.get("user_info") if isinstance(data.get("user_info"), dict) else {}
+    stoken, stuid, mid = str(token.get("token") or ""), str(user.get("aid") or ""), str(user.get("mid") or "")
+    if not (stoken and stuid and mid):
+        raise HoyoError("验证码登录：返回的登录信息不完整")
+    return Tokens(stuid=stuid, mid=mid, stoken=stoken)
 
 
 def exchange_web_tokens(device: Device, tokens: Tokens, *, send=default_send, sleep=time.sleep) -> Tokens:

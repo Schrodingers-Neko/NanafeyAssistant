@@ -575,6 +575,12 @@ the official release.
       on 127.0.0.1 and builds the answer header; `CaptchaFlow` opens it in the user's browser and waits off
       the GUI thread. Tested with a real local round trip; Geetest v4 and the live captcha not yet tried.
       The 添加 menu and the empty page offer HoYoLAB beside Miyoushe.
+      **(b) done (2026-12-01):** `client.send_sms_code` / `sign_in_with_sms` (phone and `+86` RSA-encrypted
+      with Miyoushe's key via `pycryptodomex`, now a declared dependency; it already came with py7zr), and a
+      `CaptchaRequired` error carrying the `x-rpc-aigis` header whenever any call asks for a captcha
+      (`default_send` now passes response headers through). The dialog's 短信验证码 tab: +86 and the number,
+      获取验证码 with Miyoushe's countdown, the code, and the dialog's 登录 button; a captcha opens the browser
+      page and the step continues by itself once it's solved. Not yet tried with a real phone.
    3. **Keeping sign-ins alive.** Refresh by expiry instead of age (web cookies from the stoken when they
       lapse); "sign in again" once, with a notification, when the stoken itself is refused; SMS-code sign-in
       for Miyoushe as a second way in.

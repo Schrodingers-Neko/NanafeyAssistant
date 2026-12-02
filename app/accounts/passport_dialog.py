@@ -8,13 +8,15 @@ in the user's own browser (module.hoyo.captcha) and waits for the answer off the
 The QR code is made and checked off the GUI thread; an expired code is replaced up to MAX_REFRESH times.
 """
 import io
+import re
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, QTimer, QUrl, Signal, Slot
-from PySide6.QtGui import QDesktopServices, QPixmap
+from PySide6.QtCore import QObject, QRegularExpression, QRunnable, QThreadPool, Qt, QTimer, QUrl, Signal, Slot
+from PySide6.QtGui import QDesktopServices, QPixmap, QRegularExpressionValidator
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QStackedWidget, QVBoxLayout, QWidget
-from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, MessageBoxBase, PushButton, SegmentedWidget,
-                            SubtitleLabel)
+from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, LineEdit, MessageBoxBase, PushButton,
+                            SegmentedWidget, StrongBodyLabel, SubtitleLabel)
 
+from app.overview.widgets import LinkButton
 from app.pages.common import secondary, style_primary
 from module.hoyo import captcha, client
 from module.localization import tr
@@ -220,6 +222,173 @@ class QrPage(QWidget):
         self._status(text, error=True)
 
 
+class SmsPage(QWidget):
+    """Sign in with a code Miyoushe texts to a mainland China number. Nothing typed here is kept: the number
+    and the code are used for the two requests and go when the dialog closes."""
+    confirmed = Signal(object)
+    changed = Signal()          # Whether the dialog's 登录 button can be pressed
+
+    def __init__(self, model, parent=None, *, send=client.default_send, open_url=None):
+        super().__init__(parent)
+        self.model, self._send = model, send
+        self.device = model.store.device()
+        self.action_type = ""
+        self.busy = False
+        self.left = 0
+        self._calls = _Calls()
+        self.captcha = CaptchaFlow(self, open_url=open_url)
+        self.captcha.finished.connect(self._captchaDone)
+        self._afterCaptcha = None
+        self.textLabel = secondary(BodyLabel(tr("用绑定米游社的中国大陆手机号接收验证码登录。"), self))
+        self.textLabel.setWordWrap(True)
+        self.areaLabel = StrongBodyLabel("+86", self)
+        self.phoneEdit = LineEdit(self)
+        self.phoneEdit.setPlaceholderText(tr("手机号"))
+        self.phoneEdit.setMaxLength(11)
+        self.phoneEdit.setValidator(QRegularExpressionValidator(QRegularExpression(r"\d{0,11}"), self))
+        self.phoneEdit.textChanged.connect(lambda _text: self._refresh())
+        self.sendButton = PushButton(self)
+        self.sendButton.clicked.connect(self.sendCode)
+        phone = QHBoxLayout()
+        phone.setSpacing(8)
+        phone.addWidget(self.areaLabel)
+        phone.addWidget(self.phoneEdit, 1)
+        phone.addWidget(self.sendButton)
+        self.codeEdit = LineEdit(self)
+        self.codeEdit.setPlaceholderText(tr("短信验证码"))
+        self.codeEdit.setMaxLength(6)
+        self.codeEdit.setValidator(QRegularExpressionValidator(QRegularExpression(r"\d{0,6}"), self))
+        self.codeEdit.textChanged.connect(lambda _text: self._refresh())
+        self.codeEdit.returnPressed.connect(self.primary)
+        self.statusLabel = CaptionLabel(self)
+        self.statusLabel.setWordWrap(True)
+        self.reopenButton = LinkButton(tr("重新打开验证页面"), self, size=12)
+        self.reopenButton.clicked.connect(self.captcha.reopen)
+        self.reopenButton.hide()
+        status = QHBoxLayout()
+        status.setSpacing(8)
+        status.addWidget(self.statusLabel, 1)
+        status.addWidget(self.reopenButton)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(10)
+        layout.addWidget(self.textLabel)
+        layout.addLayout(phone)
+        layout.addWidget(self.codeEdit)
+        layout.addLayout(status)
+        layout.addStretch(1)
+        self.timer = QTimer(self)
+        self.timer.setInterval(1000)
+        self.timer.timeout.connect(self._tick)
+        self._refresh()
+
+    primaryText = property(lambda self: tr("登录"))
+
+    def phone(self):
+        return self.phoneEdit.text().strip()
+
+    def phone_ok(self):
+        return re.fullmatch(client.MOBILE, self.phone()) is not None
+
+    def canSubmit(self):
+        return (not self.busy and bool(self.action_type) and self.phone_ok()
+                and re.fullmatch(r"\d{6}", self.codeEdit.text().strip()) is not None)
+
+    def _refresh(self):
+        self.sendButton.setText(tr("重新发送（{seconds} 秒）").format(seconds=self.left) if self.left
+                                else tr("获取验证码") if not self.action_type else tr("重新发送"))
+        self.sendButton.setEnabled(not self.busy and not self.left and self.phone_ok())
+        self.phoneEdit.setEnabled(not self.busy)
+        self.changed.emit()
+
+    def _status(self, text, *, error=False):
+        self.statusLabel.setText(text)
+        self.statusLabel.setStyleSheet(f"color: {ERROR_COLOR};" if error else "")
+
+    def _tick(self):
+        self.left = max(0, self.left - 1)
+        if not self.left:
+            self.timer.stop()
+        self._refresh()
+
+    def _working(self, on):
+        self.busy = on
+        self._refresh()
+
+    # Captchas: open the page in the browser, then do the step again with the answer.
+    def _needsCaptcha(self, error, again):
+        if not self.captcha.start(error.aigis):
+            self._status(tr("需要人机验证，但没能读取验证信息，请稍后重试"), error=True)
+            self._working(False)
+            return
+        self._afterCaptcha = again
+        self.reopenButton.show()
+        self._status(tr("已在浏览器中打开人机验证，完成后会自动继续"))
+
+    def _captchaDone(self, header):
+        self.reopenButton.hide()
+        again, self._afterCaptcha = self._afterCaptcha, None
+        if header and again is not None:
+            again(header)
+        else:
+            self._status(tr("人机验证没有完成，可以重试"), error=True)
+            self._working(False)
+
+    def sendCode(self, aigis=""):
+        if not self.phone_ok():
+            self._status(tr("请输入 11 位手机号"), error=True)
+            return
+        self._working(True)
+        self._status(tr("正在发送验证码…"))
+        device, send, mobile = self.device, self._send, self.phone()
+        self._calls.run(lambda: client.send_sms_code(device, mobile, aigis=aigis or "", send=send), self._sent)
+
+    def _sent(self, sent, error):
+        if isinstance(error, client.CaptchaRequired):
+            self._needsCaptcha(error, self.sendCode)
+            return
+        self._working(False)
+        if error is not None:
+            self._status(str(error), error=True)
+            return
+        self.action_type = sent.action_type
+        self.left = sent.countdown
+        self.timer.start()
+        self._status(tr("验证码已发送，请查看短信"))
+        self.codeEdit.setFocus()
+        self._refresh()
+
+    def primary(self, aigis=""):
+        if not self.canSubmit():
+            if not self.action_type:
+                self._status(tr("请先获取验证码"), error=True)
+            return
+        self._working(True)
+        self._status(tr("正在登录…"))
+        device, send, mobile, code = self.device, self._send, self.phone(), self.codeEdit.text().strip()
+        action = self.action_type
+        self._calls.run(lambda: client.sign_in_with_sms(device, mobile, code, action, aigis=aigis or "", send=send),
+                        self._signedIn)
+
+    def _signedIn(self, tokens, error):
+        if isinstance(error, client.CaptchaRequired):
+            self._needsCaptcha(error, self.primary)
+            return
+        self._working(False)
+        if error is not None:
+            self._status(str(error), error=True)
+            return
+        self._status(tr("已登录，正在读取米游社资料…"))
+        self.confirmed.emit(tokens)
+
+    def failed(self, text):
+        self._status(text, error=True)
+
+    def stop(self):
+        self.captcha.cancel()
+        self.timer.stop()
+
+
 class SoonPage(QWidget):
     """A method that's planned and not built yet (PLAN.md says when)."""
 
@@ -236,7 +405,7 @@ class SoonPage(QWidget):
 class PassportSignInDialog(MessageBoxBase):
     signedIn = Signal(object)   # The saved Passport
 
-    def __init__(self, model, parent, *, send=client.default_send, server="cn", method="qr"):
+    def __init__(self, model, parent, *, send=client.default_send, server="cn", method="qr", open_url=None):
         super().__init__(parent)
         self.model = model
         self.titleLabel = SubtitleLabel(tr("登录米游社 / HoYoLAB"), self.widget)
@@ -257,8 +426,10 @@ class PassportSignInDialog(MessageBoxBase):
         tabs.addWidget(self.methodTabs)
         self.stack = QStackedWidget(self.widget)
         self.qrPage = QrPage(model, self.stack, send=send)
-        self.qrPage.confirmed.connect(self._confirmed)
-        self.smsPage = SoonPage(tr("短信验证码登录即将支持。现在可以先用米游社 App 扫码登录。"), self.stack)
+        self.qrPage.confirmed.connect(lambda tokens: self._confirmed(tokens, self.qrPage))
+        self.smsPage = SmsPage(model, self.stack, send=send, open_url=open_url)
+        self.smsPage.confirmed.connect(lambda tokens: self._confirmed(tokens, self.smsPage))
+        self.smsPage.changed.connect(self._buttons)
         self.hoyolabPage = SoonPage(tr("HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"),
                                     self.stack)
         self.pages = {("cn", "qr"): self.qrPage, ("cn", "sms"): self.smsPage, ("global", ""): self.hoyolabPage}
@@ -269,13 +440,13 @@ class PassportSignInDialog(MessageBoxBase):
         self.viewLayout.addLayout(tabs)
         self.viewLayout.addWidget(self.stack)
         self.widget.setMinimumWidth(480)
-        self.yesButton.hide()                 # The pages built so far have no "sign in" button of their own.
         style_primary(self.yesButton)
         self.cancelButton.setText(tr("取消"))
-        self.serverTabs.currentItemChanged.connect(lambda _key: self._show())
-        self.methodTabs.currentItemChanged.connect(lambda _key: self._show())
+        # Pick the starting tab before listening, so no other page starts (the QR page would ask for a code).
         self.serverTabs.setCurrentItem(server if server in ("cn", "global") else "cn")
         self.methodTabs.setCurrentItem(method if method in ("qr", "sms") else "qr")
+        self.serverTabs.currentItemChanged.connect(lambda _key: self._show())
+        self.methodTabs.currentItemChanged.connect(lambda _key: self._show())
         QTimer.singleShot(0, self._show)
 
     def page(self):
@@ -292,16 +463,29 @@ class PassportSignInDialog(MessageBoxBase):
             self.qrPage.start()
         else:
             self.qrPage.stop()
+        self._buttons()
 
-    # MessageBoxBase calls validate() for the yes button; no page built so far uses it.
+    def _buttons(self):
+        """The dialog's own button is the page's 登录 (pages that have one); QR signs in by itself."""
+        page = self.page()
+        has = hasattr(page, "primary")
+        self.yesButton.setVisible(has)
+        if has:
+            self.yesButton.setText(page.primaryText)
+            self.yesButton.setEnabled(page.canSubmit())
+
+    # MessageBoxBase calls validate() for the yes button: the page signs in, the dialog stays open meanwhile.
     def validate(self):
+        page = self.page()
+        if hasattr(page, "primary"):
+            page.primary()
         return False
 
-    def _confirmed(self, tokens):
+    def _confirmed(self, tokens, page):
         try:
             passport = self.model.finish_sign_in("cn", tokens)
         except Exception as error:  # Saving failed (disk, DPAPI): say so, keep the dialog open.
-            self.qrPage.failed(tr("无法保存登录：{error}").format(error=type(error).__name__))
+            page.failed(tr("无法保存登录：{error}").format(error=type(error).__name__))
             self.cancelButton.setText(tr("关闭"))
             return
         self.signedIn.emit(passport)
@@ -310,4 +494,5 @@ class PassportSignInDialog(MessageBoxBase):
     def reject(self):
         self.qrPage.stop()
         self.qrPage.done_ = True
+        self.smsPage.stop()
         super().reject()
