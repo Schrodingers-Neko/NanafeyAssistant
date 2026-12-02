@@ -4,6 +4,7 @@ import sys
 import time
 
 from module.connection_values import configured_backend
+from module.hna import GAME_EXE
 from utils.registry.gameaccount import gamereg_uid, server_for_path
 from utils.tasks import HOST_TASKS
 from .errors import AccountError
@@ -75,7 +76,7 @@ def running_clients():
     session_id = process_session_id()
     clients = []
     for process in psutil.process_iter(["name"]):
-        if (process.info["name"] or "").casefold() != "starrail.exe":
+        if (process.info["name"] or "").casefold() != GAME_EXE.casefold():
             continue
         try:
             if process_session_id(process.pid) != session_id:

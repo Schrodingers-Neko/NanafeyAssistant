@@ -1,5 +1,4 @@
 """Registry startup regressions, runnable without a Windows host."""
-import ast
 import importlib.util
 import sys
 import types
@@ -117,22 +116,6 @@ def test_registry_read_closes_handle_when_value_missing(registry):
     reg.QueryValueEx.side_effect = FileNotFoundError
     assert module.read_registry_value(1, 'some-key', 'missing') is None
     reg.CloseKey.assert_called_once_with(reg.OpenKey.return_value)
-
-
-def _battle_method():
-    tree = ast.parse((ROOT / 'tasks/game/starrailcontroller.py').read_text(encoding='utf-8'))
-    cls = next(x for x in tree.body if isinstance(x, ast.ClassDef) and x.name == 'StarRailController')
-    node = next(x for x in cls.body if isinstance(x, ast.FunctionDef) and x.name == 'change_auto_battle')
-    code = compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])), '<controller>', 'exec')
-    ns = {'get_auto_battle_open_setting': MagicMock(side_effect=OSError('missing'))}
-    exec(code, ns)
-    return ns['change_auto_battle']
-
-
-def test_missing_registry_battle_check_does_not_abort_start():
-    controller = MagicMock()
-    _battle_method()(controller, True)
-    controller.log_error.assert_called_once()
 
 
 def test_account_commands_use_argument_array_and_report_failure():

@@ -3,9 +3,8 @@ import sys
 import time
 
 
-from module.accounts.runtime import AccountError, load_acc_and_pwd, prepare_launch, verify_ready
+from module.accounts.runtime import AccountError, prepare_launch, verify_ready
 from module.accounts.switching import renew as renew_login
-from utils.registry.gameaccount import gamereg_uid
 
 from utils.date import Date
 from utils.console import pause_on_success
@@ -18,7 +17,6 @@ from module.automation.windows_input import WindowsInputApi
 from module.config import cfg
 from module.notification import notif
 from module.notification.notification import NotificationLevel
-from tasks.base.base import Base
 from tasks.base.task_steps import GameRecoveryError
 from module.ocr import ocr
 from module.localization import tr
@@ -276,203 +274,6 @@ def after_finish_is_loop(*, preserve_game=False):
     cfg._load_config()
 
 
-def _start_launcher_and_get_automation(game):
-    """启动米哈游启动器并返回 (launcher, launcher_auto)。
-    若无法找到路径，返回 (None, None)。若启动器未切换到窗口，返回 (launcher, None)。"""
-    from module.game.launcher import LauncherController
-    if game is None:
-        game = "hkrpg_global" if cfg.launcher_title_name == "HoYoPlay" else "hkrpg_cn"
-    if os.path.exists(cfg.launcher_path):
-        path = cfg.launcher_path
-    else:
-        from utils.registry.star_rail_setting import get_launcher_path
-        path = get_launcher_path()
-        if path is None:
-            log.error("未找到米哈游启动器路径")
-            return None, None
-    launcher = LauncherController(path=path, process_name=cfg.launcher_process_name, window_name=cfg.launcher_title_name, logger=log)
-    launcher.start_game_process(f"--game={game}")
-    time.sleep(10)
-    if launcher.switch_to_game():
-        time.sleep(5)
-        from module.automation.launcher_automation import LauncherAutomation
-        launcher_auto = LauncherAutomation(cfg.launcher_title_name, log)
-        return launcher, launcher_auto
-    return launcher, None
-
-
-def _handle_launcher_self_update(launcher, launcher_auto):
-    """处理启动器自身更新：优先点击“稍后”，否则点击“立即更新”并等待完成。"""
-    # 查找启动器自身更新按钮并点击，如有稍后按钮优先点击
-    if launcher_auto.click_element("稍后", "text"):
-        log.info("已点击稍后更新启动器按钮")
-        time.sleep(5)
-        return True
-
-    if launcher_auto.click_element("立即更新", "text"):
-        log.info("已点击启动器更新按钮，等待更新完成...")
-        Base.send_notification_with_screenshot("检测到启动器可更新已开始下载", NotificationLevel.ALL, launcher_auto.screenshot)
-        time.sleep(10)
-        # 等待启动器更新完成，最长等待60分钟
-        if not wait_until(lambda: launcher_auto.find_element(("更新游戏", "开始游戏"), "text"), 60 * 60, period=30):
-            launcher.stop_game()
-            log.error("等待启动器更新超时")
-            return False
-        log.info("启动器更新完成")
-    return True
-
-
-def _click_update_game_and_wait(launcher, launcher_auto):
-    """点击“更新游戏”并等待完成，失败或超时返回 False。"""
-    if launcher_auto.click_element("更新游戏", "text"):
-        log.info("已点击更新游戏按钮，等待更新完成...")
-        Base.send_notification_with_screenshot("检测到游戏可更新已开始下载", NotificationLevel.ALL, launcher_auto.screenshot)
-
-        def check_update_complete():
-            """检查更新是否完成，同时处理重试按钮"""
-            # 检查是否有重试按钮，如果有则点击
-            if launcher_auto.click_element("重试", "text"):
-                log.info("检测到重试按钮，正在点击...")
-                return False
-            # 检查是否已出现开始游戏按钮（表示更新完成）
-            return launcher_auto.find_element("开始游戏", "text")
-
-        # 等待更新完成，最长等待 cfg.update_game_timeout 小时
-        if not wait_until(check_update_complete, cfg.update_game_timeout * 60 * 60, period=60):
-            launcher.stop_game()
-            log.error("等待游戏更新超时")
-            return False
-        log.info("游戏更新完成")
-        return True
-    log.info("未找到更新游戏按钮，可能已是最新版本")
-    return False
-
-
-def _click_pre_download(launcher, launcher_auto):
-    """点击“预下载”并确认下载，成功返回 True。"""
-    if launcher_auto.click_element("预下载", "text"):
-        time.sleep(10)
-        if launcher_auto.click_element("确认下载", "text"):
-            log.info("已点击预下载按钮...")
-            Base.send_notification_with_screenshot("检测到预下载已开始下载", NotificationLevel.ALL, launcher_auto.screenshot)
-            # 暂不等待预下载完成（按钮：已完成）
-            return True
-    log.info("未找到预下载按钮，可能已是最新版本")
-    return False
-
-
-def update_via_launcher(game=None):
-    """
-    通过米哈游启动器尝试更新指定游戏到最新客户端
-    'hkrpg_cn'（崩坏：星穹铁道国服）、'hk4e_cn'（原神国服）、'nap_cn'（绝区零国服）、'hkrpg_global'（崩坏：星穹铁道国际服）
-    """
-    # 未指定游戏时按启动器类型选择星铁；显式传入的游戏标识保持不变。
-    launcher, launcher_auto = _start_launcher_and_get_automation(game)
-    if launcher is None:
-        return
-
-    # 如果无法切换到启动器窗口，则直接关闭并返回
-    if launcher_auto is None:
-        launcher.stop_game()
-        return
-
-    # 处理启动器自身更新（点击稍后或立即更新并等待）
-    if not _handle_launcher_self_update(launcher, launcher_auto):
-        return
-
-    # 查找更新按钮并点击，等待完成
-    _click_update_game_and_wait(launcher, launcher_auto)
-
-    # 关闭启动器
-    launcher.stop_game()
-
-
-def pre_download_via_launcher(game=None):
-    """
-    通过米哈游启动器尝试预下载指定游戏的最新客户端
-    'hkrpg_cn'（崩坏：星穹铁道国服）、'hk4e_cn'（原神国服）、'nap_cn'（绝区零国服）、'hkrpg_global'（崩坏：星穹铁道国际服）
-    """
-    launcher, launcher_auto = _start_launcher_and_get_automation(game)
-    if launcher is None:
-        return
-
-    # 如果无法切换到启动器窗口，则直接关闭并返回
-    if launcher_auto is None:
-        launcher.stop_game()
-        return
-
-    # 先处理启动器自身更新（若有）
-    if not _handle_launcher_self_update(launcher, launcher_auto):
-        return
-
-    # 触发预下载（暂不处理等待下载过程，直接返回不关闭启动器）
-    if _click_pre_download(launcher, launcher_auto):
-        return
-
-    # 关闭启动器
-    launcher.stop_game()
-
-
 def notify_after_finish_not_loop():
     # Nanafey Assistant: M7A appended the time HSR's stamina refills here. Nexus Anima has no reading yet.
     notif.flush_batch()
-
-
-def ensure_IME_lang_en():
-    """
-    切换输入法语言/键盘语言至英文
-
-    分两种情况，若系统有英语语言，则切换至英语语言，若没有，则切换输入法语言为英文
-    """
-    pause_ctl.checkpoint()
-    from module.automation.input_base import background_enabled
-    if background_enabled(cfg):
-        return True  # 后台文本使用 Unicode 消息，不改变用户前台窗口的输入法。
-    import win32api
-    import win32gui
-    from win32con import WM_INPUTLANGCHANGEREQUEST
-    EN = 0x0409
-    hwnd = win32gui.GetForegroundWindow()
-    result = win32api.SendMessage(hwnd, WM_INPUTLANGCHANGEREQUEST, 0, EN)
-    return result == 0
-
-
-def auto_login(*, before_credentials=None):
-    def auto_type(text):
-        ensure_IME_lang_en()
-        if before_credentials is not None:
-            before_credentials()
-        auto.secretly_write(text, interval=0.1)
-
-    account, password = load_acc_and_pwd(gamereg_uid())
-    if auto.click_element("./assets/images/screen/account_and_password.png", "image", 0.9, max_retries=10):
-        if auto.click_element("./assets/images/screen/account_field.png", "image", 0.9, max_retries=10):
-            auto_type(account)
-            if auto.click_element("./assets/images/screen/password_field.png", "image", 0.9, take_screenshot=False):
-                time.sleep(5)  # 等待切换到密码输入框
-                auto_type(password)
-                if auto.click_element("./assets/images/screen/agree_conditions.png", "image", 0.9, max_retries=10):
-                    if auto.click_element("./assets/images/screen/enter_game.png", "image", 0.9, max_retries=10):
-                        if auto.find_element("./assets/images/screen/welcome.png", "image", 0.9, max_retries=10):
-                            return
-    raise PermissionError("尝试自动登录失败")
-
-
-def auto_login_os(*, before_credentials=None):
-    def auto_type(text):
-        ensure_IME_lang_en()
-        time.sleep(1)
-        if before_credentials is not None:
-            before_credentials()
-        auto.secretly_write(text, interval=0.1)
-
-    account, password = load_acc_and_pwd(gamereg_uid())
-    if auto.click_element("./assets/images/screen/account_field_os.png", "image", 0.9, max_retries=10):
-        auto_type(account)
-        if auto.click_element("./assets/images/screen/password_field.png", "image", 0.9, take_screenshot=False):
-            time.sleep(5)  # 等待切换到密码输入框
-            auto_type(password)
-            if auto.click_element("./assets/images/screen/enter_game.png", "image", 0.9, max_retries=10):
-                if auto.find_element("./assets/images/screen/welcome.png", "image", 0.9, max_retries=10):
-                    return
-    raise PermissionError("尝试自动登录失败")

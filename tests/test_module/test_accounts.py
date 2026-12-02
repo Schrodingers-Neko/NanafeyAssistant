@@ -316,7 +316,7 @@ def test_region_of_actual_process(monkeypatch):
     import psutil
     from utils import windows_session
 
-    proc = Mock(pid=100, info={"name": "StarRail.exe"})
+    proc = Mock(pid=100, info={"name": "NexusAnima.exe"})
     proc.exe.return_value = "second"
     monkeypatch.setattr(psutil, "process_iter", lambda attrs: [proc])
     monkeypatch.setattr(windows_session, "process_session_id", lambda pid=None: 3)

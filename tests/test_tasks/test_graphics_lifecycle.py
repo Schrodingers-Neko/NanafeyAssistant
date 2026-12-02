@@ -1,39 +1,10 @@
 import ast
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 from pathlib import Path
-from types import MethodType, SimpleNamespace
-from unittest.mock import ANY, Mock, call
+from types import SimpleNamespace
+from unittest.mock import Mock
 
-from PIL import Image
 import pytest
-
-
-@pytest.fixture
-def startup(monkeypatch):
-    import tasks.game as game
-    cfg = SimpleNamespace(cloud_game_enable=False, auto_set_resolution_enable=True,
-                          auto_battle_detect_enable=True, auto_lower_graphics_enable=True,
-                          game_optimization_enable=True, start_game_timeout=1,
-                          auto_set_game_path_enable=False, update_via_launcher=False)
-    controller = Mock(launch_method="direct", game_path="test/StarRail.exe", process_name="StarRail.exe",
-                      launched_new_process=True)
-    controller.switch_to_game.return_value = False
-    controller.start_game_process.return_value = True
-    controller.is_game_running.return_value = False
-    controller.get_resolution.return_value = (1920, 1080)
-    monkeypatch.setattr(game, "cfg", cfg)
-    monkeypatch.setattr(game, "StarRailController", Mock(return_value=controller))
-    windows = Mock()
-    windows.return_value.process_running.return_value = False
-    monkeypatch.setattr(game, "WindowsInputApi", windows)
-    monkeypatch.setattr(game, "process_session_id", lambda: 1)
-    monkeypatch.setattr(game, "auto", SimpleNamespace(input_handler=SimpleNamespace(is_background=False),
-                                                      press_mouse=Mock(), find_element=Mock(return_value=None)))
-    monkeypatch.setattr(game, "wait_until", Mock(return_value=True))
-    monkeypatch.setattr(game.time, "sleep", Mock())
-    monkeypatch.setattr(game, "begin_temporary_graphics", Mock())
-    monkeypatch.setattr(game, "restore_temporary_graphics", Mock())
-    return game, controller, cfg
 
 
 @pytest.mark.parametrize("failure", [RuntimeError("fail"), KeyboardInterrupt(), SystemExit(0)])

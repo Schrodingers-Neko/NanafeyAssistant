@@ -15,6 +15,8 @@ from utils.pause import (
     _read_json,
     write_command,
 )
+from module.hna import GAME_EXE
+
 from .runtime import AccountError, ROTATABLE, require_supported
 from .store import AccountStore
 
@@ -118,7 +120,7 @@ def _kill_tree(process):
     process.kill()
     for member in members:
         try:
-            if member.name().casefold() != "starrail.exe":
+            if member.name().casefold() != GAME_EXE.casefold():
                 member.kill()
         except psutil.Error:
             continue

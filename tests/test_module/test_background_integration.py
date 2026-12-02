@@ -51,40 +51,6 @@ def test_background_switch_only_reports_window_state(monkeypatch,problem,expecte
     api.inspect.assert_called_once_with('game','StarRail')
 
 
-def start_game_with(monkeypatch, wait_for_window, running=True):
-    """以后台输入后端运行 tasks.game.start_game，所有游戏与窗口接口均为替身。"""
-    import tasks.game as module
-    controller=Mock()
-    controller.is_game_running.return_value=running
-    controller.switch_to_game.return_value=False
-    controller.start_game_process.return_value=False
-    backend=SimpleNamespace(is_background=True,wait_for_window=Mock(side_effect=wait_for_window))
-    monkeypatch.setattr(module,'auto',SimpleNamespace(input_handler=backend))
-    monkeypatch.setattr(module,'cfg',SimpleNamespace(cloud_game_enable=False,auto_set_resolution_enable=False,
-                                                     auto_battle_detect_enable=False,update_via_launcher=False))
-    monkeypatch.setattr(module,'StarRailController',Mock(return_value=controller))
-    windows=Mock()
-    windows.return_value.process_running.return_value=False
-    monkeypatch.setattr(module,'WindowsInputApi',windows)
-    monkeypatch.setattr(module,'process_session_id',lambda: 1)
-    monkeypatch.setattr(module,'log',Mock())
-    return module,controller,backend
-
-
-def test_launcher_keeps_own_foreground_handler(monkeypatch):
-    import module.automation.launcher_automation as module
-    monkeypatch.setattr(module,'cfg',config())
-    handler=Mock()
-    factory=Mock(return_value=handler)
-    game_factory=Mock(side_effect=AssertionError('launcher must not borrow game HWND'))
-    monkeypatch.setitem(sys.modules, 'module.automation.local_input', SimpleNamespace(LocalInput=factory))
-    monkeypatch.setattr(module,'get_game_controller',game_factory)
-    launcher=SimpleNamespace(logger=Mock())
-    module.LauncherAutomation._init_input(launcher)
-    assert launcher.input_handler is handler
-    game_factory.assert_not_called()
-
-
 @pytest.fixture
 def capture(monkeypatch):
     if sys.platform!='win32':
