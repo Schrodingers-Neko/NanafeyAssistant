@@ -524,6 +524,7 @@ class MainWindow(FluentWindow):
                              lambda: self.openAccountSwitcher(self.accountNavCard), NavigationItemPosition.BOTTOM)
         self.accountModel.changed.connect(self._refreshAccountNavigation)
         self.passportModel.changed.connect(self._refreshAccountNavigation)
+        self.passportModel.signedOut.connect(self._passportSignedOut)
         self.stackedWidget.addWidget(self.accountsInterface)
         self._refreshAccountNavigation()
 
@@ -785,6 +786,14 @@ class MainWindow(FluentWindow):
         """启动完整运行任务"""
         from tasks.base.tasks import start_task
         start_task("main")
+
+    def _passportSignedOut(self, passport):
+        """Found once per sign-in (it's marked expired then), so this says it once."""
+        tray = getattr(self, "tray_icon", None)
+        if isinstance(tray, QSystemTrayIcon) and tray.isVisible():
+            name = getattr(passport, "nickname", "") or ("HoYoLAB" if getattr(passport, "server", "") == "global" else tr("米游社"))
+            tray.showMessage(tr("登录已失效"), tr("「{name}」的登录已失效，请打开账号页重新登录").format(name=name),
+                             QSystemTrayIcon.MessageIcon.Warning, 8000)
 
     def _accountLink(self, uid, server):
         """What a game account's Miyoushe link adds (avatar, nickname, level), honouring its link setting."""

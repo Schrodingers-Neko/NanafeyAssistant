@@ -594,6 +594,13 @@ the official release.
    3. **Keeping sign-ins alive.** Refresh by expiry instead of age (web cookies from the stoken when they
       lapse); "sign in again" once, with a notification, when the stoken itself is refused; SMS-code sign-in
       for Miyoushe as a second way in.
+      **Done (2026-12-02), as sign-in step (d).** `module/hoyo/session.refresh` (no Qt, for the check-in task
+      later too): the saved web cookies are tried first (loading the profile and roles proves them); only if
+      they're refused (-100, -1004, ±10001) does it get new ones from the stoken, through the sign-in's own
+      server (HoYoLAB or Miyoushe); only if the stoken is refused too is it `SignedOut`. `PassportModel` marks
+      that sign-in expired once, emits `signedOut` (the window shows a tray notice, the Accounts page a
+      message) and doesn't try it again; its row shows 重新登录, which opens the dialog on its server. Profiles
+      are reloaded every 12 h, checked at start and every 3 h while Nanafey runs. SMS sign-in: step (b).
    4. **Automated daily check-ins (spike S9), for later.** Two kinds, both per sign-in, both able to run
       unattended. Added 2026-12-01 at the user's request, modelled on Fufu (`Services/Checkin`: per-account
       options, a list of supported games, "check in every sign-in", request pacing).

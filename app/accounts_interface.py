@@ -74,6 +74,7 @@ class AccountsInterface(QWidget):
         self.panel.passports.signInClicked.connect(lambda: self.signInPassport())
         self.panel.passports.refreshClicked.connect(self.passports.refresh)
         self.panel.passports.signOutClicked.connect(self.signOutPassport)
+        self.panel.passports.signInAgainClicked.connect(lambda server: self.signInPassport(server))
         self.detail = AccountDetail(self)
         self._connectDetail()
         self.body = QWidget(self)
@@ -423,7 +424,8 @@ class AccountsInterface(QWidget):
 
     def _passportFailed(self, message):
         if message == "expired":
-            InfoBar.warning(tr("米游社"), tr("米游社登录已失效，请在账号页重新扫码登录"), duration=6000, parent=self.window_)
+            InfoBar.warning(tr("米游社 / HoYoLAB"), tr("有一个登录已失效，请在账号页点「重新登录」"), duration=6000,
+                            parent=self.window_)
         else:
             InfoBar.error(tr("米游社"), tr("刷新米游社资料失败：{error}").format(error=message), duration=5000,
                           parent=self.window_)

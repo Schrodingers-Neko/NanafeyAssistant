@@ -11,15 +11,15 @@ from datetime import datetime, timedelta
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal, Slot
 from PySide6.QtGui import QPixmap
 
-from module.hoyo import client
+from module.hoyo import client, session
 from module.hoyo.store import PassportStore
 from module.logger import log
 
 GAME_BIZ = {"cn": "abc_cn", "global": "abc_global"}
-REFRESH_AFTER = timedelta(hours=12)
+REFRESH_AFTER = timedelta(hours=12)     # Profile and roles are loaded again after this long
+CHECK_EVERY_MS = 3 * 60 * 60 * 1000     # While Nanafey runs, look for sign-ins due a refresh this often
 RETRY_AFTER_MS = 15_000     # One more try after a network error before telling the user
-# Miyoushe's answers when the stoken itself is no longer accepted: the user has to sign in again.
-SIGNED_OUT_CODES = (-100, -1004, -3101, -10001, 10001)
+SIGNED_OUT_CODES = session.SIGNED_OUT_CODES
 
 
 class _Signals(QObject):
@@ -61,6 +61,7 @@ def network_enabled():
 class PassportModel(QObject):
     changed = Signal()
     failed = Signal(str)        # A user-facing message for a refresh or sign-in that went wrong
+    signedOut = Signal(object)  # A passport whose stoken stopped working; emitted once, when that's found
 
     def __init__(self, parent=None, *, store=None, send=None):
         super().__init__(parent)
@@ -71,8 +72,12 @@ class PassportModel(QObject):
         self._jobs = set()
         self.busy = set()       # Passport ids with a refresh or sign-out running
         self.reload()
+        self.checkTimer = QTimer(self)
+        self.checkTimer.setInterval(CHECK_EVERY_MS)
+        self.checkTimer.timeout.connect(self._refreshStale)
         if network_enabled():
             QTimer.singleShot(1500, self._refreshStale)
+            self.checkTimer.start()
 
     # ── Reading ─────────────────────────────────────────────────────────────
 
@@ -168,23 +173,6 @@ class PassportModel(QObject):
                         self.changed.emit()
             self._run(work, done)
 
-    def _fetchAll(self, server, tokens):
-        """Web tokens, profile and roles for a passport, saved. Runs on the thread pool."""
-        device = self.store.device()
-        send = self._send
-        if server == "global":  # HoYoLAB: its own account server and community APIs
-            from module.hoyo import hoyolab
-            tokens = hoyolab.exchange_web_tokens(device, tokens, send=send)
-            self.store.save(server, tokens)
-            profile = hoyolab.profile(device, tokens, send=send)
-            roles = hoyolab.roles(device, tokens, send=send)
-            return self.store.save(server, tokens, profile, roles)
-        tokens = client.exchange_web_tokens(device, tokens, send=send)
-        self.store.save(server, tokens)
-        profile = client.profile(tokens, send=send)
-        roles = client.roles(tokens, send=send)
-        return self.store.save(server, tokens, profile, roles)
-
     def finish_sign_in(self, server, tokens):
         """After the QR code was confirmed: save the sign-in now (the user is done), then load the web
         tokens, profile and roles in the background. Miyoushe can take a while from abroad."""
@@ -194,22 +182,24 @@ class PassportModel(QObject):
         return passport
 
     def refresh(self, pid, *, quiet=False, retried=False):
+        """Profile and roles again, with new web cookies only if the saved ones lapsed (module.hoyo.session)."""
         passport = self.store.get(pid)
-        tokens = self.store.tokens(pid)
-        if passport is None or tokens is None or pid in self.busy:
+        if passport is None or pid in self.busy or self.store.tokens(pid) is None:
             return
         self.busy.add(pid)
         self.changed.emit()
+        store, send = self.store, self._send
 
         def work():
-            return self._fetchAll(passport.server, tokens)
+            return session.refresh(store, pid, send=send, log=log)
 
         def finished(_result, error):
             self.busy.discard(pid)
-            if isinstance(error, client.HoyoError) and error.code in SIGNED_OUT_CODES:
+            if isinstance(error, session.SignedOut):
                 self.store.mark_expired(pid)
-                log.warning(f"米游社登录已失效，需要重新扫码：{error}")
+                log.warning(f"米游社 / HoYoLAB 登录已失效，需要重新登录：{error}")
                 self.failed.emit("expired")
+                self.signedOut.emit(self.store.get(pid) or passport)
             elif error is not None and is_network_error(error) and not retried:
                 log.info(f"读取米游社资料遇到网络问题，{RETRY_AFTER_MS // 1000} 秒后重试：{error}")
                 self.busy.add(pid)  # Still loading, as far as the user is concerned.

@@ -128,17 +128,27 @@ def test_the_card_lists_sign_ins_with_their_role_and_signs_out(qtbot, passports)
 def test_a_sign_in_miyoushe_no_longer_accepts_is_marked_expired(qtbot, passports):
     passports.save("cn", TOKENS, client.Profile("10001", "测试昵称", ""), [ROLE])
     refused = {"retcode": -100, "message": "登录失效"}
-    server = Server({client.COOKIE_TOKEN_BY_STOKEN: refused, client.LTOKEN_BY_STOKEN: refused,
-                     client.WEB_QR_CREATE: refused})
+    server = Server({client.USER_FULL_INFO: refused,  # The saved cookies first: refused…
+                     client.COOKIE_TOKEN_BY_STOKEN: refused, client.LTOKEN_BY_STOKEN: refused,
+                     client.WEB_QR_CREATE: refused})  # …then the stoken itself.
     model = PassportModel(store=passports, send=server)
     card = PassportCard(model)
     qtbot.addWidget(card)
+    signed_out = []
+    model.signedOut.connect(signed_out.append)
     with qtbot.waitSignal(model.failed, timeout=3000) as failed:
         model.refresh("cn_10001")
-    assert failed.args == ["expired"]
+    assert failed.args == ["expired"] and [p.id for p in signed_out] == ["cn_10001"]
     assert model.passports()[0].status == "expired"
-    assert card.rows[0].lineLabel.text() == "登录已失效，请重新扫码登录"
-    assert not card.rows[0].refreshButton.isEnabled()
+    row = card.rows[0]
+    assert row.lineLabel.text() == "登录已失效，请重新登录"
+    assert row.refreshButton.isHidden() and not row.signInButton.isHidden()
+    asked = []
+    card.signInAgainClicked.connect(asked.append)
+    row.signInButton.click()
+    assert asked == ["cn"]
+    model._refreshStale()  # An expired sign-in isn't tried again (and not announced again).
+    assert not model.busy and len(signed_out) == 1
 
 
 def test_linked_accounts_paint_the_miyoushe_avatar(qtbot, passports, monkeypatch):
@@ -356,3 +366,22 @@ def test_signing_in_to_hoyolab_with_an_email_check(qtbot, passports, parent):
     assert signed[0].id == "global_20001" and page.passwordEdit.text() == ""
     qtbot.waitUntil(lambda: not model.busy, timeout=5000)
     assert model.passports()[0].nickname == "Traveler" and model.passports()[0].server == "global"
+
+
+def test_a_refresh_keeps_working_cookies_and_only_renews_lapsed_ones(qtbot, passports):
+    passports.save("cn", TOKENS, client.Profile("10001", "旧昵称", ""), [ROLE])
+    profile = ok({"user_info": {"uid": "10001", "nickname": "新昵称"}})
+    roles = SIGNED_IN[client.GAME_ROLES]
+    server = Server({client.USER_FULL_INFO: profile, client.GAME_ROLES: roles})  # No exchange answers at all.
+    model = PassportModel(store=passports, send=server)
+    model.refresh("cn_10001")
+    qtbot.waitUntil(lambda: not model.busy and model.passports()[0].nickname == "新昵称", timeout=3000)
+    assert client.COOKIE_TOKEN_BY_STOKEN not in server.asked  # The saved cookies still worked.
+    lapsed = Server({client.USER_FULL_INFO: [{"retcode": -100, "message": "登录失效"}, profile],
+                     client.GAME_ROLES: roles,
+                     client.COOKIE_TOKEN_BY_STOKEN: ok({"uid": "10001", "cookie_token": "ct2"}),
+                     client.LTOKEN_BY_STOKEN: ok({"ltoken": "lt2"})})
+    model._send = lapsed
+    model.refresh("cn_10001")
+    qtbot.waitUntil(lambda: not model.busy and passports.tokens("cn_10001").cookie_token == "ct2", timeout=3000)
+    assert lapsed.asked.count(client.COOKIE_TOKEN_BY_STOKEN) == 1 and model.passports()[0].status == "ok"

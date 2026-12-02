@@ -5,7 +5,7 @@ in its "…" menu. The section's header has the QR sign-in link.
 """
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
-from qfluentwidgets import (Action, CaptionLabel, FluentIcon, RoundMenu, StrongBodyLabel, TransparentPushButton,
+from qfluentwidgets import (Action, CaptionLabel, FluentIcon, PushButton, RoundMenu, StrongBodyLabel, TransparentPushButton,
                             TransparentToolButton)
 
 from app.pages.common import popup_menu, secondary
@@ -30,6 +30,7 @@ def role_text(model, passport):
 class PassportRow(QWidget):
     refreshClicked = Signal(str)
     signOutClicked = Signal(str)
+    signInAgainClicked = Signal(str)    # The server ("cn" / "global") to sign in to again
 
     def __init__(self, model, passport, parent=None):
         super().__init__(parent)
@@ -40,7 +41,7 @@ class PassportRow(QWidget):
         server = tr(SERVER_NAMES.get(passport.server, passport.server))
         self.lineLabel = secondary(CaptionLabel(self))
         if passport.status == "expired":
-            self.lineLabel.setText(tr("登录已失效，请重新扫码登录"))
+            self.lineLabel.setText(tr("登录已失效，请重新登录"))
             self.lineLabel.setStyleSheet(f"color: {ERROR_COLOR};")
         elif passport.id in model.busy:
             self.lineLabel.setText(f"{server} · " + tr("正在读取米游社资料…"))
@@ -58,6 +59,12 @@ class PassportRow(QWidget):
         self.refreshButton.setToolTip(tr("刷新头像、昵称和角色"))
         self.refreshButton.setEnabled(passport.id not in model.busy and passport.status == "ok")
         self.refreshButton.clicked.connect(lambda: self.refreshClicked.emit(passport.id))
+        self.signInButton = PushButton(tr("重新登录"), self)
+        self.signInButton.setFixedHeight(28)
+        self.signInButton.clicked.connect(lambda: self.signInAgainClicked.emit(passport.server))
+        expired = passport.status == "expired"
+        self.signInButton.setVisible(expired)
+        self.refreshButton.setVisible(not expired)
         self.moreButton = TransparentToolButton(FluentIcon.MORE, self)
         self.moreButton.setFixedSize(30, 30)
         self.moreButton.clicked.connect(self._openMenu)
@@ -67,6 +74,7 @@ class PassportRow(QWidget):
         row.addWidget(self.avatar, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addLayout(text, 1)
         row.addWidget(self.refreshButton)
+        row.addWidget(self.signInButton)
         row.addWidget(self.moreButton)
 
     def _openMenu(self):
@@ -83,6 +91,7 @@ class PassportSection(QWidget):
     signInClicked = Signal()
     refreshClicked = Signal(str)
     signOutClicked = Signal(str)
+    signInAgainClicked = Signal(str)
 
     def __init__(self, model, parent=None):
         super().__init__(parent)
@@ -125,5 +134,6 @@ class PassportSection(QWidget):
             row = PassportRow(self.model, passport, self)
             row.refreshClicked.connect(self.refreshClicked)
             row.signOutClicked.connect(self.signOutClicked)
+            row.signInAgainClicked.connect(self.signInAgainClicked)
             self.rowsLayout.addWidget(row)
             self.rows.append(row)

@@ -525,35 +525,39 @@ msgstr ""
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr ""
 
-#: app/accounts/passport_card.py:43
-msgid "登录已失效，请重新扫码登录"
+#: app/accounts/passport_card.py:44
+msgid "登录已失效，请重新登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:46
+#: app/accounts/passport_card.py:47
 msgid "正在读取米游社资料…"
 msgstr ""
 
-#: app/accounts/passport_card.py:48
+#: app/accounts/passport_card.py:49
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr ""
 
-#: app/accounts/passport_card.py:58
+#: app/accounts/passport_card.py:59
 msgid "刷新头像、昵称和角色"
 msgstr ""
 
-#: app/accounts/passport_card.py:77
+#: app/accounts/passport_card.py:62
+msgid "重新登录"
+msgstr ""
+
+#: app/accounts/passport_card.py:85
 msgid "退出登录…"
 msgstr ""
 
-#: app/accounts/passport_card.py:120
+#: app/accounts/passport_card.py:129
 msgid "米游社 / HoYoLAB 登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:121
+#: app/accounts/passport_card.py:130
 msgid "登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:122
+#: app/accounts/passport_card.py:131
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr ""
 
@@ -813,131 +817,135 @@ msgstr ""
 msgid "调整顺序"
 msgstr ""
 
-#: app/accounts_interface.py:128
+#: app/accounts_interface.py:129
 msgid "账号密码"
 msgstr ""
 
-#: app/accounts_interface.py:130
+#: app/accounts_interface.py:131
 msgid "自动填写"
 msgstr ""
 
-#: app/accounts_interface.py:133
+#: app/accounts_interface.py:134
 msgid "刷新时间"
 msgstr ""
 
-#: app/accounts_interface.py:141
+#: app/accounts_interface.py:142
 msgid "每个角色有自己的任务方案，多个账号可以轮流运行"
 msgstr ""
 
-#: app/accounts_interface.py:143
+#: app/accounts_interface.py:144
 msgid "轮流运行全部"
 msgstr ""
 
-#: app/accounts_interface.py:144
+#: app/accounts_interface.py:145
 msgid "更多"
 msgstr ""
 
-#: app/accounts_interface.py:145
+#: app/accounts_interface.py:146
 msgid "登录米游社（国服）"
 msgstr ""
 
-#: app/accounts_interface.py:145
+#: app/accounts_interface.py:146
 msgid "登录 HoYoLAB（国际服）"
 msgstr ""
 
-#: app/accounts_interface.py:146
+#: app/accounts_interface.py:147
 msgid "从当前游戏登录导入"
 msgstr ""
 
-#: app/accounts_interface.py:146
+#: app/accounts_interface.py:147
 msgid "从另一个游戏客户端导入…"
 msgstr ""
 
-#: app/accounts_interface.py:153
+#: app/accounts_interface.py:154
 msgid "清除游戏登录信息…"
 msgstr ""
 
-#: app/accounts_interface.py:195
+#: app/accounts_interface.py:196
 msgid "游戏当前登录"
 msgstr ""
 
-#: app/accounts_interface.py:259
+#: app/accounts_interface.py:260
 msgid "操作没有完成，详情见日志"
 msgstr ""
 
-#: app/accounts_interface.py:284
+#: app/accounts_interface.py:285
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr ""
 
-#: app/accounts_interface.py:294
+#: app/accounts_interface.py:295
 msgid "登录已保存"
 msgstr ""
 
-#: app/accounts_interface.py:298
+#: app/accounts_interface.py:299
 msgid "选择游戏客户端"
 msgstr ""
 
-#: app/accounts_interface.py:308
+#: app/accounts_interface.py:309
 msgid "清除游戏登录信息"
 msgstr ""
 
-#: app/accounts_interface.py:308
+#: app/accounts_interface.py:309
 msgid "游戏登录信息和设置已清除"
 msgstr ""
 
-#: app/accounts_interface.py:334
+#: app/accounts_interface.py:335
 msgid "游戏登录快照"
 msgstr ""
 
-#: app/accounts_interface.py:343
+#: app/accounts_interface.py:344
 msgid "已加密保存"
 msgstr ""
 
-#: app/accounts_interface.py:356
+#: app/accounts_interface.py:357
 msgid "账号已删除"
 msgstr ""
 
-#: app/accounts_interface.py:364
+#: app/accounts_interface.py:365
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr ""
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:387
 msgid "已添加账号"
 msgstr ""
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:387
 msgid "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
 msgstr ""
 
-#: app/accounts_interface.py:389
+#: app/accounts_interface.py:390
 msgid "可以在「任务」页为它设置任务"
 msgstr ""
 
-#: app/accounts_interface.py:403
+#: app/accounts_interface.py:404
 msgid "关联到「{name}」"
 msgstr ""
 
-#: app/accounts_interface.py:409
+#: app/accounts_interface.py:410
 msgid "按 UID 自动关联"
 msgstr ""
 
-#: app/accounts_interface.py:413
+#: app/accounts_interface.py:414
 msgid "不关联"
 msgstr ""
 
-#: app/accounts_interface.py:418
+#: app/accounts_interface.py:419
 msgid "扫码登录另一个米游社账号"
 msgstr ""
 
-#: app/accounts_interface.py:422
+#: app/accounts_interface.py:423
 msgid "米游社关联"
 msgstr ""
 
-#: app/accounts_interface.py:426
-msgid "米游社登录已失效，请在账号页重新扫码登录"
+#: app/accounts_interface.py:427
+msgid "米游社 / HoYoLAB"
 msgstr ""
 
-#: app/accounts_interface.py:428
+#: app/accounts_interface.py:427
+msgid "有一个登录已失效，请在账号页点「重新登录」"
+msgstr ""
+
+#: app/accounts_interface.py:430
 msgid "刷新米游社资料失败：{error}"
 msgstr ""
 
@@ -4060,139 +4068,143 @@ msgstr ""
 msgid "流程编排"
 msgstr ""
 
-#: app/main_window.py:534
+#: app/main_window.py:535
 msgid "设置"
 msgstr ""
 
-#: app/main_window.py:577
+#: app/main_window.py:578
 msgid "显示主界面"
 msgstr ""
 
-#: app/main_window.py:582
+#: app/main_window.py:583
 msgid "完整运行"
 msgstr ""
 
-#: app/main_window.py:587
+#: app/main_window.py:588
 msgid "启动游戏"
 msgstr ""
 
-#: app/main_window.py:646
+#: app/main_window.py:647
 msgid "无法打开首次配置向导"
 msgstr ""
 
-#: app/main_window.py:665
+#: app/main_window.py:666
 msgid "无法保存设置"
 msgstr ""
 
-#: app/main_window.py:667
+#: app/main_window.py:668
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr ""
 
-#: app/main_window.py:754
+#: app/main_window.py:755
 msgid "桌面分身运行中"
 msgstr ""
 
-#: app/main_window.py:755
+#: app/main_window.py:756
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr ""
 
-#: app/main_window.py:767
+#: app/main_window.py:768
 msgid "请先停止当前任务后再启动新任务"
 msgstr ""
 
-#: app/main_window.py:838
+#: app/main_window.py:795
+msgid "「{name}」的登录已失效，请打开账号页重新登录"
+msgstr ""
+
+#: app/main_window.py:847
 msgid "正在使用「{name}」"
 msgstr ""
 
-#: app/main_window.py:879
+#: app/main_window.py:888
 msgid "请先结束主桌面的任务再连接分身"
 msgstr ""
 
-#: app/main_window.py:932
+#: app/main_window.py:941
 msgid "桌面分身（运行中）"
 msgstr ""
 
-#: app/main_window.py:940
+#: app/main_window.py:949
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr ""
 
-#: app/main_window.py:941
+#: app/main_window.py:950
 msgid "打开分身窗口"
 msgstr ""
 
-#: app/main_window.py:1011
+#: app/main_window.py:1020
 msgid "搜索功能、设置、帮助"
 msgstr ""
 
-#: app/main_window.py:1012
+#: app/main_window.py:1021
 msgid "搜索（Ctrl+K）"
 msgstr ""
 
-#: app/main_window.py:1066
+#: app/main_window.py:1075
 msgid "更新成功"
 msgstr ""
 
-#: app/main_window.py:1089
+#: app/main_window.py:1098
 msgid "语言切换失败"
 msgstr ""
 
-#: app/main_window.py:1210
+#: app/main_window.py:1219
 msgid "配置已更新"
 msgstr ""
 
-#: app/main_window.py:1211
+#: app/main_window.py:1220
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr ""
 
-#: app/main_window.py:1222
+#: app/main_window.py:1231
 msgid "配置加载失败"
 msgstr ""
 
-#: app/main_window.py:1303
+#: app/main_window.py:1312
 msgid "程序已最小化到托盘"
 msgstr ""
 
-#: app/main_window.py:1400
+#: app/main_window.py:1409
 msgid "启动失败"
 msgstr ""
 
-#: app/main_window.py:1400
+#: app/main_window.py:1409
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr ""
 
-#: app/main_window.py:1405
+#: app/main_window.py:1414
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr ""
 
-#: app/main_window.py:1417
+#: app/main_window.py:1426
 msgid "游戏已在运行"
 msgstr ""
 
-#: app/main_window.py:1418
+#: app/main_window.py:1427
 msgid "无需重复启动游戏"
 msgstr ""
 
-#: app/main_window.py:1434
+#: app/main_window.py:1443
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr ""
 
-#: app/main_window.py:1453
+#: app/main_window.py:1462
 msgid "结束游戏？"
 msgstr ""
 
-#: app/main_window.py:1453
+#: app/main_window.py:1462
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr ""
 
-#: app/main_window.py:1476
+#: app/main_window.py:1485
 msgid "启动成功(＾∀＾●)"
 msgstr ""
 
-#: app/main_window.py:1486
+#: app/main_window.py:1495
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr ""
 
-#: app/main_window.py:1487
+#: app/main_window.py:1496
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr ""
 

@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:534
+#: app/main_window.py:535
 msgid "设置"
 msgstr "設定"
 
@@ -46,7 +46,7 @@ msgstr "抽卡紀錄"
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:587
+#: app/main_window.py:588
 msgid "启动游戏"
 msgstr "啟動遊戲"
 
@@ -878,11 +878,11 @@ msgstr ""
 "如果喜歡本專案，可以贊助送作者一杯咖啡☕\n"
 "您的支持就是作者開發和維護專案的動力🚀"
 
-#: app/main_window.py:577
+#: app/main_window.py:578
 msgid "显示主界面"
 msgstr "顯示主介面"
 
-#: app/main_window.py:582
+#: app/main_window.py:583
 msgid "完整运行"
 msgstr "完整運行"
 
@@ -894,31 +894,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任務正在運行"
 
-#: app/main_window.py:767
+#: app/main_window.py:768
 msgid "请先停止当前任务后再启动新任务"
 msgstr "請先停止目前任務後再啟動新任務"
 
-#: app/main_window.py:1210
+#: app/main_window.py:1219
 msgid "配置已更新"
 msgstr "設定已更新"
 
-#: app/main_window.py:1211
+#: app/main_window.py:1220
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "偵測到設定檔變化，已自動重新載入"
 
-#: app/main_window.py:1222
+#: app/main_window.py:1231
 msgid "配置加载失败"
 msgstr "設定載入失敗"
 
-#: app/main_window.py:1476
+#: app/main_window.py:1485
 msgid "启动成功(＾∀＾●)"
 msgstr "啟動成功(＾∀＾●)"
 
-#: app/main_window.py:1400
+#: app/main_window.py:1409
 msgid "启动失败"
 msgstr "啟動失敗"
 
-#: app/main_window.py:1486
+#: app/main_window.py:1495
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "遊戲路徑設定錯誤(╥╯﹏╰╥)"
 
@@ -943,7 +943,7 @@ msgstr "下載成功後，將自動啟動雲·星穹鐵道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在啟動遊戲(❁´◡`❁)"
 
-#: app/main_window.py:1303
+#: app/main_window.py:1312
 msgid "程序已最小化到托盘"
 msgstr "程式已縮小至系統匣"
 
@@ -2707,7 +2707,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1066
+#: app/main_window.py:1075
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -4740,11 +4740,11 @@ msgstr "Fate[UBW]角色聯動躍遷"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光錐聯動躍遷"
 
-#: app/main_window.py:1417
+#: app/main_window.py:1426
 msgid "游戏已在运行"
 msgstr "遊戲已在運行"
 
-#: app/main_window.py:1418
+#: app/main_window.py:1427
 msgid "无需重复启动游戏"
 msgstr "無需重複啟動遊戲"
 
@@ -5075,7 +5075,7 @@ msgstr "執行完成（＾∀＾●）"
 msgid "执行出错"
 msgstr "執行發生錯誤"
 
-#: app/main_window.py:1089
+#: app/main_window.py:1098
 msgid "语言切换失败"
 msgstr "語言切換失敗"
 
@@ -5995,7 +5995,7 @@ msgstr "重新連線"
 msgid "隐藏"
 msgstr "隱藏"
 
-#: app/main_window.py:879
+#: app/main_window.py:888
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "請先結束主桌面的任務再連線至分身"
 
@@ -6101,23 +6101,23 @@ msgstr "隱藏視窗"
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "這是執行在桌面分身中的小助手。分身內固定使用前景模式，不調整畫質和解析度，也不執行任務完成後的關機等操作"
 
-#: app/main_window.py:932
+#: app/main_window.py:941
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（執行中）"
 
-#: app/main_window.py:754
+#: app/main_window.py:755
 msgid "桌面分身运行中"
 msgstr "桌面分身執行中"
 
-#: app/main_window.py:940
+#: app/main_window.py:949
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任務、排程和設定已交給分身內的小助手。為避免衝突，主介面暫停操作，登出分身後自動恢復。"
 
-#: app/main_window.py:755
+#: app/main_window.py:756
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主介面暫停期間無法啟動任務，請在分身內的小助手中執行"
 
-#: app/main_window.py:941
+#: app/main_window.py:950
 msgid "打开分身窗口"
 msgstr "開啟分身視窗"
 
@@ -6971,7 +6971,7 @@ msgstr "星神★阿哈·群星樂透"
 msgid "这会清除该游戏的登录信息和画质、分辨率等设置。确定继续吗？"
 msgstr "這會清除該遊戲的登入資訊以及畫質、解析度等設定。確定要繼續嗎？"
 
-#: app/accounts_interface.py:308
+#: app/accounts_interface.py:309
 msgid "游戏登录信息和设置已清除"
 msgstr "已清除遊戲登入資訊和設定"
 
@@ -9123,7 +9123,7 @@ msgstr "換個說法試試：{words}"
 msgid "搜索「{query}」"
 msgstr "搜尋「{query}」"
 
-#: app/main_window.py:1011
+#: app/main_window.py:1020
 msgid "搜索功能、设置、帮助"
 msgstr "搜尋功能、設定、幫助"
 
@@ -9135,7 +9135,7 @@ msgstr "搜尋設定"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜尋設定、任務、幫助和工具"
 
-#: app/main_window.py:1012
+#: app/main_window.py:1021
 msgid "搜索（Ctrl+K）"
 msgstr "搜尋（Ctrl+K）"
 
@@ -9304,7 +9304,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "隨時停止、暫停任務或切換自動對話的全域性快捷鍵，小助手在後臺時也能用。"
 
-#: app/main_window.py:1487
+#: app/main_window.py:1496
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "請在「設定 → 執行方式 → 遊戲路徑」中選擇正確的遊戲檔案"
 
@@ -10187,11 +10187,11 @@ msgstr "今日未執行"
 msgid "今日部分完成"
 msgstr "今日部分完成"
 
-#: app/accounts_interface.py:146
+#: app/accounts_interface.py:147
 msgid "从另一个游戏客户端导入…"
 msgstr "從另一個遊戲客戶端匯入…"
 
-#: app/accounts_interface.py:146
+#: app/accounts_interface.py:147
 msgid "从当前游戏登录导入"
 msgstr "從目前遊戲登入匯入"
 
@@ -10257,7 +10257,7 @@ msgstr "修改暱稱"
 msgid "停止整轮；箭头里可以只跳过当前账号"
 msgstr "停止整輪；箭頭裡可以只跳過目前帳號"
 
-#: app/accounts_interface.py:284
+#: app/accounts_interface.py:285
 msgid "先添加至少一个账号，再打开多账号轮流"
 msgstr "先新增至少一個帳號，再開啟多帳號輪流"
 
@@ -10352,7 +10352,7 @@ msgstr "刪除帳號"
 msgid "删除账号…"
 msgstr "刪除帳號…"
 
-#: app/accounts_interface.py:133
+#: app/accounts_interface.py:134
 msgid "刷新时间"
 msgstr "重置時間"
 
@@ -10477,7 +10477,7 @@ msgstr "已切換檢視的帳號，下次執行時切換登入"
 msgid "已切换登录"
 msgstr "已切換登入"
 
-#: app/accounts_interface.py:343
+#: app/accounts_interface.py:344
 msgid "已加密保存"
 msgstr "已加密儲存"
 
@@ -10584,7 +10584,7 @@ msgstr "指定的帳號不可用，計畫將跳過"
 msgid "推送通知"
 msgstr "推播通知"
 
-#: app/accounts_interface.py:259
+#: app/accounts_interface.py:260
 msgid "操作没有完成，详情见日志"
 msgstr "操作沒有完成，詳情請見日誌"
 
@@ -10604,7 +10604,7 @@ msgstr "時間未知"
 msgid "昨天"
 msgstr "昨天"
 
-#: app/accounts_interface.py:144
+#: app/accounts_interface.py:145
 msgid "更多"
 msgstr "更多"
 
@@ -10733,11 +10733,11 @@ msgstr "清除"
 msgid "清除保存的密码"
 msgstr "清除儲存的密碼"
 
-#: app/accounts_interface.py:308
+#: app/accounts_interface.py:309
 msgid "清除游戏登录信息"
 msgstr "清除遊戲登入資訊"
 
-#: app/accounts_interface.py:153
+#: app/accounts_interface.py:154
 msgid "清除游戏登录信息…"
 msgstr "清除遊戲登入資訊…"
 
@@ -10765,7 +10765,7 @@ msgstr "遊戲或任務仍在執行，請結束後再切換登入"
 msgid "游戏每日刷新时间"
 msgstr "遊戲每日重置時間"
 
-#: app/accounts_interface.py:334
+#: app/accounts_interface.py:335
 msgid "游戏登录快照"
 msgstr "遊戲登入快照"
 
@@ -10785,7 +10785,7 @@ msgstr "獨立方案沿用共享方案，只儲存這個帳號修改過的設定
 msgid "用时 {time}"
 msgstr "用時 {time}"
 
-#: app/accounts/passport_card.py:121
+#: app/accounts/passport_card.py:130
 msgid "登录"
 msgstr "登入"
 
@@ -10793,7 +10793,7 @@ msgstr "登入"
 msgid "登录信息写入失败"
 msgstr "登入資訊寫入失敗"
 
-#: app/accounts_interface.py:294
+#: app/accounts_interface.py:295
 msgid "登录已保存"
 msgstr "登入已儲存"
 
@@ -10848,7 +10848,7 @@ msgstr "編輯定時計畫"
 msgid "编辑此账号的任务"
 msgstr "編輯此帳號的任務"
 
-#: app/accounts_interface.py:130
+#: app/accounts_interface.py:131
 msgid "自动填写"
 msgstr "自動填寫"
 
@@ -10864,7 +10864,7 @@ msgstr "警告和錯誤"
 msgid "计划未能启动，请查看运行日志"
 msgstr "計畫未能啟動，請檢視執行日誌"
 
-#: app/main_window.py:1434
+#: app/main_window.py:1443
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "請為這個帳號設定同一伺服器的遊戲路徑"
 
@@ -10904,7 +10904,7 @@ msgstr "帳號和客戶端伺服器不符"
 msgid "账号和密码都需要填写"
 msgstr "帳號和密碼都需要填寫"
 
-#: app/accounts_interface.py:128
+#: app/accounts_interface.py:129
 msgid "账号密码"
 msgstr "帳號密碼"
 
@@ -10912,7 +10912,7 @@ msgstr "帳號密碼"
 msgid "账号密码自动填写"
 msgstr "帳號密碼自動填寫"
 
-#: app/accounts_interface.py:356
+#: app/accounts_interface.py:357
 msgid "账号已删除"
 msgstr "帳號已刪除"
 
@@ -10948,7 +10948,7 @@ msgstr "跟隨設定（{hour}:00）"
 msgid "跳过当前账号"
 msgstr "跳過目前帳號"
 
-#: app/accounts_interface.py:143
+#: app/accounts_interface.py:144
 msgid "轮流运行全部"
 msgstr "輪流執行全部"
 
@@ -11038,7 +11038,7 @@ msgstr "退出遊戲"
 msgid "选择…"
 msgstr "選擇…"
 
-#: app/accounts_interface.py:298
+#: app/accounts_interface.py:299
 msgid "选择游戏客户端"
 msgstr "選擇遊戲客戶端"
 
@@ -11241,7 +11241,7 @@ msgstr "僅支援清體力、每日實訓、領取獎勵和歷戰餘響"
 msgid "只有 Windows 通知"
 msgstr "僅 Windows 通知"
 
-#: app/main_window.py:667
+#: app/main_window.py:668
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「設定 › 高階」重新開啟精靈"
 
@@ -11403,7 +11403,7 @@ msgstr "支援全部任務。可在前景執行，也能設為背景執行，同
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:665
+#: app/main_window.py:666
 msgid "无法保存设置"
 msgstr "無法儲存設定"
 
@@ -11411,7 +11411,7 @@ msgstr "無法儲存設定"
 msgid "无法保存设置：{error}"
 msgstr "無法儲存設定：{error}"
 
-#: app/main_window.py:646
+#: app/main_window.py:647
 msgid "无法打开首次配置向导"
 msgstr "無法開啟首次設定精靈"
 
@@ -12582,7 +12582,7 @@ msgstr "暫停預先下載"
 msgid "预下载 {version}"
 msgstr "預先下載 {version}"
 
-#: app/main_window.py:1405
+#: app/main_window.py:1414
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修復遊戲檔案，完成後再啟動遊戲"
 
@@ -12728,11 +12728,11 @@ msgstr "HNAUnlocker 未套用 · 點擊套用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "遊戲正在執行，但 HNAUnlocker 沒有附加到遊戲"
 
-#: app/main_window.py:1453
+#: app/main_window.py:1462
 msgid "结束游戏？"
 msgstr "結束遊戲？"
 
-#: app/main_window.py:1453
+#: app/main_window.py:1462
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "將關閉正在執行的遊戲，未儲存的進度可能會遺失。"
 
@@ -12776,7 +12776,7 @@ msgstr "正在更新 HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "正在把 HNAUnlocker 更新到 Nanafey 附帶的版本"
 
-#: app/main_window.py:1400
+#: app/main_window.py:1409
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "正在更新 HNAUnlocker，完成後再啟動遊戲"
 
@@ -12829,11 +12829,10 @@ msgstr "另有 {count} 個角色"
 msgid "未读取到昵称"
 msgstr "未讀取到暱稱"
 
-#: app/accounts/passport_card.py:43
 msgid "登录已失效，请重新扫码登录"
 msgstr "登入已失效，請重新掃碼登入"
 
-#: app/accounts/passport_card.py:58
+#: app/accounts/passport_card.py:59
 msgid "刷新头像、昵称和角色"
 msgstr "重新整理頭像、暱稱和角色"
 
@@ -12897,11 +12896,10 @@ msgstr "登入已儲存，但讀取資料失敗：{error}"
 msgid "已登录「{name}」"
 msgstr "已登入「{name}」"
 
-#: app/accounts_interface.py:426
 msgid "米游社登录已失效，请在账号页重新扫码登录"
 msgstr "米遊社登入已失效，請在帳號頁重新掃碼登入"
 
-#: app/accounts_interface.py:428
+#: app/accounts_interface.py:430
 msgid "刷新米游社资料失败：{error}"
 msgstr "重新整理米遊社資料失敗：{error}"
 
@@ -12909,11 +12907,11 @@ msgstr "重新整理米遊社資料失敗：{error}"
 msgid "米游社用户"
 msgstr "米遊社使用者"
 
-#: app/accounts/passport_card.py:46
+#: app/accounts/passport_card.py:47
 msgid "正在读取米游社资料…"
 msgstr "正在讀取米遊社資料…"
 
-#: app/accounts/passport_card.py:48
+#: app/accounts/passport_card.py:49
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "資料沒有讀取成功，點右側重新整理重試"
 
@@ -12921,7 +12919,7 @@ msgstr "資料沒有讀取成功，點右側重新整理重試"
 msgid "无法保存登录：{error}"
 msgstr "無法儲存登入：{error}"
 
-#: app/accounts_interface.py:364
+#: app/accounts_interface.py:365
 msgid "已登录，正在读取头像、昵称和角色"
 msgstr "已登入，正在讀取頭像、暱稱和角色"
 
@@ -13027,14 +13025,14 @@ msgstr "開啟後，定時執行會依次執行每個帳號"
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr "{count} 個《崩壞：因緣精靈》角色"
 
-#: app/accounts/passport_card.py:77
+#: app/accounts/passport_card.py:85
 msgid "退出登录…"
 msgstr "登出…"
 
 msgid "米游社登录"
 msgstr "米遊社登入"
 
-#: app/accounts/passport_card.py:122
+#: app/accounts/passport_card.py:131
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr "登入後顯示頭像和暱稱，並按 UID 找到你的角色"
 
@@ -13083,38 +13081,38 @@ msgstr "管理帳號"
 msgid "每个账号有自己的登录和任务方案"
 msgstr "每個帳號有自己的登入和任務方案"
 
-#: app/accounts_interface.py:195
+#: app/accounts_interface.py:196
 msgid "游戏当前登录"
 msgstr "遊戲目前登入"
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:387
 msgid "已添加账号"
 msgstr "已新增帳號"
 
 msgid "在游戏里登录这个账号并进入游戏后，回到这里点「保存」保存它的登录"
 msgstr "在遊戲裡登入這個帳號並進入遊戲後，回到這裡點「儲存」儲存它的登入"
 
-#: app/accounts_interface.py:403
+#: app/accounts_interface.py:404
 msgid "关联到「{name}」"
 msgstr "關聯到「{name}」"
 
-#: app/accounts_interface.py:409
+#: app/accounts_interface.py:410
 msgid "按 UID 自动关联"
 msgstr "按 UID 自動關聯"
 
-#: app/accounts_interface.py:413
+#: app/accounts_interface.py:414
 msgid "不关联"
 msgstr "不關聯"
 
-#: app/accounts_interface.py:418
+#: app/accounts_interface.py:419
 msgid "扫码登录另一个米游社账号"
 msgstr "掃碼登入另一個米遊社帳號"
 
-#: app/accounts_interface.py:422
+#: app/accounts_interface.py:423
 msgid "米游社关联"
 msgstr "米遊社關聯"
 
-#: app/main_window.py:838
+#: app/main_window.py:847
 msgid "正在使用「{name}」"
 msgstr "正在使用「{name}」"
 
@@ -13433,15 +13431,15 @@ msgstr "從遊戲匯入帳號"
 msgid "导入游戏当前的登录"
 msgstr "匯入遊戲目前的登入"
 
-#: app/accounts_interface.py:141
+#: app/accounts_interface.py:142
 msgid "每个角色有自己的任务方案，多个账号可以轮流运行"
 msgstr "每個角色有自己的任務方案，多個帳號可以輪流執行"
 
-#: app/accounts_interface.py:386
+#: app/accounts_interface.py:387
 msgid "要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"
 msgstr "要切換到這個帳號，先在遊戲裡登入它，再在「切換帳號」中儲存遊戲登入"
 
-#: app/accounts_interface.py:389
+#: app/accounts_interface.py:390
 msgid "可以在「任务」页为它设置任务"
 msgstr "可以在「任務」頁為它設定任務"
 
@@ -13453,7 +13451,7 @@ msgstr "玩國際服？"
 msgid "登录 HoYoLAB"
 msgstr "登入 HoYoLAB"
 
-#: app/accounts/passport_card.py:120
+#: app/accounts/passport_card.py:129
 msgid "米游社 / HoYoLAB 登录"
 msgstr "米遊社 / HoYoLAB 登入"
 
@@ -13487,11 +13485,11 @@ msgstr "簡訊驗證碼登入即將支援。現在可以先用米遊社 App 掃�
 msgid "HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"
 msgstr "HoYoLAB 登入即將支援（帳號和密碼）。國際服的角色要等《崩壞：因緣精靈》國際服上線後才會出現。"
 
-#: app/accounts_interface.py:145
+#: app/accounts_interface.py:146
 msgid "登录米游社（国服）"
 msgstr "登入米遊社（國服）"
 
-#: app/accounts_interface.py:145
+#: app/accounts_interface.py:146
 msgid "登录 HoYoLAB（国际服）"
 msgstr "登入 HoYoLAB（國際服）"
 
@@ -13613,3 +13611,23 @@ msgstr "正在寄送電子郵件驗證碼…"
 #: app/accounts/passport_dialog.py:597
 msgid "正在验证…"
 msgstr "正在驗證…"
+
+#: app/accounts/passport_card.py:44
+msgid "登录已失效，请重新登录"
+msgstr "登入已失效，請重新登入"
+
+#: app/accounts/passport_card.py:62
+msgid "重新登录"
+msgstr "重新登入"
+
+#: app/accounts_interface.py:427
+msgid "米游社 / HoYoLAB"
+msgstr "米遊社 / HoYoLAB"
+
+#: app/accounts_interface.py:427
+msgid "有一个登录已失效，请在账号页点「重新登录」"
+msgstr "有一個登入已失效，請在帳號頁點「重新登入」"
+
+#: app/main_window.py:795
+msgid "「{name}」的登录已失效，请打开账号页重新登录"
+msgstr "「{name}」的登入已失效，請開啟帳號頁重新登入"
