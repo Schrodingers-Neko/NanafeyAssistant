@@ -1,12 +1,14 @@
-"""The Home background: the official HoYoPlay art or the user's own image, plus a blurred copy.
+"""The Home background: the official HoYoPlay art, the user's own image or a folder of them (a slideshow),
+plus a blurred copy.
 
 The window paints the background behind its sidebar, title bar and the Home page; Home's glass panels
 paint the matching part of the blurred copy under a tint, which looks like acrylic without needing the
 system's acrylic effect. Scaled copies are cached per size, since painting happens on every repaint.
 """
 import os
+import random
 
-from PySide6.QtCore import QObject, QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtCore import QObject, QPoint, QRect, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPixmap
 
 from module.config import cfg
@@ -14,11 +16,28 @@ from module.logger import log
 
 # Downscale factor for the cheap blur: shrink, then enlarge smoothly twice.
 _BLUR_SHRINK = 24
+IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".bmp")
+SLIDE_INTERVAL_MS = 5 * 60 * 1000  # A folder background shows its next picture every 5 minutes.
+
+
+def folder_images(folder):
+    """The pictures directly in folder, by name; [] when it can't be read."""
+    try:
+        names = sorted(os.listdir(folder), key=str.casefold)
+    except OSError:
+        return []
+    paths = (os.path.join(folder, name) for name in names if name.lower().endswith(IMAGE_SUFFIXES))
+    return [path for path in paths if os.path.isfile(path)]
 
 
 def custom_path(config=None):
+    """The user's own image, or a folder with pictures in it (a slideshow); "" means the official art."""
     path = (config or cfg).get_value("home_background_path") or ""
-    return path if isinstance(path, str) and os.path.isfile(path) else ""
+    if not isinstance(path, str) or not path:
+        return ""
+    if os.path.isfile(path) or os.path.isdir(path) and folder_images(path):
+        return path
+    return ""
 
 
 def _blur(image: QImage) -> QImage:
@@ -53,6 +72,13 @@ class HomeBackground(QObject):
         self._theme = QImage()
         self._theme_path = ""
         self._overlay = None  # (size key, QPixmap)
+        self._folder = ""  # The slideshow folder, its pictures and the one showing.
+        self._slides = []
+        self._slide = 0
+        self._broken = set()  # Unreadable pictures, warned about once.
+        self._timer = QTimer(self)
+        self._timer.setInterval(SLIDE_INTERVAL_MS)
+        self._timer.timeout.connect(self.next)
 
     @property
     def available(self):
@@ -85,16 +111,51 @@ class HomeBackground(QObject):
             self._overlay = (key, QPixmap.fromImage(scaled))
         return self._overlay[1]
 
+    def _candidates(self):
+        """Images to try in order: the custom one (or the slideshow from its current picture on), then the
+        official one."""
+        custom = custom_path()
+        if custom and os.path.isdir(custom):
+            if custom != self._folder:
+                self._folder, self._slides = custom, folder_images(custom)
+                self._slide = random.randrange(len(self._slides)) if self._slides else 0  # A new start each launch.
+            if len(self._slides) > 1 and not self._timer.isActive():
+                self._timer.start()
+            paths = self._slides[self._slide:] + self._slides[:self._slide]
+        else:
+            self._folder, self._slides = "", []
+            self._timer.stop()
+            paths = [custom] if custom else []
+        return paths + [self._official] if self._official else paths
+
+    def next(self):
+        """Show the slideshow's next picture. Rescans the folder, so pictures added or removed count."""
+        if not self._folder:
+            return
+        current = self._slides[self._slide] if self._slide < len(self._slides) else ""
+        self._slides = folder_images(self._folder)
+        index = self._slides.index(current) if current in self._slides else -1
+        self._slide = (index + 1) % len(self._slides) if self._slides else 0
+        self.reload()
+
     def reload(self):
-        """Pick the custom image when one is set and readable, else the official one."""
-        path = custom_path() or self._official
+        """Show the first readable image of _candidates(); nothing when none can be read."""
+        path, image = "", QImage()
+        for candidate in self._candidates():
+            if candidate == self._source and not self._image.isNull():
+                path, image = candidate, self._image
+                break
+            image = QImage(candidate)
+            if not image.isNull():
+                path = candidate
+                break
+            if candidate not in self._broken:
+                self._broken.add(candidate)
+                log.warning(f"无法读取主页背景图片：{candidate}")
+        if path in self._slides:
+            self._slide = self._slides.index(path)
         if path == self._source and not self._image.isNull():
             return
-        image = QImage(path) if path else QImage()
-        if path and image.isNull():
-            log.warning(f"无法读取主页背景图片：{path}")
-            if path != self._official and self._official:
-                path, image = self._official, QImage(self._official)
         self._source = path if not image.isNull() else ""
         self._image = image.convertToFormat(QImage.Format.Format_RGB32) if not image.isNull() else QImage()
         self._sizes.clear()

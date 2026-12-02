@@ -181,6 +181,46 @@ def test_linked_accounts_paint_the_miyoushe_avatar(qtbot, passports, monkeypatch
     assert image.toImage().pixelColor(1, 1) == QColor("white")  # Clipped to a circle.
 
 
+def test_the_miyoushe_avatar_frame_is_loaded_and_drawn_around_the_photo(qtbot, passports, parent, tmp_path,
+                                                                       monkeypatch):
+    import os
+    from PySide6.QtGui import QPainter
+    from app.content import passport_model
+    from module.hna import content
+    folder = tmp_path / "avatars"
+    folder.mkdir()
+    monkeypatch.setattr(passport_model, "avatar_folder", lambda: str(folder))
+    monkeypatch.setattr(passport_model, "network_enabled", lambda: False)
+    frame_url = "https://a/frame.png"
+    frame = QPixmap(16, 16)
+    frame.fill(QColor("blue"))
+    cached = content.image_path(frame_url, str(folder))
+    os.makedirs(os.path.dirname(cached), exist_ok=True)
+    assert frame.save(cached, "PNG")
+    passports.save("cn", TOKENS, client.Profile("10001", "测试昵称", "https://a/1.png", frame_url), [ROLE])
+    model = PassportModel(store=passports)
+    passport = model.passports()[0]
+    assert model.pendant(passport) is not None and model.avatar(passport) is None  # The photo isn't cached.
+    card = PassportCard(model, parent)
+    assert card.rows[0].avatar.width() == 40  # Room for the frame around the 30 px photo.
+
+    photo = QPixmap(8, 8)
+    photo.fill(QColor("red"))
+    image = QPixmap(40, 40)
+    image.fill(QColor("white"))
+    painter = QPainter(image)
+    avatar.paint_avatar(painter, image.rect(), 0, "测试昵称", pixmap=photo, pendant=model.pendant(passport))
+    painter.end()
+    pixels = image.toImage()
+    assert pixels.pixelColor(2, 20) == QColor("blue")  # The frame, outside the photo
+    assert pixels.pixelColor(20, 20) == QColor("blue")  # An opaque test frame covers the photo too.
+    image.fill(QColor("white"))
+    painter = QPainter(image)
+    avatar.paint_avatar(painter, image.rect(), 0, "测试昵称", pixmap=photo)
+    painter.end()
+    assert image.toImage().pixelColor(2, 20) == QColor("red")  # Without a frame the photo fills the circle.
+
+
 def test_signing_out_shows_the_accounts_own_avatar(qtbot, parent):
     from app.accounts.dialogs import SignOutPassportDialog
     photo = QPixmap(8, 8)

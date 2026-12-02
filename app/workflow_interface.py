@@ -35,6 +35,7 @@ from qfluentwidgets import (
     RoundMenu,
     ScrollArea,
     SubtitleLabel,
+    TitleLabel,
     TreeWidget,
     CheckBox
 )
@@ -559,7 +560,7 @@ class WorkflowInterface(ScrollArea):
         self.parent = parent
         self.view = QWidget(self)
         self.vBoxLayout = QVBoxLayout(self.view)
-        self.titleLabel = QLabel(tr("流程编排"), self)
+        self.titleLabel = TitleLabel(tr("流程编排"), self)  # Same page title as 任务, 工具箱 and the rest.
         self.workflows = load_workflows()
         self.pathItemMap = {}
         self.treeWorkflowName = None
@@ -576,7 +577,6 @@ class WorkflowInterface(ScrollArea):
         self.setObjectName("workflowInterface")
 
         self.view.setObjectName("view")
-        self.titleLabel.setObjectName("workflowLabel")
         StyleSheet.WORKFLOW_INTERFACE.apply(self)
 
         self._build_cards()

@@ -54,6 +54,7 @@ class PassportModel(QObject):
         self._send = send or client.default_send  # Tests pass a fake Miyoushe.
         self._passports = ()
         self._pixmaps = {}
+        self._pendants = {}  # Miyoushe avatar frames, by passport id
         self.busy = set()       # Passport ids with a refresh or sign-out running
         self.checking = set()   # Passport ids with a check-in running
         self.journal = checkin.journal(self.store)
@@ -127,23 +128,31 @@ class PassportModel(QObject):
     def avatar(self, passport):
         return self._pixmaps.get(passport.id) if passport is not None else None
 
+    def pendant(self, passport):
+        """The avatar frame (挂件) the user wears on Miyoushe, or None."""
+        return self._pendants.get(passport.id) if passport is not None else None
+
     # ── Background work ─────────────────────────────────────────────────────
 
     def _run(self, work, done):
         background.run(work, done)
 
     def _loadAvatars(self):
-        wanted = {p.id: p.avatar_url for p in self._passports if p.avatar_url}
-        for pid in list(self._pixmaps):
+        """Avatars and avatar frames: from the cache folder, else downloaded in the background."""
+        self._loadImages(self._pixmaps, {p.id: p.avatar_url for p in self._passports if p.avatar_url})
+        self._loadImages(self._pendants, {p.id: p.pendant_url for p in self._passports if p.pendant_url})
+
+    def _loadImages(self, pixmaps, wanted):
+        for pid in list(pixmaps):
             if pid not in wanted:
-                del self._pixmaps[pid]
+                del pixmaps[pid]
         for pid, url in wanted.items():
             from module.hna import content
             path = content.image_path(url, avatar_folder())
             if os.path.isfile(path):
                 pixmap = QPixmap(path)
                 if not pixmap.isNull():
-                    self._pixmaps[pid] = pixmap
+                    pixmaps[pid] = pixmap
                     continue
             if not network_enabled():
                 continue
@@ -156,7 +165,7 @@ class PassportModel(QObject):
                 if error is None and path:
                     pixmap = QPixmap(path)
                     if not pixmap.isNull():
-                        self._pixmaps[pid] = pixmap
+                        pixmaps[pid] = pixmap
                         self.changed.emit()
             self._run(work, done)
 

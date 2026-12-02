@@ -21,6 +21,7 @@ class Linked:
     level: int = 0
     region_name: str = ""
     expired: bool = False
+    pendant: object = None      # The Miyoushe avatar frame (QPixmap), if the user wears one
 
 
 _link_source = None
@@ -73,9 +74,26 @@ def paint_badge(painter, rect):
     painter.restore()
 
 
-def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, badge=False):
-    """The account's photo (a Miyoushe / HoYoLAB avatar) in a circle, else its initial on a gradient."""
+# Miyoushe draws a frame a third wider than the photo it surrounds: the photo fills the middle 3/4.
+PENDANT_PHOTO = 0.75
+
+
+def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, badge=False, pendant=None):
+    """The account's photo (a Miyoushe / HoYoLAB avatar) in a circle, else its initial on a gradient.
+    With a pendant (avatar frame), the photo shrinks to the middle of rect and the frame fills rect."""
     rect = QRectF(rect)
+    if pendant is not None and not pendant.isNull():
+        margin = rect.width() * (1 - PENDANT_PHOTO) / 2
+        paint_avatar(painter, rect.adjusted(margin, margin, -margin, -margin), color, name, faded=faded, pixmap=pixmap)
+        painter.save()
+        painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
+        if faded:
+            painter.setOpacity(0.55)
+        painter.drawPixmap(rect, pendant, QRectF(pendant.rect()))
+        painter.restore()
+        if badge:
+            paint_badge(painter, rect.adjusted(margin / 2, margin / 2, -margin / 2, -margin / 2))
+        return
     painter.save()
     painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
     if faded:
@@ -127,12 +145,14 @@ class Avatar(QWidget):
         super().__init__(parent)
         self.setFixedSize(size, size)
         self._color, self._name, self._faded, self._pixmap, self._badge = 0, "", False, None, False
+        self._pendant = None
 
-    def setAccount(self, color, name, *, faded=False, pixmap=None, badge=False):
+    def setAccount(self, color, name, *, faded=False, pixmap=None, badge=False, pendant=None):
         self._color, self._name, self._faded, self._pixmap, self._badge = color, name, faded, pixmap, badge
+        self._pendant = pendant
         self.update()
 
     def paintEvent(self, event):
         inset = 2 if self._badge else 0  # Room for the badge inside the widget.
         paint_avatar(QPainter(self), QRectF(self.rect()).adjusted(0, 0, -inset, -inset), self._color, self._name,
-                     faded=self._faded, pixmap=self._pixmap, badge=self._badge)
+                     faded=self._faded, pixmap=self._pixmap, badge=self._badge, pendant=self._pendant)

@@ -7,12 +7,6 @@ QScrollArea {
     border: none;
 }
 
-QLabel#workflowLabel {
-    font: 33px 'Microsoft YaHei';
-    font-weight: 300;
-    background-color: transparent;
-}
-
 QLabel#workflowSummaryTitle {
     font: 22px 'Microsoft YaHei';
     font-weight: 600;

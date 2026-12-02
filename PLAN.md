@@ -102,12 +102,19 @@ per-game rewards (2026-12-02, see M5 step 4); the forum check-in (米游币) is 
 4. **UI** on the Accounts page, per sign-in: which games and which community tasks, "check in now" (where a
    captcha opens the browser page as in sign-in), today's results. Replaces the check-in placeholder.
 
-**Phase C — Polish (small items, any order).**
-- Light theme: walk every page over Mica and the Home background and fix contrast (M3).
-- Home background slideshow from a chosen folder (M3).
-- Miyoushe avatar frame (pendant) on the profile card and switcher (M5 UI).
-- Placeholder pages for daily note, data center and calculator, one shared "available after the official
-  release" page (M5 step 2, M6), so the sidebar shows what's coming.
+**Phase C — Polish (small items, any order).** Done 2026-12-02.
+- [x] Light theme: walked every page (screenshots in both themes). Nothing unreadable; fixed what the walk
+  turned up instead: the 任务 page was blank (now says tasks come with the official release), 流程编排's
+  title used M7A's thin 33 px style, and its sample workflows were Star Rail's (removed; the page starts
+  users on a blank workflow until M7 brings Nexus Anima samples). Light text over a bright custom Home
+  image still depends on the image (the glass panels' tint covers the panels, not the art).
+- [x] Home background slideshow: Settings → Appearance → 主页背景 → 更换 → 选择文件夹轮播. Every 5 minutes,
+  starting at a random picture; rescans the folder each step, skips unreadable pictures, and falls back to
+  the official art when the folder empties.
+- [x] Miyoushe avatar frame (pendant): downloaded and cached like the avatar; drawn on the account
+  switcher and the Accounts page sign-in rows (the photo fills the middle 3/4, as on Miyoushe).
+- [x] 游戏数据 page (sidebar, after 抽卡记录): 实时便笺, 数据中心 and 养成计算器 cards marked 即将推出
+  (M5 step 2, M6). Each becomes its own page once its data source exists.
 
 **Phase D — Alpha release (M8, needs the user's OK to publish).**
 1. Collect the dependencies' license files into the package (THIRD_PARTY_NOTICES "Python dependencies").
@@ -355,7 +362,7 @@ saved accounts.
   launcher (`VYTpXlbWo8`) already lists `abc_global` (`yneO4yGc4x`, pre-registration: one background,
   no news, no build); while the chosen server has no news, Home keeps its art and shows CN's news with
   a note. Neither server localises anything yet. Home now also retranslates on a language switch.
-- Not done yet: background slideshow, and a light-theme check of every other page over Mica.
+- Background slideshow and the light-theme walk: done in Phase C (2026-12-02).
 
 ### M4 — Download, update, repair
 

@@ -1,4 +1,4 @@
-allowed_workflows:
-  - sample_auto_upgrade
-  # - cosmic_data_roaming
-default_workflow: sample_auto_upgrade
+# Read-only sample workflows shipped in this folder (one sub-folder each). M7A's samples were for Star Rail;
+# Nexus Anima samples come with M7, once its screens are known. Empty: the page starts users on a blank workflow.
+allowed_workflows: []
+default_workflow: ''

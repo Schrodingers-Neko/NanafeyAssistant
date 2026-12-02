@@ -811,7 +811,7 @@ class MainWindow(FluentWindow):
             return None
         role = model.role_for(passport, uid)
         return Linked(passport.id, passport.nickname, model.avatar(passport), role.level if role else 0,
-                      role.region_name if role else "", passport.status == "expired")
+                      role.region_name if role else "", passport.status == "expired", model.pendant(passport))
 
     def _refreshAccountNavigation(self):
         color, name, line, kind = self.accountModel.card()

@@ -168,7 +168,8 @@ class Profile(QWidget):
         if account is not None:
             link = linked(account.uid, account.server)
             name = account.name or tr("因缘师")
-            self.avatar.setAccount(account.color, name, pixmap=link.photo if link else None, badge=link is not None)
+            self.avatar.setAccount(account.color, name, pixmap=link.photo if link else None, badge=link is not None,
+                                   pendant=link.pendant if link else None)
             self.nameLabel.setText(name)
             line = [server_text(account.server), f"UID {account.masked}"]
             if link is not None and link.level:
@@ -188,7 +189,8 @@ class Profile(QWidget):
                 self._setState(tr("米游社登录已失效，请在账号页重新扫码"), "warning")
             return
         if primary is not None:
-            self.avatar.setAccount(0, primary.nickname or tr("因缘师"), pixmap=passports.avatar(primary), badge=True)
+            self.avatar.setAccount(0, primary.nickname or tr("因缘师"), pixmap=passports.avatar(primary), badge=True,
+                                   pendant=passports.pendant(primary))
             self.nameLabel.setText(primary.nickname or tr("米游社用户"))
             self.lineLabel.setText(tr("米游社 · 还没有保存游戏账号"))
             self.miyousheLabel.hide()

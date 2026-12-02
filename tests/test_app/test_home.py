@@ -156,6 +156,34 @@ def test_theme_overlay_only_over_the_official_background(qtbot, tmp_path, monkey
     assert background.overlay(QSize(80, 40)) is None
 
 
+def test_folder_background_is_a_slideshow_that_skips_broken_pictures(qtbot, tmp_path, monkeypatch):
+    official = image_file(tmp_path, "official.png", "red")
+    folder = tmp_path / "slides"
+    folder.mkdir()
+    a, b = image_file(folder, "a.png", "blue"), image_file(folder, "b.jpg", "green")
+    (folder / "c.png").write_bytes(b"not an image")
+    (folder / "notes.txt").write_text("not a picture")
+    values = {"home_background_path": str(folder)}
+    monkeypatch.setattr(bg, "cfg", SimpleNamespace(get_value=lambda key, default=None: values.get(key, default)))
+    monkeypatch.setattr(bg.random, "randrange", lambda n: 0)
+    assert bg.custom_path() == str(folder) and bg.folder_images(str(folder))[-1].endswith("c.png")
+    background = bg.HomeBackground()
+    background.setOfficial(official)
+    assert background.source == a and background._timer.isActive()
+    background.next()
+    assert background.source == b
+    background.next()  # c.png can't be read: on to a.png.
+    assert background.source == a
+    (folder / "a.png").unlink()  # Each step rescans the folder.
+    background.next()
+    assert background.source == b
+    for name in ("b.jpg", "c.png"):
+        (folder / name).unlink()
+    background.next()  # An empty folder: back to the official art.
+    assert background.source == official and not background._timer.isActive()
+    assert bg.custom_path() == ""
+
+
 def test_video_player_starts_lazily_and_falls_back_on_error(qtbot):
     from app.home.video import HomeVideo
     video = HomeVideo()
@@ -226,3 +254,28 @@ def test_gacha_page_is_a_placeholder_until_history_can_be_read(qtbot):
     page.show()
     assert page.objectName() == "warpInterface"  # Same route: links and search keep working.
     assert "UIGF" in page.planned.text() and not page.mascot.pixmap().isNull()
+
+
+def test_home_background_card_offers_an_image_or_a_slideshow_folder(qtbot, tmp_path, page_config, content_window,
+                                                                    monkeypatch):
+    from qfluentwidgets import RoundMenu
+    from app.setting_interface import SettingInterface
+    from app.content.settings import appearance
+    folder = tmp_path / "slides"
+    folder.mkdir()
+    image_file(folder, "a.png", "blue")
+    cfg = page_config("home_background_path: ''\n")
+    page = SettingInterface(content_window)
+    qtbot.addWidget(page)
+    card = page.pages["appearance"].host.homeBackgroundCard
+    assert card.contentLabel.text() == "游戏官方背景"
+    menus = []
+    monkeypatch.setattr(RoundMenu, "exec", lambda menu, *args, **kwargs: menus.append(menu))
+    monkeypatch.setattr(appearance.QFileDialog, "getExistingDirectory", lambda *args: str(folder))
+    card.leftButton.click()
+    assert [action.text() for action in menus[0].actions()] == ["选择图片", "选择文件夹轮播"]
+    menus[0].actions()[1].trigger()
+    assert cfg.get_value("home_background_path") == str(folder)
+    assert card.contentLabel.text() == f"{folder}（轮播，每 5 分钟换一张）"
+    card.rightButton.click()
+    assert cfg.get_value("home_background_path") == "" and card.contentLabel.text() == "游戏官方背景"

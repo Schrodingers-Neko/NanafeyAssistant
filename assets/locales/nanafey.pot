@@ -2872,87 +2872,99 @@ msgstr ""
 msgid "任务完成后列车长唱歌提示帕！"
 msgstr ""
 
-#: app/content/settings/appearance.py:19
+#: app/content/settings/appearance.py:23
 msgid "选择图片"
 msgstr ""
 
-#: app/content/settings/appearance.py:25
+#: app/content/settings/appearance.py:29
 msgid "星轨背景"
+msgstr ""
+
+#: app/content/settings/appearance.py:33
+msgid "{folder}（轮播，每 5 分钟换一张）"
 msgstr ""
 
 #: app/content/settings/appearance.py:34
 msgid "游戏官方背景"
 msgstr ""
 
-#: app/content/settings/appearance.py:41
+#: app/content/settings/appearance.py:42
+msgid "选择文件夹轮播"
+msgstr ""
+
+#: app/content/settings/appearance.py:62
+msgid "更换"
+msgstr ""
+
+#: app/content/settings/appearance.py:62
 msgid "主页背景"
 msgstr ""
 
-#: app/content/settings/appearance.py:46
+#: app/content/settings/appearance.py:67
 msgid "动态背景"
 msgstr ""
 
-#: app/content/settings/appearance.py:47
+#: app/content/settings/appearance.py:68
 msgid "主页播放游戏官方的视频背景（约 4 MB，首次开启时下载），只在显示主页时播放；使用自定义图片时不播放"
 msgstr ""
 
-#: app/content/settings/appearance.py:61
+#: app/content/settings/appearance.py:82
 msgid "问候区背景图"
 msgstr ""
 
-#: app/content/settings/appearance.py:66
+#: app/content/settings/appearance.py:87
 msgid "显示 Q 版小人"
 msgstr ""
 
-#: app/content/settings/appearance.py:74
+#: app/content/settings/appearance.py:95
 msgid "关闭窗口时"
 msgstr ""
 
-#: app/content/settings/appearance.py:75
+#: app/content/settings/appearance.py:96
 msgid "选择关闭窗口时的默认行为，也可以在关闭时由对话框询问"
 msgstr ""
 
-#: app/content/settings/appearance.py:76
+#: app/content/settings/appearance.py:97
 msgid "询问"
 msgstr ""
 
-#: app/content/settings/appearance.py:82
+#: app/content/settings/appearance.py:103
 msgid "窗口记忆"
 msgstr ""
 
-#: app/content/settings/appearance.py:83
+#: app/content/settings/appearance.py:104
 msgid "选择启动时恢复的窗口状态"
 msgstr ""
 
-#: app/content/settings/appearance.py:84
+#: app/content/settings/appearance.py:105
 msgid "记忆窗口大小"
 msgstr ""
 
-#: app/content/settings/appearance.py:84
+#: app/content/settings/appearance.py:105
 msgid "记忆窗口位置"
 msgstr ""
 
-#: app/content/settings/appearance.py:84
+#: app/content/settings/appearance.py:105
 msgid "记忆窗口大小和位置"
 msgstr ""
 
-#: app/content/settings/appearance.py:84
+#: app/content/settings/appearance.py:105
 msgid "都不记忆"
 msgstr ""
 
-#: app/content/settings/appearance.py:90
+#: app/content/settings/appearance.py:111
 msgid "启动时打开"
 msgstr ""
 
-#: app/content/settings/appearance.py:91
+#: app/content/settings/appearance.py:112
 msgid "选择打开助手时显示的页面"
 msgstr ""
 
-#: app/content/settings/appearance.py:92
+#: app/content/settings/appearance.py:113
 msgid "主页"
 msgstr ""
 
-#: app/content/settings/appearance.py:92
+#: app/content/settings/appearance.py:113
 msgid "助手总览"
 msgstr ""
 
@@ -5657,11 +5669,11 @@ msgstr ""
 msgid "使用教程"
 msgstr ""
 
-#: app/task_interface.py:40
+#: app/task_interface.py:41
 msgid "更新策略"
 msgstr ""
 
-#: app/task_interface.py:97
+#: app/task_interface.py:130
 msgid "打开开关的任务会加入「完整运行」，每项也可以单独立即运行"
 msgstr ""
 
@@ -6225,241 +6237,241 @@ msgstr ""
 msgid "链接里有临时登录凭据，只发给你信任的工具"
 msgstr ""
 
-#: app/workflow_interface.py:90
+#: app/workflow_interface.py:91
 msgid "流程信息"
 msgstr ""
 
-#: app/workflow_interface.py:92
+#: app/workflow_interface.py:93
 msgid "作者（可不填）"
 msgstr ""
 
-#: app/workflow_interface.py:96
+#: app/workflow_interface.py:97
 msgid "例：1.0.0（可不填）"
 msgstr ""
 
-#: app/workflow_interface.py:99
+#: app/workflow_interface.py:100
 msgid "版本号格式不正确，请使用 SemVer 格式（如 1.0.0）"
 msgstr ""
 
-#: app/workflow_interface.py:104
+#: app/workflow_interface.py:105
 msgid "使用说明（可不填）"
 msgstr ""
 
-#: app/workflow_interface.py:110
+#: app/workflow_interface.py:111
 msgid "作者"
 msgstr ""
 
-#: app/workflow_interface.py:112
+#: app/workflow_interface.py:113
 msgid "版本号"
 msgstr ""
 
-#: app/workflow_interface.py:115
+#: app/workflow_interface.py:116
 msgid "使用说明"
 msgstr ""
 
-#: app/workflow_interface.py:183
+#: app/workflow_interface.py:184
 msgid "编辑步骤"
 msgstr ""
 
-#: app/workflow_interface.py:201
+#: app/workflow_interface.py:202
 msgid ""
 "支持 if / for / while，以及图片点击、文字点击等能力。\n"
 "检测区域可先点击“采集图像模板”，再用“复制坐标”获取。"
 msgstr ""
 
-#: app/workflow_interface.py:216
+#: app/workflow_interface.py:217
 msgid "选择已保存的模板图片路径"
 msgstr ""
 
-#: app/workflow_interface.py:217
+#: app/workflow_interface.py:218
 msgid "浏览"
 msgstr ""
 
-#: app/workflow_interface.py:219
+#: app/workflow_interface.py:220
 msgid "输入文字内容（搜索、消息或点击文字）"
 msgstr ""
 
-#: app/workflow_interface.py:221
+#: app/workflow_interface.py:222
 msgid "输入音频文件路径，默认 ./assets/audio/pa.mp3"
 msgstr ""
 
-#: app/workflow_interface.py:225
+#: app/workflow_interface.py:226
 msgid "留空表示全屏，例如 (100 / 1920, 200 / 1080, 300 / 1920, 120 / 1080)"
 msgstr ""
 
-#: app/workflow_interface.py:238
+#: app/workflow_interface.py:239
 msgid "无限"
 msgstr ""
 
-#: app/workflow_interface.py:242
+#: app/workflow_interface.py:243
 msgid "使用包含匹配"
 msgstr ""
 
-#: app/workflow_interface.py:243
+#: app/workflow_interface.py:244
 msgid "发送截图"
 msgstr ""
 
-#: app/workflow_interface.py:245
+#: app/workflow_interface.py:246
 msgid "输入按键名，如 enter, space, a, b 等"
 msgstr ""
 
-#: app/workflow_interface.py:251
+#: app/workflow_interface.py:252
 msgid "点击"
 msgstr ""
 
-#: app/workflow_interface.py:251
+#: app/workflow_interface.py:252
 msgid "按下"
 msgstr ""
 
-#: app/workflow_interface.py:251
+#: app/workflow_interface.py:252
 msgid "松开"
 msgstr ""
 
-#: app/workflow_interface.py:259
+#: app/workflow_interface.py:260
 msgid "例如 100 / 1920, 540 / 1080"
 msgstr ""
 
-#: app/workflow_interface.py:261
+#: app/workflow_interface.py:262
 msgid "例如 900 / 1920, 540 / 1080"
 msgstr ""
 
-#: app/workflow_interface.py:267
+#: app/workflow_interface.py:268
 msgid "步骤类型"
 msgstr ""
 
-#: app/workflow_interface.py:268
+#: app/workflow_interface.py:269
 msgid "条件类型"
 msgstr ""
 
-#: app/workflow_interface.py:269
+#: app/workflow_interface.py:270
 msgid "模板路径"
 msgstr ""
 
-#: app/workflow_interface.py:270
+#: app/workflow_interface.py:271
 msgid "目标文字"
 msgstr ""
 
-#: app/workflow_interface.py:271
+#: app/workflow_interface.py:272
 msgid "音频路径"
 msgstr ""
 
-#: app/workflow_interface.py:272
+#: app/workflow_interface.py:273
 msgid "目标界面"
 msgstr ""
 
-#: app/workflow_interface.py:273
+#: app/workflow_interface.py:274
 msgid "检测区域"
 msgstr ""
 
-#: app/workflow_interface.py:274
+#: app/workflow_interface.py:275
 msgid "图片阈值"
 msgstr ""
 
-#: app/workflow_interface.py:275
+#: app/workflow_interface.py:276
 msgid "重试次数"
 msgstr ""
 
-#: app/workflow_interface.py:276
+#: app/workflow_interface.py:277
 msgid "等待秒数"
 msgstr ""
 
-#: app/workflow_interface.py:277
+#: app/workflow_interface.py:278
 msgid "循环次数"
 msgstr ""
 
-#: app/workflow_interface.py:278
+#: app/workflow_interface.py:279
 msgid "最大循环次数"
 msgstr ""
 
-#: app/workflow_interface.py:279
+#: app/workflow_interface.py:280
 msgid "文字匹配"
 msgstr ""
 
-#: app/workflow_interface.py:281
+#: app/workflow_interface.py:282
 msgid "按键名"
 msgstr ""
 
-#: app/workflow_interface.py:282
+#: app/workflow_interface.py:283
 msgid "按键时长"
 msgstr ""
 
-#: app/workflow_interface.py:283
+#: app/workflow_interface.py:284
 msgid "按键动作"
 msgstr ""
 
-#: app/workflow_interface.py:284
+#: app/workflow_interface.py:285
 msgid "点击动作"
 msgstr ""
 
-#: app/workflow_interface.py:285
+#: app/workflow_interface.py:286
 msgid "按下时长"
 msgstr ""
 
-#: app/workflow_interface.py:286
+#: app/workflow_interface.py:287
 msgid "滑动起点"
 msgstr ""
 
-#: app/workflow_interface.py:287
+#: app/workflow_interface.py:288
 msgid "滑动终点"
 msgstr ""
 
-#: app/workflow_interface.py:288
+#: app/workflow_interface.py:289
 msgid "滑动时长"
 msgstr ""
 
-#: app/workflow_interface.py:416
+#: app/workflow_interface.py:417
 msgid "选择模板图片"
 msgstr ""
 
-#: app/workflow_interface.py:426
+#: app/workflow_interface.py:427
 msgid "选择音频文件"
 msgstr ""
 
-#: app/workflow_interface.py:457
+#: app/workflow_interface.py:458
 msgid "请选择模板图片"
 msgstr ""
 
-#: app/workflow_interface.py:460
+#: app/workflow_interface.py:461
 msgid "请输入目标文字"
 msgstr ""
 
-#: app/workflow_interface.py:463
+#: app/workflow_interface.py:464
 msgid "点击坐标需要填写检测区域"
 msgstr ""
 
-#: app/workflow_interface.py:467
+#: app/workflow_interface.py:468
 msgid "滑动鼠标需要填写起点和终点"
 msgstr ""
 
-#: app/workflow_interface.py:472
+#: app/workflow_interface.py:473
 msgid "滑动鼠标坐标必须在 0 到 1 之间"
 msgstr ""
 
-#: app/workflow_interface.py:477
+#: app/workflow_interface.py:478
 msgid "请输入音频文件路径"
 msgstr ""
 
-#: app/workflow_interface.py:480
+#: app/workflow_interface.py:481
 msgid "请输入消息内容"
 msgstr ""
 
-#: app/workflow_interface.py:485
+#: app/workflow_interface.py:486
 msgid "请选择目标界面"
 msgstr ""
 
-#: app/workflow_interface.py:487
+#: app/workflow_interface.py:488
 msgid "目标界面不可切换"
 msgstr ""
 
-#: app/workflow_interface.py:490
+#: app/workflow_interface.py:491
 msgid "请输入按键名"
 msgstr ""
 
-#: app/workflow_interface.py:494
+#: app/workflow_interface.py:495
 msgid "图片条件需要选择模板图片"
 msgstr ""
 
-#: app/workflow_interface.py:496
+#: app/workflow_interface.py:497
 msgid "文字条件需要填写目标文字"
 msgstr ""
 

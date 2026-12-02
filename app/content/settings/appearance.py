@@ -1,4 +1,8 @@
+import os
+
+from PySide6.QtCore import QPoint
 from PySide6.QtWidgets import QFileDialog
+from qfluentwidgets import Action, RoundMenu
 from qfluentwidgets import FluentIcon as FIF
 from app.common.icon import UiIcon
 from app.card.comboboxsettingcard2 import (
@@ -24,22 +28,39 @@ def build(host):
         cfg.set_value('banner_path', path)
         host.overviewBackgroundCard.setContent(path or tr('星轨背景'))
 
-    def choose_home_background():
+    def home_background_text(path):
+        if path and os.path.isdir(path):
+            return tr('{folder}（轮播，每 5 分钟换一张）').format(folder=path)
+        return path or tr('游戏官方背景')
+
+    def choose_home_image():
         path, _ = QFileDialog.getOpenFileName(host.card_parent, tr('选择图片'), '', 'Images (*.png *.jpg *.jpeg *.webp *.bmp)')
         if path:
             set_home_background(path)
 
+    def choose_home_folder():
+        path = QFileDialog.getExistingDirectory(host.card_parent, tr('选择文件夹轮播'))
+        if path:
+            set_home_background(path)
+
+    def home_background_menu():
+        button = host.homeBackgroundCard.leftButton
+        menu = RoundMenu(parent=button)
+        menu.addAction(Action(FIF.PHOTO, tr('选择图片'), triggered=choose_home_image))
+        menu.addAction(Action(FIF.FOLDER, tr('选择文件夹轮播'), triggered=choose_home_folder))
+        menu.exec(button.mapToGlobal(QPoint(0, button.height() + 4)))
+
     def set_home_background(path):
         cfg.set_value('home_background_path', path)
-        host.homeBackgroundCard.setContent(path or tr('游戏官方背景'))
+        host.homeBackgroundCard.setContent(home_background_text(path))
         from app.home.background import home_background
         home_background().reload()
         if hasattr(host.window, 'updateHomeVideo'):
             host.window.updateHomeVideo()  # A custom image stops the official video; resetting resumes it.
 
     host.homeBackgroundCard = DualPushSettingCard(
-        tr('选择图片'), tr('恢复默认'), FIF.PHOTO, tr('主页背景'),
-        cfg.get_value('home_background_path') or tr('游戏官方背景'),
+        tr('更换'), tr('恢复默认'), FIF.PHOTO, tr('主页背景'),
+        home_background_text(cfg.get_value('home_background_path') or ''),
         parent=host.card_parent,
     )
     host.homeVideoCard = SwitchSettingCard1(
@@ -100,7 +121,7 @@ def build(host):
         texts={tr('自动'): AUTO_LANGUAGE, **available_languages()},
         parent=host.card_parent,
     )
-    host.homeBackgroundCard.leftClicked.connect(choose_home_background)
+    host.homeBackgroundCard.leftClicked.connect(home_background_menu)
     host.homeBackgroundCard.rightClicked.connect(lambda: set_home_background(''))
     host.overviewBackgroundCard.leftClicked.connect(choose_background)
     host.overviewBackgroundCard.rightClicked.connect(lambda: set_background(''))

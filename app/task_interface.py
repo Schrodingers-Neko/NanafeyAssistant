@@ -3,13 +3,14 @@
 卡片由 app.content 按任务建造，状态和操作来自 app.content.task_model.TaskModel。
 """
 from PySide6.QtCore import QPoint, Qt, QTimer
-from PySide6.QtWidgets import QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
-from qfluentwidgets import BodyLabel, ExpandSettingCard, ScrollArea, TitleLabel, qconfig
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QStackedWidget, QVBoxLayout, QWidget
+from qfluentwidgets import BodyLabel, ExpandSettingCard, ScrollArea, StrongBodyLabel, TitleLabel, qconfig
 
 from app.content import PageHost, build_page
 from app.content.base import card_for
 from app.content.visibility import setting_visible
 from app.content.task_model import TaskModel
+from app.common.mascot import Mascot, load_mascot
 from module.localization import tr
 from module.logger import log
 from app.content.account_model import AccountModel
@@ -87,6 +88,38 @@ class TaskPage(ScrollArea):
             log.warning(f"刷新任务页失败：{task_id} {type(exc).__name__}: {exc}")
 
 
+class NoTasks(QWidget):
+    """Shown while the game has no automation tasks (Nexus Anima's come with M7)."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.mascot = QLabel(self)
+        self.mascot.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.heading = StrongBodyLabel(tr("游戏正式上线后提供"), self)
+        self.heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.note = secondary(BodyLabel(
+            tr("游戏的自动化任务会在《崩坏：因缘精灵》正式上线后加入。现在完整运行会按设置先签到、更新游戏，再启动游戏。"), self))
+        self.note.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.note.setWordWrap(True)
+        self.note.setFixedWidth(480)
+        layout = QVBoxLayout(self)
+        layout.setSpacing(8)
+        layout.addStretch(2)
+        layout.addWidget(self.mascot, 0, Qt.AlignmentFlag.AlignHCenter)
+        layout.addSpacing(8)
+        layout.addWidget(self.heading, 0, Qt.AlignmentFlag.AlignHCenter)
+        row = QHBoxLayout()  # Stretches, not an alignment flag: an aligned label loses its wrapped height.
+        row.addStretch(1)
+        row.addWidget(self.note)
+        row.addStretch(1)
+        layout.addLayout(row)
+        layout.addStretch(3)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.mascot.setPixmap(load_mascot(Mascot.LATER, 120, self.devicePixelRatioF()))
+
+
 class TaskInterface(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -138,6 +171,9 @@ class TaskInterface(QWidget):
         self.listPanel, self.stack, self.pages = panel, stack, pages
         panel.setFixedWidth(256)
         panel.currentChanged.connect(self.showTask)
+        panel.setVisible(bool(pages))
+        if not pages:
+            stack.addWidget(NoTasks(stack))
         self.body.addWidget(self.listPanel)
         self.body.addWidget(self.stack, 1)
         first = next(iter(self.pages), None)

@@ -60,8 +60,9 @@ class PassportRow(QWidget):
     def __init__(self, model, passport, parent=None):
         super().__init__(parent)
         self.passport = passport
-        self.avatar = Avatar(30, self)
-        self.avatar.setAccount(0, passport.nickname or tr("因缘师"), pixmap=model.avatar(passport))
+        pendant = model.pendant(passport)
+        self.avatar = Avatar(30 if pendant is None else 40, self)  # The frame goes around the 30 px photo.
+        self.avatar.setAccount(0, passport.nickname or tr("因缘师"), pixmap=model.avatar(passport), pendant=pendant)
         self.nameLabel = StrongBodyLabel(passport.nickname or tr("米游社用户"), self)
         server = tr(SERVER_NAMES.get(passport.server, passport.server))
         self.lineLabel = secondary(CaptionLabel(self))
