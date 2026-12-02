@@ -577,47 +577,47 @@ msgstr ""
 msgid "今日签到 {done}/{total}"
 msgstr ""
 
-#: app/accounts/passport_card.py:69
+#: app/accounts/passport_card.py:70
 msgid "登录已失效，请重新登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:72
+#: app/accounts/passport_card.py:73
 msgid "正在读取米游社资料…"
 msgstr ""
 
-#: app/accounts/passport_card.py:74
+#: app/accounts/passport_card.py:75
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr ""
 
-#: app/accounts/passport_card.py:94
+#: app/accounts/passport_card.py:95
 msgid "刷新头像、昵称和角色"
 msgstr ""
 
-#: app/accounts/passport_card.py:99
+#: app/accounts/passport_card.py:100
 msgid "立即签到"
 msgstr ""
 
-#: app/accounts/passport_card.py:103
+#: app/accounts/passport_card.py:104
 msgid "重新登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:135
+#: app/accounts/passport_card.py:136
 msgid "每日签到设置…"
 msgstr ""
 
-#: app/accounts/passport_card.py:138
+#: app/accounts/passport_card.py:139
 msgid "退出登录…"
 msgstr ""
 
-#: app/accounts/passport_card.py:182
+#: app/accounts/passport_card.py:183
 msgid "米游社 / HoYoLAB 登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:183
+#: app/accounts/passport_card.py:184
 msgid "登录"
 msgstr ""
 
-#: app/accounts/passport_card.py:184
+#: app/accounts/passport_card.py:185
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr ""
 
@@ -847,63 +847,63 @@ msgstr ""
 msgid "登录米游社后显示你的头像，并自动找到你在《崩坏：因缘精灵》的角色"
 msgstr ""
 
-#: app/accounts/switcher.py:182
+#: app/accounts/switcher.py:183
 msgid "保存的游戏登录已过期，需要在游戏里重新登录后保存"
 msgstr ""
 
-#: app/accounts/switcher.py:184
+#: app/accounts/switcher.py:185
 msgid "还没有保存这个账号的游戏登录，切换前需要保存"
 msgstr ""
 
-#: app/accounts/switcher.py:186
+#: app/accounts/switcher.py:187
 msgid "游戏当前登录的账号，还没有保存"
 msgstr ""
 
-#: app/accounts/switcher.py:188
+#: app/accounts/switcher.py:189
 msgid "米游社登录已失效，请在账号页重新扫码"
 msgstr ""
 
-#: app/accounts/switcher.py:193
+#: app/accounts/switcher.py:195
 msgid "米游社 · 还没有保存游戏账号"
 msgstr ""
 
-#: app/accounts/switcher.py:198
+#: app/accounts/switcher.py:200
 msgid "还没有保存账号"
 msgstr ""
 
-#: app/accounts/switcher.py:231
+#: app/accounts/switcher.py:233
 msgid "米游社找到的角色"
 msgstr ""
 
-#: app/accounts/switcher.py:234
+#: app/accounts/switcher.py:236
 msgid "轮流运行：开"
 msgstr ""
 
-#: app/accounts/switcher.py:234
+#: app/accounts/switcher.py:236
 msgid "轮流运行：关"
 msgstr ""
 
-#: app/accounts/switcher.py:245
+#: app/accounts/switcher.py:247
 msgid "登录已过期"
 msgstr ""
 
-#: app/accounts/switcher.py:246
+#: app/accounts/switcher.py:248
 msgid "没有保存游戏登录"
 msgstr ""
 
-#: app/accounts/switcher.py:271
+#: app/accounts/switcher.py:273
 msgid "显示头像，找到角色"
 msgstr ""
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:276
 msgid "从游戏导入账号"
 msgstr ""
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:276
 msgid "导入游戏当前的登录"
 msgstr ""
 
-#: app/accounts/switcher.py:277
+#: app/accounts/switcher.py:279
 msgid "管理账号"
 msgstr ""
 
@@ -2523,67 +2523,67 @@ msgstr ""
 msgid "切换到「{name}」继续"
 msgstr ""
 
-#: app/content/run_models.py:203
+#: app/content/run_models.py:199
 msgid "重试这一项"
 msgstr ""
 
-#: app/content/run_models.py:203
+#: app/content/run_models.py:199
 msgid "重新运行"
 msgstr ""
 
-#: app/content/run_models.py:270
+#: app/content/run_models.py:266
 msgid "指定的账号不可用，计划将跳过"
 msgstr ""
 
-#: app/content/run_models.py:272
+#: app/content/run_models.py:268
 msgid "全部账号轮流"
 msgstr ""
 
-#: app/content/run_models.py:274
+#: app/content/run_models.py:270
 msgid "上一项完成后"
 msgstr ""
 
-#: app/content/run_models.py:280
+#: app/content/run_models.py:276
 msgid "外部程序 {name}"
 msgstr ""
 
-#: app/content/run_models.py:282
+#: app/content/run_models.py:278
 msgid "完成后{action}"
 msgstr ""
 
-#: app/content/run_models.py:284
+#: app/content/run_models.py:280
 msgid "推送通知"
 msgstr ""
 
-#: app/content/run_models.py:286
+#: app/content/run_models.py:282
 msgid "超时 {minutes} 分钟"
 msgstr ""
 
-#: app/content/run_models.py:315
+#: app/content/run_models.py:311
 msgid "下次定时：{time} {name}"
 msgstr ""
 
-#: app/content/run_models.py:319
+#: app/content/run_models.py:315
 msgid "已启用 {count} 个按时计划"
 msgstr ""
 
-#: app/content/run_models.py:320
+#: app/content/run_models.py:316
 msgid "还没有启用的计划"
 msgstr ""
 
-#: app/content/run_models.py:376
+#: app/content/run_models.py:372
 msgid "{name}（副本）"
 msgstr ""
 
-#: app/content/run_models.py:377
+#: app/content/run_models.py:373
 msgid "复制定时计划"
 msgstr ""
 
-#: app/content/run_models.py:405
+#: app/content/run_models.py:401
 msgid "定时计划已删除"
 msgstr ""
 
-#: app/content/run_models.py:409
+#: app/content/run_models.py:405
 msgid "计划未能启动，请查看运行日志"
 msgstr ""
 
@@ -3522,7 +3522,7 @@ msgstr ""
 msgid "{when}，完成后{action}"
 msgstr ""
 
-#: app/content/task_model.py:126
+#: app/content/task_model.py:124
 msgid "已应用快捷配置"
 msgstr ""
 
@@ -6017,11 +6017,11 @@ msgstr ""
 msgid "恢复记录有误，请在 Windows 安全策略中检查账户验证设置。"
 msgstr ""
 
-#: app/tools/disclaimer.py:57
+#: app/tools/disclaimer.py:48
 msgid "确认状态保存失败"
 msgstr ""
 
-#: app/tools/disclaimer.py:58
+#: app/tools/disclaimer.py:49
 msgid "解决前每次启动都要重新确认，任务也无法运行。请检查杀毒软件拦截和目录权限：{error}"
 msgstr ""
 
@@ -6663,19 +6663,15 @@ msgstr ""
 msgid "滚轮操作需临时切换游戏到前台"
 msgstr ""
 
-#: module/config/platform.py:28
-msgid "触屏模式不支持 {method}，请改用触摸操作"
-msgstr ""
-
-#: module/config/platform.py:49
+#: module/config/platform.py:44
 msgid "触屏素材文件不存在：{path}"
 msgstr ""
 
-#: module/config/platform.py:96
+#: module/config/platform.py:91
 msgid "无效的 control_backend：{value}，可选值为 local"
 msgstr ""
 
-#: module/config/platform.py:106
+#: module/config/platform.py:101
 msgid "无效的 ui_profile：{value}，可选值为 pc_1080"
 msgstr ""
 
@@ -7185,10 +7181,6 @@ msgstr ""
 
 #: module/overview/snapshot.py:89
 msgid "运行单项"
-msgstr ""
-
-#: module/overview/snapshot.py:111
-msgid "当前后端不支持，未执行"
 msgstr ""
 
 #: module/screen/screen.py:70
@@ -8905,6 +8897,10 @@ msgstr ""
 
 #: module/channel_catalog.py:99
 msgid "归档"
+msgstr ""
+
+#: utils/tasks.py:29
+msgid "当前后端不支持，未执行"
 msgstr ""
 
 #: module/hna/unlocker.py:61

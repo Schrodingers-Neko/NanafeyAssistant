@@ -355,7 +355,7 @@ if sys.platform == 'win32' and requires_admin and not is_user_admin():
 
 from module.config import cfg
 from module.config.platform import (
-    InvalidGameConnection, ProfileAssetNotFoundError, TouchProfileInputError,
+    InvalidGameConnection, ProfileAssetNotFoundError,
     get_control_backend, get_ui_profile, pin_game_connection,
 )
 
@@ -387,8 +387,7 @@ try:
     if not args.workflow_name and not (args.page_task or args.retry_step) and (args.task or "main") in ("main", "routine"):
         from utils.runs import publish_full_plan
         try:
-            publish_full_plan(cfg, touch=get_ui_profile(cfg).name == "touch_720",
-                              backend=get_control_backend(cfg), task=args.task or "main")
+            publish_full_plan(cfg, backend=get_control_backend(cfg), task=args.task or "main")
         except (ValueError, TypeError, KeyError, OSError) as error:
             print(f"暂时无法预览运行步骤（{type(error).__name__}），将按实际执行更新", flush=True)
 except AccountError as error:
@@ -487,7 +486,7 @@ def ensure_exclusive_run():
 
 
 def first_run():
-    if not is_docker_started() and not cfg.get_value("auto_update"):
+    if not is_docker_started() and not cfg.get_value("disclaimer_accepted"):
         log.error("首次使用请先打开图形界面 Nanafey Launcher，阅读并确认免责声明")
         pause_always()
         sys.exit(EXIT_FIRST_RUN_REQUIRED)
@@ -528,7 +527,7 @@ def run_main_actions(no_run_immediately=False):
                 publish_progress(phase="launch")
                 game.start()
                 from utils.runs import publish_full_plan
-                publish_full_plan(cfg, touch=get_ui_profile(cfg).name == "touch_720", backend=get_control_backend(cfg))
+                publish_full_plan(cfg, backend=get_control_backend(cfg))
                 publish_progress(phase="execute")
                 success = run_routine(full_run=True)
                 publish_progress(phase="finish")
@@ -567,9 +566,8 @@ def run_routine(*, full_run=False, only=None):
     from module.overview import plan
     from tasks.base.task_steps import run_steps
 
-    touch = get_ui_profile(cfg).name == "touch_720"
-    order = plan.plan_order(cfg, touch) if full_run else plan.TOUCH if touch else plan.PREPARATION
-    steps = plan.select_steps(order, cfg, {}, full_run=full_run, touch=touch, only=only)
+    order = plan.plan_order(cfg) if full_run else plan.PREPARATION
+    steps = plan.select_steps(order, cfg, {}, full_run=full_run, only=only)
     if not steps:
         log.info("暂无可执行的日常步骤")
         return True
@@ -665,7 +663,6 @@ def main(action=None, no_run_immediately=False, workflow_name=None, workflow_ste
 def _run_action(action=None, no_run_immediately=False, workflow_name=None, workflow_step_path=None):
     from utils.runs import publish_progress
 
-    touch = get_ui_profile(cfg).name == "touch_720"
     backend = get_control_backend(cfg)
     first_run()
     # 启动暂停控制器（仅在 GUI 注入了 NANAFEY_CONTROL_FILE 时生效，其余场景惰性关闭）
@@ -688,11 +685,7 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
         page_task = run_session.record.get("page_task")
         if isinstance(page_task, str):
             from tasks.page_actions import run_page
-            from module.task_catalog import BY_ID
-            if touch and not BY_ID[page_task].touch:
-                log.warning("触屏模式不支持此项任务")
-                return False
-            return run_sub_task(action, task_override=lambda: run_page(page_task, cfg, touch=touch))
+            return run_sub_task(action, task_override=lambda: run_page(page_task, cfg))
         retry_step = run_session.record.get("retry_step")
         if isinstance(retry_step, str):
             return run_sub_task(action, task_override=lambda: run_routine(only=retry_step))
@@ -792,7 +785,7 @@ if __name__ == "__main__":
         except InvalidGameConnection as error:
             _report_invalid_connection(error)
             sys.exit(EXIT_FAILED)
-        except (ProfileAssetNotFoundError, TouchProfileInputError) as e:
+        except ProfileAssetNotFoundError as e:
             release_input()
             run_session.note(error=str(e))
             log.error(str(e))

@@ -47,13 +47,12 @@ class Sample:
 
 
 def sample_state(scenario="desktop"):
-    if scenario not in ("desktop", "touch", "empty"):
+    if scenario not in ("desktop", "empty"):
         raise ValueError(scenario)
     config = SampleConfig()
     now = datetime(2026, 11, 23, 13, 20)
-    touch = scenario == "touch"
     config.set_values({
-        "control_backend": "adb" if touch else "local", "ui_profile": "touch_720" if touch else "pc_1080",
+        "control_backend": "local", "ui_profile": "pc_1080",
         "notification_added_channels": [], "notify_winotify_enable": False,
     })
     history = {}
@@ -63,9 +62,9 @@ def sample_state(scenario="desktop"):
                            "notify_wechatworkbot_key": "example"})
         history = {"telegram": Delivery(now.isoformat(), True),
                    "wechatworkbot": Delivery(now.isoformat(), False, "auth")}
-    rows = preview(config, now, touch=touch, backend=config.control_backend)
-    states = {t.id: status(t, rows, config, supported=not touch or t.touch) for t in TASKS}
+    rows = preview(config, now, backend=config.control_backend)
+    states = {t.id: status(t, rows, config, supported=True) for t in TASKS}
     index = SearchIndex(config)
     return Sample(config, states, {t.id: estimate(t.id, config, now) for t in TASKS},
-                  {}, added(config, history), tuple(index.query("快捷键" if touch else "后台")),
+                  {}, added(config, history), tuple(index.query("后台")),
                   tuple(index.query("zznohits9081")), index.suggestions())

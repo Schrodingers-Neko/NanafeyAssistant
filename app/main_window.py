@@ -559,7 +559,7 @@ class MainWindow(FluentWindow):
         self.splashScreen.finish()
 
         # 免责声明可能退出进程，要先于后台线程：线程运行时退出会触发 Qt Fatal 中止
-        if not cfg.get_value("auto_update"):
+        if not cfg.get_value("disclaimer_accepted"):
             disclaimer(self)
 
         self.themeListener = checkThemeChange(self)

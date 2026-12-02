@@ -91,7 +91,7 @@ def make_greeting(now, live, setup, history, rows, daily, refresh_hour=4):
 
 def build_snapshot(config, *, now=None, live=None, history_reader=read_history, shortcuts_reader=display_shortcuts,
                    connection=None, is_file=Path.is_file):
-    """now 为本机墙上时间。传入 connection=(backend, touch, error) 可离线构造。"""
+    """now 为本机墙上时间。传入 connection=(backend, error) 可离线构造。"""
     now = now or datetime.now()
     unavailable = []
 
@@ -106,14 +106,12 @@ def build_snapshot(config, *, now=None, live=None, history_reader=read_history, 
     def get_connection():
         from module.config.platform import InvalidGameConnection, get_control_backend, get_ui_profile
         try:
-            backend = get_control_backend(config)
-            touch = get_ui_profile(config).name == "touch_720"
-            error = tr("当前后端不支持，未执行") if backend == "cloud" and touch else None
-            return backend, touch, error
+            get_ui_profile(config)  # Raises for a profile Nanafey doesn't have.
+            return get_control_backend(config), None
         except InvalidGameConnection as exc:
-            return None, False, str(exc)
+            return None, str(exc)
 
-    backend, touch, error = connection or block("connection", get_connection, (None, False, tr("配置加载失败")))
+    backend, error = connection or block("connection", get_connection, (None, tr("配置加载失败")))
     history = block("last_run", lambda: read_history(now, config) if history_reader is read_history else history_reader(now))
     if history and history.unreadable:
         unavailable.append("last_run")
@@ -125,13 +123,13 @@ def build_snapshot(config, *, now=None, live=None, history_reader=read_history, 
                        account_number=recorded.account_number, account_total=recorded.account_total, account_name=recorded.account_name)
     live = live or recorded
     setup = block("setup", lambda: cards.setup_check(config, backend, error, lambda p: is_file(Path(p))))
-    rows = block("plan", lambda: cards.preview(config, now, touch=touch, backend=backend,
+    rows = block("plan", lambda: cards.preview(config, now, backend=backend,
                                                current_step=(live.step or live.task) if live and live.phase == "execute" else None))
     daily = block("daily", lambda: daily_training(config, now))
     hour = config.refresh_hour if isinstance(getattr(config, "bound_account", None), str) else 4
     greeting = block("greeting", lambda: make_greeting(now, live, setup, history, rows, daily, hour))
     power = block("power", lambda: power_reading(config))
-    weekly = block("weekly", lambda: cards.weekly_items(config, now, touch))
+    weekly = block("weekly", lambda: cards.weekly_items(config, now))
     schedule = block("schedule", lambda: cards.scheduled_run(config, now))
     checks = block("checks", lambda: cards.checks(config, now, setup, backend, history.last if history else None,
                                                 schedule, schedule_available="schedule" not in unavailable))

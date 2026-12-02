@@ -712,3 +712,20 @@ def test_star_rail_game_settings_switch_to_nexus_anima(tmp_path, monkeypatch):
     assert config.game_optimization_enable is False
     assert config.log_level == "DEBUG"
     assert "StarRail" not in path.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("old, expected", [("true", True), ("false", False)])
+def test_m7a_disclaimer_key_moves_to_disclaimer_accepted(tmp_path, monkeypatch, old, expected):
+    from pathlib import Path
+    from module.config.config import Config
+
+    monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
+    monkeypatch.setattr(Config, "_readonly", False)
+    root = Path(__file__).resolve().parents[2]
+    path = tmp_path / "config.yaml"
+    path.write_text(f"auto_update: {old}\nlog_level: DEBUG\n", encoding="utf-8")
+    config = Config.__new__(Config)
+    config.__init__(str(root / "assets/config/version.txt"), str(root / "assets/config/config.example.yaml"), str(path))
+    assert config.get_value("disclaimer_accepted") is expected
+    saved = path.read_text(encoding="utf-8")
+    assert "\nauto_update:" not in saved and f"\ndisclaimer_accepted: {old}" in saved

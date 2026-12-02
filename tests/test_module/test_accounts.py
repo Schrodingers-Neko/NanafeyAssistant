@@ -54,7 +54,7 @@ def config(tmp_path, store, monkeypatch):
         "assets/config/config.example.yaml",
         str(tmp_path / "config.yaml"),
     )
-    instance.set_values({"control_backend": "local", "auto_update": True})
+    instance.set_values({"control_backend": "local", "disclaimer_accepted": True})
     monkeypatch.setattr(layers, "server_for_path", lambda p: "cn")
     monkeypatch.setattr(runtime, "server_for_path", lambda p: "cn")
     monkeypatch.setattr(runtime, "check_client", lambda *a, **k: None)

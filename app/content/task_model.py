@@ -44,9 +44,7 @@ class TaskModel(QObject):
         return any(self.config.get_value(key) for key in BY_ID[task_id].switches)
 
     def available(self, task_id):
-        connection = display_connection(self.config)
-        touch = connection.ui_profile == "touch_720"
-        return not (connection.error or touch and (not BY_ID[task_id].touch or connection.control_backend == "cloud"))
+        return not display_connection(self.config).error
 
     def status(self, task_id):
         return status(BY_ID[task_id], self.overview.snapshot.plan, self.config, supported=self.available(task_id))

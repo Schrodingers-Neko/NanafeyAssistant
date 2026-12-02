@@ -3897,7 +3897,7 @@ msgstr "Promotion Cap"
 msgid "快捷配置"
 msgstr "Quick Preset"
 
-#: app/content/task_model.py:126
+#: app/content/task_model.py:124
 msgid "已应用快捷配置"
 msgstr "Quick Preset Applied"
 
@@ -6043,11 +6043,11 @@ msgstr "Memory of Chaos Settings"
 msgid "末日幻影配置"
 msgstr "Apocalyptic Shadow Settings"
 
-#: app/tools/disclaimer.py:57
+#: app/tools/disclaimer.py:48
 msgid "确认状态保存失败"
 msgstr "Failed to save confirmation status"
 
-#: app/tools/disclaimer.py:58
+#: app/tools/disclaimer.py:49
 msgid "解决前每次启动都要重新确认，任务也无法运行。请检查杀毒软件拦截和目录权限：{error}"
 msgstr ""
 "Until this is resolved, you must confirm again at every launch and tasks "
@@ -6372,11 +6372,10 @@ msgstr "Open Desktop Twin"
 msgid "分身正在运行，打开窗口可查看分身画面或注销分身"
 msgstr "Desktop Twin is running. Open its window to watch it or sign out."
 
-#: module/config/platform.py:28
 msgid "触屏模式不支持 {method}，请改用触摸操作"
 msgstr "Touch mode does not support {method}. Use a touch action instead."
 
-#: module/config/platform.py:49
+#: module/config/platform.py:44
 msgid "触屏素材文件不存在：{path}"
 msgstr "Touch template file is missing: {path}"
 
@@ -7285,7 +7284,7 @@ msgstr ""
 "ADB startup timed out. Check whether the game needs a login or update on "
 "your Android device."
 
-#: module/overview/snapshot.py:111
+#: utils/tasks.py:29
 msgid "当前后端不支持，未执行"
 msgstr "Skipped because the current backend does not support this task"
 
@@ -8212,11 +8211,11 @@ msgstr "Select the game executable to get started."
 msgid "速通模式"
 msgstr "Speedrun mode"
 
-#: app/content/run_models.py:203
+#: app/content/run_models.py:199
 msgid "重新运行"
 msgstr "Run again"
 
-#: app/content/run_models.py:203
+#: app/content/run_models.py:199
 msgid "重试这一项"
 msgstr "Retry this task"
 
@@ -10627,7 +10626,7 @@ msgstr "{name} · Run {index}/{total}"
 msgid "{name}（{reason}）"
 msgstr "{name} ({reason})"
 
-#: app/content/run_models.py:376
+#: app/content/run_models.py:372
 msgid "{name}（副本）"
 msgstr "{name} (copy)"
 
@@ -10665,7 +10664,7 @@ msgstr ""
 "If the login for {name} expires, the assistant will fill in these "
 "credentials on the login screen."
 
-#: app/content/run_models.py:274
+#: app/content/run_models.py:270
 msgid "上一项完成后"
 msgstr "After the previous task"
 
@@ -10673,7 +10672,7 @@ msgstr "After the previous task"
 msgid "上次：{detail}"
 msgstr "Last: {detail}"
 
-#: app/content/run_models.py:315
+#: app/content/run_models.py:311
 msgid "下次定时：{time} {name}"
 msgstr "Next: {time} {name}"
 
@@ -10809,7 +10808,7 @@ msgstr "All results"
 msgid "全部账号"
 msgstr "All accounts"
 
-#: app/content/run_models.py:272
+#: app/content/run_models.py:268
 msgid "全部账号轮流"
 msgstr "All accounts in rotation"
 
@@ -10946,7 +10945,7 @@ msgstr "Nickname"
 msgid "复制一份"
 msgstr "Duplicate"
 
-#: app/content/run_models.py:280
+#: app/content/run_models.py:276
 msgid "外部程序 {name}"
 msgstr "External program: {name}"
 
@@ -10982,7 +10981,7 @@ msgstr "Child run record missing"
 msgid "子进程意外退出"
 msgstr "Child process exited unexpectedly"
 
-#: app/content/run_models.py:282
+#: app/content/run_models.py:278
 msgid "完成后{action}"
 msgstr "Then {action}"
 
@@ -10990,7 +10989,7 @@ msgstr "Then {action}"
 msgid "完成后操作：{action}，{seconds} 秒后执行"
 msgstr "After run: {action} in {seconds}s"
 
-#: app/content/run_models.py:405
+#: app/content/run_models.py:401
 msgid "定时计划已删除"
 msgstr "Schedule deleted"
 
@@ -11020,7 +11019,7 @@ msgstr "Login switched"
 msgid "已加密保存"
 msgstr "Saved and encrypted"
 
-#: app/content/run_models.py:319
+#: app/content/run_models.py:315
 msgid "已启用 {count} 个按时计划"
 msgstr "Active timed schedules: {count}"
 
@@ -11119,11 +11118,11 @@ msgstr "Selected account unavailable"
 msgid "指定的账号不可用，本次任务已跳过"
 msgstr "Selected account unavailable. Task skipped."
 
-#: app/content/run_models.py:270
+#: app/content/run_models.py:266
 msgid "指定的账号不可用，计划将跳过"
 msgstr "Selected account unavailable. This schedule will be skipped."
 
-#: app/content/run_models.py:284
+#: app/content/run_models.py:280
 msgid "推送通知"
 msgstr "Push notification"
 
@@ -11333,7 +11332,7 @@ msgstr ""
 msgid "用时 {time}"
 msgstr "Took {time}"
 
-#: app/accounts/passport_card.py:183
+#: app/accounts/passport_card.py:184
 msgid "登录"
 msgstr "Login"
 
@@ -11410,7 +11409,7 @@ msgstr "Warning"
 msgid "警告和错误"
 msgstr "Warnings and errors"
 
-#: app/content/run_models.py:409
+#: app/content/run_models.py:405
 msgid "计划未能启动，请查看运行日志"
 msgstr "Schedule could not start. See the run log."
 
@@ -11490,7 +11489,7 @@ msgstr "Account:"
 msgid "超时"
 msgstr "Timeout"
 
-#: app/content/run_models.py:286
+#: app/content/run_models.py:282
 msgid "超时 {minutes} 分钟"
 msgstr "Timeout: {minutes} min"
 
@@ -11514,11 +11513,11 @@ msgstr "Rotation could not finish cleanly"
 msgid "轮流运行进程已退出"
 msgstr "Rotation process exited"
 
-#: app/accounts/switcher.py:234
+#: app/accounts/switcher.py:236
 msgid "轮流运行：关"
 msgstr "Rotation off"
 
-#: app/accounts/switcher.py:234
+#: app/accounts/switcher.py:236
 msgid "轮流运行：开"
 msgstr "Rotation on"
 
@@ -11548,11 +11547,11 @@ msgstr ""
 "No login saved. Sign in to this account and select Save once your character "
 "appears."
 
-#: app/accounts/switcher.py:198
+#: app/accounts/switcher.py:200
 msgid "还没有保存账号"
 msgstr "No saved accounts"
 
-#: app/content/run_models.py:320
+#: app/content/run_models.py:316
 msgid "还没有启用的计划"
 msgstr "No active schedules"
 
@@ -12491,7 +12490,7 @@ msgstr "Mid-takeover"
 msgid "当前连接方式没有可用的快捷启动"
 msgstr "No shortcuts for this connection"
 
-#: app/content/run_models.py:377
+#: app/content/run_models.py:373
 msgid "复制定时计划"
 msgstr "Duplicate schedule"
 
@@ -12581,11 +12580,11 @@ msgstr ""
 "\n"
 "The setting takes effect the next time a task starts. See \"Background Running\" in the documentation for details."
 
-#: module/config/platform.py:96
+#: module/config/platform.py:91
 msgid "无效的 control_backend：{value}，可选值为 local"
 msgstr "Invalid control_backend value {value}. Choose local."
 
-#: module/config/platform.py:106
+#: module/config/platform.py:101
 msgid "无效的 ui_profile：{value}，可选值为 pc_1080"
 msgstr "Invalid ui_profile value {value}. Choose pc_1080."
 
@@ -13543,7 +13542,7 @@ msgstr "Nickname not loaded"
 msgid "登录已失效，请重新扫码登录"
 msgstr "Signed out, scan the QR code to sign in again"
 
-#: app/accounts/passport_card.py:94
+#: app/accounts/passport_card.py:95
 msgid "刷新头像、昵称和角色"
 msgstr "Refresh avatar, nickname and characters"
 
@@ -13627,11 +13626,11 @@ msgstr "Couldn't refresh the Miyoushe profile: {error}"
 msgid "米游社用户"
 msgstr "Miyoushe user"
 
-#: app/accounts/passport_card.py:72
+#: app/accounts/passport_card.py:73
 msgid "正在读取米游社资料…"
 msgstr "Loading your Miyoushe profile…"
 
-#: app/accounts/passport_card.py:74
+#: app/accounts/passport_card.py:75
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "Profile not loaded, press refresh on the right to try again"
 
@@ -13753,14 +13752,14 @@ msgstr "When on, scheduled runs go through each account in turn"
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr "{count} Honkai: Nexus Anima characters"
 
-#: app/accounts/passport_card.py:138
+#: app/accounts/passport_card.py:139
 msgid "退出登录…"
 msgstr "Sign out…"
 
 msgid "米游社登录"
 msgstr "Miyoushe sign-ins"
 
-#: app/accounts/passport_card.py:184
+#: app/accounts/passport_card.py:185
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr "Shows your avatar and nickname, and finds your characters by UID"
 
@@ -13780,31 +13779,31 @@ msgstr "Login expired: sign in again in the game, then save it"
 msgid "还没有保存这个账号的游戏登录"
 msgstr "This account's game login isn't saved yet"
 
-#: app/accounts/switcher.py:186
+#: app/accounts/switcher.py:187
 msgid "游戏当前登录的账号，还没有保存"
 msgstr "Signed in to the game, not saved yet"
 
-#: app/accounts/switcher.py:188
+#: app/accounts/switcher.py:189
 msgid "米游社登录已失效，请在账号页重新扫码"
 msgstr "Miyoushe signed out: scan the QR code again on the Accounts page"
 
-#: app/accounts/switcher.py:193
+#: app/accounts/switcher.py:195
 msgid "米游社 · 还没有保存游戏账号"
 msgstr "Miyoushe · no game account saved yet"
 
-#: app/accounts/switcher.py:231
+#: app/accounts/switcher.py:233
 msgid "米游社找到的角色"
 msgstr "Found on Miyoushe"
 
-#: app/accounts/switcher.py:245
+#: app/accounts/switcher.py:247
 msgid "登录已过期"
 msgstr "Login expired"
 
-#: app/accounts/switcher.py:271
+#: app/accounts/switcher.py:273
 msgid "显示头像，找到角色"
 msgstr "Shows your avatar, finds characters"
 
-#: app/accounts/switcher.py:277
+#: app/accounts/switcher.py:279
 msgid "管理账号"
 msgstr "Manage accounts"
 
@@ -14178,24 +14177,24 @@ msgstr "Press Add to save a character as an account."
 msgid "不用米游社？从游戏导入"
 msgstr "No Miyoushe? Import from the game"
 
-#: app/accounts/switcher.py:182
+#: app/accounts/switcher.py:183
 msgid "保存的游戏登录已过期，需要在游戏里重新登录后保存"
 msgstr ""
 "The saved game login has expired: sign in again in the game, then save it"
 
-#: app/accounts/switcher.py:184
+#: app/accounts/switcher.py:185
 msgid "还没有保存这个账号的游戏登录，切换前需要保存"
 msgstr "This account's game login isn't saved yet; save it before switching"
 
-#: app/accounts/switcher.py:246
+#: app/accounts/switcher.py:248
 msgid "没有保存游戏登录"
 msgstr "Game login not saved"
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:276
 msgid "从游戏导入账号"
 msgstr "Import an account from the game"
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:276
 msgid "导入游戏当前的登录"
 msgstr "Import the current login"
 
@@ -14221,7 +14220,7 @@ msgstr "Playing on the global server?"
 msgid "登录 HoYoLAB"
 msgstr "Sign in to HoYoLAB"
 
-#: app/accounts/passport_card.py:182
+#: app/accounts/passport_card.py:183
 msgid "米游社 / HoYoLAB 登录"
 msgstr "Miyoushe / HoYoLAB sign-ins"
 
@@ -14402,11 +14401,11 @@ msgstr "Sending the email code…"
 msgid "正在验证…"
 msgstr "Verifying…"
 
-#: app/accounts/passport_card.py:69
+#: app/accounts/passport_card.py:70
 msgid "登录已失效，请重新登录"
 msgstr "Signed out, please sign in again"
 
-#: app/accounts/passport_card.py:103
+#: app/accounts/passport_card.py:104
 msgid "重新登录"
 msgstr "Sign in again"
 
@@ -14523,11 +14522,11 @@ msgstr "Checked in today {done}/{total}"
 msgid "今日签到 {done}/{total}"
 msgstr "Today's check-in {done}/{total}"
 
-#: app/accounts/passport_card.py:99
+#: app/accounts/passport_card.py:100
 msgid "立即签到"
 msgstr "Check in now"
 
-#: app/accounts/passport_card.py:135
+#: app/accounts/passport_card.py:136
 msgid "每日签到设置…"
 msgstr "Daily check-in settings…"
 

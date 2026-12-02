@@ -422,11 +422,11 @@ def publish_detail(msgid, **args):
     publish_progress(detail={"msgid": msgid, "args": args})
 
 
-def publish_full_plan(config, *, touch, backend, task="main"):
+def publish_full_plan(config, *, backend, task="main"):
     if _current_session is None or _current_session._finished:
         return
     from module.overview.plan import planned_steps
-    publish_progress(plan=planned_steps(config, task, touch=touch, backend=backend))
+    publish_progress(plan=planned_steps(config, task, backend=backend))
 
 
 def set_after_finish(run_id, action):

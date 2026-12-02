@@ -459,7 +459,7 @@ def test_cli_stops_before_game_imports(tmp_path, selector, task, enabled, expect
     root = tmp_path / "profile"
     write_yaml(
         root / "config.yaml",
-        {"auto_set_game_path_enable": False, "auto_update": True, "control_backend": "local"},
+        {"auto_set_game_path_enable": False, "disclaimer_accepted": True, "control_backend": "local"},
     )
     write_yaml(
         root / "accounts" / "accounts.yaml",

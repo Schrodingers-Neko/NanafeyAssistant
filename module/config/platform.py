@@ -23,11 +23,6 @@ class InvalidGameConnection(ValueError):
     """配置中的游戏后端或界面形态无效。"""
 
 
-class TouchProfileInputError(RuntimeError):
-    def __init__(self, method):
-        super().__init__(tr("触屏模式不支持 {method}，请改用触摸操作").format(method=method))
-
-
 @dataclass(frozen=True)
 class UIProfile:
     name: str

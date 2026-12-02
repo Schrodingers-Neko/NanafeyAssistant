@@ -3820,7 +3820,7 @@ msgstr "昇格ポイント上限"
 msgid "快捷配置"
 msgstr "クイック設定"
 
-#: app/content/task_model.py:126
+#: app/content/task_model.py:124
 msgid "已应用快捷配置"
 msgstr "クイック設定を適用しました"
 
@@ -5883,11 +5883,11 @@ msgstr "混沌の記憶の設定"
 msgid "末日幻影配置"
 msgstr "末日の幻影の設定"
 
-#: app/tools/disclaimer.py:57
+#: app/tools/disclaimer.py:48
 msgid "确认状态保存失败"
 msgstr "確認状態の保存に失敗しました"
 
-#: app/tools/disclaimer.py:58
+#: app/tools/disclaimer.py:49
 msgid "解决前每次启动都要重新确认，任务也无法运行。请检查杀毒软件拦截和目录权限：{error}"
 msgstr ""
 "解決するまで起動のたびに再確認が必要となり、タスクも実行できません。ウイルス対策ソフトのブロックとフォルダーの権限を確認してください：{error}"
@@ -6180,11 +6180,10 @@ msgstr "分身ウィンドウを開く"
 msgid "分身正在运行，打开窗口可查看分身画面或注销分身"
 msgstr "分身を実行中です。ウィンドウを開くと、画面の確認やサインアウトができます"
 
-#: module/config/platform.py:28
 msgid "触屏模式不支持 {method}，请改用触摸操作"
 msgstr "タッチモードでは {method} は使えません。タッチ操作を使用してください。"
 
-#: module/config/platform.py:49
+#: module/config/platform.py:44
 msgid "触屏素材文件不存在：{path}"
 msgstr "タッチ用テンプレートファイルが見つかりません：{path}"
 
@@ -6978,7 +6977,7 @@ msgstr "「設定」→「ゲーム接続」で正しいゲームパスを設定
 msgid "ADB 启动超时，请在安卓设备上检查是否需要登录或更新游戏"
 msgstr "ADBでの起動がタイムアウトしました。Android端末でログインやゲームの更新が必要か確認してください。"
 
-#: module/overview/snapshot.py:111
+#: utils/tasks.py:29
 msgid "当前后端不支持，未执行"
 msgstr "現在のバックエンドでは未対応のため実行されませんでした"
 
@@ -7849,11 +7848,11 @@ msgstr "ゲームの実行ファイルを選択すると開始できます。"
 msgid "速通模式"
 msgstr "高速クリアモード"
 
-#: app/content/run_models.py:203
+#: app/content/run_models.py:199
 msgid "重新运行"
 msgstr "再実行"
 
-#: app/content/run_models.py:203
+#: app/content/run_models.py:199
 msgid "重试这一项"
 msgstr "この項目を再試行"
 
@@ -10174,7 +10173,7 @@ msgstr "{name}・{index}／{total} 回目"
 msgid "{name}（{reason}）"
 msgstr "{name}（{reason}）"
 
-#: app/content/run_models.py:376
+#: app/content/run_models.py:372
 msgid "{name}（副本）"
 msgstr "{name}（コピー）"
 
@@ -10206,7 +10205,7 @@ msgstr "「{name}」は共有プランを使用中"
 msgid "「{name}」的登录过期时，小助手会在登录界面自动输入下面的账号密码。"
 msgstr "「{name}」のログインが期限切れになると、ログイン画面に以下のアカウントとパスワードを自動入力します。"
 
-#: app/content/run_models.py:274
+#: app/content/run_models.py:270
 msgid "上一项完成后"
 msgstr "前のタスクの終了後"
 
@@ -10214,7 +10213,7 @@ msgstr "前のタスクの終了後"
 msgid "上次：{detail}"
 msgstr "前回：{detail}"
 
-#: app/content/run_models.py:315
+#: app/content/run_models.py:311
 msgid "下次定时：{time} {name}"
 msgstr "次回：{time} {name}"
 
@@ -10345,7 +10344,7 @@ msgstr "すべての結果"
 msgid "全部账号"
 msgstr "全アカウント"
 
-#: app/content/run_models.py:272
+#: app/content/run_models.py:268
 msgid "全部账号轮流"
 msgstr "全アカウントを順番に実行"
 
@@ -10480,7 +10479,7 @@ msgstr "表示名"
 msgid "复制一份"
 msgstr "複製"
 
-#: app/content/run_models.py:280
+#: app/content/run_models.py:276
 msgid "外部程序 {name}"
 msgstr "外部プログラム：{name}"
 
@@ -10515,7 +10514,7 @@ msgstr "子の実行記録がありません"
 msgid "子进程意外退出"
 msgstr "子プロセスが予期せず終了しました"
 
-#: app/content/run_models.py:282
+#: app/content/run_models.py:278
 msgid "完成后{action}"
 msgstr "終了後に{action}"
 
@@ -10523,7 +10522,7 @@ msgstr "終了後に{action}"
 msgid "完成后操作：{action}，{seconds} 秒后执行"
 msgstr "終了時の操作：{seconds}秒後に{action}"
 
-#: app/content/run_models.py:405
+#: app/content/run_models.py:401
 msgid "定时计划已删除"
 msgstr "スケジュールを削除しました"
 
@@ -10553,7 +10552,7 @@ msgstr "ログインを切り替えました"
 msgid "已加密保存"
 msgstr "暗号化して保存済み"
 
-#: app/content/run_models.py:319
+#: app/content/run_models.py:315
 msgid "已启用 {count} 个按时计划"
 msgstr "有効な時刻指定スケジュール：{count}件"
 
@@ -10648,11 +10647,11 @@ msgstr "指定したアカウントは使用できません"
 msgid "指定的账号不可用，本次任务已跳过"
 msgstr "指定したアカウントを使用できないため、今回のタスクをスキップしました。"
 
-#: app/content/run_models.py:270
+#: app/content/run_models.py:266
 msgid "指定的账号不可用，计划将跳过"
 msgstr "指定したアカウントを使用できないため、このスケジュールはスキップされます。"
 
-#: app/content/run_models.py:284
+#: app/content/run_models.py:280
 msgid "推送通知"
 msgstr "プッシュ通知"
 
@@ -10857,7 +10856,7 @@ msgstr "個別プランは共有プランを引き継ぎ、変更した項目だ
 msgid "用时 {time}"
 msgstr "所要時間：{time}"
 
-#: app/accounts/passport_card.py:183
+#: app/accounts/passport_card.py:184
 msgid "登录"
 msgstr "ログイン"
 
@@ -10932,7 +10931,7 @@ msgstr "警告"
 msgid "警告和错误"
 msgstr "警告とエラー"
 
-#: app/content/run_models.py:409
+#: app/content/run_models.py:405
 msgid "计划未能启动，请查看运行日志"
 msgstr "スケジュールを開始できませんでした。実行ログを確認してください。"
 
@@ -11008,7 +11007,7 @@ msgstr "アカウント："
 msgid "超时"
 msgstr "タイムアウト"
 
-#: app/content/run_models.py:286
+#: app/content/run_models.py:282
 msgid "超时 {minutes} 分钟"
 msgstr "タイムアウト：{minutes}分"
 
@@ -11032,11 +11031,11 @@ msgstr "順次実行の終了処理に失敗しました"
 msgid "轮流运行进程已退出"
 msgstr "順次実行のプロセスが終了しました"
 
-#: app/accounts/switcher.py:234
+#: app/accounts/switcher.py:236
 msgid "轮流运行：关"
 msgstr "順次実行：オフ"
 
-#: app/accounts/switcher.py:234
+#: app/accounts/switcher.py:236
 msgid "轮流运行：开"
 msgstr "順次実行：オン"
 
@@ -11063,11 +11062,11 @@ msgstr "残り{count}件"
 msgid "还没有保存登录。在游戏里登录这个账号，完全进入游戏后点「保存」。"
 msgstr "まだログイン情報がありません。このアカウントでログインし、キャラクターが表示されたら「保存」を押してください。"
 
-#: app/accounts/switcher.py:198
+#: app/accounts/switcher.py:200
 msgid "还没有保存账号"
 msgstr "保存したアカウントはありません"
 
-#: app/content/run_models.py:320
+#: app/content/run_models.py:316
 msgid "还没有启用的计划"
 msgstr "有効なスケジュールはありません"
 
@@ -11937,7 +11936,7 @@ msgstr "途中から引き継ぐ"
 msgid "当前连接方式没有可用的快捷启动"
 msgstr "この接続では使えるショートカットがありません"
 
-#: app/content/run_models.py:377
+#: app/content/run_models.py:373
 msgid "复制定时计划"
 msgstr "スケジュールを複製"
 
@@ -12016,11 +12015,11 @@ msgstr ""
 "\n"
 "設定は次回タスクを開始したときに反映されます。詳しくはドキュメントの「バックグラウンド実行」を参照してください。"
 
-#: module/config/platform.py:96
+#: module/config/platform.py:91
 msgid "无效的 control_backend：{value}，可选值为 local"
 msgstr "control_backend の値 {value} は無効です。local を指定してください。"
 
-#: module/config/platform.py:106
+#: module/config/platform.py:101
 msgid "无效的 ui_profile：{value}，可选值为 pc_1080"
 msgstr "ui_profile の値 {value} は無効です。pc_1080 を指定してください。"
 
@@ -12920,7 +12919,7 @@ msgstr "ニックネームを取得できていません"
 msgid "登录已失效，请重新扫码登录"
 msgstr "ログインが無効です。QR コードで再ログインしてください"
 
-#: app/accounts/passport_card.py:94
+#: app/accounts/passport_card.py:95
 msgid "刷新头像、昵称和角色"
 msgstr "アイコン、ニックネーム、キャラクターを更新"
 
@@ -12997,11 +12996,11 @@ msgstr "米游社のプロフィールを更新できません：{error}"
 msgid "米游社用户"
 msgstr "米游社ユーザー"
 
-#: app/accounts/passport_card.py:72
+#: app/accounts/passport_card.py:73
 msgid "正在读取米游社资料…"
 msgstr "米游社のプロフィールを読み込み中…"
 
-#: app/accounts/passport_card.py:74
+#: app/accounts/passport_card.py:75
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "プロフィールを読み込めませんでした。右の更新ボタンで再試行してください"
 
@@ -13117,14 +13116,14 @@ msgstr "オンにすると、定時実行で各アカウントを順番に実行
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr "『崩壊：ネクサスアニマ』キャラ {count} 人"
 
-#: app/accounts/passport_card.py:138
+#: app/accounts/passport_card.py:139
 msgid "退出登录…"
 msgstr "ログアウト…"
 
 msgid "米游社登录"
 msgstr "米游社ログイン"
 
-#: app/accounts/passport_card.py:184
+#: app/accounts/passport_card.py:185
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr "ログインするとアイコンとニックネームを表示し、UID でキャラクターを見つけます"
 
@@ -13142,31 +13141,31 @@ msgstr "ログインの期限切れです。ゲームで再ログインしてか
 msgid "还没有保存这个账号的游戏登录"
 msgstr "このアカウントのゲームログインはまだ保存されていません"
 
-#: app/accounts/switcher.py:186
+#: app/accounts/switcher.py:187
 msgid "游戏当前登录的账号，还没有保存"
 msgstr "ゲームでログイン中のアカウント（未保存）"
 
-#: app/accounts/switcher.py:188
+#: app/accounts/switcher.py:189
 msgid "米游社登录已失效，请在账号页重新扫码"
 msgstr "米游社のログインが無効です。アカウントページで再度 QR コードを読み取ってください"
 
-#: app/accounts/switcher.py:193
+#: app/accounts/switcher.py:195
 msgid "米游社 · 还没有保存游戏账号"
 msgstr "米游社 · ゲームアカウント未保存"
 
-#: app/accounts/switcher.py:231
+#: app/accounts/switcher.py:233
 msgid "米游社找到的角色"
 msgstr "米游社で見つかったキャラ"
 
-#: app/accounts/switcher.py:245
+#: app/accounts/switcher.py:247
 msgid "登录已过期"
 msgstr "ログイン期限切れ"
 
-#: app/accounts/switcher.py:271
+#: app/accounts/switcher.py:273
 msgid "显示头像，找到角色"
 msgstr "アイコン表示、キャラ検索"
 
-#: app/accounts/switcher.py:277
+#: app/accounts/switcher.py:279
 msgid "管理账号"
 msgstr "アカウント管理"
 
@@ -13503,23 +13502,23 @@ msgstr "「追加」でキャラクターをアカウントとして保存しま
 msgid "不用米游社？从游戏导入"
 msgstr "米游社なしでゲームから取り込む"
 
-#: app/accounts/switcher.py:182
+#: app/accounts/switcher.py:183
 msgid "保存的游戏登录已过期，需要在游戏里重新登录后保存"
 msgstr "保存したゲームログインの期限が切れています。ゲームで再ログインしてから保存してください"
 
-#: app/accounts/switcher.py:184
+#: app/accounts/switcher.py:185
 msgid "还没有保存这个账号的游戏登录，切换前需要保存"
 msgstr "このアカウントのゲームログインはまだ保存されていません。切り替える前に保存してください"
 
-#: app/accounts/switcher.py:246
+#: app/accounts/switcher.py:248
 msgid "没有保存游戏登录"
 msgstr "ゲームログイン未保存"
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:276
 msgid "从游戏导入账号"
 msgstr "ゲームからアカウントを取り込む"
 
-#: app/accounts/switcher.py:274
+#: app/accounts/switcher.py:276
 msgid "导入游戏当前的登录"
 msgstr "現在のログインを取り込む"
 
@@ -13543,7 +13542,7 @@ msgstr "グローバル版で遊んでいますか？"
 msgid "登录 HoYoLAB"
 msgstr "HoYoLAB にログイン"
 
-#: app/accounts/passport_card.py:182
+#: app/accounts/passport_card.py:183
 msgid "米游社 / HoYoLAB 登录"
 msgstr "米游社 / HoYoLAB ログイン"
 
@@ -13710,11 +13709,11 @@ msgstr "メール認証コードを送信中…"
 msgid "正在验证…"
 msgstr "確認中…"
 
-#: app/accounts/passport_card.py:69
+#: app/accounts/passport_card.py:70
 msgid "登录已失效，请重新登录"
 msgstr "ログインが無効です。再ログインしてください"
 
-#: app/accounts/passport_card.py:103
+#: app/accounts/passport_card.py:104
 msgid "重新登录"
 msgstr "再ログイン"
 
@@ -13822,11 +13821,11 @@ msgstr "本日チェックイン済み {done}/{total}"
 msgid "今日签到 {done}/{total}"
 msgstr "本日のチェックイン {done}/{total}"
 
-#: app/accounts/passport_card.py:99
+#: app/accounts/passport_card.py:100
 msgid "立即签到"
 msgstr "今すぐチェックイン"
 
-#: app/accounts/passport_card.py:135
+#: app/accounts/passport_card.py:136
 msgid "每日签到设置…"
 msgstr "毎日のチェックイン設定…"
 

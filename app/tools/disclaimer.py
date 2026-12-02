@@ -8,10 +8,9 @@ from module.logger import log
 import markdown
 import traceback
 import sys
-import os
 
-# Config key that records the accepted disclaimer (name inherited from March7thAssistant).
-DISCLAIMER_KEY = "auto_update"
+# Config key that records the accepted disclaimer (module.config migrates M7A's "auto_update").
+DISCLAIMER_KEY = "disclaimer_accepted"
 DISCLAIMER = """- 本程序是免费的开源项目（GPL-3.0），基于 March7thAssistant 分叉。如果你为它付了钱，请立刻退款。
 
 - 本软件仅供学习交流使用，与米哈游 / HoYoverse 无关。使用本软件产生的所有问题与本项目及开发者无关。
@@ -41,15 +40,7 @@ a {
         sys.exit(0)
     try:
         from module.setup.state import save_confirmation
-        # The confirmation is stored under the inherited config key "auto_update".
         save_confirmation(cfg, DISCLAIMER_KEY, True)
-        # Machine-wide marker that the startup check in module.config looks for.
-        if sys.platform == 'win32':
-            path = os.path.join(os.environ["ProgramData"], "NanafeyAssistant", "disclaimer")
-        else:
-            path = os.path.join(os.path.expanduser("~"), ".nanafeyassistant", "disclaimer")
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, 'a').close()
     except Exception as e:
         # 用户已经确认，保存失败不退出：直接退出时用户只会看到一次没有日志的闪退
         log.error(f"保存免责声明确认状态失败：{e}\n{traceback.format_exc()}")

@@ -288,7 +288,7 @@ def rotate(session, config, args, *, store=None, run_child=_run_child, finish=fi
         raise AccountError("account_unsupported", "没有参与轮流的账号", 2)
     from utils.console import is_docker_started
 
-    if not config.get_value("auto_update") and not is_docker_started():
+    if not config.get_value("disclaimer_accepted") and not is_docker_started():
         session.note(reason="first_run_required", error="请先在图形界面完成首次使用确认")
         return runs.EXIT_FIRST_RUN_REQUIRED
     rotation = {"index": None, "accounts": rows, "merge": bool(config.notify_merge)}

@@ -208,10 +208,12 @@ hits attribution lines; all remaining tests pass.
   notification app ID, credential target, data folders, AI-agent skill name).
 - Character art, logo and icons replaced with neutral placeholders; real Nanafey art is still needed.
 - Docs: Android/Docker/Termux/daily-training-table manuals deleted; HSR sections cut from Tutorial,
-  FAQ and Background; new changelog. The remaining manuals still need a Nanafey rewrite.
-- Not done yet: internal `MARCH7TH_`/`M7A_` environment-variable prefixes, the `march7th` gettext
-  domain, the `m7a.exe` agent entry name, the inherited `auto_update` config key that stores the
-  disclaimer acceptance, and the always-false `touch` parameters left behind by the touch backend.
+  FAQ and Background; new changelog. Tutorial, FAQ and Agent rewritten for Nanafey (2026-12-02).
+- Leftovers cleaned up (2026-12-02): `NANAFEY_` environment variables, the `nanafey` gettext domain,
+  `nanafey.exe` as the agent entry; the disclaimer acceptance moved from M7A's `auto_update` key to
+  `disclaimer_accepted` (old configs migrate on load), and M7A's unread machine-wide disclaimer marker
+  file is no longer written; the always-false touch path (`touch_720` checks, `TOUCH` step lists,
+  `TouchProfileInputError`, the touch sample scenario) is gone.
 - About 230 HSR-, cloud- or touch-specific tests were deleted along with the code. Some generic
   areas lost coverage because their tests used HSR data: per-account plan isolation, overview
   samples and shortcut defaults, setup-wizard task presets, and docs content checks. Re-add tests

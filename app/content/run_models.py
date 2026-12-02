@@ -166,20 +166,16 @@ class RunHistory(QObject):
         elif task in TASK_NAMES:
             if task_launch_block_reason(task, cfg):
                 return None
-            from module.config.platform import get_ui_profile
             from module.task_catalog import BY_ID
-            from module.overview.plan import STEPS, TOUCH
-            touch = get_ui_profile(cfg).name == "touch_720"
+            from module.overview.plan import STEPS
             page = record.get("page_task")
-            if page and (page not in BY_ID or touch and not BY_ID[page].touch):
+            if page and page not in BY_ID:
                 return None
             step = next((s.id for s in entry.steps if s.status == "failed" and s.id in STEPS and s.id != "prepare"), None)
             command = {"program": "self", "args": task}
-            if step and (not touch or step in TOUCH):
+            if step:
                 command.update(args="routine", retry_step=step)
             elif record.get("retry_step"):
-                if touch and record["retry_step"] not in TOUCH:
-                    return None
                 command.update(args="routine", retry_step=record["retry_step"])
             elif page:
                 command["page_task"] = page

@@ -59,7 +59,7 @@ def test_shortcuts_hidden_by_the_connection_are_not_reported_as_missing(backend,
     cfg = _Config(**YAML(typ="safe").load(Path("assets/config/config.example.yaml")))
     cfg.control_backend, cfg.overview_shortcuts = backend, saved
     snapshot = build_snapshot(cfg, now=datetime(2026, 11, 23, 13), is_file=lambda _: False,
-                              connection=("local", False, None), history_reader=lambda _: history.History())
+                              connection=("local", None), history_reader=lambda _: history.History())
     assert (len(snapshot.shortcuts), snapshot.shortcuts_hidden, snapshot.unavailable) == (shown, hidden, ())
 
 

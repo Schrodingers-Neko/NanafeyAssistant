@@ -20,7 +20,7 @@ SUMMARY_TEXT: dict[str, str] = {}
 OPTIONS: dict[str, dict[str, str]] = {}
 
 
-def summary(key, cfg, touch=False):
+def summary(key, cfg):
     if key in OPTIONS:
         selected = [tr(label) for switch, label in OPTIONS[key].items() if cfg.get_value(switch, False)]
         if selected:
@@ -28,16 +28,16 @@ def summary(key, cfg, touch=False):
     return tr(SUMMARY_TEXT[key]) if key in SUMMARY_TEXT else ""
 
 
-def preview(config, now, *, touch=False, backend="local", current_step=None):
+def preview(config, now, *, backend="local", current_step=None):
     rows = []
-    for key in plan.plan_order(config, touch):
+    for key in plan.plan_order(config):
         step = plan.STEPS[key]
-        state = plan.entry_state(key, config, touch=touch, now=now)
+        state = plan.entry_state(key, config, now=now)
         if state == "pending":
             state = plan.detail_state(key, config, now=now, backend=backend, headless=lambda: False)
         if key == current_step:
             state = "running"
-        detail = summary(key, config, touch)
+        detail = summary(key, config)
         if get_current_language() in ("zh_CN", "zh_TW") and len(detail) > 16:
             detail = detail[:15] + "…"
         rows.append(PlanItem(key, tr(plan.STEP_NAMES[key]), step.icon, detail, state,
@@ -45,9 +45,9 @@ def preview(config, now, *, touch=False, backend="local", current_step=None):
     return tuple(rows)
 
 
-def weekly_items(config, now, touch):
+def weekly_items(config, now):
     items = []
-    for key in plan.plan_order(config, touch):
+    for key in plan.plan_order(config):
         step = plan.STEPS[key]
         if key == "relic_cleanup":
             enabled = config.power_enable and config.get_value("break_down_level_four_relicset", False)

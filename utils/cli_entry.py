@@ -184,7 +184,7 @@ def collect_status() -> dict:
         "config_exists": os.path.exists(config_path),
         "config_writable": _dir_writable(paths.data_dir(), probe=not observer),
         "config_reference": os.path.abspath(os.path.join("assets", "config", "config.example.yaml")),
-        "first_run_completed": bool(cfg.get_value("auto_update")),
+        "first_run_completed": bool(cfg.get_value("disclaimer_accepted")),
         "game_path": game_path,
         "game_path_exists": bool(game_path) and os.path.exists(game_path),
         "after_finish": cfg.get_value("after_finish"),

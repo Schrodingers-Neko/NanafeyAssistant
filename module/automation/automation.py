@@ -19,22 +19,13 @@ from module.game import get_game_controller
 from module.localization import tr
 from module.ocr import ocr
 from module.config import cfg
-from module.config.platform import InvalidGameConnection, TouchProfileInputError, get_control_backend, get_ui_profile
+from module.config.platform import InvalidGameConnection, get_control_backend, get_ui_profile
 
 
 _screenshot_retry_timeout = ContextVar("screenshot_retry_timeout", default=60.0)
-_TOUCH_UNSUPPORTED_INPUTS = (
-    "press_key", "press_key_down", "press_key_up", "secretly_press_key", "press_mouse", "mouse_scroll",
-)
 _INPUT_METHODS = ("mouse_click", "mouse_down", "mouse_up", "mouse_move", "mouse_park", "mouse_drag",
-                  "secretly_write") + _TOUCH_UNSUPPORTED_INPUTS
-
-
-def _reject_touch_input(name):
-    def reject(*args, **kwargs):
-        raise TouchProfileInputError(name)
-
-    return reject
+                  "secretly_write", "press_key", "press_key_down", "press_key_up", "secretly_press_key",
+                  "press_mouse", "mouse_scroll")
 
 
 @contextmanager
@@ -91,11 +82,7 @@ class Automation(metaclass=SingletonMeta):
         self.input_handler = get_game_controller().get_input_handler()
 
         for name in _INPUT_METHODS:
-            if profile == "touch_720" and name in _TOUCH_UNSUPPORTED_INPUTS:
-                method = _reject_touch_input(name)
-            else:
-                method = pause_guard(getattr(self.input_handler, name))
-            setattr(self, name, method)
+            setattr(self, name, pause_guard(getattr(self.input_handler, name)))
         self.connection = backend, profile
 
     def close_input(self):
@@ -286,8 +273,6 @@ class Automation(metaclass=SingletonMeta):
         """
         profile = get_ui_profile(cfg)
         target = profile.resolve_image_path(target)
-        if profile.name == "touch_720":
-            scale_range = None
         try:
             if cacheable and target in self.img_cache:
                 mask = self.img_cache[target]['mask']
@@ -376,8 +361,6 @@ class Automation(metaclass=SingletonMeta):
     def find_image_with_multiple_targets(self, target, threshold, scale_range, relative=False, mask_top_right_ratio=None):
         profile = get_ui_profile(cfg)
         target = profile.resolve_image_path(target)
-        if profile.name == "touch_720":
-            scale_range = None
         try:
             template = ImageUtils.read_image(target, cv2.IMREAD_GRAYSCALE)
             if template is None:

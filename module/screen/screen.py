@@ -16,7 +16,7 @@ from typing import Optional
 from module.automation import auto
 from module.automation.background_input import GameWindowLost, InputInterrupted
 from module.config import cfg
-from module.config.platform import ProfileAssetNotFoundError, TouchProfileInputError, get_control_backend, get_ui_profile
+from module.config.platform import ProfileAssetNotFoundError, get_control_backend, get_ui_profile
 from module.localization import get_raw_instance_names, tr
 from module.ocr import ocr
 from utils.pause import pause_ctl
@@ -167,7 +167,6 @@ class Screen(metaclass=SingletonMeta):
         """
         from concurrent.futures import ThreadPoolExecutor, as_completed
 
-        autotry = autotry and get_ui_profile(cfg).name != "touch_720"
         screen_map = self.screen_map
         found_event = threading.Event()
 
@@ -479,7 +478,7 @@ class Screen(metaclass=SingletonMeta):
                     },
                 )
                 self.logger.debug("执行了一个操作")
-            except (InputInterrupted, TouchProfileInputError, ProfileAssetNotFoundError):
+            except (InputInterrupted, ProfileAssetNotFoundError):
                 # 用户需处理的输入中断、触屏不支持的操作和缺少素材都直接报告。
                 raise
             except Exception as e:

@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from module.accounts.errors import AccountError
 
 from module.automation.background_input import GameWindowLost, InputInterrupted
-from module.config.platform import ProfileAssetNotFoundError, TouchProfileInputError
+from module.config.platform import ProfileAssetNotFoundError
 from module.logger import log
 from module.screen import screen
 
@@ -17,7 +17,7 @@ class GameRecoveryError(RuntimeError):
 
 
 FATAL_GAME_ERRORS = (AccountError, GameWindowLost, InputInterrupted, ProfileAssetNotFoundError,
-                     TouchProfileInputError, GameRecoveryError)
+                     GameRecoveryError)
 
 
 @contextmanager

@@ -200,13 +200,12 @@ def history_entry(run_id, record, colors):
 
 
 def preview_steps(task, config):
-    from module.config.platform import get_control_backend, get_ui_profile
+    from module.config.platform import get_control_backend
     from module.overview.plan import planned_steps
     if task not in ("main", "routine"):
         return ()
     try:
-        return tuple(planned_steps(config, task, touch=get_ui_profile(config).name == "touch_720",
-                                   backend=get_control_backend(config)))
+        return tuple(planned_steps(config, task, backend=get_control_backend(config)))
     except (AttributeError, ValueError, TypeError, KeyError, OSError) as exc:
         import logging
         logging.getLogger("NanafeyAssistant").warning("无法预览步骤，将按运行记录更新：%s", exc)

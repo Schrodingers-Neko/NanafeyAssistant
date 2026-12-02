@@ -9,7 +9,7 @@ import pytest
 from app.tools import disclaimer as disclaimer_module
 
 
-AUTO_UPDATE_KEY = "auto_update"
+DISCLAIMER_KEY = "disclaimer_accepted"
 
 
 @pytest.fixture
@@ -33,11 +33,11 @@ def marker_dir(root):
     return root / ("NanafeyAssistant" if sys.platform == "win32" else ".nanafeyassistant")
 
 
-def test_confirm_saves_config_and_marker(marker_root, ui):
+def test_confirm_saves_only_the_config(marker_root, ui):
     disclaimer_module.disclaimer(MagicMock())
 
-    ui.cfg.set_value.assert_called_once_with(AUTO_UPDATE_KEY, True)
-    assert (marker_dir(marker_root) / "disclaimer").exists()
+    ui.cfg.set_value.assert_called_once_with(DISCLAIMER_KEY, True)
+    assert not marker_dir(marker_root).exists()  # M7A's machine-wide marker file is gone.
     ui.info_bar.error.assert_not_called()
 
 
@@ -63,27 +63,18 @@ def test_dialog_failure_logs_and_exits(marker_root, ui):
     assert "Traceback" in ui.log.error.call_args.args[0]
 
 
-def test_marker_failure_keeps_running_and_tells_user(marker_root, ui):
-    marker_dir(marker_root).write_text("")  # 同名文件占位，makedirs 必然失败
+def test_config_failure_keeps_running_and_tells_user(marker_root, ui):
+    ui.cfg.set_value.side_effect = PermissionError("denied")
     window = MagicMock()
     owner = MagicMock(window=MagicMock(return_value=window))
 
     disclaimer_module.disclaimer(owner)
 
     kwargs = ui.info_bar.error.call_args.kwargs
-    assert "FileExistsError" in kwargs["content"]
+    assert "PermissionError: denied" in kwargs["content"]
     assert kwargs["duration"] == -1
     assert kwargs["isClosable"] is True
     assert kwargs["parent"] is window
-    assert "Traceback" in ui.log.error.call_args.args[0]
-
-
-def test_config_failure_keeps_running_and_tells_user(marker_root, ui):
-    ui.cfg.set_value.side_effect = PermissionError("denied")
-
-    disclaimer_module.disclaimer(MagicMock())
-
-    assert "PermissionError: denied" in ui.info_bar.error.call_args.kwargs["content"]
     assert "Traceback" in ui.log.error.call_args.args[0]
 
 
@@ -94,9 +85,8 @@ def test_unused_config_saves_pending_with_confirmation_once(marker_root, ui, fai
     if fails:
         ui.cfg.set_values.side_effect = PermissionError("denied")
     disclaimer_module.disclaimer(MagicMock())
-    ui.cfg.set_values.assert_called_once_with({AUTO_UPDATE_KEY: True, "setup_wizard_pending": True})
+    ui.cfg.set_values.assert_called_once_with({DISCLAIMER_KEY: True, "setup_wizard_pending": True})
     ui.cfg.set_value.assert_not_called()
-    assert (marker_dir(marker_root) / "disclaimer").exists() != fails
     assert ui.info_bar.error.called == fails
 
 

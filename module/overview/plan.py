@@ -22,20 +22,19 @@ STEP_NAMES: dict[str, str] = {}
 
 STEPS: dict[str, Step] = {}
 PREPARATION: tuple[str, ...] = ()
-TOUCH: tuple[str, ...] = ()
 
 
 def main_order(cfg):
     return ()
 
 
-def plan_order(cfg, touch=False):
-    return TOUCH if touch else PREPARATION + main_order(cfg)
+def plan_order(cfg):
+    return PREPARATION + main_order(cfg)
 
 
-def planned_steps(cfg, task, *, touch, backend):
-    order = TOUCH if touch else PREPARATION if task == "routine" else plan_order(cfg, touch)
-    return [key for key in order if entry_state(key, cfg, touch=touch, full_run=task != "routine") == "pending"
+def planned_steps(cfg, task, *, backend):
+    order = PREPARATION if task == "routine" else plan_order(cfg)
+    return [key for key in order if entry_state(key, cfg, full_run=task != "routine") == "pending"
             and detail_state(key, cfg, backend=backend, headless=lambda: False)
             in ("pending", "claim_only")]
 
@@ -49,7 +48,7 @@ def cycle_for(step, cfg):
     return step.cycle
 
 
-def entry_state(key, cfg, *, touch=False, full_run=True, now=None):
+def entry_state(key, cfg, *, full_run=True, now=None):
     """是否将该函数加入 run_steps。内层自行跳过的操作仍进入原有日志和恢复流程。"""
     step = STEPS[key]
     if not all(getattr(cfg, switch) for switch in step.switches):
@@ -70,14 +69,14 @@ def detail_state(key, cfg, *, now=None, backend="local", headless=lambda: False)
     return "pending"
 
 
-def select_steps(order, cfg, actions, *, full_run=True, touch=False, only=None):
+def select_steps(order, cfg, actions, *, full_run=True, only=None):
     from utils.runs import observe_step
 
     steps = []
     for key in order:
         if only and key != only:
             continue
-        if entry_state(key, cfg, full_run=full_run, touch=touch) == "pending":
+        if entry_state(key, cfg, full_run=full_run) == "pending":
             action = actions[key]
 
             def skipped(key=key):

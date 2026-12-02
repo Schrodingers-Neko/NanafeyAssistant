@@ -303,6 +303,10 @@ class Config(metaclass=SingletonMeta):
                 self._handle_broken_config(path, detail)
             return
 
+        # March7thAssistant stored the disclaimer confirmation under "auto_update".
+        if "auto_update" in loaded_config:
+            accepted = loaded_config.pop("auto_update")
+            loaded_config.setdefault("disclaimer_accepted", bool(accepted))
         # 旧体力循环统一转为定时模式；缺失的定时时间沿用模板默认值。
         if loaded_config.get("loop_mode") == "power":
             loaded_config["loop_mode"] = "scheduled"

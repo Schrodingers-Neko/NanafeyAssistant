@@ -16,7 +16,6 @@ class Task:
     steps: tuple[str, ...]
     menu: tuple[tuple[str, str], ...] = ()
     presets: tuple[tuple[str, str], ...] = ()
-    touch: bool = False
 
     @property
     def page(self):

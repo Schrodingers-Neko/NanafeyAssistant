@@ -58,7 +58,7 @@ def sample_snapshot(state: str, *, now=None):
                    started_at=now - timedelta(minutes=22)) if state == "running" else None
     if state == "running":
         config.scheduled_tasks[0]["name"] = tr("完整运行后检查每周积分奖励与日常领取情况")
-    return build_snapshot(config, now=now, live=live, connection=("local", False, None),
+    return build_snapshot(config, now=now, live=live, connection=("local", None),
                           history_reader=lambda _: History(None if state == "setup" else last, last if state == "completed" else None),
                           is_file=lambda _: state != "setup",
                           shortcuts_reader=lambda cfg: display_shortcuts(cfg, choices=ACTIONS))
