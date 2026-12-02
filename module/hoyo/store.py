@@ -33,6 +33,7 @@ class Passport:
     roles: tuple = field(default=())  # Role
     updated_at: str = ""
     status: str = "ok"              # "ok" or "expired" (sign in again)
+    checkin: tuple | None = None    # Games (game_biz) to check in daily; None = every game it has (checkin.py)
 
     def roles_for(self, game_biz):
         return tuple(role for role in self.roles if role.game_biz == game_biz)
@@ -68,7 +69,10 @@ class PassportStore:
         for row in data.get("passports") or ():
             try:
                 roles = tuple(Role(**role) for role in row.get("roles") or ())
-                found.append(replace(Passport(**{k: v for k, v in row.items() if k != "roles"}), roles=roles))
+                checkin = row.get("checkin")
+                checkin = tuple(str(key) for key in checkin) if isinstance(checkin, list) else None
+                passport = Passport(**{k: v for k, v in row.items() if k not in ("roles", "checkin")})
+                found.append(replace(passport, roles=roles, checkin=checkin))
             except (TypeError, ValueError):
                 continue
         return tuple(found)
@@ -81,6 +85,7 @@ class PassportStore:
         for passport in passports:
             row = asdict(passport)
             row["roles"] = [asdict(role) for role in passport.roles]
+            row["checkin"] = None if passport.checkin is None else list(passport.checkin)
             rows.append(row)
         write_yaml(self.index_path, {"passports": rows})
 
@@ -112,6 +117,11 @@ class PassportStore:
         others = [p for p in self.list() if p.id != pid]
         self._write_index([*others, passport])
         return passport
+
+    def set_checkin(self, pid, games):
+        """Which games this sign-in checks in daily: a list of game_biz, or None for all of them."""
+        games = None if games is None else tuple(dict.fromkeys(str(key) for key in games))
+        self._write_index([replace(p, checkin=games) if p.id == pid else p for p in self.list()])
 
     def mark_expired(self, pid):
         passports = [replace(p, status="expired") if p.id == pid else p for p in self.list()]

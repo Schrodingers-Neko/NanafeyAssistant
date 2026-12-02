@@ -19,12 +19,13 @@ AVAILABLE_TASKS = {
     "game_update": "更新游戏",
     "game_pre_download": "预下载游戏",
     "game": "启动游戏",
+    "daily_checkin": "米游社 / HoYoLAB 签到",
     "notify": "测试消息推送",
 }
 
 CLI_ONLY_TASKS: dict[str, str] = {}
 
-HOST_TASKS = frozenset({"app_update", "notify"})
+HOST_TASKS = frozenset({"app_update", "notify", "daily_checkin"})
 UNSUPPORTED_TASK = "当前后端不支持，未执行"
 
 

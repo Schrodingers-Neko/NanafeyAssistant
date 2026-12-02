@@ -232,6 +232,7 @@ msgstr "上次偵測到完成日常的時間"
 msgid "启用活动检测"
 msgstr "啟用活動偵測"
 
+#: app/accounts/checkin_dialog.py:39
 msgid "每日签到"
 msgstr "每日簽到"
 
@@ -1097,7 +1098,7 @@ msgstr "確認繼續並允許啟用觸控模式？"
 msgid "确认"
 msgstr "確認"
 
-#: app/accounts/dialogs.py:47
+#: app/accounts/checkin_dialog.py:96
 msgid "取消"
 msgstr "取消"
 
@@ -3995,7 +3996,7 @@ msgstr "版本號"
 msgid "使用说明"
 msgstr "使用說明"
 
-#: app/accounts/detail.py:274
+#: app/accounts/checkin_dialog.py:94
 msgid "保存"
 msgstr "保存"
 
@@ -10785,7 +10786,7 @@ msgstr "獨立方案沿用共享方案，只儲存這個帳號修改過的設定
 msgid "用时 {time}"
 msgstr "用時 {time}"
 
-#: app/accounts/passport_card.py:130
+#: app/accounts/passport_card.py:183
 msgid "登录"
 msgstr "登入"
 
@@ -12816,7 +12817,7 @@ msgstr "登出"
 msgid "会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"
 msgstr "會刪除儲存在本機的米遊社登入。遊戲帳號、登入快照和任務方案不受影響，之後可以重新掃碼登入。"
 
-#: app/accounts/passport_card.py:23
+#: app/accounts/passport_card.py:25
 msgid "没有找到《崩坏：因缘精灵》角色"
 msgstr "沒有找到《崩壞：因緣精靈》角色"
 
@@ -12832,7 +12833,7 @@ msgstr "未讀取到暱稱"
 msgid "登录已失效，请重新扫码登录"
 msgstr "登入已失效，請重新掃碼登入"
 
-#: app/accounts/passport_card.py:59
+#: app/accounts/passport_card.py:94
 msgid "刷新头像、昵称和角色"
 msgstr "重新整理頭像、暱稱和角色"
 
@@ -12907,11 +12908,11 @@ msgstr "重新整理米遊社資料失敗：{error}"
 msgid "米游社用户"
 msgstr "米遊社使用者"
 
-#: app/accounts/passport_card.py:47
+#: app/accounts/passport_card.py:72
 msgid "正在读取米游社资料…"
 msgstr "正在讀取米遊社資料…"
 
-#: app/accounts/passport_card.py:49
+#: app/accounts/passport_card.py:74
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "資料沒有讀取成功，點右側重新整理重試"
 
@@ -13021,18 +13022,18 @@ msgstr "定時執行時按上面的順序依次切換帳號"
 msgid "打开后，定时运行会依次运行每个账号"
 msgstr "開啟後，定時執行會依次執行每個帳號"
 
-#: app/accounts/passport_card.py:25
+#: app/accounts/passport_card.py:27
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr "{count} 個《崩壞：因緣精靈》角色"
 
-#: app/accounts/passport_card.py:85
+#: app/accounts/passport_card.py:138
 msgid "退出登录…"
 msgstr "登出…"
 
 msgid "米游社登录"
 msgstr "米遊社登入"
 
-#: app/accounts/passport_card.py:131
+#: app/accounts/passport_card.py:184
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr "登入後顯示頭像和暱稱，並按 UID 找到你的角色"
 
@@ -13451,7 +13452,7 @@ msgstr "玩國際服？"
 msgid "登录 HoYoLAB"
 msgstr "登入 HoYoLAB"
 
-#: app/accounts/passport_card.py:129
+#: app/accounts/passport_card.py:182
 msgid "米游社 / HoYoLAB 登录"
 msgstr "米遊社 / HoYoLAB 登入"
 
@@ -13611,11 +13612,11 @@ msgstr "正在寄送電子郵件驗證碼…"
 msgid "正在验证…"
 msgstr "正在驗證…"
 
-#: app/accounts/passport_card.py:44
+#: app/accounts/passport_card.py:69
 msgid "登录已失效，请重新登录"
 msgstr "登入已失效，請重新登入"
 
-#: app/accounts/passport_card.py:62
+#: app/accounts/passport_card.py:103
 msgid "重新登录"
 msgstr "重新登入"
 
@@ -13670,3 +13671,143 @@ msgstr "登入視窗沒有回傳登入結果，可以重試"
 #: app/accounts/passport_dialog.py:659
 msgid "已关闭 {name} 登录窗口"
 msgstr "已關閉 {name} 登入視窗"
+
+#: app/accounts/checkin_dialog.py:26
+msgid "今天已签到"
+msgstr "今天已簽到"
+
+#: app/accounts/checkin_dialog.py:42
+msgid "{name} 的游戏里，勾选的会每天领取米游社 / HoYoLAB 签到奖励。"
+msgstr "{name} 的遊戲裡，勾選的會每天領取米遊社 / HoYoLAB 簽到獎勵。"
+
+#: app/accounts/checkin_dialog.py:58
+msgid "{count} 个角色"
+msgstr "{count} 個角色"
+
+#: app/accounts/checkin_dialog.py:76
+msgid "这个登录还没有可以签到的游戏"
+msgstr "這個登入還沒有可以簽到的遊戲"
+
+#: app/accounts/checkin_dialog.py:78
+msgid "《崩坏：因缘精灵》会在正式上线、有签到活动后加入。"
+msgstr "《崩壞：因緣精靈》會在正式上線、有簽到活動後加入。"
+
+#: app/accounts/checkin_dialog.py:83
+msgid "小助手开着时每天自动签到"
+msgstr "小助手開著時每天自動簽到"
+
+#: app/accounts/checkin_dialog.py:85
+msgid "完整运行开始时先签到"
+msgstr "完整執行開始時先簽到"
+
+#: app/accounts/checkin_dialog.py:89
+msgid "这两项对所有米游社 / HoYoLAB 登录生效。"
+msgstr "這兩項對所有米遊社 / HoYoLAB 登入生效。"
+
+#: app/accounts/passport_card.py:38
+msgid "正在签到…"
+msgstr "正在簽到…"
+
+#: app/accounts/passport_card.py:41
+msgid "今天还没签到"
+msgstr "今天還沒簽到"
+
+#: app/accounts/passport_card.py:44
+msgid "今日已签到 {done}/{total}"
+msgstr "今日已簽到 {done}/{total}"
+
+#: app/accounts/passport_card.py:50
+msgid "今日签到 {done}/{total}"
+msgstr "今日簽到 {done}/{total}"
+
+#: app/accounts/passport_card.py:99
+msgid "立即签到"
+msgstr "立即簽到"
+
+#: app/accounts/passport_card.py:135
+msgid "每日签到设置…"
+msgstr "每日簽到設定…"
+
+#: tasks/hoyo/checkin.py:33
+msgid "，本月第 {days} 天"
+msgstr "，本月第 {days} 天"
+
+#: tasks/hoyo/checkin.py:35
+msgid "，获得 {reward}"
+msgstr "，獲得 {reward}"
+
+#: tasks/hoyo/checkin.py:55
+msgid "米游社 / HoYoLAB 签到：{name}"
+msgstr "米遊社 / HoYoLAB 簽到：{name}"
+
+#: tasks/hoyo/checkin.py:66
+msgid "签到结果没能保存：{error}"
+msgstr "簽到結果沒能儲存：{error}"
+
+#: tasks/hoyo/checkin.py:81
+msgid "米游社 / HoYoLAB 签到：完成 {ok}/{total}"
+msgstr "米遊社 / HoYoLAB 簽到：完成 {ok}/{total}"
+
+#: tasks/hoyo/checkin.py:90
+msgid "签到通知没能发送：{error}"
+msgstr "簽到通知沒能傳送：{error}"
+
+#: tasks/hoyo/checkin.py:95
+msgid "米游社 / HoYoLAB 签到"
+msgstr "米遊社 / HoYoLAB 簽到"
+
+#: tasks/hoyo/checkin.py:98
+msgid "没有需要签到的米游社 / HoYoLAB 登录"
+msgstr "沒有需要簽到的米遊社 / HoYoLAB 登入"
+
+#: tasks/hoyo/checkin.py:113
+msgid "米游社 / HoYoLAB 签到没能完成，继续运行：{error}"
+msgstr "米遊社 / HoYoLAB 簽到沒能完成，繼續執行：{error}"
+
+#: module/hoyo/checkin.py:62
+msgid "原神"
+msgstr "原神"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏3"
+msgstr "崩壞3"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏学园2"
+msgstr "崩壞學園2"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏：星穹铁道"
+msgstr "崩壞：星穹鐵道"
+
+#: module/hoyo/checkin.py:62
+msgid "未定事件簿"
+msgstr "未定事件簿"
+
+#: module/hoyo/checkin.py:90
+msgid "签到失败"
+msgstr "簽到失敗"
+
+#: module/hoyo/checkin.py:90
+msgid "签到成功"
+msgstr "簽到成功"
+
+#: module/hoyo/checkin.py:62
+msgid "绝区零"
+msgstr "絕區零"
+
+#: module/hoyo/checkin.py:90
+msgid "需要人机验证，请在米游社 / HoYoLAB 里手动签到"
+msgstr "需要人機驗證，請在米遊社 / HoYoLAB 裡手動簽到"
+
+#: module/hoyo/checkin.py:90
+msgid "需要先在米游社 / HoYoLAB 打开一次这个游戏的签到页面"
+msgstr "需要先在米遊社 / HoYoLAB 開啟一次這個遊戲的簽到頁面"
+
+#: module/hoyo/checkin.py:99
+msgid "需要人机验证"
+msgstr "需要人機驗證"
+
+#: module/hoyo/checkin.py:99
+msgid "需要先打开签到页"
+msgstr "需要先開啟簽到頁"

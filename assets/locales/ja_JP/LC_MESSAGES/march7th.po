@@ -232,6 +232,7 @@ msgstr "前回デイリー完了を検出した時刻"
 msgid "启用活动检测"
 msgstr "イベント検出を有効化"
 
+#: app/accounts/checkin_dialog.py:39
 msgid "每日签到"
 msgstr "毎日ログイン"
 
@@ -1107,7 +1108,7 @@ msgstr "続行してタッチモードを有効にしますか？"
 msgid "确认"
 msgstr "確認"
 
-#: app/accounts/dialogs.py:47
+#: app/accounts/checkin_dialog.py:96
 msgid "取消"
 msgstr "キャンセル"
 
@@ -4022,7 +4023,7 @@ msgstr "バージョン"
 msgid "使用说明"
 msgstr "使用説明"
 
-#: app/accounts/detail.py:274
+#: app/accounts/checkin_dialog.py:94
 msgid "保存"
 msgstr "保存"
 
@@ -10869,7 +10870,7 @@ msgstr "個別プランは共有プランを引き継ぎ、変更した項目だ
 msgid "用时 {time}"
 msgstr "所要時間：{time}"
 
-#: app/accounts/passport_card.py:130
+#: app/accounts/passport_card.py:183
 msgid "登录"
 msgstr "ログイン"
 
@@ -12919,7 +12920,7 @@ msgstr ""
 "この PC に保存された米游社のログインを削除します。ゲームアカウント、ログインスナップショット、タスクプランは影響を受けません。あとで QR "
 "コードから再ログインできます。"
 
-#: app/accounts/passport_card.py:23
+#: app/accounts/passport_card.py:25
 msgid "没有找到《崩坏：因缘精灵》角色"
 msgstr "『崩壊：ネクサスアニマ』のキャラクターが見つかりません"
 
@@ -12935,7 +12936,7 @@ msgstr "ニックネームを取得できていません"
 msgid "登录已失效，请重新扫码登录"
 msgstr "ログインが無効です。QR コードで再ログインしてください"
 
-#: app/accounts/passport_card.py:59
+#: app/accounts/passport_card.py:94
 msgid "刷新头像、昵称和角色"
 msgstr "アイコン、ニックネーム、キャラクターを更新"
 
@@ -13012,11 +13013,11 @@ msgstr "米游社のプロフィールを更新できません：{error}"
 msgid "米游社用户"
 msgstr "米游社ユーザー"
 
-#: app/accounts/passport_card.py:47
+#: app/accounts/passport_card.py:72
 msgid "正在读取米游社资料…"
 msgstr "米游社のプロフィールを読み込み中…"
 
-#: app/accounts/passport_card.py:49
+#: app/accounts/passport_card.py:74
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "プロフィールを読み込めませんでした。右の更新ボタンで再試行してください"
 
@@ -13128,18 +13129,18 @@ msgstr "定時実行では上の順番でアカウントを切り替えます"
 msgid "打开后，定时运行会依次运行每个账号"
 msgstr "オンにすると、定時実行で各アカウントを順番に実行します"
 
-#: app/accounts/passport_card.py:25
+#: app/accounts/passport_card.py:27
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr "『崩壊：ネクサスアニマ』キャラ {count} 人"
 
-#: app/accounts/passport_card.py:85
+#: app/accounts/passport_card.py:138
 msgid "退出登录…"
 msgstr "ログアウト…"
 
 msgid "米游社登录"
 msgstr "米游社ログイン"
 
-#: app/accounts/passport_card.py:131
+#: app/accounts/passport_card.py:184
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr "ログインするとアイコンとニックネームを表示し、UID でキャラクターを見つけます"
 
@@ -13558,7 +13559,7 @@ msgstr "グローバル版で遊んでいますか？"
 msgid "登录 HoYoLAB"
 msgstr "HoYoLAB にログイン"
 
-#: app/accounts/passport_card.py:129
+#: app/accounts/passport_card.py:182
 msgid "米游社 / HoYoLAB 登录"
 msgstr "米游社 / HoYoLAB ログイン"
 
@@ -13725,11 +13726,11 @@ msgstr "メール認証コードを送信中…"
 msgid "正在验证…"
 msgstr "確認中…"
 
-#: app/accounts/passport_card.py:44
+#: app/accounts/passport_card.py:69
 msgid "登录已失效，请重新登录"
 msgstr "ログインが無効です。再ログインしてください"
 
-#: app/accounts/passport_card.py:62
+#: app/accounts/passport_card.py:103
 msgid "重新登录"
 msgstr "再ログイン"
 
@@ -13788,3 +13789,143 @@ msgstr "ログインウィンドウからログイン結果が返されません
 #: app/accounts/passport_dialog.py:659
 msgid "已关闭 {name} 登录窗口"
 msgstr "{name} のログインウィンドウを閉じました"
+
+#: app/accounts/checkin_dialog.py:26
+msgid "今天已签到"
+msgstr "本日はチェックイン済み"
+
+#: app/accounts/checkin_dialog.py:42
+msgid "{name} 的游戏里，勾选的会每天领取米游社 / HoYoLAB 签到奖励。"
+msgstr "{name} のゲームのうち、チェックしたものは毎日 米游社 / HoYoLAB のログインボーナスを受け取ります。"
+
+#: app/accounts/checkin_dialog.py:58
+msgid "{count} 个角色"
+msgstr "{count} キャラクター"
+
+#: app/accounts/checkin_dialog.py:76
+msgid "这个登录还没有可以签到的游戏"
+msgstr "このログインにはチェックインできるゲームがまだありません"
+
+#: app/accounts/checkin_dialog.py:78
+msgid "《崩坏：因缘精灵》会在正式上线、有签到活动后加入。"
+msgstr "『崩壊：因縁精霊』は正式リリース後、チェックインイベントが始まったら追加されます。"
+
+#: app/accounts/checkin_dialog.py:83
+msgid "小助手开着时每天自动签到"
+msgstr "Nanafey を開いている間、毎日自動でチェックイン"
+
+#: app/accounts/checkin_dialog.py:85
+msgid "完整运行开始时先签到"
+msgstr "フル実行の開始時にチェックイン"
+
+#: app/accounts/checkin_dialog.py:89
+msgid "这两项对所有米游社 / HoYoLAB 登录生效。"
+msgstr "この2つはすべての 米游社 / HoYoLAB ログインに適用されます。"
+
+#: app/accounts/passport_card.py:38
+msgid "正在签到…"
+msgstr "チェックイン中…"
+
+#: app/accounts/passport_card.py:41
+msgid "今天还没签到"
+msgstr "本日はまだチェックインしていません"
+
+#: app/accounts/passport_card.py:44
+msgid "今日已签到 {done}/{total}"
+msgstr "本日チェックイン済み {done}/{total}"
+
+#: app/accounts/passport_card.py:50
+msgid "今日签到 {done}/{total}"
+msgstr "本日のチェックイン {done}/{total}"
+
+#: app/accounts/passport_card.py:99
+msgid "立即签到"
+msgstr "今すぐチェックイン"
+
+#: app/accounts/passport_card.py:135
+msgid "每日签到设置…"
+msgstr "毎日のチェックイン設定…"
+
+#: tasks/hoyo/checkin.py:33
+msgid "，本月第 {days} 天"
+msgstr "、今月 {days} 日目"
+
+#: tasks/hoyo/checkin.py:35
+msgid "，获得 {reward}"
+msgstr "、{reward} を獲得"
+
+#: tasks/hoyo/checkin.py:55
+msgid "米游社 / HoYoLAB 签到：{name}"
+msgstr "米游社 / HoYoLAB チェックイン：{name}"
+
+#: tasks/hoyo/checkin.py:66
+msgid "签到结果没能保存：{error}"
+msgstr "チェックイン結果を保存できませんでした：{error}"
+
+#: tasks/hoyo/checkin.py:81
+msgid "米游社 / HoYoLAB 签到：完成 {ok}/{total}"
+msgstr "米游社 / HoYoLAB チェックイン：{ok}/{total} 完了"
+
+#: tasks/hoyo/checkin.py:90
+msgid "签到通知没能发送：{error}"
+msgstr "チェックイン通知を送信できませんでした：{error}"
+
+#: tasks/hoyo/checkin.py:95
+msgid "米游社 / HoYoLAB 签到"
+msgstr "米游社 / HoYoLAB チェックイン"
+
+#: tasks/hoyo/checkin.py:98
+msgid "没有需要签到的米游社 / HoYoLAB 登录"
+msgstr "チェックインが必要な 米游社 / HoYoLAB ログインはありません"
+
+#: tasks/hoyo/checkin.py:113
+msgid "米游社 / HoYoLAB 签到没能完成，继续运行：{error}"
+msgstr "米游社 / HoYoLAB チェックインが完了しませんでした。実行は続行します：{error}"
+
+#: module/hoyo/checkin.py:62
+msgid "原神"
+msgstr "原神"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏3"
+msgstr "崩壊3rd"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏学园2"
+msgstr "崩壊学園2"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏：星穹铁道"
+msgstr "崩壊：スターレイル"
+
+#: module/hoyo/checkin.py:62
+msgid "未定事件簿"
+msgstr "未定事件簿"
+
+#: module/hoyo/checkin.py:90
+msgid "签到失败"
+msgstr "チェックイン失敗"
+
+#: module/hoyo/checkin.py:90
+msgid "签到成功"
+msgstr "チェックイン成功"
+
+#: module/hoyo/checkin.py:62
+msgid "绝区零"
+msgstr "ゼンレスゾーンゼロ"
+
+#: module/hoyo/checkin.py:90
+msgid "需要人机验证，请在米游社 / HoYoLAB 里手动签到"
+msgstr "認証が必要です。米游社 / HoYoLAB で手動でチェックインしてください"
+
+#: module/hoyo/checkin.py:90
+msgid "需要先在米游社 / HoYoLAB 打开一次这个游戏的签到页面"
+msgstr "先に 米游社 / HoYoLAB でこのゲームのチェックインページを一度開いてください"
+
+#: module/hoyo/checkin.py:99
+msgid "需要人机验证"
+msgstr "認証が必要"
+
+#: module/hoyo/checkin.py:99
+msgid "需要先打开签到页"
+msgstr "先にチェックインページを開く"

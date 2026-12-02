@@ -63,6 +63,10 @@ hotkey_screenshot: f12 # 截图快捷键。
 screenshot_folder: '' # 截图保存位置；留空时为「图片\Nanafey Assistant」。
 game_companions: [] # 随游戏启动的程序：每项 path（路径）、enabled（是否启用）、close_with_game（游戏退出时关闭）、args（参数）。
 
+# 米游社 / HoYoLAB 每日签到（每个登录要签哪些游戏保存在 accounts/passports.yaml）
+daily_checkin_auto: true # 小助手开着时每天自动签到一次。
+daily_checkin_in_run: true # 完整运行开始时先签到。
+
 # HNAUnlocker：通过它启动游戏，应用帧率、视场角和防角色淡出（独立程序，GPL-3.0）
 game_server: auto # 游戏服务器，可选值："auto"（跟随所选客户端）, "cn"（国服）, "global"（国际服）。决定主页资讯、账号注册表和游戏下载的来源。
 hnaunlocker_enable: true # 是否通过 HNAUnlocker 启动游戏。false 时直接启动 NexusAnima.exe。

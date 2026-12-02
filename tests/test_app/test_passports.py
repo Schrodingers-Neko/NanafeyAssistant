@@ -440,6 +440,7 @@ def test_hoyolab_signs_in_with_google_through_its_own_window(qtbot, passports, p
     import json
     assert json.loads(sent[0][1]) == {"thirdparty_type": "gl", "token": "from-google"}
     assert page.thirdParty is None              # The provider's token isn't kept
+    qtbot.waitUntil(lambda: not model.busy, timeout=5000)   # The profile loads in the background; let it end
 
 
 def test_without_webview2_hoyolab_points_to_the_password_sign_in(qtbot, passports, parent):

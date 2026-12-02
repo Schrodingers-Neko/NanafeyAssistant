@@ -67,7 +67,8 @@ source. Before adding features:
    disk space) and an update between two versions (only possible at the next game version).
 3. Write down what failed and fix it before Phase B.
 
-**Phase B — Automated daily check-ins (M5 step 4, the main pre-release feature).**
+**Phase B — Automated daily check-ins (M5 step 4, the main pre-release feature).** Steps 1–4 done for the
+per-game rewards (2026-12-02, see M5 step 4); the forum check-in (米游币) is left, and needs a way to test it.
 1. **Spike S9** with the user's Miyoushe sign-in: forum 打卡 for Nexus Anima (gid 9) and one other game;
    one `event/luna` game reward (e.g. Star Rail); what each needs (DS salt, `x-rpc-device_fp` from `getFp`,
    captcha answers). HoYoLAB: the Genshin check-in only if the user has a HoYoLAB account. Record act ids
@@ -694,6 +695,28 @@ the official release.
         tasks) live on the Accounts page next to each sign-in.
       - **Spike S9** decides what each call needs from this client: the device fingerprint (`getFp`), the
         DS salts, and when Miyoushe answers with a captcha.
+
+      **Per-game rewards built (2026-12-02).** `module/hoyo/checkin.py` (no Qt): the supported games (Miyoushe:
+      原神, 星穹铁道, 绝区零, 崩坏3, 崩坏学园2, 未定事件簿; HoYoLAB: Genshin, Star Rail, ZZZ, Honkai 3rd), `check_in`
+      for one sign-in (session refresh first, then info → sign → info → home per character, paced like Fufu,
+      at most two short waits on "too many requests"; captcha, first-bind page, signed-out and failures are
+      per-character results and never stop the rest) and a `checkin.json` journal of today's results
+      (the day rolls over at midnight Beijing time). Which games a sign-in checks in is `checkin:` in
+      `passports.yaml` (none saved = all). `tasks/hoyo/checkin.py`: the `daily_checkin` task (CLI), the
+      check-in at the start of a full run (`daily_checkin_in_run`, default on; never fails the run) and one
+      merged notification with UIDs masked. The window checks in by itself 20 s after start and every 30
+      minutes skips what's done today (`daily_checkin_auto`, default on). Accounts page: each sign-in row
+      shows today's result and a 立即签到 button; its menu opens 每日签到设置 (games, both switches, today's
+      result per game). A captcha is reported as "check in by hand in Miyoushe / HoYoLAB": solving it in
+      the browser page and retrying with the `x-rpc-challenge` headers is a later step. Not yet tried:
+      `sign` itself on a real account (the user's Genshin, Star Rail and ZZZ were already signed today;
+      崩坏3 wasn't), and any HoYoLAB check-in (no HoYoLAB account).
+      **Forum check-in (米游币) still to do.** Miyoushe's coin tasks are now only 打卡 (`continuous_sign`,
+      30 coins; browse, like and share are gone). Fufu signs the forum through the app API
+      (`apihub/app/api/signIn`, X6 DS with body and query, client type 2) with a registered device
+      fingerprint (`public-data-api.mihoyo.com/device-fp/api/getFp`, made-up Android ext_fields) and a
+      captcha flow (`misc/api/createVerification` / `verifyVerification`). Worth building only with a way to
+      test it: it acts as the Miyoushe app and draws captchas.
    5. **After the official release:** the game's own check-in, daily note, data center, gacha history via a
       Miyoushe/HoYoLAB auth key (S3), redemption codes, per character during rotation; then S7 again for
       ticket login.
@@ -755,7 +778,7 @@ the official release.
 | S4 | Nexus Anima's game ID on HoYoLAB/Miyoushe (after the official release) | M5 |
 | S7 | Does Miyoushe already know the beta? **Yes (2026-11-30):** after a Miyoushe QR sign-in, `getUserGameRolesByCookie` lists the user's beta character (`abc_cn`, region `prod_cb301_cn` "幸福测试1服", level 38) next to their other games, and `createAuthTicketByGameBiz` issues a ticket for `abc_cn` just as it does for `bh3_cn` and `hk4e_cn`. **Launch tried (2026-11-30): no.** `NexusAnima.exe login_auth_ticket=<ticket>` (Genshin's form, as Fufu passes it) opened the normal sign-in screen, and the client replaced its saved login value (`MIHOYOSDK_ADL_PROD_CN_h3123967166`) while open; the backup taken first was restored. The official launcher (HYP 1.20.1.392) doesn't pass one either: it starts the beta with only `login_trace_id=<uuid>` (login telemetry, not a credential) and `-force-d3d12`. So ticket login isn't available for the beta; M2 step 6 still needs S2 (or a ticket form in the official release). | M2, M5 |
 | S8 | How can a desktop app sign in to HoYoLAB? Is there a HoYoLAB-app QR flow (no password through Nanafey), or only Fufu's password login (`sg-public-api.hoyoverse.com/account/ma-passport/api/appLoginByPassword`, RSA-encrypted, email code on new devices) and third-party OAuth via `account.hoyoverse.com`? Which captcha does it need, and can it be done in the user's browser? **Answered (2026-12-01): no QR for HoYoLAB.** Fufu, genshin.py and Snap Hutao all do QR only for Miyoushe; genshin.py's `login_with_qrcode` is Chinese-only (`passport-api.miyoushe.com/.../createQRLogin`). HoYoLAB is account + password, by the web endpoint (`sg-public-api.hoyolab.com/account/ma-passport/api/webLoginByPassword`, web cookies only) or the app endpoint (`sg-public-api.hoyoverse.com/account/ma-passport/api/appLoginByPassword`, which returns an stoken, so the sign-in can be refreshed: use this one). Captcha: Geetest v4 via `gcaptcha4.captchami.com`, solvable on a local page in the user's browser (genshin.py runs an aiohttp server on localhost:5000 and opens it with `webbrowser`). New devices get an email code (`ma-verifier` action ticket). Third-party logins come back to an embedded browser only. Not probed live: that would mean sending sign-in attempts. | M5 |
-| S9 | Daily check-ins: Miyoushe community tasks (米游币: forum 打卡, browse, like, share) and per-game sign-in rewards on Miyoushe (`event/luna`, act ids per game) and HoYoLAB: which endpoints and act ids, and does each need a device fingerprint (`getFp`) or a captcha for this client? | M5 |
+| S9 | Daily check-ins: Miyoushe community tasks (米游币: forum 打卡, browse, like, share) and per-game sign-in rewards on Miyoushe (`event/luna`, act ids per game) and HoYoLAB: which endpoints and act ids, and does each need a device fingerprint (`getFp`) or a captcha for this client? **Answered for per-game rewards (2026-12-02, read-only, the user's Miyoushe sign-in):** `event/luna` `info` and `home` answer with the saved web cookies and a plain web DS for 崩坏3 (three servers), 原神, 星穹铁道 and 绝区零; no device fingerprint needed. `getGameList` lists Nexus Anima's forum as gid 9 (`hna`); `querySignInStatus` answers for gids 2 and 9 with web cookies; `getUserMissionsState` / `getMissions` show the coin tasks are now only 打卡 (30 coins). Not probed: `sign` (it would act on the account), the forum sign-in (app API, device fingerprint), HoYoLAB (no account). | M5 |
 | S11 | An embedded browser through WebView2 (the Edge runtime in Windows), for HoYoLAB's Google / Apple / Facebook / Twitter sign-ins: does `pywebview` + `pythonnet` package with PyInstaller, how much does it add (expected a few MB, against ~220 MB unpacked for QtWebEngine: `Qt6WebEngineCore.dll` is 203 MB), how often is the WebView2 runtime missing on Windows 10, and can the OAuth result (`callback_method=deeplink`, `scheme=about:blank`) be read from its navigation events? **Answered (2026-12-02): yes on all four.** Python 3.14 is fine (pythonnet 3.2.1 supports 3.11–3.15). Installed: pywebview 6.2.1 1.7 MB (with Microsoft's WebView2 wrapper DLLs), pythonnet 650 KB, clr_loader 200 KB, cffi 420 KB. Packaged with PyInstaller 6.22 (its standard hooks find everything): the spike's extra files are 2.8 MB unpacked, 0.9 MB compressed, some of which (ctypes, asyncio) Nanafey already ships, against ~220 MB for QtWebEngine. A hidden window on a local stand-in page saw the `about:blank#access_token=…` hand-off both in `events.loaded` and by polling `get_current_url()`, in about 2 s, from source and from the built exe (Fufu reads the same `about:blank`, then `token=`, in `OverseaOAuthWindow`). Don't touch the WebView2 control from pywebview's worker thread: that hung; its own calls are thread-safe. Runtime: Microsoft has delivered it to Windows 10 Home/Pro since June 2022 and managed devices since January 2023; its docs still say a small number of Windows 10 PCs lack it, so check `HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}` (`pv`) first. | M5 |
 | S5 | Does every game launch go through elevated HNAUnlocker, so the launcher must always run elevated? **Yes for now:** HNAUnlocker requires administrator rights and Nanafey runs elevated; revisit if HNAUnlocker gains a helper mode. | M2 |
 | S6 | QtMultimedia package size for video backgrounds. **Measured (2026-11-29):** PySide6 already ships QtMultimedia and FFmpeg; shipping them adds about 21 MB uncompressed (Qt6Multimedia 1.2 MB, FFmpeg 18 MB: avcodec 13.4, avformat 2.5, avutil 1.1, swscale 0.7, swresample 0.2; plugins 1 MB). The Windows Media Foundation backend avoids FFmpeg, but its WebM/VP9 support depends on the PC. | M3 |

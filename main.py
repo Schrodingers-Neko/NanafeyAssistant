@@ -523,6 +523,8 @@ def run_main_actions(no_run_immediately=False):
             try:
                 publish_progress(phase="prepare", current_step=None, steps=[], login_required=None)
                 version.start()
+                from tasks.hoyo.checkin import checkin_before_run
+                checkin_before_run(cfg)
                 publish_progress(phase="launch")
                 game.start()
                 from utils.runs import publish_full_plan
@@ -713,6 +715,10 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
 
     elif action == "notify":
         run_notify_action()
+
+    elif action == "daily_checkin":
+        from tasks.hoyo.checkin import daily_checkin
+        return daily_checkin(cfg)
 
     else:
         log.error(f"未知任务: {action}")

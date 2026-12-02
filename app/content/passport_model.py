@@ -3,15 +3,17 @@
 Shared by the Accounts page, the sidebar card and the sign-in dialog. Lists what's saved, loads avatars
 into a disk cache, and runs the network steps (finishing a QR sign-in, refreshing, signing out) on the
 thread pool. A game account is linked to a passport when the passport's roles include a Nexus Anima role
-with the same UID on the same server.
+with the same UID on the same server. Daily check-ins (module.hoyo.checkin, tasks.hoyo.checkin) run from
+here too: on request, and once a day by themselves while Nanafey is open (`daily_checkin_auto`).
 """
 import os
 from datetime import datetime, timedelta
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, QTimer, Signal, Slot
 from PySide6.QtGui import QPixmap
 
-from module.hoyo import client, session
+from app.common import background
+from module.hoyo import checkin, client, session
 from module.hoyo.store import PassportStore
 from module.logger import log
 
@@ -19,28 +21,10 @@ GAME_BIZ = {"cn": "abc_cn", "global": "abc_global"}
 REFRESH_AFTER = timedelta(hours=12)     # Profile and roles are loaded again after this long
 CHECK_EVERY_MS = 3 * 60 * 60 * 1000     # While Nanafey runs, look for sign-ins due a refresh this often
 RETRY_AFTER_MS = 15_000     # One more try after a network error before telling the user
+CHECKIN_FIRST_MS = 20_000   # The automatic daily check-in looks a little after start…
+CHECKIN_EVERY_MS = 30 * 60 * 1000   # …and then this often, so it also happens after midnight (Beijing time)
+AUTO_CHECKIN = "daily_checkin_auto"
 SIGNED_OUT_CODES = session.SIGNED_OUT_CODES
-
-
-class _Signals(QObject):
-    done = Signal(object, object)
-
-
-class _Job(QRunnable):
-    def __init__(self, work):
-        super().__init__()
-        self.work = work
-        self.signals = _Signals()
-
-    def run(self):
-        try:
-            result, error = self.work(), None
-        except Exception as caught:  # The job must report back; messages never carry tokens (client.py).
-            result, error = None, caught
-        try:
-            self.signals.done.emit(result, error)
-        except RuntimeError:
-            pass  # The window closed meanwhile.
 
 
 def is_network_error(error):
@@ -62,6 +46,7 @@ class PassportModel(QObject):
     changed = Signal()
     failed = Signal(str)        # A user-facing message for a refresh or sign-in that went wrong
     signedOut = Signal(object)  # A passport whose stoken stopped working; emitted once, when that's found
+    checkedIn = Signal(object)  # {pid: [checkin.Result]} after a check-in run (manual or automatic)
 
     def __init__(self, parent=None, *, store=None, send=None):
         super().__init__(parent)
@@ -69,15 +54,21 @@ class PassportModel(QObject):
         self._send = send or client.default_send  # Tests pass a fake Miyoushe.
         self._passports = ()
         self._pixmaps = {}
-        self._jobs = set()
         self.busy = set()       # Passport ids with a refresh or sign-out running
+        self.checking = set()   # Passport ids with a check-in running
+        self.journal = checkin.journal(self.store)
         self.reload()
         self.checkTimer = QTimer(self)
         self.checkTimer.setInterval(CHECK_EVERY_MS)
         self.checkTimer.timeout.connect(self._refreshStale)
+        self.checkinTimer = QTimer(self)
+        self.checkinTimer.setInterval(CHECKIN_EVERY_MS)
+        self.checkinTimer.timeout.connect(self.autoCheckIn)
         if network_enabled():
             QTimer.singleShot(1500, self._refreshStale)
             self.checkTimer.start()
+            QTimer.singleShot(CHECKIN_FIRST_MS, self.autoCheckIn)
+            self.checkinTimer.start()
 
     # ── Reading ─────────────────────────────────────────────────────────────
 
@@ -139,11 +130,7 @@ class PassportModel(QObject):
     # ── Background work ─────────────────────────────────────────────────────
 
     def _run(self, work, done):
-        job = _Job(work)
-        job.signals.done.connect(done)
-        job.signals.done.connect(lambda *_args, job=job: self._jobs.discard(job))
-        self._jobs.add(job)
-        QThreadPool.globalInstance().start(job)
+        background.run(work, done)
 
     def _loadAvatars(self):
         wanted = {p.id: p.avatar_url for p in self._passports if p.avatar_url}
@@ -217,7 +204,65 @@ class PassportModel(QObject):
 
     def sign_out(self, pid):
         self.store.remove(pid)
+        try:
+            self.journal.forget(pid)
+        except OSError:
+            pass
         self.reload()
+
+    # ── Daily check-in ──────────────────────────────────────────────────────
+
+    def checkin_results(self, pid):
+        """Today's check-in results for a sign-in, or None if it hasn't run today."""
+        return self.journal.results(pid)
+
+    def set_checkin_games(self, pid, games):
+        """The games a sign-in checks in (game_biz list), or None for every game it has."""
+        self.store.set_checkin(pid, games)
+        self.reload()
+
+    def check_in(self, pid=None, *, auto=False):
+        """Check in one sign-in (or all of them) on the thread pool. Automatic runs skip what's done today,
+        stay quiet in the window and send the usual notification. False if nothing was started."""
+        wanted = [p for p in self._passports if (pid is None or p.id == pid) and p.status == "ok"
+                  and p.id not in self.checking and checkin.chosen_roles(p)]
+        if auto:
+            wanted = [p for p in wanted if not self.journal.done_today(p.id)]
+        if not wanted:
+            return False
+        ids = [p.id for p in wanted]
+        self.checking.update(ids)
+        self.changed.emit()
+        store, send = self.store, self._send
+
+        def work():
+            from tasks.hoyo.checkin import run_checkins
+            return run_checkins(store=store, only=ids, skip_done=auto, send=send, notify=auto)
+
+        def finished(results, error):
+            self.checking.difference_update(ids)
+            if error is not None:
+                log.warning(f"米游社 / HoYoLAB 签到没能完成：{error}")
+            for found_pid, found in (results or {}).items():
+                if any(r.state == "expired" and not r.game for r in found):
+                    passport = self.store.get(found_pid)
+                    if passport is not None:
+                        self.signedOut.emit(passport)
+            self.reload()
+            self.checkedIn.emit(results or {})
+        self._run(work, finished)
+        return True
+
+    @Slot()
+    def autoCheckIn(self):
+        try:
+            from module.config import cfg
+            if not cfg.get_value(AUTO_CHECKIN, True):
+                return
+        except Exception:
+            return
+        if network_enabled():
+            self.check_in(auto=True)
 
     @Slot()
     def _refreshStale(self):

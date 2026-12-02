@@ -233,6 +233,7 @@ msgstr "지난 일일 훈련 완료 감지 시간"
 msgid "启用活动检测"
 msgstr "이벤트 감지 활성화"
 
+#: app/accounts/checkin_dialog.py:39
 msgid "每日签到"
 msgstr "일일 출석"
 
@@ -1103,7 +1104,7 @@ msgstr "계속 진행하고 터치스크린 모드를 활성화하시겠습니�
 msgid "确认"
 msgstr "확인"
 
-#: app/accounts/dialogs.py:47
+#: app/accounts/checkin_dialog.py:96
 msgid "取消"
 msgstr "취소"
 
@@ -4012,7 +4013,7 @@ msgstr "버전"
 msgid "使用说明"
 msgstr "사용 설명"
 
-#: app/accounts/detail.py:274
+#: app/accounts/checkin_dialog.py:94
 msgid "保存"
 msgstr "저장"
 
@@ -10873,7 +10874,7 @@ msgstr "독립 계획은 공유 계획에서 변경한 항목만 저장합니다
 msgid "用时 {time}"
 msgstr "소요 시간: {time}"
 
-#: app/accounts/passport_card.py:130
+#: app/accounts/passport_card.py:183
 msgid "登录"
 msgstr "로그인"
 
@@ -12928,7 +12929,7 @@ msgstr ""
 "이 PC에 저장된 Miyoushe 로그인을 삭제합니다. 게임 계정, 로그인 스냅샷, 작업 플랜은 영향을 받지 않으며 나중에 QR 코드로 "
 "다시 로그인할 수 있습니다."
 
-#: app/accounts/passport_card.py:23
+#: app/accounts/passport_card.py:25
 msgid "没有找到《崩坏：因缘精灵》角色"
 msgstr "붕괴: 넥서스 아니마 캐릭터를 찾지 못했습니다"
 
@@ -12944,7 +12945,7 @@ msgstr "닉네임을 불러오지 못했습니다"
 msgid "登录已失效，请重新扫码登录"
 msgstr "로그인이 만료되었습니다. QR 코드로 다시 로그인하세요"
 
-#: app/accounts/passport_card.py:59
+#: app/accounts/passport_card.py:94
 msgid "刷新头像、昵称和角色"
 msgstr "프로필 사진, 닉네임, 캐릭터 새로고침"
 
@@ -13021,11 +13022,11 @@ msgstr "Miyoushe 프로필을 새로고침하지 못했습니다: {error}"
 msgid "米游社用户"
 msgstr "Miyoushe 사용자"
 
-#: app/accounts/passport_card.py:47
+#: app/accounts/passport_card.py:72
 msgid "正在读取米游社资料…"
 msgstr "Miyoushe 프로필을 불러오는 중…"
 
-#: app/accounts/passport_card.py:49
+#: app/accounts/passport_card.py:74
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "프로필을 불러오지 못했습니다. 오른쪽 새로고침으로 다시 시도하세요"
 
@@ -13138,18 +13139,18 @@ msgstr "예약 실행 시 위 순서대로 계정을 전환합니다"
 msgid "打开后，定时运行会依次运行每个账号"
 msgstr "켜면 예약 실행이 계정을 차례로 실행합니다"
 
-#: app/accounts/passport_card.py:25
+#: app/accounts/passport_card.py:27
 msgid "{count} 个《崩坏：因缘精灵》角色"
 msgstr "붕괴: 넥서스 아니마 캐릭터 {count}개"
 
-#: app/accounts/passport_card.py:85
+#: app/accounts/passport_card.py:138
 msgid "退出登录…"
 msgstr "로그아웃…"
 
 msgid "米游社登录"
 msgstr "Miyoushe 로그인"
 
-#: app/accounts/passport_card.py:131
+#: app/accounts/passport_card.py:184
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr "로그인하면 프로필 사진과 닉네임을 표시하고 UID로 캐릭터를 찾습니다"
 
@@ -13568,7 +13569,7 @@ msgstr "글로벌 서버에서 플레이하나요?"
 msgid "登录 HoYoLAB"
 msgstr "HoYoLAB 로그인"
 
-#: app/accounts/passport_card.py:129
+#: app/accounts/passport_card.py:182
 msgid "米游社 / HoYoLAB 登录"
 msgstr "Miyoushe / HoYoLAB 로그인"
 
@@ -13732,11 +13733,11 @@ msgstr "이메일 인증 코드를 보내는 중…"
 msgid "正在验证…"
 msgstr "인증 중…"
 
-#: app/accounts/passport_card.py:44
+#: app/accounts/passport_card.py:69
 msgid "登录已失效，请重新登录"
 msgstr "로그인이 만료되었습니다. 다시 로그인하세요"
 
-#: app/accounts/passport_card.py:62
+#: app/accounts/passport_card.py:103
 msgid "重新登录"
 msgstr "다시 로그인"
 
@@ -13794,3 +13795,143 @@ msgstr "로그인 창에서 로그인 결과를 받지 못했습니다. 다시 �
 #: app/accounts/passport_dialog.py:659
 msgid "已关闭 {name} 登录窗口"
 msgstr "{name} 로그인 창을 닫았습니다"
+
+#: app/accounts/checkin_dialog.py:26
+msgid "今天已签到"
+msgstr "오늘 출석 완료"
+
+#: app/accounts/checkin_dialog.py:42
+msgid "{name} 的游戏里，勾选的会每天领取米游社 / HoYoLAB 签到奖励。"
+msgstr "{name}의 게임 중 체크한 게임은 매일 米游社 / HoYoLAB 출석 보상을 받습니다."
+
+#: app/accounts/checkin_dialog.py:58
+msgid "{count} 个角色"
+msgstr "캐릭터 {count}개"
+
+#: app/accounts/checkin_dialog.py:76
+msgid "这个登录还没有可以签到的游戏"
+msgstr "이 로그인에는 아직 출석할 수 있는 게임이 없습니다"
+
+#: app/accounts/checkin_dialog.py:78
+msgid "《崩坏：因缘精灵》会在正式上线、有签到活动后加入。"
+msgstr "「붕괴: 인연정령」은 정식 출시 후 출석 이벤트가 생기면 추가됩니다."
+
+#: app/accounts/checkin_dialog.py:83
+msgid "小助手开着时每天自动签到"
+msgstr "Nanafey가 켜져 있는 동안 매일 자동 출석"
+
+#: app/accounts/checkin_dialog.py:85
+msgid "完整运行开始时先签到"
+msgstr "전체 실행 시작 시 먼저 출석"
+
+#: app/accounts/checkin_dialog.py:89
+msgid "这两项对所有米游社 / HoYoLAB 登录生效。"
+msgstr "이 두 설정은 모든 米游社 / HoYoLAB 로그인에 적용됩니다."
+
+#: app/accounts/passport_card.py:38
+msgid "正在签到…"
+msgstr "출석 중…"
+
+#: app/accounts/passport_card.py:41
+msgid "今天还没签到"
+msgstr "오늘 아직 출석하지 않았습니다"
+
+#: app/accounts/passport_card.py:44
+msgid "今日已签到 {done}/{total}"
+msgstr "오늘 출석 완료 {done}/{total}"
+
+#: app/accounts/passport_card.py:50
+msgid "今日签到 {done}/{total}"
+msgstr "오늘 출석 {done}/{total}"
+
+#: app/accounts/passport_card.py:99
+msgid "立即签到"
+msgstr "지금 출석"
+
+#: app/accounts/passport_card.py:135
+msgid "每日签到设置…"
+msgstr "일일 출석 설정…"
+
+#: tasks/hoyo/checkin.py:33
+msgid "，本月第 {days} 天"
+msgstr ", 이번 달 {days}일째"
+
+#: tasks/hoyo/checkin.py:35
+msgid "，获得 {reward}"
+msgstr ", {reward} 획득"
+
+#: tasks/hoyo/checkin.py:55
+msgid "米游社 / HoYoLAB 签到：{name}"
+msgstr "米游社 / HoYoLAB 출석: {name}"
+
+#: tasks/hoyo/checkin.py:66
+msgid "签到结果没能保存：{error}"
+msgstr "출석 결과를 저장하지 못했습니다: {error}"
+
+#: tasks/hoyo/checkin.py:81
+msgid "米游社 / HoYoLAB 签到：完成 {ok}/{total}"
+msgstr "米游社 / HoYoLAB 출석: {ok}/{total} 완료"
+
+#: tasks/hoyo/checkin.py:90
+msgid "签到通知没能发送：{error}"
+msgstr "출석 알림을 보내지 못했습니다: {error}"
+
+#: tasks/hoyo/checkin.py:95
+msgid "米游社 / HoYoLAB 签到"
+msgstr "米游社 / HoYoLAB 출석"
+
+#: tasks/hoyo/checkin.py:98
+msgid "没有需要签到的米游社 / HoYoLAB 登录"
+msgstr "출석할 米游社 / HoYoLAB 로그인이 없습니다"
+
+#: tasks/hoyo/checkin.py:113
+msgid "米游社 / HoYoLAB 签到没能完成，继续运行：{error}"
+msgstr "米游社 / HoYoLAB 출석을 완료하지 못했습니다. 실행은 계속됩니다: {error}"
+
+#: module/hoyo/checkin.py:62
+msgid "原神"
+msgstr "원신"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏3"
+msgstr "붕괴3rd"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏学园2"
+msgstr "붕괴학원2"
+
+#: module/hoyo/checkin.py:62
+msgid "崩坏：星穹铁道"
+msgstr "붕괴: 스타레일"
+
+#: module/hoyo/checkin.py:62
+msgid "未定事件簿"
+msgstr "미정사건부"
+
+#: module/hoyo/checkin.py:90
+msgid "签到失败"
+msgstr "출석 실패"
+
+#: module/hoyo/checkin.py:90
+msgid "签到成功"
+msgstr "출석 성공"
+
+#: module/hoyo/checkin.py:62
+msgid "绝区零"
+msgstr "젠레스 존 제로"
+
+#: module/hoyo/checkin.py:90
+msgid "需要人机验证，请在米游社 / HoYoLAB 里手动签到"
+msgstr "인증이 필요합니다. 米游社 / HoYoLAB에서 직접 출석하세요"
+
+#: module/hoyo/checkin.py:90
+msgid "需要先在米游社 / HoYoLAB 打开一次这个游戏的签到页面"
+msgstr "먼저 米游社 / HoYoLAB에서 이 게임의 출석 페이지를 한 번 열어 주세요"
+
+#: module/hoyo/checkin.py:99
+msgid "需要人机验证"
+msgstr "인증 필요"
+
+#: module/hoyo/checkin.py:99
+msgid "需要先打开签到页"
+msgstr "먼저 출석 페이지 열기"
