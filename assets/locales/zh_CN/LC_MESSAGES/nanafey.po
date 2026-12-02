@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:535
+#: app/main_window.py:538
 msgid "设置"
 msgstr "设置"
 
@@ -26,7 +26,7 @@ msgstr "主页"
 msgid "帮助"
 msgstr "帮助"
 
-#: app/setup/steps.py:704
+#: app/setup/steps.py:709
 msgid "使用教程"
 msgstr "使用教程"
 
@@ -42,11 +42,11 @@ msgstr "更新日志"
 msgid "抽卡记录"
 msgstr "抽卡记录"
 
-#: app/main_window.py:506
+#: app/main_window.py:509
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:588
+#: app/main_window.py:591
 msgid "启动游戏"
 msgstr "启动游戏"
 
@@ -79,7 +79,6 @@ msgstr "体力"
 msgid "日常"
 msgstr "日常"
 
-#: app/overview/shortcut_dialog.py:24
 msgid "货币战争"
 msgstr "货币战争"
 
@@ -614,7 +613,7 @@ msgstr "任务完成后"
 msgid "“退出”指退出游戏，不再建议使用循环模式，请改用日志界面的定时运行功能"
 msgstr "“退出”指退出游戏，不再建议使用循环模式，请改用日志界面的定时运行功能"
 
-#: app/card/messagebox_custom.py:1325
+#: app/card/messagebox_custom.py:1327
 msgid "无"
 msgstr "无"
 
@@ -688,11 +687,11 @@ msgstr "选择关闭窗口时的默认行为，也可以在关闭时由对话框
 msgid "询问"
 msgstr "询问"
 
-#: app/card/messagebox_custom.py:1397
+#: app/card/messagebox_custom.py:1399
 msgid "最小化到托盘"
 msgstr "最小化到托盘"
 
-#: app/card/messagebox_custom.py:1398
+#: app/card/messagebox_custom.py:1400
 msgid "关闭程序"
 msgstr "关闭程序"
 
@@ -792,11 +791,11 @@ msgstr "配置秘技、地图、跃迁、停止任务等按键设置"
 msgid "项目主页"
 msgstr "项目主页"
 
-#: app/content/settings/about.py:55
+#: app/content/settings/about.py:54
 msgid "加入群聊"
 msgstr "加入群聊"
 
-#: app/content/settings/about.py:57
+#: app/content/settings/about.py:56
 msgid "QQ群"
 msgstr "QQ群"
 
@@ -804,35 +803,35 @@ msgstr "QQ群"
 msgid "检查更新"
 msgstr "检查更新"
 
-#: app/content/settings/update.py:40
+#: app/content/settings/update.py:49
 msgid "更新源"
 msgstr "更新源"
 
-#: app/content/settings/update.py:43
+#: app/content/settings/update.py:15
 msgid "海外源"
 msgstr "海外源"
 
-#: app/content/settings/update.py:43
+#: app/content/settings/update.py:17
 msgid "Mirror 酱"
 msgstr "Mirror 酱"
 
-#: app/content/settings/update.py:45
+#: app/content/settings/update.py:54
 msgid "正式版"
 msgstr "正式版"
 
-#: app/content/settings/update.py:45
+#: app/content/settings/update.py:54
 msgid "公测版"
 msgstr "公测版"
 
-#: app/content/settings/update.py:50
+#: app/content/settings/update.py:59
 msgid "启动时检测更新"
 msgstr "启动时检测更新"
 
-#: app/content/settings/update.py:23
+#: app/content/settings/update.py:32
 msgid "关闭更新检测前请确认"
 msgstr "关闭更新检测前请确认"
 
-#: app/content/settings/update.py:24
+#: app/content/settings/update.py:33
 msgid ""
 "仍然建议保留“启动时检测更新”。\n"
 "\n"
@@ -850,19 +849,19 @@ msgstr ""
 "\n"
 "很多看似“突然不能用了”的情况，本质上都是版本过旧导致的。若你已经了解这些影响，再继续关闭更新检测。"
 
-#: app/content/settings/update.py:27
+#: app/content/settings/update.py:36
 msgid "我已了解，继续关闭"
 msgstr "我已了解，继续关闭"
 
-#: app/content/settings/update.py:57
+#: app/content/settings/update.py:66
 msgid "更新时下载完整包"
 msgstr "更新时下载完整包"
 
-#: app/content/settings/update.py:58
+#: app/content/settings/update.py:67
 msgid "更新将包含依赖组件，建议保持开启。若关闭此选项，需自行手动更新依赖组件，可能会导致出现不可预期的错误。"
 msgstr "更新将包含依赖组件，建议保持开启。若关闭此选项，需自行手动更新依赖组件，可能会导致出现不可预期的错误。"
 
-#: app/content/settings/update.py:81
+#: app/content/settings/update.py:90
 msgid "Mirror 酱 CDK"
 msgstr "Mirror 酱 CDK"
 
@@ -878,15 +877,15 @@ msgstr ""
 "如果喜欢本项目，可以微信赞赏送作者一杯咖啡☕\n"
 "您的支持就是作者开发和维护项目的动力🚀"
 
-#: app/main_window.py:578
+#: app/main_window.py:581
 msgid "显示主界面"
 msgstr "显示主界面"
 
-#: app/main_window.py:583
+#: app/main_window.py:586
 msgid "完整运行"
 msgstr "完整运行"
 
-#: app/card/messagebox_custom.py:595
+#: app/card/messagebox_custom.py:597
 msgid "退出"
 msgstr "退出"
 
@@ -894,31 +893,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任务正在运行"
 
-#: app/main_window.py:768
+#: app/main_window.py:771
 msgid "请先停止当前任务后再启动新任务"
 msgstr "请先停止当前任务后再启动新任务"
 
-#: app/main_window.py:1219
+#: app/main_window.py:1223
 msgid "配置已更新"
 msgstr "配置已更新"
 
-#: app/main_window.py:1220
+#: app/main_window.py:1224
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "检测到配置文件变化，已自动重新加载"
 
-#: app/main_window.py:1231
+#: app/main_window.py:1235
 msgid "配置加载失败"
 msgstr "配置加载失败"
 
-#: app/main_window.py:1485
+#: app/main_window.py:1489
 msgid "启动成功(＾∀＾●)"
 msgstr "启动成功(＾∀＾●)"
 
-#: app/main_window.py:1409
+#: app/main_window.py:1413
 msgid "启动失败"
 msgstr "启动失败"
 
-#: app/main_window.py:1495
+#: app/main_window.py:1499
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "游戏路径配置错误(╥╯﹏╰╥)"
 
@@ -943,7 +942,7 @@ msgstr "下载成功后，将自动启动云·星穹铁道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在启动游戏(❁´◡`❁)"
 
-#: app/main_window.py:1312
+#: app/main_window.py:1316
 msgid "程序已最小化到托盘"
 msgstr "程序已最小化到托盘"
 
@@ -1011,15 +1010,15 @@ msgstr "游戏路径"
 msgid "修改"
 msgstr "修改"
 
-#: app/card/messagebox_custom.py:1391
+#: app/card/messagebox_custom.py:1393
 msgid "关闭确认"
 msgstr "关闭确认"
 
-#: app/card/messagebox_custom.py:1392
+#: app/card/messagebox_custom.py:1394
 msgid "您希望如何处理程序?"
 msgstr "您希望如何处理程序?"
 
-#: app/card/messagebox_custom.py:1401
+#: app/card/messagebox_custom.py:1403
 msgid "记住我的选择,下次不再询问"
 msgstr "记住我的选择,下次不再询问"
 
@@ -1259,11 +1258,11 @@ msgstr "星级"
 msgid "卡池"
 msgstr "卡池"
 
-#: app/content/settings/about.py:20
+#: app/content/settings/about.py:19
 msgid "复制成功(＾∀＾●)"
 msgstr "复制成功(＾∀＾●)"
 
-#: app/content/settings/about.py:30
+#: app/content/settings/about.py:29
 msgid "复制失败(╥╯﹏╰╥)"
 msgstr "复制失败(╥╯﹏╰╥)"
 
@@ -1396,7 +1395,7 @@ msgstr "添加"
 msgid "编辑"
 msgstr "编辑"
 
-#: app/card/messagebox_custom.py:1270
+#: app/card/messagebox_custom.py:1272
 msgid "删除"
 msgstr "删除"
 
@@ -1510,27 +1509,27 @@ msgstr "Mirror酱 服务 ⚡"
 msgid "Mirror酱 用户可以通过 CDK 高速更新（支持任意版本间增量更新）"
 msgstr "Mirror酱 用户可以通过 CDK 高速更新（支持任意版本间增量更新）"
 
-#: app/card/messagebox_custom.py:587
+#: app/card/messagebox_custom.py:589
 msgid "手动下载"
 msgstr "手动下载"
 
-#: app/card/messagebox_custom.py:588
+#: app/card/messagebox_custom.py:590
 msgid "好的"
 msgstr "好的"
 
-#: app/card/messagebox_custom.py:596
+#: app/card/messagebox_custom.py:598
 msgid "我已知晓"
 msgstr "我已知晓"
 
-#: app/card/messagebox_custom.py:670
+#: app/card/messagebox_custom.py:672
 msgid "获取最新兑换码"
 msgstr "获取最新兑换码"
 
-#: app/card/messagebox_custom.py:671
+#: app/card/messagebox_custom.py:673
 msgid "查看已使用兑换码"
 msgstr "查看已使用兑换码"
 
-#: app/card/messagebox_custom.py:672
+#: app/card/messagebox_custom.py:674
 msgid "清空已使用兑换码"
 msgstr "清空已使用兑换码"
 
@@ -1542,19 +1541,19 @@ msgstr "未执行"
 msgid "重置时间"
 msgstr "重置时间"
 
-#: app/card/messagebox_custom.py:715
+#: app/card/messagebox_custom.py:717
 msgid "设置为当前时间"
 msgstr "设置为当前时间"
 
-#: app/card/messagebox_custom.py:788
+#: app/card/messagebox_custom.py:790
 msgid "说明：清体力是根据选择的副本类型来判断，副本名称也会用于双倍活动"
 msgstr "说明：清体力是根据选择的副本类型来判断，副本名称也会用于双倍活动"
 
-#: app/card/messagebox_custom.py:807
+#: app/card/messagebox_custom.py:809
 msgid "输入错误"
 msgstr "输入错误"
 
-#: app/card/messagebox_custom.py:808
+#: app/card/messagebox_custom.py:810
 msgid "\"{type}\"的输入\"{input_text}\"不在可选项中，请重新选择"
 msgstr "\"{type}\"的输入\"{input_text}\"不在可选项中，请重新选择"
 
@@ -1582,67 +1581,67 @@ msgstr "饰品提取"
 msgid "历战余响"
 msgstr "历战余响"
 
-#: app/card/messagebox_custom.py:909
+#: app/card/messagebox_custom.py:911
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 
-#: module/search/setting_text.py:112
+#: module/search/setting_text.py:113
 msgid "秘技 / 开怪"
 msgstr "秘技 / 开怪"
 
-#: module/search/setting_text.py:112
+#: module/search/setting_text.py:113
 msgid "秘技 1 次"
 msgstr "秘技 1 次"
 
-#: module/search/setting_text.py:112
+#: module/search/setting_text.py:113
 msgid "秘技 2 次"
 msgstr "秘技 2 次"
 
-#: app/card/messagebox_custom.py:937
+#: app/card/messagebox_custom.py:939
 msgid "{index}号位"
 msgstr "{index}号位"
 
-#: app/card/messagebox_custom.py:960
+#: app/card/messagebox_custom.py:962
 msgid "每个队伍只允许一名角色配置为“秘技 / 开怪”"
 msgstr "每个队伍只允许一名角色配置为“秘技 / 开怪”"
 
-#: app/card/messagebox_custom.py:976
+#: app/card/messagebox_custom.py:978
 msgid "第{i}号位角色\"{char_text}\"不在可选项中，请重新选择"
 msgstr "第{i}号位角色\"{char_text}\"不在可选项中，请重新选择"
 
-#: app/card/messagebox_custom.py:988
+#: app/card/messagebox_custom.py:990
 msgid "第{i}号位秘技\"{tech_text}\"不在可选项中，请重新选择"
 msgstr "第{i}号位秘技\"{tech_text}\"不在可选项中，请重新选择"
 
-#: app/card/messagebox_custom.py:1066
+#: app/card/messagebox_custom.py:1068
 msgid "第{i}个好友角色\"{char_text}\"不在可选项中，请重新选择"
 msgstr "第{i}个好友角色\"{char_text}\"不在可选项中，请重新选择"
 
-#: app/card/messagebox_custom.py:1121
+#: app/card/messagebox_custom.py:1123
 msgid "体力计划会在清体力前优先执行，未勾选保留时，完成后会自动从列表中删除"
 msgstr "体力计划会在清体力前优先执行，未勾选保留时，完成后会自动从列表中删除"
 
-#: app/card/messagebox_custom.py:1126
+#: app/card/messagebox_custom.py:1128
 msgid "保留体力计划"
 msgstr "保留体力计划"
 
-#: app/card/messagebox_custom.py:1158
+#: app/card/messagebox_custom.py:1160
 msgid "添加计划"
 msgstr "添加计划"
 
-#: app/card/messagebox_custom.py:1197
+#: app/card/messagebox_custom.py:1199
 msgid "无法添加"
 msgstr "无法添加"
 
-#: app/card/messagebox_custom.py:1198
+#: app/card/messagebox_custom.py:1200
 msgid "已达到最大计划数量"
 msgstr "已达到最大计划数量"
 
-#: app/card/messagebox_custom.py:1344
+#: app/card/messagebox_custom.py:1346
 msgid "第{i}个计划的副本类型无效"
 msgstr "第{i}个计划的副本类型无效"
 
-#: app/card/messagebox_custom.py:1357
+#: app/card/messagebox_custom.py:1359
 msgid "第{i}个计划的副本名称\"{input_text}\"不在可选项中，请重新选择"
 msgstr "第{i}个计划的副本名称\"{input_text}\"不在可选项中，请重新选择"
 
@@ -1757,7 +1756,7 @@ msgstr "清体力"
 msgid "混沌回忆"
 msgstr "混沌回忆"
 
-#: app/card/messagebox_custom.py:1053
+#: app/card/messagebox_custom.py:1055
 msgid ""
 "说明：左侧选择角色后，在右侧对应的文本框中填写好友名称。\n"
 "例如好友名称为“持明上網”，填写“持明上”也可以匹配成功，\n"
@@ -2707,7 +2706,7 @@ msgstr "鸣潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1075
+#: app/main_window.py:1079
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -2829,7 +2828,7 @@ msgstr "捕获游戏窗口"
 msgid "手动选择图片"
 msgstr "手动选择图片"
 
-#: app/card/messagebox_custom.py:1272
+#: app/card/messagebox_custom.py:1274
 msgid "上移"
 msgstr "上移"
 
@@ -2853,7 +2852,7 @@ msgstr "开启后会在屏幕上实时绘制检测范围框（透明悬浮窗）
 msgid "为特定的副本配置队伍"
 msgstr "为特定的副本配置队伍"
 
-#: app/card/messagebox_custom.py:1469
+#: app/card/messagebox_custom.py:1471
 msgid "当没有匹配到任何规则时，默认出战队伍："
 msgstr "当没有匹配到任何规则时，默认出战队伍："
 
@@ -3626,15 +3625,15 @@ msgstr "记忆窗口大小和位置"
 msgid "都不记忆"
 msgstr "都不记忆"
 
-#: app/content/settings/about.py:48
+#: app/content/settings/about.py:47
 msgid "立即前往"
 msgstr "立即前往"
 
-#: app/content/settings/about.py:50
+#: app/content/settings/about.py:49
 msgid "哔哩哔哩"
 msgstr "哔哩哔哩"
 
-#: app/content/settings/about.py:51
+#: app/content/settings/about.py:50
 msgid "欢迎关注我们的B站账号，获取最新动态和教程"
 msgstr "欢迎关注我们的B站账号，获取最新动态和教程"
 
@@ -3698,7 +3697,7 @@ msgstr "添加菜单项"
 msgid "菜单项名称"
 msgstr "菜单项名称"
 
-#: app/card/messagebox_custom.py:1261
+#: app/card/messagebox_custom.py:1263
 msgid "名称："
 msgstr "名称："
 
@@ -3732,11 +3731,11 @@ msgid "已启用自定义优先级，{count} 个站点已禁用"
 msgid_plural "已启用自定义优先级，{count} 个站点已禁用|plural"
 msgstr[0] "已启用自定义优先级，{count} 个站点已禁用"
 
-#: app/content/settings/update.py:65
+#: app/content/settings/update.py:74
 msgid "下载代理"
 msgstr "下载代理"
 
-#: app/content/settings/update.py:67
+#: app/content/settings/update.py:76
 msgid "留空则使用系统代理；支持 http:// 和 socks5://"
 msgstr "留空则使用系统代理；支持 http:// 和 socks5://"
 
@@ -3879,7 +3878,7 @@ msgstr "活动热点通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次运行时发送带有活动热点截图的通知"
 
-#: app/main_window.py:507
+#: app/main_window.py:510
 msgid "流程编排"
 msgstr "流程编排"
 
@@ -4740,11 +4739,11 @@ msgstr "Fate[UBW]角色联动跃迁"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光锥联动跃迁"
 
-#: app/main_window.py:1426
+#: app/main_window.py:1430
 msgid "游戏已在运行"
 msgstr "游戏已在运行"
 
-#: app/main_window.py:1427
+#: app/main_window.py:1431
 msgid "无需重复启动游戏"
 msgstr "无需重复启动游戏"
 
@@ -4998,15 +4997,15 @@ msgstr "请在“设置”→“程序”中配置正确的游戏路径"
 msgid "快捷键：{hotkey}（可在设置中修改）"
 msgstr "快捷键：{hotkey}（可在设置中修改）"
 
-#: app/card/messagebox_custom.py:1259
+#: app/card/messagebox_custom.py:1261
 msgid "类型："
 msgstr "类型："
 
-#: app/card/messagebox_custom.py:1263
+#: app/card/messagebox_custom.py:1265
 msgid "次数："
 msgstr "次数："
 
-#: app/card/messagebox_custom.py:1558
+#: app/card/messagebox_custom.py:1560
 msgid "队伍："
 msgstr "队伍："
 
@@ -5075,7 +5074,7 @@ msgstr "执行完成(＾∀＾●)"
 msgid "执行出错"
 msgstr "执行出错"
 
-#: app/main_window.py:1098
+#: app/main_window.py:1102
 msgid "语言切换失败"
 msgstr "语言切换失败"
 
@@ -5565,27 +5564,27 @@ msgstr "HoYoPlay"
 msgid "选择启动器路径"
 msgstr "选择启动器路径"
 
-#: app/card/messagebox_custom.py:369
+#: app/card/messagebox_custom.py:371
 msgid "显示更早的更新记录"
 msgstr "显示更早的更新记录"
 
-#: app/card/messagebox_custom.py:403
+#: app/card/messagebox_custom.py:405
 msgid "正在加载历史更新记录……"
 msgstr "正在加载历史更新记录……"
 
-#: app/card/messagebox_custom.py:408
+#: app/card/messagebox_custom.py:410
 msgid "查看完整更新日志"
 msgstr "查看完整更新日志"
 
-#: app/card/messagebox_custom.py:422
+#: app/card/messagebox_custom.py:424
 msgid "以下为已收录的更新记录，部分历史版本可能未收录"
 msgstr "以下为已收录的更新记录，部分历史版本可能未收录"
 
-#: app/card/messagebox_custom.py:424
+#: app/card/messagebox_custom.py:426
 msgid "已加载 {count} 份版本更新记录"
 msgstr "已加载 {count} 份版本更新记录"
 
-#: app/card/messagebox_custom.py:451
+#: app/card/messagebox_custom.py:453
 msgid "继续显示更早的更新记录（还有 {count} 份）"
 msgstr "继续显示更早的更新记录（还有 {count} 份）"
 
@@ -5638,15 +5637,15 @@ msgstr "下次：{time}"
 msgid "更新接口未返回有效版本信息，请稍后重试"
 msgstr "更新接口未返回有效版本信息，请稍后重试"
 
-#: app/content/settings/about.py:41
+#: app/content/settings/about.py:40
 msgid "复制提示词"
 msgstr "复制提示词"
 
-#: app/content/settings/about.py:43
+#: app/content/settings/about.py:42
 msgid "AI 助手"
 msgstr "AI 助手"
 
-#: app/content/settings/about.py:44
+#: app/content/settings/about.py:43
 msgid "复制一段提示词发给 DeepSeek Harness、Codex、Claude Code 等 AI 助手，让它学会操作Nanafey 小助手"
 msgstr ""
 "复制一段提示词发给 DeepSeek Harness、Codex、Claude Code 等 AI 助手，让它学会操作Nanafey 小助手"
@@ -5661,7 +5660,7 @@ msgstr ""
 "请先阅读 {skill_file} ，按其中的说明帮我操作它。\n"
 "如果你支持 Skill（技能），请把文件夹 {skill_dir} 复制到你的用户级技能目录（例如 ~/.agents/skills/ 或 ~/.claude/skills/），以后就不需要我再提供这段说明。"
 
-#: app/content/settings/about.py:21
+#: app/content/settings/about.py:20
 msgid "粘贴给你的 AI 助手即可"
 msgstr "粘贴给你的 AI 助手即可"
 
@@ -5721,7 +5720,7 @@ msgstr "游戏启动方式"
 msgid "直接启动"
 msgstr "直接启动"
 
-#: app/setup/steps.py:219
+#: app/setup/steps.py:218
 msgid "通过 Epic 启动"
 msgstr "通过 Epic 启动"
 
@@ -5995,7 +5994,7 @@ msgstr "重新连接"
 msgid "隐藏"
 msgstr "隐藏"
 
-#: app/main_window.py:888
+#: app/main_window.py:891
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "请先结束主桌面的任务再连接分身"
 
@@ -6101,23 +6100,23 @@ msgstr "隐藏窗口"
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 
-#: app/main_window.py:941
+#: app/main_window.py:944
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（运行中）"
 
-#: app/main_window.py:755
+#: app/main_window.py:758
 msgid "桌面分身运行中"
 msgstr "桌面分身运行中"
 
-#: app/main_window.py:949
+#: app/main_window.py:952
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 
-#: app/main_window.py:756
+#: app/main_window.py:759
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 
-#: app/main_window.py:950
+#: app/main_window.py:953
 msgid "打开分身窗口"
 msgstr "打开分身窗口"
 
@@ -6872,7 +6871,7 @@ msgstr "满包时自动分解遗器"
 msgid "遇到遗器满包时分解四星及以下遗器"
 msgstr "遇到遗器满包时分解四星及以下遗器"
 
-#: app/card/messagebox_custom.py:1130
+#: app/card/messagebox_custom.py:1132
 msgid "完成计划后继续清体力"
 msgstr "完成计划后继续清体力"
 
@@ -7105,7 +7104,7 @@ msgstr "总时限"
 msgid "单次运行的分钟数，0 表示不限时"
 msgstr "单次运行的分钟数，0 表示不限时"
 
-#: app/content/settings/update.py:73
+#: app/content/settings/update.py:82
 msgid "GitHub Token"
 msgstr "GitHub Token"
 
@@ -7287,7 +7286,6 @@ msgstr "备份到文件"
 msgid "备份数据"
 msgstr "备份数据"
 
-#: app/data_settings.py:64
 msgid "把设置、账号、流程编排和各种记录打包成一个 zip 文件，不含日志和云游戏浏览器数据"
 msgstr "把设置、账号、流程编排和各种记录打包成一个 zip 文件，不含日志和云游戏浏览器数据"
 
@@ -7971,11 +7969,11 @@ msgstr "稍后会自动重试。"
 msgid "相机"
 msgstr "相机"
 
-#: app/main_window.py:504
+#: app/main_window.py:506
 msgid "运行"
 msgstr "运行"
 
-#: app/overview/shortcut_dialog.py:23
+#: app/overview_interface.py:105
 msgid "开拓力"
 msgstr "开拓力"
 
@@ -7983,7 +7981,6 @@ msgstr "开拓力"
 msgid "任务清单"
 msgstr "任务清单"
 
-#: app/overview/shortcut_dialog.py:25
 msgid "宇宙"
 msgstr "宇宙"
 
@@ -8143,7 +8140,7 @@ msgstr "配置写入已暂停，请恢复后再保存。"
 msgid "操作类型"
 msgstr "操作类型"
 
-#: app/main_window.py:503
+#: app/main_window.py:505
 msgid "任务"
 msgstr "任务"
 
@@ -8798,7 +8795,6 @@ msgstr "高级"
 msgid "，另可挑战 {count} 轮"
 msgstr "，另可挑战 {count} 轮"
 
-#: module/search/setting_text.py:82
 msgid "使用截图、兑换码和角色面板导出等工具。"
 msgstr "使用截图、兑换码和角色面板导出等工具。"
 
@@ -8833,7 +8829,6 @@ msgstr "向所有已启用的渠道发送测试消息。"
 msgid "数据保存在哪里"
 msgstr "数据保存在哪里"
 
-#: module/search/setting_text.py:82
 msgid "查看、导入和导出跃迁记录。"
 msgstr "查看、导入和导出跃迁记录。"
 
@@ -8844,7 +8839,6 @@ msgstr "查看各版本的改动。"
 msgid "查看开拓力、完整运行清单与最近结果。"
 msgstr "查看开拓力、完整运行清单与最近结果。"
 
-#: module/search/setting_text.py:82
 msgid "查看本地后台模式与云游戏的使用条件。"
 msgstr "查看本地后台模式与云游戏的使用条件。"
 
@@ -9119,7 +9113,7 @@ msgstr "换个说法试试：{words}"
 msgid "搜索「{query}」"
 msgstr "搜索「{query}」"
 
-#: app/main_window.py:1020
+#: app/main_window.py:1024
 msgid "搜索功能、设置、帮助"
 msgstr "搜索功能、设置、帮助"
 
@@ -9131,7 +9125,7 @@ msgstr "搜索设置"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜索设置、任务、帮助和工具"
 
-#: app/main_window.py:1021
+#: app/main_window.py:1025
 msgid "搜索（Ctrl+K）"
 msgstr "搜索（Ctrl+K）"
 
@@ -9300,7 +9294,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 
-#: app/main_window.py:1496
+#: app/main_window.py:1500
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 
@@ -9335,7 +9329,7 @@ msgstr "搜索帮助文档"
 msgid "本页目录"
 msgstr "本页目录"
 
-#: app/help_interface.py:270
+#: app/help_interface.py:271
 msgid "新"
 msgstr "新"
 
@@ -9423,7 +9417,6 @@ msgstr "这个版本的说明暂时无法显示。"
 msgid "没找到答案？"
 msgstr "没找到答案？"
 
-#: app/help/side.py:260
 msgid "换个说法搜索，或带上日志去 QQ 群提问"
 msgstr "换个说法搜索，或带上日志去 QQ 群提问"
 
@@ -9431,7 +9424,6 @@ msgstr "换个说法搜索，或带上日志去 QQ 群提问"
 msgid "打开常见问题"
 msgstr "打开常见问题"
 
-#: app/help/side.py:262
 msgid "QQ 群"
 msgstr "QQ 群"
 
@@ -10860,7 +10852,7 @@ msgstr "警告和错误"
 msgid "计划未能启动，请查看运行日志"
 msgstr "计划未能启动，请查看运行日志"
 
-#: app/main_window.py:1443
+#: app/main_window.py:1447
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "请为这个账号设置同一服务器的游戏路径"
 
@@ -11126,7 +11118,7 @@ msgstr "{name} 损坏，已按空数据读取"
 msgid "{name} 暂时无法留存损坏副本，请稍后重试"
 msgstr "{name} 暂时无法留存损坏副本，请稍后重试"
 
-#: app/setup/steps.py:219
+#: app/setup/steps.py:218
 msgid "Epic 渠道版需要从 Epic 启动，请提前在 Epic 里登录"
 msgstr "Epic 渠道版需要从 Epic 启动，请提前在 Epic 里登录"
 
@@ -11137,7 +11129,7 @@ msgstr "Epic 游戏商城"
 msgid "Windows、macOS、Linux 都能用"
 msgstr "Windows、macOS、Linux 都能用"
 
-#: app/content/setup_model.py:358
+#: app/content/setup_model.py:360
 msgid "{days} {time}"
 msgstr "{days} {time}"
 
@@ -11149,18 +11141,18 @@ msgstr "{error}；恢复原开机启动设置失败：{reason}"
 msgid "{minutes} 分钟–{hours} 小时"
 msgstr "{minutes} 分钟–{hours} 小时"
 
-#: app/content/setup_model.py:379
+#: app/content/setup_model.py:381
 msgid "{names}等 {count} 项"
 msgstr "{names}等 {count} 项"
 
 msgid "{task}（{category} · {name}）"
 msgstr "{task}（{category} · {name}）"
 
-#: app/content/setup_model.py:383
+#: app/content/setup_model.py:385
 msgid "{when} 自动运行"
 msgstr "{when} 自动运行"
 
-#: app/content/setup_model.py:387
+#: app/content/setup_model.py:389
 msgid "{when}，完成后{action}"
 msgstr "{when}，完成后{action}"
 
@@ -11171,11 +11163,11 @@ msgstr "上一步"
 msgid "云·星穹铁道在浏览器里运行，登录一次就能一直用。"
 msgstr "云·星穹铁道在浏览器里运行，登录一次就能一直用。"
 
-#: app/content/setup_model.py:367
+#: app/content/setup_model.py:369
 msgid "什么时候运行"
 msgstr "什么时候运行"
 
-#: app/setup/steps.py:495
+#: app/setup/steps.py:500
 msgid "什么时候运行？"
 msgstr "什么时候运行？"
 
@@ -11183,19 +11175,19 @@ msgstr "什么时候运行？"
 msgid "以后再设置"
 msgstr "以后再设置"
 
-#: app/setup/steps.py:112
+#: app/setup/steps.py:111
 msgid "以后可以在「设置 › 运行方式」更换。"
 msgstr "以后可以在「设置 › 运行方式」更换。"
 
-#: app/setup/steps.py:634
+#: app/setup/steps.py:639
 msgid "任务完成或失败时告诉你。可以跳过，以后在「设置 › 消息推送」添加。"
 msgstr "任务完成或失败时告诉你。可以跳过，以后在「设置 › 消息推送」添加。"
 
-#: app/setup/steps.py:633
+#: app/setup/steps.py:638
 msgid "做完了怎么通知你？"
 msgstr "做完了怎么通知你？"
 
-#: app/setup/steps.py:378
+#: app/setup/steps.py:377
 msgid "先跳过"
 msgstr "先跳过"
 
@@ -11203,14 +11195,13 @@ msgstr "先跳过"
 msgid "全部打开"
 msgstr "全部打开"
 
-#: app/setup/steps.py:224
+#: app/setup/steps.py:223
 msgid "关闭 HDR、N 卡滤镜、帧率显示和微星小飞机等悬浮窗"
 msgstr "关闭 HDR、N 卡滤镜、帧率显示和微星小飞机等悬浮窗"
 
 msgid "准备云游戏"
 msgstr "准备云游戏"
 
-#: app/setup/steps.py:23
 msgid "分辨率会自动调成 1920×1080，不用自己改"
 msgstr "分辨率会自动调成 1920×1080，不用自己改"
 
@@ -11218,11 +11209,11 @@ msgstr "分辨率会自动调成 1920×1080，不用自己改"
 msgid "初始化"
 msgstr "初始化"
 
-#: app/setup/steps.py:503
+#: app/setup/steps.py:508
 msgid "到点自动开始，需要小助手保持打开。"
 msgstr "到点自动开始，需要小助手保持打开。"
 
-#: app/setup/steps.py:585
+#: app/setup/steps.py:590
 msgid "{hint}另外还有 {count} 个启用的定时计划，可以在「运行」页调整。"
 msgstr "{hint}另外还有 {count} 个启用的定时计划，可以在「运行」页调整。"
 
@@ -11237,15 +11228,15 @@ msgstr "只支持清体力、每日实训、领取奖励和历战余响"
 msgid "只有 Windows 通知"
 msgstr "只有 Windows 通知"
 
-#: app/main_window.py:668
+#: app/main_window.py:671
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「设置 › 高级」重新打开向导"
 
-#: app/setup/steps.py:495
+#: app/setup/steps.py:500
 msgid "可以自己点，也可以让小助手按时开始。"
 msgstr "可以自己点，也可以让小助手按时开始。"
 
-#: app/setup/steps.py:313
+#: app/setup/steps.py:312
 msgid "可执行文件 (*.exe)"
 msgstr "可执行文件 (*.exe)"
 
@@ -11257,7 +11248,7 @@ msgstr "可跳过"
 msgid "向导"
 msgstr "向导"
 
-#: app/setup/steps.py:545
+#: app/setup/steps.py:550
 msgid "国际服各服务器不同，请换算成电脑时间，用来判断今天做没做完"
 msgstr "国际服各服务器不同，请换算成电脑时间，用来判断今天做没做完"
 
@@ -11281,7 +11272,7 @@ msgstr "完成"
 msgid "完成实训，领取 500 活跃度奖励"
 msgstr "完成实训，领取 500 活跃度奖励"
 
-#: app/setup/steps.py:646
+#: app/setup/steps.py:651
 msgid "完成设置"
 msgstr "完成设置"
 
@@ -11293,14 +11284,14 @@ msgstr "官方启动器"
 msgid "定时与完成后操作"
 msgstr "定时与完成后操作"
 
-#: app/setup/steps.py:582
+#: app/setup/steps.py:587
 msgid "定时运行需要小助手保持打开，可以最小化到托盘；电脑不能睡眠。"
 msgstr "定时运行需要小助手保持打开，可以最小化到托盘；电脑不能睡眠。"
 
 msgid "小助手会打开浏览器，请在里面登录米哈游账号，之后会记住登录"
 msgstr "小助手会打开浏览器，请在里面登录米哈游账号，之后会记住登录"
 
-#: app/setup/steps.py:352
+#: app/setup/steps.py:351
 msgid "小助手需要知道 NexusAnima.exe 的位置，才能替你启动游戏。"
 msgstr "小助手需要知道 NexusAnima.exe 的位置，才能替你启动游戏。"
 
@@ -11317,11 +11308,11 @@ msgstr "已启用培养目标，清体力时会按培养目标选择副本。"
 msgid "已添加 {names}"
 msgstr "已添加 {names}"
 
-#: app/content/setup_model.py:354
+#: app/content/setup_model.py:356
 msgid "已选 {count} 项"
 msgstr "已选 {count} 项"
 
-#: app/setup/steps.py:530
+#: app/setup/steps.py:535
 msgid "开始时间"
 msgstr "开始时间"
 
@@ -11345,11 +11336,11 @@ msgstr "当前系统不支持这种运行方式。"
 msgid "当前设置"
 msgstr "当前设置"
 
-#: app/setup/steps.py:402
+#: app/setup/steps.py:401
 msgid "快速选择"
 msgstr "快速选择"
 
-#: app/content/setup_model.py:361
+#: app/content/setup_model.py:363
 msgid "我自己点开始"
 msgstr "我自己点开始"
 
@@ -11364,15 +11355,15 @@ msgstr "手机：在开发者选项打开 USB 调试，用数据线连接后允�
 msgid "打开向导"
 msgstr "打开向导"
 
-#: app/setup/steps.py:501
+#: app/setup/steps.py:506
 msgid "打开小助手，点总览的「开始完整运行」。"
 msgstr "打开小助手，点总览的「开始完整运行」。"
 
-#: app/setup/steps.py:424
+#: app/setup/steps.py:423
 msgid "打开的项目会加入「完整运行」，已经做完的会自动跳过。之后可以在「任务」页细调。"
 msgstr "打开的项目会加入「完整运行」，已经做完的会自动跳过。之后可以在「任务」页细调。"
 
-#: app/content/setup_model.py:367
+#: app/content/setup_model.py:369
 msgid "找到游戏"
 msgstr "找到游戏"
 
@@ -11387,7 +11378,7 @@ msgstr "按当前选择，每天大约 {daily}（按常见配置估算）。"
 msgid "按当前选择，每天大约 {daily}，周常每周另外 {weekly}（按常见配置估算）。"
 msgstr "按当前选择，每天大约 {daily}，周常每周另外 {weekly}（按常见配置估算）。"
 
-#: app/setup/steps.py:685
+#: app/setup/steps.py:690
 msgid "接下来点「开始完整运行」就可以，以后改主意随时再调。"
 msgstr "接下来点「开始完整运行」就可以，以后改主意随时再调。"
 
@@ -11399,7 +11390,7 @@ msgstr "支持全部任务，可以在前台运行，也可以设成后台运行
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:666
+#: app/main_window.py:669
 msgid "无法保存设置"
 msgstr "无法保存设置"
 
@@ -11407,7 +11398,7 @@ msgstr "无法保存设置"
 msgid "无法保存设置：{error}"
 msgstr "无法保存设置：{error}"
 
-#: app/main_window.py:647
+#: app/main_window.py:650
 msgid "无法打开首次配置向导"
 msgstr "无法打开首次配置向导"
 
@@ -11421,7 +11412,7 @@ msgstr "无窗口运行时如果没有登录，会自动换成有窗口让你登
 msgid "日常 + 周常（推荐）"
 msgstr "日常 + 周常（推荐）"
 
-#: app/setup/steps.py:533
+#: app/setup/steps.py:538
 msgid "最小化到托盘，不会忘记打开"
 msgstr "最小化到托盘，不会忘记打开"
 
@@ -11439,7 +11430,7 @@ msgstr "模拟器：填地址后点「连接」，MuMu 默认是 127.0.0.1:16384
 msgid "欢迎使用 Nanafey 小助手"
 msgstr "欢迎使用 Nanafey 小助手"
 
-#: app/setup/steps.py:197
+#: app/setup/steps.py:196
 msgid "正在查找游戏…"
 msgstr "正在查找游戏…"
 
@@ -11461,30 +11452,30 @@ msgstr "每周 3 次，优先消耗开拓力"
 msgid "每周自动完成积分奖励"
 msgstr "每周自动完成积分奖励"
 
-#: app/content/setup_model.py:367
+#: app/content/setup_model.py:369
 msgid "每天做什么"
 msgstr "每天做什么"
 
-#: app/setup/steps.py:502
+#: app/setup/steps.py:507
 msgid "每天定时运行"
 msgstr "每天定时运行"
 
-#: app/setup/steps.py:423
+#: app/setup/steps.py:422
 msgid "每天想让小助手做什么？"
 msgstr "每天想让小助手做什么？"
 
-#: app/setup/steps.py:530
+#: app/setup/steps.py:535
 msgid "每天，按电脑时间"
 msgstr "每天，按电脑时间"
 
 msgid "每日签到和双倍掉落"
 msgstr "每日签到和双倍掉落"
 
-#: app/setup/steps.py:506
+#: app/setup/steps.py:511
 msgid "每次登录后自动打开小助手，开始完整运行。"
 msgstr "每次登录后自动打开小助手，开始完整运行。"
 
-#: app/setup/steps.py:275
+#: app/setup/steps.py:274
 msgid "没有自动找到游戏，请选择安装目录里的 NexusAnima.exe。也可以先跳过，以后在「设置 › 运行方式」设置。"
 msgstr "没有自动找到游戏，请选择安装目录里的 NexusAnima.exe。也可以先跳过，以后在「设置 › 运行方式」设置。"
 
@@ -11502,19 +11493,19 @@ msgstr "混沌回忆等三项，需要先配好队伍"
 msgid "游戏刷新时间应在 0 至 23 点之间。"
 msgstr "游戏刷新时间应在 0 至 23 点之间。"
 
-#: app/content/setup_model.py:367
+#: app/content/setup_model.py:369
 msgid "游戏在哪里运行"
 msgstr "游戏在哪里运行"
 
-#: app/setup/steps.py:112
+#: app/setup/steps.py:111
 msgid "游戏在哪里运行？"
 msgstr "游戏在哪里运行？"
 
-#: app/setup/steps.py:352
+#: app/setup/steps.py:351
 msgid "游戏安装在哪里？"
 msgstr "游戏安装在哪里？"
 
-#: app/setup/steps.py:222
+#: app/setup/steps.py:221
 msgid "游戏已经登录过一次，能正常进入"
 msgstr "游戏已经登录过一次，能正常进入"
 
@@ -11522,7 +11513,7 @@ msgstr "游戏已经登录过一次，能正常进入"
 msgid "游戏文件不存在，请重新选择。"
 msgstr "游戏文件不存在，请重新选择。"
 
-#: app/setup/steps.py:223
+#: app/setup/steps.py:222
 msgid "游戏语言是简体中文"
 msgstr "游戏语言是简体中文"
 
@@ -11533,27 +11524,26 @@ msgstr "现有定时计划无法读取，请到「运行」检查后再设置。
 msgid "用数据线或网络连接手机、模拟器，手机屏幕可以照常使用"
 msgstr "用数据线或网络连接手机、模拟器，手机屏幕可以照常使用"
 
-#: app/setup/dialog.py:235
 msgid "电脑、云游戏或安卓设备"
 msgstr "电脑、云游戏或安卓设备"
 
-#: app/content/setup_model.py:360
+#: app/content/setup_model.py:362
 msgid "登录 Windows 后"
 msgstr "登录 Windows 后"
 
-#: app/setup/steps.py:533
+#: app/setup/steps.py:538
 msgid "登录 Windows 后自动打开小助手"
 msgstr "登录 Windows 后自动打开小助手"
 
-#: app/content/setup_model.py:385
+#: app/content/setup_model.py:387
 msgid "登录 Windows 后自动运行"
 msgstr "登录 Windows 后自动运行"
 
-#: app/setup/steps.py:505
+#: app/setup/steps.py:510
 msgid "登录 Windows 后运行"
 msgstr "登录 Windows 后运行"
 
-#: app/setup/steps.py:583
+#: app/setup/steps.py:588
 msgid "登录后大约半分钟开始，小助手会最小化到托盘。今天已经做完的任务会自动跳过。"
 msgstr "登录后大约半分钟开始，小助手会最小化到托盘。今天已经做完的任务会自动跳过。"
 
@@ -11571,7 +11561,7 @@ msgstr "细调每个任务"
 msgid "花 1 分钟，设好每天要做的事"
 msgstr "花 1 分钟，设好每天要做的事"
 
-#: app/setup/steps.py:685
+#: app/setup/steps.py:690
 msgid "设置好了"
 msgstr "设置好了"
 
@@ -11603,15 +11593,15 @@ msgstr "请选择游戏目录里的 NexusAnima.exe。"
 msgid "货币战争积分"
 msgstr "货币战争积分"
 
-#: app/setup/steps.py:538
+#: app/setup/steps.py:543
 msgid "跑完之后"
 msgstr "跑完之后"
 
-#: app/setup/steps.py:704
+#: app/setup/steps.py:709
 msgid "边挂机边用电脑"
 msgstr "边挂机边用电脑"
 
-#: app/setup/steps.py:220
+#: app/setup/steps.py:219
 msgid "运行前请确认"
 msgstr "运行前请确认"
 
@@ -11619,7 +11609,7 @@ msgstr "运行前请确认"
 msgid "运行方式已保存，界面刷新失败：{error}"
 msgstr "运行方式已保存，界面刷新失败：{error}"
 
-#: app/setup/steps.py:699
+#: app/setup/steps.py:704
 msgid "还想多了解一点？"
 msgstr "还想多了解一点？"
 
@@ -11641,11 +11631,11 @@ msgstr "连接要运行游戏的手机或模拟器。"
 msgid "连接设备"
 msgstr "连接设备"
 
-#: app/setup/steps.py:312
+#: app/setup/steps.py:311
 msgid "选择 NexusAnima.exe"
 msgstr "选择 NexusAnima.exe"
 
-#: app/setup/steps.py:206
+#: app/setup/steps.py:205
 msgid "选择其他位置"
 msgstr "选择其他位置"
 
@@ -11653,11 +11643,11 @@ msgstr "选择其他位置"
 msgid "选择要自动完成的内容"
 msgstr "选择要自动完成的内容"
 
-#: app/content/setup_model.py:367
+#: app/content/setup_model.py:369
 msgid "通知我"
 msgstr "通知我"
 
-#: app/setup/steps.py:208
+#: app/setup/steps.py:207
 msgid "重新查找"
 msgstr "重新查找"
 
@@ -11695,7 +11685,7 @@ msgstr "首次设置"
 msgid "首次配置向导"
 msgstr "首次配置向导"
 
-#: app/setup/steps.py:24
+#: app/setup/steps.py:23
 msgid "默认在前台运行，任务期间会操作鼠标和键盘，先别用电脑"
 msgstr "默认在前台运行，任务期间会操作鼠标和键盘，先别用电脑"
 
@@ -12577,7 +12567,7 @@ msgstr "暂停预下载"
 msgid "预下载 {version}"
 msgstr "预下载 {version}"
 
-#: app/main_window.py:1414
+#: app/main_window.py:1418
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修复游戏文件，完成后再启动游戏"
 
@@ -12723,11 +12713,11 @@ msgstr "HNAUnlocker 未应用 · 点击应用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 
-#: app/main_window.py:1462
+#: app/main_window.py:1466
 msgid "结束游戏？"
 msgstr "结束游戏？"
 
-#: app/main_window.py:1462
+#: app/main_window.py:1466
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 
@@ -12771,7 +12761,7 @@ msgstr "正在更新 HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 
-#: app/main_window.py:1409
+#: app/main_window.py:1413
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "正在更新 HNAUnlocker，完成后再启动游戏"
 
@@ -13107,7 +13097,7 @@ msgstr "扫码登录另一个米游社账号"
 msgid "米游社关联"
 msgstr "米游社关联"
 
-#: app/main_window.py:847
+#: app/main_window.py:850
 msgid "正在使用「{name}」"
 msgstr "正在使用「{name}」"
 
@@ -13622,7 +13612,7 @@ msgstr "米游社 / HoYoLAB"
 msgid "有一个登录已失效，请在账号页点「重新登录」"
 msgstr "有一个登录已失效，请在账号页点「重新登录」"
 
-#: app/main_window.py:795
+#: app/main_window.py:798
 msgid "「{name}」的登录已失效，请打开账号页重新登录"
 msgstr "「{name}」的登录已失效，请打开账号页重新登录"
 
@@ -13809,3 +13799,83 @@ msgstr "需要先打开签到页"
 #: app/gacha/placeholder.py:55
 msgid "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法从游戏更新记录。"
 msgstr "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法从游戏更新记录。"
+
+#: app/content/setup_model.py:354
+msgid "签到、更新并启动游戏"
+msgstr "签到、更新并启动游戏"
+
+#: app/data_settings.py:64
+msgid "把设置、账号、流程编排和各种记录打包成一个 zip 文件，不含日志"
+msgstr "把设置、账号、流程编排和各种记录打包成一个 zip 文件，不含日志"
+
+#: app/help/side.py:260
+msgid "换个说法搜索，或带上日志到 GitHub 提问"
+msgstr "换个说法搜索，或带上日志到 GitHub 提问"
+
+#: app/overview/shortcut_dialog.py:23
+msgid "电池"
+msgstr "电池"
+
+#: app/overview/shortcut_dialog.py:24
+msgid "金币"
+msgstr "金币"
+
+#: app/overview/shortcut_dialog.py:25
+msgid "星球"
+msgstr "星球"
+
+#: app/setup/steps.py:472
+msgid "游戏的自动化任务会在《崩坏：因缘精灵》正式上线后加入。现在完整运行会按设置先签到、更新游戏，再启动游戏。"
+msgstr "游戏的自动化任务会在《崩坏：因缘精灵》正式上线后加入。现在完整运行会按设置先签到、更新游戏，再启动游戏。"
+
+#: module/search/setting_text.py:82
+msgid "查看本地后台模式与桌面分身的使用条件。"
+msgstr "查看本地后台模式与桌面分身的使用条件。"
+
+#: app/game_data_interface.py:90
+msgid "游戏数据"
+msgstr "游戏数据"
+
+#: app/game_data_interface.py:92
+msgid "这些功能要用到《崩坏：因缘精灵》正式版在米游社 / HoYoLAB 上的数据，测试版还没有。上线后会在这里逐个开放。"
+msgstr "这些功能要用到《崩坏：因缘精灵》正式版在米游社 / HoYoLAB 上的数据，测试版还没有。上线后会在这里逐个开放。"
+
+#: app/game_data_interface.py:94
+msgid "实时便笺"
+msgstr "实时便笺"
+
+#: app/game_data_interface.py:94
+msgid "查看体力和每日进度，快满时提醒你"
+msgstr "查看体力和每日进度，快满时提醒你"
+
+#: app/game_data_interface.py:95
+msgid "数据中心"
+msgstr "数据中心"
+
+#: app/game_data_interface.py:95
+msgid "查看米游社 / HoYoLAB 战绩里的角色和挑战记录"
+msgstr "查看米游社 / HoYoLAB 战绩里的角色和挑战记录"
+
+#: app/game_data_interface.py:96
+msgid "养成计算器"
+msgstr "养成计算器"
+
+#: app/game_data_interface.py:96
+msgid "算出角色升级还差多少材料"
+msgstr "算出角色升级还差多少材料"
+
+#: app/game_data_interface.py:102
+msgid "即将推出"
+msgstr "即将推出"
+
+#: module/search/setting_text.py:82
+msgid "使用截图库、游戏截图和桌面分身等工具。"
+msgstr "使用截图库、游戏截图和桌面分身等工具。"
+
+#: module/search/setting_text.py:82
+msgid "实时便笺、数据中心和养成计算器（游戏正式上线后提供）。"
+msgstr "实时便笺、数据中心和养成计算器（游戏正式上线后提供）。"
+
+#: module/search/setting_text.py:82
+msgid "查看抽卡记录（游戏正式上线后提供）。"
+msgstr "查看抽卡记录（游戏正式上线后提供）。"

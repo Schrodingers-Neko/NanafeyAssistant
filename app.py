@@ -109,7 +109,7 @@ def parse_args():
         print("\n使用示例:")
         print("  启动图形界面:           Nanafey Launcher.exe")
         print("  启动并执行完整运行:     Nanafey Launcher.exe main")
-        print("  启动并执行每日实训:     Nanafey Launcher.exe daily")
+        print("  启动并打开游戏:         Nanafey Launcher.exe game")
         sys.exit(0)
 
     return args

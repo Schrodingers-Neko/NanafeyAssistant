@@ -4,11 +4,20 @@ import sys
 
 from module.connection_values import configured_backend, configured_profile
 from module.content_pages import PAGE_BY_ID
+from utils import brand
 from utils.desktop_twin import in_desktop_twin
 
 # Task pages and settings shown in touch mode. Nexus Anima task pages are added in milestone M7.
 TOUCH_PAGES: set[str] = set()
 TOUCH_HIDDEN: set[str] = set()
+# Star Rail settings kept for M7, which rebuilds them for Nexus Anima: auto battle and 2x speed, the
+# resolution / graphics changes (they write Star Rail's registry) and the in-game keys.
+DORMANT_SECTIONS = {("game", "optimization"), ("game", "keys")}
+# M7A's miHoYo launcher path: Nanafey installs and updates the game itself.
+DORMANT_SETTINGS = {"launcher_path"}
+# Settings for an online service, shown only when utils.brand configures that service.
+BRAND_SERVICES = {"mirrorchyan_cdk": "MIRRORCHYAN_RESOURCE", "telemetry_enable": "TELEMETRY_ENDPOINT",
+                  "qqGroupCard": "QQ_GROUP_URL", "bilibiliCard": "BILIBILI_URL"}
 
 
 @dataclass(frozen=True)
@@ -37,6 +46,10 @@ class Visibility:
 
     def setting(self, item):
         if not self.page(item.page):
+            return False
+        if (item.page, item.section) in DORMANT_SECTIONS or item.id in DORMANT_SETTINGS:
+            return False
+        if item.id in BRAND_SERVICES and not getattr(brand, BRAND_SERVICES[item.id]):
             return False
         if item.page == "run_mode" and item.section != "header":
             return item.section == self.backend and (item.section != "local" or self.windows)

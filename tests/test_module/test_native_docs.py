@@ -21,7 +21,7 @@ from module.docs.model import (Break, Callout, CodeBlock, Details, Divider, Head
 from module.docs.paths import desktop_paths
 from module.docs.reader import load_document, load_file, localized_anchor, outline, resolve_anchor
 from module.docs.state import changelog_is_new, mark_changelog_seen
-from module.docs.support import QQ_GROUP_URL, support_actions
+from module.docs.support import support_actions
 from module.localization.languages import LANGS
 from module.navigation import parse_link
 from module.search.documents import heading_pairs

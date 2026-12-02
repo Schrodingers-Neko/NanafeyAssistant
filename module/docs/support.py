@@ -2,17 +2,16 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from utils import brand
 from utils.paths import logs_dir
-
-QQ_GROUP_URL = "https://qm.qq.com/q/C3IryUWCQw"
 
 
 @dataclass(frozen=True, slots=True)
 class SupportActions:
     faq: str
-    qq_url: str
+    issues_url: str
     log_folder: Path
 
 
 def support_actions():
-    return SupportActions("doc:FAQ", QQ_GROUP_URL, Path(logs_dir()))
+    return SupportActions("doc:FAQ", brand.ISSUES_URL, Path(logs_dir()))

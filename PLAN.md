@@ -77,8 +77,8 @@ source. Before adding features:
    - [x] OCR models and both engines (OpenVINO, ONNX Runtime) are in the package; running OCR needs the game
      (automation, Phase E).
    - [ ] The game starting through HNAUnlocker from the packaged launcher: part of the live trials below.
-   - Later (Phase C): the agent entry is still called `m7a.exe`, and `assets/docs/Agent.md` still names
-     "March7th Assistant.exe".
+   - [x] Phase C: the agent entry is now `nanafey.exe` and the Help docs describe Nanafey (2026-12-02). The
+     packaged build in `dist/` predates this and still has `m7a.exe`: rebuild before the live trials.
 2. **Live trials with the user**, one sitting, each one a checkbox in this file: Miyoushe SMS sign-in (their
    phone); HoYoLAB password + email code and Google / Apple (their HoYoverse account, if they have one);
    a Geetest captcha in the browser (whichever sign-in asks first); the screenshot hotkey and HNAUnlocker
@@ -780,6 +780,19 @@ the official release.
 3. Template images per language and resolution, kept in data so they can be fixed without code
    changes.
 4. Turn on the task, run log, workflow and schedule pages.
+
+**Star Rail pieces kept for this milestone** (2026-12-02). The M7A names are gone from what users see, but
+these Star Rail parts stay in the code because M7 rebuilds them for Nexus Anima rather than from scratch:
+- The screen-graph framework: `module/screen`, `assets/config/screens.json` and the HSR template images in
+  `assets/images/` (~5 MB). Account switching and the workflow editor still import them.
+- Settings hidden in `module/content_visibility.py` (`DORMANT_SECTIONS`, `DORMANT_SETTINGS`): auto battle and
+  2x speed, the resolution / graphics changes (`utils/registry/star_rail_setting.py`,
+  `utils/temporary_graphics.py`, which write Star Rail's registry), the in-game keys (`game_hotkeys`) and M7A's
+  launcher path. Turn each back on once it works for Nexus Anima.
+- `utils/registry/gameaccount.py` (reads the UID from the registry value M7A used, which Nexus Anima's client
+  doesn't fill; see M2 step 6 and S7),
+  the Star Rail gacha fetch in `module/gacha` and `app/warp_interface.py` (S3), `character_names.json`.
+- The setup wizard's tasks step says what a full run does while `module/setup/tasks.TASK_IDS` is empty.
 
 ### M8 — Packaging and release
 

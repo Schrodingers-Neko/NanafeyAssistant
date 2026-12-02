@@ -20,9 +20,9 @@ from .style import resolve_icon
 
 def _icon_names():
     return {
-        "FIF.CAMERA": tr("相机"), "FIF.PLAY": tr("运行"), "UiIcon.BATTERY_CHARGE": tr("开拓力"),
-        "UiIcon.CLIPBOARD_TASK": tr("任务清单"), "UiIcon.COIN_STACK": tr("货币战争"),
-        "UiIcon.PLANET": tr("宇宙"), "UiIcon.MAP": tr("地图"), "UiIcon.TROPHY": tr("奖杯"),
+        "FIF.CAMERA": tr("相机"), "FIF.PLAY": tr("运行"), "UiIcon.BATTERY_CHARGE": tr("电池"),
+        "UiIcon.CLIPBOARD_TASK": tr("任务清单"), "UiIcon.COIN_STACK": tr("金币"),
+        "UiIcon.PLANET": tr("星球"), "UiIcon.MAP": tr("地图"), "UiIcon.TROPHY": tr("奖杯"),
         "UiIcon.TICKET": tr("兑换码"), "UiIcon.EXPORT": tr("导出"), "UiIcon.COMPASS": tr("指南针"),
         "UiIcon.PEOPLE_CHAT": tr("自动对话"), "UiIcon.SEND": tr("发送"), "UiIcon.REFRESH": tr("刷新"),
         "UiIcon.CLOUD_DOWNLOAD": tr("下载"), "UiIcon.TOOLBOX": tr("工具箱"), "UiIcon.GIFT": tr("礼物"),

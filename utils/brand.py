@@ -21,6 +21,12 @@ GITHUB_REPO = "Schrodingers-Neko/NanafeyAssistant"
 GITHUB_API_MIRROR = ""
 # Project homepage shown on the About page. Empty: the button is hidden.
 HOMEPAGE_URL = "https://github.com/Schrodingers-Neko/NanafeyAssistant"
+# Where users report problems (Help's "没找到答案？" card). Empty: only the log-folder link is shown.
+ISSUES_URL = "https://github.com/Schrodingers-Neko/NanafeyAssistant/issues"
+# Community links on the About page. Empty: the card is hidden. M7A's QQ group and Bilibili account
+# belong to that project.
+QQ_GROUP_URL = ""
+BILIBILI_URL = ""
 # Published documentation site; doc ids are appended. Empty: "open on website" is hidden.
 DOCS_URL = ""
 # JSON announcement feed. Empty: no announcements are fetched.
@@ -28,5 +34,5 @@ ANNOUNCEMENT_URL = ""
 # Anonymous usage statistics endpoints. Empty: telemetry is never sent.
 TELEMETRY_ENDPOINT = ""
 TELEMETRY_REGISTER_ENDPOINT = ""
-# MirrorChyan resource id. Empty: the MirrorChyan update source is unavailable.
+# MirrorChyan resource id. Empty: the MirrorChyan update source is unavailable and its settings are hidden.
 MIRRORCHYAN_RESOURCE = ""

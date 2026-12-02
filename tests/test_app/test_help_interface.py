@@ -112,7 +112,7 @@ def test_support_card_links_remain_clickable_in_each_language(reader):
         card.retranslate()
         document = QTextDocument()
         document.setHtml(card.bodyLabel.text())
-        for label, destination in (("日志", "log-folder"), ("QQ 群", "qq")):
+        for label, destination in (("日志", "log-folder"), ("GitHub", "issues")):
             cursor = document.find(localization.tr(label))
             assert not cursor.isNull() and cursor.charFormat().anchorHref() == destination, (language, label)
 

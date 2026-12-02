@@ -351,6 +351,8 @@ class MessageBoxHtmlUpdate(SplitFadeDialogMixin, MessageBox):
         )
         for card in (self.githubUpdateCard, self.mirrorchyanUpdateCard):
             style_card_button(card)
+        from utils import brand
+        self.mirrorchyanUpdateCard.setVisible(bool(brand.MIRRORCHYAN_RESOURCE))
         style_plain(self.yesButton)
 
         # 仅更新日志放进限高滚动区：日志再长也只在内部滚动，
@@ -389,7 +391,7 @@ class MessageBoxHtmlUpdate(SplitFadeDialogMixin, MessageBox):
                   + self.textLayout.contentsMargins().bottom()
                   + self.notesLabel.sizeHint().height()
                   + self.githubUpdateCard.height()
-                  + self.mirrorchyanUpdateCard.height()
+                  + (self.mirrorchyanUpdateCard.height() if self.mirrorchyanUpdateCard.isVisibleTo(self) else 0)
                   + self.buttonGroup.height()
                   + self.textLayout.spacing() * 4
                   + 24)

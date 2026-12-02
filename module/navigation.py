@@ -13,6 +13,7 @@ TOP_PAGES = {
     "tasks": ("任务", "taskInterface", "UiIcon.CLIPBOARD_TASK"),
     "run": ("运行", "logInterface", "FIF.COMMAND_PROMPT"),
     "warp": ("抽卡记录", "warpInterface", "FIF.SHARE"),
+    "game_data": ("游戏数据", "gameDataInterface", "FIF.PIE_SINGLE"),
     "tools": ("工具箱", "toolsInterface", "FIF.DEVELOPER_TOOLS"),
     "workflow": ("流程编排", "workflowInterface", "FIF.CODE"),
     "help": ("帮助", "helpInterface", "FIF.BOOK_SHELF"),

@@ -9,6 +9,15 @@ from app.components.mascot_dialog import add_mascot
 from module.localization import tr
 
 
+def update_sources():
+    from utils import brand
+    # Nanafey has no Mirror酱 resource yet (utils.brand), so GitHub is the only source until it does.
+    sources = {tr('海外源'): 'GitHub'}
+    if brand.MIRRORCHYAN_RESOURCE:
+        sources[tr('Mirror 酱')] = 'MirrorChyan'
+    return sources
+
+
 def build(host):
     host._ignoreCheckUpdateCardSwitchChanged = False
     def confirm_updates(isChecked: bool):
@@ -40,7 +49,7 @@ def build(host):
         tr('更新源'),
         host.window,
         "",
-        texts={tr('海外源'): 'GitHub', tr('Mirror 酱'): 'MirrorChyan'},
+        texts=update_sources(),
         secondary_configname="update_prerelease_enable",
         secondary_texts={tr('正式版'): False, tr('公测版'): True},
         parent=host.card_parent,

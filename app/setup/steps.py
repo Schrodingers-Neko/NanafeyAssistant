@@ -20,7 +20,6 @@ from .widgets import CandidateRow, Choice, ElidedComboBox, FieldRow, Group, Note
 def mode_notes(value):
     return {
         "local": (("check", tr("支持全部任务，可以在前台运行，也可以设成后台运行，边挂机边用电脑")),
-                  ("check", tr("分辨率会自动调成 1920×1080，不用自己改")),
                   ("alert", tr("默认在前台运行，任务期间会操作鼠标和键盘，先别用电脑"))),
     }.get(value, ())
 
@@ -464,8 +463,14 @@ class TasksStep(Step):
         current = self.model.match_preset(shown)
         for key, chip in self.chips.items():
             chip.setChecked(key == current)
+        # Until M7 adds Nexus Anima tasks there is nothing to pick: say what a full run does instead.
+        empty = not self.tiles
+        self.presetLabel.setHidden(empty)
+        for chip in self.chips.values():
+            chip.setHidden(empty)
         self.estimateStrip.setKind("info")
-        self.estimateStrip.setText(self.model.estimate(shown))
+        self.estimateStrip.setText(tr("游戏的自动化任务会在《崩坏：因缘精灵》正式上线后加入。现在完整运行会按设置先签到、更新游戏，再启动游戏。")
+                                   if empty else self.model.estimate(shown))
 
     def _applyPreset(self, preset):
         self._touched = True

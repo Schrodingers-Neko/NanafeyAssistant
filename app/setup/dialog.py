@@ -232,7 +232,7 @@ class SetupDialog(QWidget):
             else:
                 state, note, kind = "todo", "", "neutral"
             if not note:
-                note = {"run_mode": tr("电脑、云游戏或安卓设备"), "game": tr("安装位置或连接方式"), "tasks": tr("选择要自动完成的内容"),
+                note = {"run_mode": tr("本地客户端"), "game": tr("安装位置或连接方式"), "tasks": tr("选择要自动完成的内容"),
                         "schedule": tr("定时与完成后操作"), "notify": tr("可跳过")}[step]
             self.rail.rows[index].setStep(title, note, state, kind)
 

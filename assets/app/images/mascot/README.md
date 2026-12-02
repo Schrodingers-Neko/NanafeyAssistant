@@ -15,7 +15,7 @@ Nanafey 小助手的 Q 版形象。现在是带「N」的占位图；换成正�
 | chibi_search.webp | 放大镜 | 抽卡记录为空，搜索无结果，首次配置向导 |
 | chibi_viewfinder.webp | 取景器 | 首次配置向导识别游戏路径 |
 | chibi_dizzy.webp | 眼花 | 连点 LOGO 的提示 |
-| chibi_later.webp | 下次一定 | 赞赏 |
+| chibi_later.webp | 下次一定 | 赞赏，游戏数据页 |
 | chibi_stamp.webp | 盖章 | 首次配置向导完成，数据已恢复、已导入 |
 | chibi_startled.webp | 吓一跳 | 抽卡记录、流程导入导出失败 |
 | chibi_box.webp | 抱纸箱 | 删除账号、清除登录信息，清空和替换抽卡记录，清空兑换码，删除定时计划和流程 |

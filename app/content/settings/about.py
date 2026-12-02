@@ -5,7 +5,6 @@ from qfluentwidgets import InfoBar, InfoBarPosition, PushSettingCard
 from app.common.icon import BrandIcon
 from app.pages.about import AboutHeader
 from module.config import cfg
-from module.docs.support import QQ_GROUP_URL
 from module.localization import tr
 from app.tools.check_update import checkUpdate
 from app.tools.agent_prompt import build_agent_prompt
@@ -62,7 +61,7 @@ def build(host):
     host.aboutCard.homeClicked.connect(lambda: brand.HOMEPAGE_URL and QDesktopServices.openUrl(QUrl(brand.HOMEPAGE_URL)))
     host.aboutCard.changelogClicked.connect(lambda: host.window.navigate("doc:Changelog"))
     host.agentPromptCard.clicked.connect(copy_prompt)
-    host.qqGroupCard.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(QQ_GROUP_URL)))
-    host.bilibiliCard.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://space.bilibili.com/3706960664857075")))
+    host.qqGroupCard.clicked.connect(lambda: brand.QQ_GROUP_URL and QDesktopServices.openUrl(QUrl(brand.QQ_GROUP_URL)))
+    host.bilibiliCard.clicked.connect(lambda: brand.BILIBILI_URL and QDesktopServices.openUrl(QUrl(brand.BILIBILI_URL)))
     host.aboutCard.updateClicked.connect(lambda: checkUpdate(host.window))
     return host.finish("about")

@@ -44,4 +44,4 @@ def query_terms(text, language):
 
 def suggestions(language=None):
     language = language or get_current_language()
-    return tuple(_label(w, language) for w in ("后台", "清体力", "消息推送", "快捷键", "游戏截图"))
+    return tuple(_label(w, language) for w in ("后台", "签到", "消息推送", "快捷键", "游戏截图"))

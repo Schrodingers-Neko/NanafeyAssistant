@@ -85,7 +85,7 @@ class HelpInterface(QWidget):
         self.toc.entryClicked.connect(self._tocClicked)
         self.toc.currentMoved.connect(self._ensureTocVisible)
         self.supportCard.faqClicked.connect(lambda: self.showDocument("FAQ", remember=True))
-        self.supportCard.qqClicked.connect(self._openQQ)
+        self.supportCard.issuesClicked.connect(self._openIssues)
         self.supportCard.logsClicked.connect(self._openLogs)
         self.searchPage.hitClicked.connect(self.openHit)
         self.searchPage.suggestionClicked.connect(self.searchBox.setText)
@@ -203,9 +203,10 @@ class HelpInterface(QWidget):
         except Exception as exc:
             log.warning(f"帮助文档的链接无法打开：{target}，{exc}")
 
-    def _openQQ(self):
-        from module.docs.support import QQ_GROUP_URL
-        QDesktopServices.openUrl(QUrl(QQ_GROUP_URL))
+    def _openIssues(self):
+        from utils import brand
+        if brand.ISSUES_URL:
+            QDesktopServices.openUrl(QUrl(brand.ISSUES_URL))
 
     def _openLogs(self):
         try:

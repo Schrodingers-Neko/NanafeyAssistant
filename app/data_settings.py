@@ -61,7 +61,7 @@ def show_migration(window, result):
 def build_data_cards(owner, parent):
     owner.folderCard = PushSettingCard(tr("打开文件夹"), FIF.FOLDER, tr("数据文件夹"), paths.data_dir())
     owner.backupCard = PushSettingCard(tr("备份到文件"), FIF.SAVE, tr("备份数据"),
-        tr("把设置、账号、流程编排和各种记录打包成一个 zip 文件，不含日志和云游戏浏览器数据"))
+        tr("把设置、账号、流程编排和各种记录打包成一个 zip 文件，不含日志"))
     owner.restoreCard = PushSettingCard(tr("选择备份文件"), FIF.HISTORY, tr("从备份恢复"),
         tr("恢复前会自动备份当前数据，恢复后需要重启小助手"))
     owner.importCard = PushSettingCard(tr("选择文件夹"), FIF.FOLDER_ADD, tr("从旧版文件夹导入"),

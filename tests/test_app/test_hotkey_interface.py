@@ -26,11 +26,16 @@ def test_all_keys_accessible_in_their_scrollable_sections(settings, qtbot, theme
     from app.card.pushsettingcard1 import PushSettingCardKey
     from app.navigation import _CardHighlight
     from module.settings_registry import find_setting
-    page, _ = settings
+    page, config = settings
     old = qconfig.theme
     try:
         setTheme(theme, save=False)
-        for name in KEY_ICONS:
+        from module.content_visibility import Visibility
+        visibility = Visibility.read(config)
+        shown = [name for name in KEY_ICONS if visibility.setting(find_setting(name))]
+        # The in-game keys are hidden until M7 (module.content_visibility.DORMANT_SECTIONS).
+        assert shown and all(find_setting(name).page != "game" for name in shown)
+        for name in shown:
             item = find_setting(name)
             assert page.locate(item)
             section = page.pages[item.page]

@@ -350,6 +350,8 @@ class SetupModel(QObject):
                 return " · ".join(filter(None, (game.server_text, game.source_text))), "success"
             return tr("还没有找到游戏"), "warning"
         if step == "tasks":
+            if not self.tasks():
+                return tr("签到、更新并启动游戏"), "neutral"
             count = len(self.enabled_tasks())
             return tr("已选 {count} 项").format(count=count), "success" if count else "warning"
         if step == "schedule":

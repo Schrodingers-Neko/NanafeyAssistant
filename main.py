@@ -187,7 +187,7 @@ def parse_args():
         print("-" * 40)
         print("\n使用示例:")
         print("  启动并执行完整运行:     Nanafey Assistant.exe main")
-        print("  执行每日实训:           Nanafey Assistant.exe daily")
+        print("  启动游戏:               Nanafey Assistant.exe game")
         sys.exit(0)
 
     # 处理 --list-workflows 参数

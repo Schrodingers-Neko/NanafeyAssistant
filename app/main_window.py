@@ -458,6 +458,8 @@ class MainWindow(FluentWindow):
         else:
             from .gacha.placeholder import GachaPlaceholder
             self.warpInterface = GachaPlaceholder(self)
+        from .game_data_interface import GameDataInterface
+        self.gameDataInterface = GameDataInterface(self)  # 实时便笺 / 数据中心 / 养成计算器, after the official release.
         self.toolsInterface = ToolsInterface(self)
         self.workflowInterface = WorkflowInterface(self)
         self.runController = RunController(self)
@@ -503,6 +505,7 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.taskInterface, FIF.CHECKBOX, tr('任务'))
         self.addSubInterface(self.logInterface, FIF.COMMAND_PROMPT, tr('运行'))
         self.addSubInterface(self.warpInterface, FIF.SHARE, tr('抽卡记录'))
+        self.addSubInterface(self.gameDataInterface, FIF.PIE_SINGLE, tr('游戏数据'))
         self.addSubInterface(self.toolsInterface, FIF.DEVELOPER_TOOLS, tr('工具箱'))
         self.addSubInterface(self.workflowInterface, FIF.CODE, tr('流程编排'))
         navigation.addSeparator()
@@ -1009,9 +1012,10 @@ class MainWindow(FluentWindow):
         self.helpInterface.retranslateUi()
         # 抽卡记录页的页头固定，统计和明细各自滚动、保留位置。
         self.warpInterface.retranslateUi()
+        self.gameDataInterface.retranslateUi()
         labels = {
             'launcherInterface': tr('主页'), 'homeInterface': tr('助手总览'), 'taskInterface': tr('任务'), 'helpInterface': tr('帮助'),
-            'warpInterface': tr('抽卡记录'), 'toolsInterface': tr('工具箱'),
+            'warpInterface': tr('抽卡记录'), 'gameDataInterface': tr('游戏数据'), 'toolsInterface': tr('工具箱'),
             'workflowInterface': tr('流程编排'), 'logInterface': tr('运行'), 'accountsInterface': tr('账号'),
             'settingInterface': tr('设置'),
         }

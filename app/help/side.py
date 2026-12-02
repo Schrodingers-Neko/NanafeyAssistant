@@ -219,10 +219,10 @@ class TocView(QWidget):
 
 
 class SupportCard(QWidget):
-    """「没找到答案？」：认真姿势的 Q 版小人，引导去常见问题，或带上日志去 QQ 群提问。"""
+    """「没找到答案？」：认真姿势的 Q 版小人，引导去常见问题，或带上日志到 GitHub 提问。"""
 
     faqClicked = Signal()
-    qqClicked = Signal()
+    issuesClicked = Signal()
     logsClicked = Signal()
     MASCOT_HEIGHT = 100
     TEXT_LEFT = 84
@@ -257,9 +257,9 @@ class SupportCard(QWidget):
         color = css(accent())
         self.titleLabel.setStyleSheet(f"color: {css(text_color())}; background: transparent;")
         self.bodyLabel.setStyleSheet(f"color: {css(text_color(secondary=True))}; background: transparent;")
-        text = html.escape(tr("换个说法搜索，或带上日志去 QQ 群提问"))
-        # 「日志」「QQ 群」做成链接；译文里找不到对应词时只显示文字。
-        for key, word in (("log-folder", tr("日志")), ("qq", tr("QQ 群"))):
+        text = html.escape(tr("换个说法搜索，或带上日志到 GitHub 提问"))
+        # 「日志」「GitHub」做成链接；译文里找不到对应词时只显示文字。
+        for key, word in (("log-folder", tr("日志")), ("issues", "GitHub")):
             escaped = html.escape(word)
             if escaped and escaped in text:
                 text = text.replace(escaped, f'<a href="{key}" style="color: {color}; text-decoration: none;">{escaped}</a>', 1)
@@ -268,7 +268,7 @@ class SupportCard(QWidget):
         self.update()
 
     def _link(self, key):
-        (self.logsClicked if key == "log-folder" else self.qqClicked).emit()
+        (self.logsClicked if key == "log-folder" else self.issuesClicked).emit()
 
     def paintEvent(self, event):
         painter = QPainter(self)
