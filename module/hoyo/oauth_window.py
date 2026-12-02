@@ -18,13 +18,48 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import shutil
 import sys
+import tempfile
 import threading
 import time
 
 from module.hoyo import oauth
 
 POLL = 0.2
+STORAGE = "NanafeyAssistant-signin"     # Under %TEMP%: one folder per window, removed afterwards
+STALE_AFTER = oauth.WINDOW_TIMEOUT + 120  # Older folders belong to windows that have closed
+REMOVE_FOR = 2.5    # WebView2's helpers can hold files for a moment; Nanafey waits CLOSE_GRACE + 2 s at most
+
+
+def _storage_folder(now=None):
+    """A fresh folder for this window's WebView2 data. Leftovers from earlier windows are cleared first:
+    WebView2's crash-report helper can still hold a file when pywebview deletes its folder, which would
+    otherwise leave tens of MB behind for every sign-in."""
+    parent = os.path.join(tempfile.gettempdir(), STORAGE)
+    now = time.time() if now is None else now
+    try:
+        for entry in os.scandir(parent):
+            try:
+                if entry.is_dir() and now - entry.stat().st_mtime > STALE_AFTER:
+                    shutil.rmtree(entry.path, ignore_errors=True)
+            except OSError:
+                pass
+    except OSError:
+        pass
+    os.makedirs(parent, exist_ok=True)
+    return tempfile.mkdtemp(prefix="w", dir=parent)
+
+
+def _remove(folder, *, wait=REMOVE_FOR, sleep=time.sleep):
+    """Delete the window's folder, retrying while WebView2's processes let go of it. Best effort."""
+    deadline = time.monotonic() + wait
+    while True:
+        shutil.rmtree(folder, ignore_errors=True)
+        if not os.path.exists(folder) or time.monotonic() >= deadline:
+            return not os.path.exists(folder)
+        sleep(0.25)
 
 
 def _say(answer: dict):
@@ -35,6 +70,14 @@ def _say(answer: dict):
         stream.write(json.dumps(answer) + "\n")
         stream.flush()
     except (OSError, ValueError):
+        pass
+
+
+def _hang_up():
+    """Close the output so Nanafey gets the answer now, not after the cleanup."""
+    try:
+        os.close(sys.stdout.fileno())
+    except (AttributeError, OSError, ValueError):
         pass
 
 
@@ -101,12 +144,19 @@ def main(argv=None) -> int:
     window.events.closed += lambda: finish({"cancelled": True})
     threading.Thread(target=_watch_input, args=(lambda _why: finish({"cancelled": True}),), daemon=True).start()
     try:
-        webview.start(watch, window, gui="edgechromium", private_mode=True, debug=False)
+        folder = _storage_folder()
+    except OSError:
+        folder = None   # pywebview picks its own temporary folder then
+    try:
+        webview.start(watch, window, gui="edgechromium", private_mode=True, storage_path=folder, debug=False)
     except Exception:  # The WebView2 runtime is missing or won't start
         with lock:
             if state["answer"] is None:
                 state["answer"] = {"error": "runtime"}
     _say(state["answer"] or {"cancelled": True})
+    _hang_up()
+    if folder:
+        _remove(folder)
     return 0
 
 

@@ -60,6 +60,25 @@ source. Before adding features:
 1. **A packaged build on this PC** (`build.py`, all three exes) and a smoke checklist run from it: the launcher
    starts elevated, Home loads, the game starts through HNAUnlocker, the WebView2 sign-in window opens from
    the elevated launcher (`--oauth-window`), OCR loads, the updater runs. Fix whatever only breaks frozen.
+
+   **Built and checked 2026-12-02** (the release workflow's steps run by hand; PyInstaller 6.22.3, 555 MB
+   unpacked). Its own `userdata` beside the exes, so nothing touched the source checkout's data.
+   - [x] All three exes build; the package assembles like the workflow does. The specs no longer ask for
+     Selenium (unused since M1; PyInstaller reported every one as missing).
+   - [x] `m7a.exe --status` / `--list`: frozen, finds the game install, lists `daily_checkin`.
+   - [x] Launcher starts elevated (one UAC prompt), writes the default config, Home fetches its news; no
+     errors in its logs.
+   - [x] The Google sign-in window opens from the frozen launcher and closes on cancel in about 1 s. Found:
+     every window left its WebView2 folder in `%TEMP%` (12–35 MB each; WebView2's crash-report helper still
+     held a file when pywebview deleted it). Fixed: a folder per window under
+     `%TEMP%\NanafeyAssistant-signin`, removed with retries after the answer is sent, leftovers cleared by the
+     next window.
+   - [x] Updater starts frozen (`--mode cleanup-backup`); a real update waits for a published release.
+   - [x] OCR models and both engines (OpenVINO, ONNX Runtime) are in the package; running OCR needs the game
+     (automation, Phase E).
+   - [ ] The game starting through HNAUnlocker from the packaged launcher: part of the live trials below.
+   - Later (Phase C): the agent entry is still called `m7a.exe`, and `assets/docs/Agent.md` still names
+     "March7th Assistant.exe".
 2. **Live trials with the user**, one sitting, each one a checkbox in this file: Miyoushe SMS sign-in (their
    phone); HoYoLAB password + email code and Google / Apple (their HoYoverse account, if they have one);
    a Geetest captcha in the browser (whichever sign-in asks first); the screenshot hotkey and HNAUnlocker
@@ -123,7 +142,8 @@ per-game rewards (2026-12-02, see M5 step 4); the forum check-in (米游币) is 
 2 failed in 16.5 min. Both failures are inherited from M7A:
 `tests/test_app/test_update_dialog.py::TestUpdateDialogScrollBackground::test_scroll_bg_matches_panel[light]`
 and `[dark]` (the update dialog's scroll area is tinted, e.g. `#f8eef9` instead of `#ffffff`). They
-are left as-is for now and re-checked after the M1 rebrand changes the theme.
+are left as-is for now and re-checked after the M1 rebrand changes the theme. *Fixed 2026-12-02 (fd92fc3b):
+the test read a high-DPI screenshot at logical coordinates and sampled the banner; the dialog was fine.*
 
 ### M1 — Strip HSR and rebrand
 

@@ -136,3 +136,50 @@ def test_the_window_refuses_an_unknown_provider_without_opening_anything(capsys)
     from module.hoyo import oauth_window
     assert oauth_window.main(["myspace"]) == 2
     assert json.loads(capsys.readouterr().out) == {"error": "provider"}
+
+
+def test_each_window_gets_its_own_folder_and_old_ones_are_cleared(tmp_path, monkeypatch):
+    import os
+    import tempfile
+
+    from module.hoyo import oauth_window
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    parent = tmp_path / oauth_window.STORAGE
+    stale, recent = parent / "wstale", parent / "wrecent"
+    for folder in (stale, recent):
+        (folder / "EBWebView").mkdir(parents=True)
+        (folder / "EBWebView" / "data").write_bytes(b"x")
+    now = 1_000_000.0
+    os.utime(stale, (now - oauth_window.STALE_AFTER - 1,) * 2)
+    os.utime(recent, (now - 60,) * 2)
+
+    folder = oauth_window._storage_folder(now=now)
+
+    assert os.path.isdir(folder) and os.path.dirname(folder) == str(parent)
+    assert not stale.exists()           # A closed window's leftovers
+    assert recent.exists()              # Could still be another open window
+
+
+def test_the_folder_is_removed_once_webview2_lets_go(tmp_path, monkeypatch):
+    from module.hoyo import oauth_window
+    folder = tmp_path / "w1"
+    folder.mkdir()
+    real = oauth_window.shutil.rmtree
+    tries = []
+
+    def held_at_first(path, ignore_errors=False):
+        tries.append(path)
+        if len(tries) > 2:
+            real(path, ignore_errors=ignore_errors)
+    monkeypatch.setattr(oauth_window.shutil, "rmtree", held_at_first)
+
+    assert oauth_window._remove(str(folder), sleep=lambda _s: None) is True
+    assert len(tries) == 3 and not folder.exists()
+
+
+def test_a_folder_that_stays_held_is_given_up_on(tmp_path, monkeypatch):
+    from module.hoyo import oauth_window
+    folder = tmp_path / "w1"
+    folder.mkdir()
+    monkeypatch.setattr(oauth_window.shutil, "rmtree", lambda path, ignore_errors=False: None)
+    assert oauth_window._remove(str(folder), wait=0.05, sleep=lambda _s: None) is False
