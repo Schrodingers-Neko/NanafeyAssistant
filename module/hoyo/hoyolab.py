@@ -1,7 +1,8 @@
 """HoYoLAB (global) sign-in and account calls (PLAN.md, M5 step 1, sign-in methods (c)).
 
 Account (email or username) and password through the endpoint the HoYoPlay launcher uses
-(`appLoginByPassword`), which returns an stoken, so the sign-in can refresh itself. Two checks may come
+(`appLoginByPassword`), or with what HoYoverse's Google / Apple / Facebook / X page hands back
+(`appLoginByThirdParty`, module.hoyo.oauth); both return an stoken, so the sign-in can refresh itself. Two checks may come
 first: a Geetest captcha (`CaptchaRequired`, solved in the user's browser, module.hoyo.captcha) and, on a
 new device, a code sent to the account's email (`VerificationRequired`: the action-ticket calls below,
 then the sign-in again with the verified ticket). Then the stoken gets the web cookies, the profile and the
@@ -25,6 +26,7 @@ from .client import (CaptchaRequired, Device, HoyoError, Profile, Role, Tokens, 
 
 OS_PASSPORT = "https://sg-public-api.hoyoverse.com"
 APP_LOGIN = OS_PASSPORT + "/account/ma-passport/api/appLoginByPassword"
+APP_LOGIN_THIRD_PARTY = OS_PASSPORT + "/account/ma-passport/api/appLoginByThirdParty"
 ACTION_TICKET_INFO = OS_PASSPORT + "/account/ma-verifier/api/getActionTicketInfo"
 EMAIL_CAPTCHA = OS_PASSPORT + "/account/ma-verifier/api/createEmailCaptchaByActionTicket"
 VERIFY_ACTION = OS_PASSPORT + "/account/ma-verifier/api/verifyActionTicketPartly"
@@ -85,6 +87,20 @@ def sign_in_with_password(device: Device, account: str, password: str, *, aigis=
     then call again with `verify=verified_risk(...)`) or HoyoError (a wrong password and the like)."""
     body = _json({"account": rsa_encrypt(account, OS_PUBLIC_KEY), "password": rsa_encrypt(password, OS_PUBLIC_KEY)})
     data = _call(send, "POST", APP_LOGIN, _login_headers(device, aigis, verify), body=body, what="HoYoLAB 登录")
+    return _tokens_from(data)
+
+
+def sign_in_with_third_party(device: Device, code: str, token: str, *, aigis="", verify="",
+                             send=default_send) -> Tokens:
+    """Sign in with what HoYoverse's Google / Apple / Facebook / X page handed back (module.hoyo.oauth):
+    `code` is its thirdparty_type (gl, ap, fb, tw). Same answers and checks as sign_in_with_password."""
+    body = _json({"thirdparty_type": code, "token": token})
+    data = _call(send, "POST", APP_LOGIN_THIRD_PARTY, _login_headers(device, aigis, verify), body=body,
+                 what="HoYoLAB 登录")
+    return _tokens_from(data)
+
+
+def _tokens_from(data) -> Tokens:
     token = data.get("token") if isinstance(data.get("token"), dict) else {}
     user = data.get("user_info") if isinstance(data.get("user_info"), dict) else {}
     stoken, stuid, mid = str(token.get("token") or ""), str(user.get("aid") or ""), str(user.get("mid") or "")
@@ -170,4 +186,5 @@ def roles(device: Device, tokens: Tokens, game_biz=None, *, send=default_send) -
 
 
 __all__ = ["CaptchaRequired", "EmailCheck", "VerificationRequired", "email_check", "exchange_web_tokens",
-           "parse_risk", "profile", "roles", "send_email_code", "sign_in_with_password", "verify_email_code"]
+           "parse_risk", "profile", "roles", "send_email_code", "sign_in_with_password",
+           "sign_in_with_third_party", "verify_email_code"]

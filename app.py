@@ -11,6 +11,13 @@ from utils.tasks import AVAILABLE_TASKS
 
 
 ensure_utf8_output()
+
+# HoYoLAB 的 Google / Apple 等登录窗口：启动器用同一个程序再开一个进程显示它（module/hoyo/oauth.py），
+# 这里直接交给它，不进入图形界面、不做单实例检查。
+if len(sys.argv) > 1 and sys.argv[1] == "--oauth-window":
+    from module.hoyo.oauth_window import main as oauth_window_main
+    sys.exit(oauth_window_main(sys.argv[2:]))
+
 configure_dpi_awareness()
 
 

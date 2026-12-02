@@ -1126,7 +1126,7 @@ msgstr "使用済みの交換コードはありません"
 msgid "已使用兑换码"
 msgstr "使用済み交換コード"
 
-#: app/accounts/passport_dialog.py:709
+#: app/accounts/passport_dialog.py:821
 msgid "关闭"
 msgstr "閉じる"
 
@@ -9426,7 +9426,7 @@ msgstr "このページの目次"
 msgid "新"
 msgstr "新着"
 
-#: app/accounts/passport_dialog.py:449
+#: app/accounts/passport_dialog.py:524
 msgid "返回"
 msgstr "戻る"
 
@@ -12964,31 +12964,31 @@ msgstr ""
 "米游社アプリで QR コードを読み取り、スマホでログインを確認してください。ログイン後、米游社のアイコンとニックネームを表示し、UID "
 "で『崩壊：ネクサスアニマ』のアカウントを認識します。"
 
-#: app/accounts/passport_dialog.py:134
+#: app/accounts/passport_dialog.py:181
 msgid "重新获取二维码"
 msgstr "QR コードを再取得"
 
-#: app/accounts/passport_dialog.py:170
+#: app/accounts/passport_dialog.py:217
 msgid "正在获取二维码…"
 msgstr "QR コードを取得中…"
 
-#: app/accounts/passport_dialog.py:180
+#: app/accounts/passport_dialog.py:227
 msgid "无法获取二维码：{error}"
 msgstr "QR コードを取得できません：{error}"
 
-#: app/accounts/passport_dialog.py:185
+#: app/accounts/passport_dialog.py:232
 msgid "请用米游社 App 扫码"
 msgstr "米游社アプリで読み取ってください"
 
-#: app/accounts/passport_dialog.py:202
+#: app/accounts/passport_dialog.py:249
 msgid "查询扫码状态失败：{error}"
 msgstr "読み取り状態を確認できません：{error}"
 
-#: app/accounts/passport_dialog.py:206
+#: app/accounts/passport_dialog.py:253
 msgid "已扫码，请在手机上确认登录"
 msgstr "読み取りました。スマホでログインを確認してください"
 
-#: app/accounts/passport_dialog.py:213
+#: app/accounts/passport_dialog.py:260
 msgid "二维码已过期"
 msgstr "QR コードの有効期限が切れました"
 
@@ -13020,7 +13020,7 @@ msgstr "米游社のプロフィールを読み込み中…"
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "プロフィールを読み込めませんでした。右の更新ボタンで再試行してください"
 
-#: app/accounts/passport_dialog.py:708
+#: app/accounts/passport_dialog.py:820
 msgid "无法保存登录：{error}"
 msgstr "ログインを保存できません：{error}"
 
@@ -13562,29 +13562,29 @@ msgstr "HoYoLAB にログイン"
 msgid "米游社 / HoYoLAB 登录"
 msgstr "米游社 / HoYoLAB ログイン"
 
-#: app/accounts/passport_dialog.py:630
+#: app/accounts/passport_dialog.py:741
 msgid "登录米游社 / HoYoLAB"
 msgstr "米游社 / HoYoLAB にログイン"
 
-#: app/accounts/passport_dialog.py:632
+#: app/accounts/passport_dialog.py:743
 msgid "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
 msgstr ""
 "ログインするとアイコンとニックネームを表示し、UID "
 "で『崩壊：ネクサスアニマ』のキャラクターを見つけます。保存するのはログイン情報だけで、パスワードや電話番号は保存しません。"
 
-#: app/accounts/passport_dialog.py:636
+#: app/accounts/passport_dialog.py:747
 msgid "米游社（国服）"
 msgstr "米游社（中国版）"
 
-#: app/accounts/passport_dialog.py:637
+#: app/accounts/passport_dialog.py:748
 msgid "HoYoLAB（国际服）"
 msgstr "HoYoLAB（グローバル版）"
 
-#: app/accounts/passport_dialog.py:639
+#: app/accounts/passport_dialog.py:750
 msgid "扫码"
 msgstr "QR コード"
 
-#: app/accounts/passport_dialog.py:258
+#: app/accounts/passport_dialog.py:305
 msgid "短信验证码"
 msgstr "SMS 認証コード"
 
@@ -13607,122 +13607,121 @@ msgstr "HoYoLAB にログイン（グローバル版）"
 msgid "用中国大陆手机号接收验证码登录米游社。没有米游社账号的手机号会自动注册。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:246
+#: app/accounts/passport_dialog.py:293
 msgid "手机号"
 msgstr "電話番号"
 
-#: app/accounts/passport_dialog.py:265
+#: app/accounts/passport_dialog.py:312
 msgid "重新打开验证页面"
 msgstr "認証ページを開き直す"
 
-#: app/accounts/passport_dialog.py:298
+#: app/accounts/passport_dialog.py:345
 msgid "重新发送（{seconds} 秒）"
 msgstr "再送信（{seconds} 秒）"
 
-#: app/accounts/passport_dialog.py:299
+#: app/accounts/passport_dialog.py:346
 msgid "获取验证码"
 msgstr "コードを取得"
 
-#: app/accounts/passport_dialog.py:299
+#: app/accounts/passport_dialog.py:346
 msgid "重新发送"
 msgstr "再送信"
 
-#: app/accounts/passport_dialog.py:321
+#: app/accounts/passport_dialog.py:368
 msgid "需要人机验证，但没能读取验证信息，请稍后重试"
 msgstr "認証が必要ですが、認証情報を読み取れませんでした。しばらくしてから再試行してください。"
 
-#: app/accounts/passport_dialog.py:326
+#: app/accounts/passport_dialog.py:373
 msgid "已在浏览器中打开人机验证，完成后会自动继续"
 msgstr "ブラウザで認証を開きました。完了すると自動で続行します。"
 
-#: app/accounts/passport_dialog.py:334
+#: app/accounts/passport_dialog.py:381
 msgid "人机验证没有完成，可以重试"
 msgstr "認証が完了しませんでした。再試行できます。"
 
-#: app/accounts/passport_dialog.py:339
+#: app/accounts/passport_dialog.py:386
 msgid "请输入 11 位手机号"
 msgstr "11 桁の電話番号を入力してください"
 
-#: app/accounts/passport_dialog.py:342
+#: app/accounts/passport_dialog.py:389
 msgid "正在发送验证码…"
 msgstr "コードを送信中…"
 
-#: app/accounts/passport_dialog.py:357
+#: app/accounts/passport_dialog.py:404
 msgid "验证码已发送，请查看短信"
 msgstr "コードを送信しました。SMS を確認してください。"
 
-#: app/accounts/passport_dialog.py:364
+#: app/accounts/passport_dialog.py:411
 msgid "请先获取验证码"
 msgstr "先にコードを取得してください"
 
-#: app/accounts/passport_dialog.py:367
+#: app/accounts/passport_dialog.py:414
 msgid "正在登录…"
 msgstr "ログイン中…"
 
-#: app/accounts/passport_dialog.py:381
+#: app/accounts/passport_dialog.py:428
 msgid "已登录，正在读取米游社资料…"
 msgstr "ログインしました。米游社のプロフィールを読み込み中…"
 
-#: app/accounts/passport_dialog.py:242
+#: app/accounts/passport_dialog.py:289
 msgid "用绑定米游社的中国大陆手机号接收验证码登录。"
 msgstr "米游社に登録した中国本土の電話番号に届く認証コードでログインします。"
 
-#: app/accounts/passport_dialog.py:413
+#: app/accounts/passport_dialog.py:466
 msgid "用 HoYoverse 账号（邮箱或用户名）和密码登录。密码只用于这一次登录，不会保存。"
 msgstr ""
 "HoYoverse アカウント（メールアドレスまたはユーザー名）とパスワードでログインします。パスワードはこのログインにだけ使い、保存しません。"
 
-#: app/accounts/passport_dialog.py:416
+#: app/accounts/passport_dialog.py:469
 msgid "邮箱或用户名"
 msgstr "メールアドレスまたはユーザー名"
 
-#: app/accounts/passport_dialog.py:422
 msgid "用 Google、Apple 等账号登录 HoYoLAB 的，请先在 HoYoverse 账号中心设置密码。"
 msgstr ""
 "Google や Apple などで HoYoLAB にログインしている場合は、先に HoYoverse "
 "アカウントセンターでパスワードを設定してください。"
 
-#: app/accounts/passport_dialog.py:424
+#: app/accounts/passport_dialog.py:493
 msgid "打开账号中心"
 msgstr "アカウントセンターを開く"
 
-#: app/accounts/passport_dialog.py:443
+#: app/accounts/passport_dialog.py:518
 msgid "邮箱验证码"
 msgstr "メール認証コード"
 
-#: app/accounts/passport_dialog.py:471
+#: app/accounts/passport_dialog.py:546
 msgid "国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现，在那之前只显示头像和昵称。"
 msgstr "グローバル版のキャラクターは『崩壊：ネクサスアニマ』グローバル版のサービス開始後に表示されます。それまではアイコンとニックネームだけです。"
 
-#: app/accounts/passport_dialog.py:482
+#: app/accounts/passport_dialog.py:557
 msgid "验证并登录"
 msgstr "確認してログイン"
 
-#: app/accounts/passport_dialog.py:549
+#: app/accounts/passport_dialog.py:631
 msgid "已登录，正在读取 HoYoLAB 资料…"
 msgstr "ログインしました。HoYoLAB のプロフィールを読み込み中…"
 
-#: app/accounts/passport_dialog.py:554
+#: app/accounts/passport_dialog.py:663
 msgid "正在读取邮箱验证…"
 msgstr "メール認証を読み込み中…"
 
-#: app/accounts/passport_dialog.py:566
+#: app/accounts/passport_dialog.py:675
 msgid "HoYoverse 需要确认是你本人在新设备上登录。验证码会发到 {email}。"
 msgstr "HoYoverse が新しいデバイスからのログインを本人確認します。コードは {email} に送られます。"
 
-#: app/accounts/passport_dialog.py:567
+#: app/accounts/passport_dialog.py:676
 msgid "账号绑定的邮箱"
 msgstr "アカウントのメールアドレス"
 
-#: app/accounts/passport_dialog.py:570
+#: app/accounts/passport_dialog.py:679
 msgid "验证码已发送，请查看邮箱"
 msgstr "コードを送信しました。メールを確認してください。"
 
-#: app/accounts/passport_dialog.py:578
+#: app/accounts/passport_dialog.py:687
 msgid "正在发送邮箱验证码…"
 msgstr "メール認証コードを送信中…"
 
-#: app/accounts/passport_dialog.py:597
+#: app/accounts/passport_dialog.py:706
 msgid "正在验证…"
 msgstr "確認中…"
 
@@ -13745,3 +13744,47 @@ msgstr "ログインの 1 つが無効になりました。アカウントペー
 #: app/main_window.py:795
 msgid "「{name}」的登录已失效，请打开账号页重新登录"
 msgstr "「{name}」のログインが無効になりました。アカウントページを開いて再ログインしてください"
+
+#: app/accounts/passport_dialog.py:477
+msgid "或使用以下账号登录："
+msgstr "または次のアカウントでログイン："
+
+#: app/accounts/passport_dialog.py:489
+msgid ""
+"这台电脑缺少 Microsoft Edge WebView2 运行时，暂时不能用 Google、Apple 等账号登录。可以先在 HoYoverse "
+"账号中心设置密码，再用密码登录。"
+msgstr ""
+"このPCには Microsoft Edge WebView2 ランタイムがないため、Google や Apple "
+"などのアカウントではログインできません。HoYoverse アカウントセンターでパスワードを設定すれば、パスワードでログインできます。"
+
+#: app/accounts/passport_dialog.py:491
+msgid "当前版本不能用 Google、Apple 等账号登录。可以先在 HoYoverse 账号中心设置密码，再用密码登录。"
+msgstr ""
+"このバージョンでは Google や Apple などのアカウントでログインできません。HoYoverse "
+"アカウントセンターでパスワードを設定すれば、パスワードでログインできます。"
+
+#: app/accounts/passport_dialog.py:642
+msgid "无法打开 {name} 登录窗口，请稍后重试"
+msgstr "{name} のログインウィンドウを開けませんでした。しばらくしてから再試行してください"
+
+#: app/accounts/passport_dialog.py:644
+msgid "已打开 {name} 登录窗口，请在窗口中完成登录…"
+msgstr "{name} のログインウィンドウを開きました。ウィンドウでログインを完了してください…"
+
+#: app/accounts/passport_dialog.py:653
+msgid "登录窗口长时间没有完成，已自动关闭，可以重试"
+msgstr "ログインウィンドウが長時間完了しなかったため、自動で閉じました。再試行できます"
+
+#: app/accounts/passport_dialog.py:655
+msgid "无法打开登录窗口：Microsoft Edge WebView2 运行时缺失或无法启动。可以改用密码登录。"
+msgstr ""
+"ログインウィンドウを開けませんでした：Microsoft Edge WebView2 "
+"ランタイムがないか、起動できません。パスワードでログインしてください。"
+
+#: app/accounts/passport_dialog.py:657
+msgid "登录窗口没有返回登录结果，可以重试"
+msgstr "ログインウィンドウからログイン結果が返されませんでした。再試行できます"
+
+#: app/accounts/passport_dialog.py:659
+msgid "已关闭 {name} 登录窗口"
+msgstr "{name} のログインウィンドウを閉じました"

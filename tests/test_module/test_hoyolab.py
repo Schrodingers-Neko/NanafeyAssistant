@@ -82,3 +82,15 @@ def test_a_wrong_password_reports_hoyoverses_message_without_the_password():
     with pytest.raises(client.HoyoError) as caught:
         hoyolab.sign_in_with_password(DEVICE, "me@example.com", "hunter2!", send=server)
     assert "账号或密码错误" in str(caught.value) and "hunter2!" not in str(caught.value)
+
+
+def test_a_google_or_apple_sign_in_sends_hoyoverses_token_and_gets_an_stoken():
+    server = Server({hoyolab.APP_LOGIN_THIRD_PARTY: [
+        (200, {"retcode": -3239, "message": "需要验证"}, {}, {"x-rpc-verify": RISK}), LOGGED_IN]})
+    with pytest.raises(client.VerificationRequired):
+        hoyolab.sign_in_with_third_party(DEVICE, "gl", "google-token", send=server)
+    tokens = hoyolab.sign_in_with_third_party(DEVICE, "gl", "google-token", verify="checked", send=server)
+    assert tokens == Tokens("20001", "osmid", "os_stoken")
+    _url, headers, _params, body = server.sent[-1]
+    assert json.loads(body) == {"thirdparty_type": "gl", "token": "google-token"}
+    assert headers["x-rpc-verify"] == "checked" and headers["x-rpc-app_id"] == hoyolab.APP_ID_HYP_OS

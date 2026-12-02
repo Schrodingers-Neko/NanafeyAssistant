@@ -545,7 +545,7 @@ the official release.
       | QR code (Miyoushe app) | 国服 | Done | app `createQRLogin` / `queryQRLoginStatus` |
       | Phone code (SMS) | 国服 | Build | `ma-cn-verifier/verifier/createLoginCaptcha` (mobile and `+86` RSA-encrypted with the CN key, app id `bll8iq97cem8`) → `ma-cn-passport/app/loginByMobileCaptcha` (with the returned `action_type`) → stoken |
       | Account + password | HoYoLAB | Build | `appLoginByPassword` (above) → stoken; email code on new devices |
-      | Google / Apple / Facebook / Twitter | HoYoLAB | Later, if S11 says yes | HoYoverse's OAuth page in WebView2 → `appLoginByThirdParty` → stoken |
+      | Google / Apple / Facebook / Twitter | HoYoLAB | Built (2026-12-02), not tried with a real account | HoYoverse's OAuth page in WebView2 → `appLoginByThirdParty` → stoken |
       | Account + password | 国服 | Not planned | no app endpoint known; the web one gives cookies only, and QR + SMS cover Miyoushe users |
       | Pasted cookies | either | Not planned | asks users to dig in browser dev tools; no stoken |
 
@@ -572,10 +572,21 @@ the official release.
       waits for the `about:blank…token=` address, prints only the token to its stdout pipe and exits; Nanafey
       then calls `appLoginByThirdParty` (→ stoken, the email check as for passwords). No WebView2 runtime → the
       buttons say so and point to the password sign-in. Dependencies: pywebview, pythonnet (and clr_loader,
-      cffi, bottle, proxy_tools). Not built yet.
+      cffi, bottle, proxy_tools).
+      **Third-party sign-in built (2026-12-02):** `module/hoyo/oauth.py` (the page address for Google, Apple,
+      Facebook and X; reading the hand-off; the runtime check; starting, reading and closing the window
+      process), `module/hoyo/oauth_window.py` (the window: private mode, one JSON line on its output, closes
+      when Nanafey closes its input or after 10 minutes), `hoyolab.sign_in_with_third_party`, and the four
+      buttons under the HoYoLAB tab's password fields (`OAuthFlow` in the dialog; without WebView2 they're
+      replaced by the account-center hint). app.py hands `--oauth-window` straight to the window. Tried from
+      source: all four providers' real pages load in the window ("Sign in to continue to HoYoverse" and so
+      on), a local stand-in page's `about:blank#token=` hand-off comes back through the real window process
+      in ~2.5 s, and cancelling closes it in ~1.3 s. Not tried: a real sign-in (no test account), the packaged
+      launcher (its exe asks for administrator rights; the window inherits them), and whether Google lets this
+      embedded browser through every time (Fufu uses the same WebView2).
       Order: (a) the dialog and the browser captcha page, QR moved into it; (b) Miyoushe SMS, tried live by
       the user with their phone; (c) HoYoLAB password and email code, tried live with a real HoYoLAB account;
-      (d) step 3 below; (e) spike S11, then third-party HoYoLAB logins if it pays off.
+      (d) step 3 below; (e) spike S11, then third-party HoYoLAB logins if it pays off (both done).
       **(a) done (2026-12-01):** `app/accounts/passport_dialog.py` is one dialog with server tabs (米游社 ·
       国服 / HoYoLAB · 国际服) and method tabs (扫码 / 短信验证码); QR is its own page (polling pauses while
       another tab shows), the SMS and HoYoLAB tabs say "coming soon" until (b) and (c). `module/hoyo/captcha.py`

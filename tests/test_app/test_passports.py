@@ -385,3 +385,83 @@ def test_a_refresh_keeps_working_cookies_and_only_renews_lapsed_ones(qtbot, pass
     model.refresh("cn_10001")
     qtbot.waitUntil(lambda: not model.busy and passports.tokens("cn_10001").cookie_token == "ct2", timeout=3000)
     assert lapsed.asked.count(client.COOKIE_TOKEN_BY_STOKEN) == 1 and model.passports()[0].status == "ok"
+
+
+class FakeWindow:
+    """Stands in for the Google / Apple sign-in window process: answers with `output` when read."""
+
+    def __init__(self, output):
+        import io
+        self.stdout, self.stdin, self.returncode = io.BytesIO(output), io.BytesIO(), 0
+
+    def poll(self):
+        return self.returncode
+
+    def wait(self, timeout=None):
+        return 0
+
+    def kill(self):
+        pass
+
+
+def test_hoyolab_signs_in_with_google_through_its_own_window(qtbot, passports, parent):
+    from module.hoyo import hoyolab
+    answers = {
+        hoyolab.APP_LOGIN_THIRD_PARTY: (200, ok({"token": {"token": "os_stoken"},
+                                                 "user_info": {"aid": "20002", "mid": "osmid"}})),
+        hoyolab.OS_LTOKEN_BY_STOKEN: (200, ok({"ltoken": "lt"})),
+        hoyolab.OS_COOKIE_TOKEN_BY_STOKEN: (200, ok({"cookie_token": "ct"})),
+        hoyolab.OS_USER_FULL_INFO: (200, ok({"user_info": {"uid": "20002", "nickname": "Googler"}})),
+        hoyolab.OS_GAME_ROLES: (200, ok({"list": []})),
+    }
+    sent = []
+
+    def send(method, url, headers, params=None, body=None):
+        sent.append((url, body))
+        return answers[url]
+    windows = []
+
+    def launch(provider, language):
+        windows.append(provider)
+        return FakeWindow(b'{"token": "from-google"}\n' if len(windows) > 1 else b'{"cancelled": true}\n')
+
+    model = PassportModel(store=passports, send=send)
+    dialog = PassportSignInDialog(model, parent, send=send, server="global", launch_oauth=launch, oauth_missing="")
+    signed = []
+    dialog.signedIn.connect(signed.append)
+    page = dialog.hoyolabPage
+    assert not page.providerButtons["google"].isHidden() and page.thirdPartyLabel.isHidden()
+    page.providerButtons["google"].click()      # Closed by the user: back to where it was
+    qtbot.waitUntil(lambda: not page.busy, timeout=3000)
+    assert "Google" in page.statusLabel.text() and not signed and not sent
+    page.providerButtons["google"].click()
+    qtbot.waitUntil(lambda: bool(signed), timeout=5000)
+    assert windows == ["google", "google"] and signed[0].id == "global_20002"
+    import json
+    assert json.loads(sent[0][1]) == {"thirdparty_type": "gl", "token": "from-google"}
+    assert page.thirdParty is None              # The provider's token isn't kept
+
+
+def test_without_webview2_hoyolab_points_to_the_password_sign_in(qtbot, passports, parent):
+    launched = []
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=lambda *a, **k: None), parent,
+                                  server="global", launch_oauth=launched.append, oauth_missing="runtime")
+    page = dialog.hoyolabPage
+    assert page.providerButtons["apple"].isHidden() and not page.thirdPartyLabel.isHidden()
+    assert "WebView2" in page.thirdPartyLabel.text() and not page.accountButton.isHidden()
+    page.startThirdParty("apple")
+    assert not launched and not page.busy
+
+
+def test_a_window_that_cant_start_or_times_out_says_so(qtbot, passports, parent):
+    def broken(provider, language):
+        raise OSError("no")
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=lambda *a, **k: None), parent,
+                                  server="global", launch_oauth=broken, oauth_missing="")
+    page = dialog.hoyolabPage
+    page.startThirdParty("facebook")
+    assert not page.busy and "Facebook" in page.statusLabel.text() and page.providerButtons["facebook"].isEnabled()
+    page.oauth._launch = lambda provider, language: FakeWindow(b'{"error": "timeout"}\n')
+    page.startThirdParty("twitter")
+    qtbot.waitUntil(lambda: not page.busy, timeout=3000)
+    assert page.statusLabel.text() and page.thirdParty is None

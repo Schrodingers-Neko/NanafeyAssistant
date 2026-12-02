@@ -1,9 +1,11 @@
 """Sign in to Miyoushe or HoYoLAB (PLAN.md, M5 step 1, "Sign-in methods").
 
 One dialog, the server as tabs (米游社 · 国服 / HoYoLAB · 国际服) and, for Miyoushe, the method (扫码 / 短信验证码).
-Every method ends in an stoken; the sign-in is saved as soon as it's confirmed and PassportModel loads the
-profile and roles in the background. When a request asks for a captcha, `CaptchaFlow` opens a one-shot page
-in the user's own browser (module.hoyo.captcha) and waits for the answer off the GUI thread.
+HoYoLAB takes a password or a Google / Apple / Facebook / X account; those open HoYoverse's page in a
+WebView2 window of their own (`OAuthFlow`, module.hoyo.oauth). Every method ends in an stoken; the sign-in is
+saved as soon as it's confirmed and PassportModel loads the profile and roles in the background. When a
+request asks for a captcha, `CaptchaFlow` opens a one-shot page in the user's own browser
+(module.hoyo.captcha) and waits for the answer off the GUI thread.
 
 The QR code is made and checked off the GUI thread; an expired code is replaced up to MAX_REFRESH times.
 """
@@ -18,8 +20,8 @@ from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, LineEdit, Messa
 
 from app.overview.widgets import LinkButton
 from app.pages.common import secondary, style_primary
-from module.hoyo import captcha, client, hoyolab
-from module.localization import tr
+from module.hoyo import captcha, client, hoyolab, oauth
+from module.localization import get_current_language, tr
 
 QR_SIZE = 220
 POLL_MS = 2000
@@ -106,6 +108,51 @@ class CaptchaFlow(QObject):
 
     def cancel(self):
         self.cancelled = True
+
+
+class OAuthFlow(QObject):
+    """A Google / Apple / Facebook / X sign-in window (module.hoyo.oauth), run as its own process.
+    finished(oauth.Answer) on the GUI thread once it closes, however it closes."""
+    finished = Signal(object)
+    GUARD_MS = (oauth.WINDOW_TIMEOUT + 60) * 1000   # The window closes itself sooner; this is the backstop
+
+    def __init__(self, parent=None, *, launch=None):
+        super().__init__(parent)
+        self._launch = launch or oauth.launch
+        self._calls = _Calls()
+        self.process = None
+        self.guard = QTimer(self)
+        self.guard.setSingleShot(True)
+        self.guard.timeout.connect(lambda: oauth.kill(self.process))
+
+    @property
+    def running(self):
+        return self.process is not None
+
+    def start(self, provider, language="zh_CN"):
+        """False if the window couldn't be started (then nothing more is emitted)."""
+        if self.process is not None:
+            return False
+        try:
+            process = self._launch(provider, language)
+        except (OSError, KeyError, ValueError):
+            return False
+        self.process = process
+        self.guard.start(self.GUARD_MS)
+
+        def done(answer, error):
+            try:
+                if self.process is process:
+                    self.process = None
+                    self.guard.stop()
+                self.finished.emit(answer if error is None else oauth.Answer(error="unreadable"))
+            except RuntimeError:  # The dialog is gone already
+                pass
+        self._calls.run(lambda: oauth.read_answer(process, provider), done)
+        return True
+
+    def cancel(self):
+        oauth.close(self.process)
 
 
 class QrPage(QWidget):
@@ -390,15 +437,17 @@ class SmsPage(QWidget):
 
 
 class HoyolabPage(QWidget):
-    """Sign in to HoYoLAB with a HoYoverse account (email or username) and password. If HoYoverse doesn't
-    know this device, it emails a code first: the page switches to that step. The password is used for
-    the one request and never kept."""
+    """Sign in to HoYoLAB with a HoYoverse account (email or username) and password, or with a Google /
+    Apple / Facebook / X account through HoYoverse's page in its own window. If HoYoverse doesn't know this
+    device, it emails a code first: the page switches to that step. Neither the password nor the
+    provider's token is kept."""
     confirmed = Signal(object)
     changed = Signal()
 
     ACCOUNT_PAGE = "https://account.hoyoverse.com/"
 
-    def __init__(self, model, parent=None, *, send=client.default_send, open_url=None):
+    def __init__(self, model, parent=None, *, send=client.default_send, open_url=None, launch_oauth=None,
+                 oauth_missing=None):
         super().__init__(parent)
         self.model, self._send = model, send
         self._open = open_url or (lambda url: QDesktopServices.openUrl(QUrl(url)))
@@ -406,6 +455,10 @@ class HoyolabPage(QWidget):
         self.busy = False
         self.check = None           # hoyolab.EmailCheck while the email step is showing
         self.verify = ""            # The verified x-rpc-verify value, for the second sign-in
+        self.thirdParty = None      # (thirdparty_type, token) while signing in with Google / Apple / …
+        self.oauth = OAuthFlow(self, launch=launch_oauth)
+        self.oauth.finished.connect(self._oauthDone)
+        self._provider = ""
         self._calls = _Calls()
         self.captcha = CaptchaFlow(self, open_url=open_url)
         self.captcha.finished.connect(self._captchaDone)
@@ -419,7 +472,23 @@ class HoyolabPage(QWidget):
         self.passwordEdit.setPlaceholderText(tr("密码"))
         self.passwordEdit.textChanged.connect(lambda _text: self.changed.emit())
         self.passwordEdit.returnPressed.connect(self.primary)
-        self.thirdPartyLabel = secondary(CaptionLabel(tr("用 Google、Apple 等账号登录 HoYoLAB 的，请先在 HoYoverse 账号中心设置密码。"), self))
+        # Google / Apple / Facebook / X, or why not and the way round it.
+        missing = oauth.available() if oauth_missing is None else oauth_missing
+        self.providerLabel = secondary(CaptionLabel(tr("或使用以下账号登录："), self))
+        self.providerButtons = {}
+        providers = QHBoxLayout()
+        providers.setSpacing(6)
+        providers.addWidget(self.providerLabel)
+        for key, provider in oauth.PROVIDERS.items():
+            button = PushButton(provider.name, self)
+            button.clicked.connect(lambda _checked=False, key=key: self.startThirdParty(key))
+            self.providerButtons[key] = button
+            providers.addWidget(button)
+        providers.addStretch(1)
+        self.thirdPartyLabel = secondary(CaptionLabel(
+            tr("这台电脑缺少 Microsoft Edge WebView2 运行时，暂时不能用 Google、Apple 等账号登录。可以先在 HoYoverse 账号中心设置密码，再用密码登录。")
+            if missing == "runtime" else
+            tr("当前版本不能用 Google、Apple 等账号登录。可以先在 HoYoverse 账号中心设置密码，再用密码登录。"), self))
         self.thirdPartyLabel.setWordWrap(True)
         self.accountButton = LinkButton(tr("打开账号中心"), self, size=12)
         self.accountButton.clicked.connect(lambda: self._open(self.ACCOUNT_PAGE))
@@ -427,6 +496,11 @@ class HoyolabPage(QWidget):
         third.setSpacing(6)
         third.addWidget(self.thirdPartyLabel, 1)
         third.addWidget(self.accountButton)
+        self.providersShown = not missing
+        for widget in (self.providerLabel, *self.providerButtons.values()):
+            widget.setVisible(self.providersShown)
+        self.thirdPartyLabel.setVisible(not self.providersShown)
+        self.accountButton.setVisible(not self.providersShown)
         self.passwordStep = QWidget(self)
         step = QVBoxLayout(self.passwordStep)
         step.setContentsMargins(0, 0, 0, 0)
@@ -434,6 +508,7 @@ class HoyolabPage(QWidget):
         step.addWidget(self.textLabel)
         step.addWidget(self.accountEdit)
         step.addWidget(self.passwordEdit)
+        step.addLayout(providers)
         step.addLayout(third)
         # The email step.
         self.emailStep = QWidget(self)
@@ -494,7 +569,8 @@ class HoyolabPage(QWidget):
 
     def _working(self, on):
         self.busy = on
-        for widget in (self.accountEdit, self.passwordEdit, self.codeEdit, self.sendButton):
+        for widget in (self.accountEdit, self.passwordEdit, self.codeEdit, self.sendButton,
+                       *self.providerButtons.values()):
             widget.setEnabled(not on)
         self.changed.emit()
 
@@ -529,6 +605,11 @@ class HoyolabPage(QWidget):
         self._working(True)
         self._status(tr("正在登录…"))
         device, send, verify = self.device, self._send, self.verify
+        if self.thirdParty is not None:
+            code, token = self.thirdParty
+            self._calls.run(lambda: hoyolab.sign_in_with_third_party(device, code, token, aigis=aigis,
+                                                                     verify=verify, send=send), self._signedIn)
+            return
         account, password = self.accountEdit.text().strip(), self.passwordEdit.text()
         self._calls.run(lambda: hoyolab.sign_in_with_password(device, account, password, aigis=aigis,
                                                               verify=verify, send=send), self._signedIn)
@@ -542,12 +623,40 @@ class HoyolabPage(QWidget):
             return
         self._working(False)
         if error is not None:
-            self.verify = ""
+            self.verify, self.thirdParty = "", None
             self._status(str(error), error=True)
             return
+        self.thirdParty = None
         self.passwordEdit.clear()  # Not needed any more; nothing keeps it.
         self._status(tr("已登录，正在读取 HoYoLAB 资料…"))
         self.confirmed.emit(tokens)
+
+    # Google / Apple / Facebook / X.
+    def startThirdParty(self, provider):
+        if self.busy or not self.providersShown or provider not in oauth.PROVIDERS:
+            return
+        self._provider = oauth.PROVIDERS[provider].name
+        self._working(True)
+        if not self.oauth.start(provider, get_current_language()):
+            self._working(False)
+            self._status(tr("无法打开 {name} 登录窗口，请稍后重试").format(name=self._provider), error=True)
+            return
+        self._status(tr("已打开 {name} 登录窗口，请在窗口中完成登录…").format(name=self._provider))
+
+    def _oauthDone(self, answer):
+        if answer.token:
+            self.thirdParty, self.verify = (answer.code, answer.token), ""
+            self._signIn()
+            return
+        self._working(False)
+        if answer.error == "timeout":
+            self._status(tr("登录窗口长时间没有完成，已自动关闭，可以重试"), error=True)
+        elif answer.error == "runtime":
+            self._status(tr("无法打开登录窗口：Microsoft Edge WebView2 运行时缺失或无法启动。可以改用密码登录。"), error=True)
+        elif answer.error:
+            self._status(tr("登录窗口没有返回登录结果，可以重试"), error=True)
+        else:
+            self._status(tr("已关闭 {name} 登录窗口").format(name=self._provider))
 
     # The email step.
     def _startEmail(self, risk):
@@ -607,7 +716,7 @@ class HoyolabPage(QWidget):
         self._signIn()
 
     def back(self):
-        self.check, self.verify = None, ""
+        self.check, self.verify, self.thirdParty = None, "", None
         self.codeEdit.clear()
         self.emailStep.hide()
         self.passwordStep.show()
@@ -619,12 +728,14 @@ class HoyolabPage(QWidget):
 
     def stop(self):
         self.captcha.cancel()
+        self.oauth.cancel()
 
 
 class PassportSignInDialog(MessageBoxBase):
     signedIn = Signal(object)   # The saved Passport
 
-    def __init__(self, model, parent, *, send=client.default_send, server="cn", method="qr", open_url=None):
+    def __init__(self, model, parent, *, send=client.default_send, server="cn", method="qr", open_url=None,
+                 launch_oauth=None, oauth_missing=None):
         super().__init__(parent)
         self.model = model
         self.titleLabel = SubtitleLabel(tr("登录米游社 / HoYoLAB"), self.widget)
@@ -649,7 +760,8 @@ class PassportSignInDialog(MessageBoxBase):
         self.smsPage = SmsPage(model, self.stack, send=send, open_url=open_url)
         self.smsPage.confirmed.connect(lambda tokens: self._confirmed(tokens, self.smsPage))
         self.smsPage.changed.connect(self._buttons)
-        self.hoyolabPage = HoyolabPage(model, self.stack, send=send, open_url=open_url)
+        self.hoyolabPage = HoyolabPage(model, self.stack, send=send, open_url=open_url, launch_oauth=launch_oauth,
+                                       oauth_missing=oauth_missing)
         self.hoyolabPage.confirmed.connect(lambda tokens: self._confirmed(tokens, self.hoyolabPage, "global"))
         self.hoyolabPage.changed.connect(self._buttons)
         self.pages = {("cn", "qr"): self.qrPage, ("cn", "sms"): self.smsPage, ("global", ""): self.hoyolabPage}

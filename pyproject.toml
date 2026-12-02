@@ -40,6 +40,8 @@ dependencies = [
     "openvino==2026.2.0",
     "py7zr==1.1.3",
     "pycryptodomex==3.23.0",
+    # HoYoLAB 的 Google / Apple 等第三方登录窗口（WebView2），见 module/hoyo/oauth_window.py。
+    "pywebview==6.2.1; sys_platform == 'win32'",
 ]
 
 [dependency-groups]
