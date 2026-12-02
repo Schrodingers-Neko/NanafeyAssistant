@@ -172,6 +172,13 @@ class PassportModel(QObject):
         """Web tokens, profile and roles for a passport, saved. Runs on the thread pool."""
         device = self.store.device()
         send = self._send
+        if server == "global":  # HoYoLAB: its own account server and community APIs
+            from module.hoyo import hoyolab
+            tokens = hoyolab.exchange_web_tokens(device, tokens, send=send)
+            self.store.save(server, tokens)
+            profile = hoyolab.profile(device, tokens, send=send)
+            roles = hoyolab.roles(device, tokens, send=send)
+            return self.store.save(server, tokens, profile, roles)
         tokens = client.exchange_web_tokens(device, tokens, send=send)
         self.store.save(server, tokens)
         profile = client.profile(tokens, send=send)

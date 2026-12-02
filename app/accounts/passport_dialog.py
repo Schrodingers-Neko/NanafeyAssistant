@@ -13,12 +13,12 @@ import re
 from PySide6.QtCore import QObject, QRegularExpression, QRunnable, QThreadPool, Qt, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QPixmap, QRegularExpressionValidator
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QStackedWidget, QVBoxLayout, QWidget
-from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, LineEdit, MessageBoxBase, PushButton,
-                            SegmentedWidget, StrongBodyLabel, SubtitleLabel)
+from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, LineEdit, MessageBoxBase, PasswordLineEdit,
+                            PushButton, SegmentedWidget, StrongBodyLabel, SubtitleLabel)
 
 from app.overview.widgets import LinkButton
 from app.pages.common import secondary, style_primary
-from module.hoyo import captcha, client
+from module.hoyo import captcha, client, hoyolab
 from module.localization import tr
 
 QR_SIZE = 220
@@ -389,17 +389,236 @@ class SmsPage(QWidget):
         self.timer.stop()
 
 
-class SoonPage(QWidget):
-    """A method that's planned and not built yet (PLAN.md says when)."""
+class HoyolabPage(QWidget):
+    """Sign in to HoYoLAB with a HoYoverse account (email or username) and password. If HoYoverse doesn't
+    know this device, it emails a code first: the page switches to that step. The password is used for
+    the one request and never kept."""
+    confirmed = Signal(object)
+    changed = Signal()
 
-    def __init__(self, text, parent=None):
+    ACCOUNT_PAGE = "https://account.hoyoverse.com/"
+
+    def __init__(self, model, parent=None, *, send=client.default_send, open_url=None):
         super().__init__(parent)
-        self.label = secondary(BodyLabel(text, self))
-        self.label.setWordWrap(True)
-        self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.model, self._send = model, send
+        self._open = open_url or (lambda url: QDesktopServices.openUrl(QUrl(url)))
+        self.device = model.store.device()
+        self.busy = False
+        self.check = None           # hoyolab.EmailCheck while the email step is showing
+        self.verify = ""            # The verified x-rpc-verify value, for the second sign-in
+        self._calls = _Calls()
+        self.captcha = CaptchaFlow(self, open_url=open_url)
+        self.captcha.finished.connect(self._captchaDone)
+        self._afterCaptcha = None
+        self.textLabel = secondary(BodyLabel(tr("用 HoYoverse 账号（邮箱或用户名）和密码登录。密码只用于这一次登录，不会保存。"), self))
+        self.textLabel.setWordWrap(True)
+        self.accountEdit = LineEdit(self)
+        self.accountEdit.setPlaceholderText(tr("邮箱或用户名"))
+        self.accountEdit.textChanged.connect(lambda _text: self.changed.emit())
+        self.passwordEdit = PasswordLineEdit(self)
+        self.passwordEdit.setPlaceholderText(tr("密码"))
+        self.passwordEdit.textChanged.connect(lambda _text: self.changed.emit())
+        self.passwordEdit.returnPressed.connect(self.primary)
+        self.thirdPartyLabel = secondary(CaptionLabel(tr("用 Google、Apple 等账号登录 HoYoLAB 的，请先在 HoYoverse 账号中心设置密码。"), self))
+        self.thirdPartyLabel.setWordWrap(True)
+        self.accountButton = LinkButton(tr("打开账号中心"), self, size=12)
+        self.accountButton.clicked.connect(lambda: self._open(self.ACCOUNT_PAGE))
+        third = QHBoxLayout()
+        third.setSpacing(6)
+        third.addWidget(self.thirdPartyLabel, 1)
+        third.addWidget(self.accountButton)
+        self.passwordStep = QWidget(self)
+        step = QVBoxLayout(self.passwordStep)
+        step.setContentsMargins(0, 0, 0, 0)
+        step.setSpacing(10)
+        step.addWidget(self.textLabel)
+        step.addWidget(self.accountEdit)
+        step.addWidget(self.passwordEdit)
+        step.addLayout(third)
+        # The email step.
+        self.emailStep = QWidget(self)
+        self.emailLabel = BodyLabel(self.emailStep)
+        self.emailLabel.setWordWrap(True)
+        self.codeEdit = LineEdit(self.emailStep)
+        self.codeEdit.setPlaceholderText(tr("邮箱验证码"))
+        self.codeEdit.setMaxLength(8)
+        self.codeEdit.textChanged.connect(lambda _text: self.changed.emit())
+        self.codeEdit.returnPressed.connect(self.primary)
+        self.sendButton = PushButton(tr("重新发送"), self.emailStep)
+        self.sendButton.clicked.connect(lambda: self.sendCode())
+        self.backButton = LinkButton(tr("返回"), self.emailStep, size=12)
+        self.backButton.clicked.connect(self.back)
+        code = QHBoxLayout()
+        code.setSpacing(8)
+        code.addWidget(self.codeEdit, 1)
+        code.addWidget(self.sendButton)
+        email = QVBoxLayout(self.emailStep)
+        email.setContentsMargins(0, 0, 0, 0)
+        email.setSpacing(10)
+        email.addWidget(self.emailLabel)
+        email.addLayout(code)
+        email.addWidget(self.backButton, 0, Qt.AlignmentFlag.AlignLeft)
+        self.emailStep.hide()
+        self.statusLabel = CaptionLabel(self)
+        self.statusLabel.setWordWrap(True)
+        self.reopenButton = LinkButton(tr("重新打开验证页面"), self, size=12)
+        self.reopenButton.clicked.connect(self.captcha.reopen)
+        self.reopenButton.hide()
+        status = QHBoxLayout()
+        status.setSpacing(8)
+        status.addWidget(self.statusLabel, 1)
+        status.addWidget(self.reopenButton)
+        self.noteLabel = secondary(CaptionLabel(tr("国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现，在那之前只显示头像和昵称。"), self))
+        self.noteLabel.setWordWrap(True)
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 40, 0, 40)
-        layout.addWidget(self.label)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(10)
+        layout.addWidget(self.passwordStep)
+        layout.addWidget(self.emailStep)
+        layout.addLayout(status)
+        layout.addStretch(1)
+        layout.addWidget(self.noteLabel)
+
+    primaryText = property(lambda self: tr("验证并登录") if self.check is not None else tr("登录"))
+
+    def canSubmit(self):
+        if self.busy:
+            return False
+        if self.check is not None:
+            return bool(self.codeEdit.text().strip())
+        return bool(self.accountEdit.text().strip() and self.passwordEdit.text())
+
+    def _status(self, text, *, error=False):
+        self.statusLabel.setText(text)
+        self.statusLabel.setStyleSheet(f"color: {ERROR_COLOR};" if error else "")
+
+    def _working(self, on):
+        self.busy = on
+        for widget in (self.accountEdit, self.passwordEdit, self.codeEdit, self.sendButton):
+            widget.setEnabled(not on)
+        self.changed.emit()
+
+    def _needsCaptcha(self, error, again):
+        if not self.captcha.start(error.aigis, oversea=True):
+            self._status(tr("需要人机验证，但没能读取验证信息，请稍后重试"), error=True)
+            self._working(False)
+            return
+        self._afterCaptcha = again
+        self.reopenButton.show()
+        self._status(tr("已在浏览器中打开人机验证，完成后会自动继续"))
+
+    def _captchaDone(self, header):
+        self.reopenButton.hide()
+        again, self._afterCaptcha = self._afterCaptcha, None
+        if header and again is not None:
+            again(header)
+        else:
+            self._status(tr("人机验证没有完成，可以重试"), error=True)
+            self._working(False)
+
+    # The password step.
+    def primary(self, aigis=""):
+        if self.check is not None:
+            self.verifyCode()
+            return
+        if not self.canSubmit():
+            return
+        self._signIn(aigis or "")
+
+    def _signIn(self, aigis=""):
+        self._working(True)
+        self._status(tr("正在登录…"))
+        device, send, verify = self.device, self._send, self.verify
+        account, password = self.accountEdit.text().strip(), self.passwordEdit.text()
+        self._calls.run(lambda: hoyolab.sign_in_with_password(device, account, password, aigis=aigis,
+                                                              verify=verify, send=send), self._signedIn)
+
+    def _signedIn(self, tokens, error):
+        if isinstance(error, client.CaptchaRequired):
+            self._needsCaptcha(error, self._signIn)
+            return
+        if isinstance(error, client.VerificationRequired):
+            self._startEmail(error.risk)
+            return
+        self._working(False)
+        if error is not None:
+            self.verify = ""
+            self._status(str(error), error=True)
+            return
+        self.passwordEdit.clear()  # Not needed any more; nothing keeps it.
+        self._status(tr("已登录，正在读取 HoYoLAB 资料…"))
+        self.confirmed.emit(tokens)
+
+    # The email step.
+    def _startEmail(self, risk):
+        self._status(tr("正在读取邮箱验证…"))
+        device, send = self.device, self._send
+        self._calls.run(lambda: hoyolab.email_check(device, risk, send=send), self._emailShown)
+
+    def _emailShown(self, check, error):
+        self._working(False)
+        if error is not None:
+            self._status(str(error), error=True)
+            return
+        self.check = check
+        self.passwordStep.hide()
+        self.emailStep.show()
+        self.emailLabel.setText(tr("HoYoverse 需要确认是你本人在新设备上登录。验证码会发到 {email}。").format(
+            email=check.email or tr("账号绑定的邮箱")))
+        self.changed.emit()
+        if check.sent:
+            self._status(tr("验证码已发送，请查看邮箱"))
+        else:
+            self.sendCode()
+
+    def sendCode(self, aigis=""):
+        if self.check is None:
+            return
+        self._working(True)
+        self._status(tr("正在发送邮箱验证码…"))
+        device, send, check = self.device, self._send, self.check
+        self._calls.run(lambda: hoyolab.send_email_code(device, check, aigis=aigis or "", send=send), self._codeSent)
+
+    def _codeSent(self, _result, error):
+        if isinstance(error, client.CaptchaRequired):
+            self._needsCaptcha(error, self.sendCode)
+            return
+        self._working(False)
+        if error is not None:
+            self._status(str(error), error=True)
+            return
+        self._status(tr("验证码已发送，请查看邮箱"))
+        self.codeEdit.setFocus()
+
+    def verifyCode(self):
+        if not self.canSubmit():
+            return
+        self._working(True)
+        self._status(tr("正在验证…"))
+        device, send, check, code = self.device, self._send, self.check, self.codeEdit.text().strip()
+        self._calls.run(lambda: hoyolab.verify_email_code(device, check, code, send=send), self._verified)
+
+    def _verified(self, verify, error):
+        if error is not None:
+            self._working(False)
+            self._status(str(error), error=True)
+            return
+        self.verify = verify
+        self._signIn()
+
+    def back(self):
+        self.check, self.verify = None, ""
+        self.codeEdit.clear()
+        self.emailStep.hide()
+        self.passwordStep.show()
+        self._status("")
+        self.changed.emit()
+
+    def failed(self, text):
+        self._status(text, error=True)
+
+    def stop(self):
+        self.captcha.cancel()
 
 
 class PassportSignInDialog(MessageBoxBase):
@@ -430,8 +649,9 @@ class PassportSignInDialog(MessageBoxBase):
         self.smsPage = SmsPage(model, self.stack, send=send, open_url=open_url)
         self.smsPage.confirmed.connect(lambda tokens: self._confirmed(tokens, self.smsPage))
         self.smsPage.changed.connect(self._buttons)
-        self.hoyolabPage = SoonPage(tr("HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"),
-                                    self.stack)
+        self.hoyolabPage = HoyolabPage(model, self.stack, send=send, open_url=open_url)
+        self.hoyolabPage.confirmed.connect(lambda tokens: self._confirmed(tokens, self.hoyolabPage, "global"))
+        self.hoyolabPage.changed.connect(self._buttons)
         self.pages = {("cn", "qr"): self.qrPage, ("cn", "sms"): self.smsPage, ("global", ""): self.hoyolabPage}
         for page in (self.qrPage, self.smsPage, self.hoyolabPage):
             self.stack.addWidget(page)
@@ -481,9 +701,9 @@ class PassportSignInDialog(MessageBoxBase):
             page.primary()
         return False
 
-    def _confirmed(self, tokens, page):
+    def _confirmed(self, tokens, page, server="cn"):
         try:
-            passport = self.model.finish_sign_in("cn", tokens)
+            passport = self.model.finish_sign_in(server, tokens)
         except Exception as error:  # Saving failed (disk, DPAPI): say so, keep the dialog open.
             page.failed(tr("无法保存登录：{error}").format(error=type(error).__name__))
             self.cancelButton.setText(tr("关闭"))
@@ -495,4 +715,6 @@ class PassportSignInDialog(MessageBoxBase):
         self.qrPage.stop()
         self.qrPage.done_ = True
         self.smsPage.stop()
+        self.hoyolabPage.stop()
+        self.hoyolabPage.passwordEdit.clear()
         super().reject()

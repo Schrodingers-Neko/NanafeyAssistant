@@ -71,6 +71,15 @@ class CaptchaRequired(HoyoError):
         self.aigis = aigis
 
 
+class VerificationRequired(HoyoError):
+    """HoYoverse wants the account's email to confirm a sign-in from a new device. `risk` is its
+    `x-rpc-verify` header (module.hoyo.hoyolab reads it)."""
+
+    def __init__(self, message, code, risk):
+        super().__init__(message, code)
+        self.risk = risk
+
+
 def rsa_encrypt(text, public_key=CN_PUBLIC_KEY):
     """Base64 of PKCS#1 v1.5 RSA, how Miyoushe / HoYoverse take phone numbers and passwords."""
     import base64
@@ -231,6 +240,9 @@ def _call(send, method, url, headers, *, params=None, body=None, what, with_cook
         aigis = (answer_headers or {}).get("x-rpc-aigis")
         if aigis:
             raise CaptchaRequired(f"{what}：需要先完成人机验证（{code}）", code, aigis)
+        risk = (answer_headers or {}).get("x-rpc-verify")
+        if risk:
+            raise VerificationRequired(f"{what}：需要验证邮箱（{code}）", code, risk)
         raise HoyoError(f"{what}：{payload.get('message') or '未知错误'}（{code}）", code)
     data = payload.get("data")
     data = data if isinstance(data, dict) else {}
@@ -365,6 +377,11 @@ def _web_cookies_by_qr(device, tokens, *, send, sleep):
 
 def profile(tokens: Tokens, *, send=default_send) -> Profile:
     data = _call(send, "GET", USER_FULL_INFO, _web_headers(tokens.web_cookie()), what="读取米游社资料")
+    return profile_from(data, tokens)
+
+
+def profile_from(data, tokens) -> Profile:
+    """Miyoushe's and HoYoLAB's user-info answers have the same shape."""
     user = data.get("user_info") if isinstance(data.get("user_info"), dict) else {}
     pendant = user.get("pendant")
     return Profile(str(user.get("uid") or tokens.stuid), str(user.get("nickname") or ""),
@@ -376,6 +393,11 @@ def roles(tokens: Tokens, game_biz=None, *, send=default_send) -> tuple[Role, ..
     """Game roles bound to the passport; all games when game_biz is None."""
     params = {"game_biz": game_biz} if game_biz else None
     data = _call(send, "GET", GAME_ROLES, _web_headers(tokens.web_cookie()), params=params, what="读取游戏角色")
+    return roles_from(data)
+
+
+def roles_from(data) -> tuple[Role, ...]:
+    """The role list, the same on Miyoushe and HoYoLAB; roles without a UID are left out."""
     found = []
     for item in data.get("list") or ():
         if not isinstance(item, dict) or not item.get("game_uid"):

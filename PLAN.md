@@ -581,6 +581,16 @@ the official release.
       (`default_send` now passes response headers through). The dialog's 短信验证码 tab: +86 and the number,
       获取验证码 with Miyoushe's countdown, the code, and the dialog's 登录 button; a captcha opens the browser
       page and the step continues by itself once it's solved. Not yet tried with a real phone.
+      **(c) done (2026-12-02):** `module/hoyo/hoyolab.py`: `sign_in_with_password` (account and password
+      RSA-encrypted with HoYoverse's overseas key; a 53-character HoYoPlay device id derived from this
+      install's id, so the device stays the same and the email check isn't asked every time), the email
+      check (`email_check`, `send_email_code`, `verify_email_code`, then the sign-in again with the verified
+      `x-rpc-verify`), web cookies from the stoken (`api-account-os.hoyoverse.com`, stored as the `_v2`
+      cookies like Fufu), profile and roles from HoYoLAB. `client._call` raises `VerificationRequired` for
+      an `x-rpc-verify` answer. `PassportModel` loads `global` sign-ins through HoYoLAB. The dialog's HoYoLAB
+      tab: account, password (cleared after signing in and when the dialog closes), a link to the HoYoverse
+      account center for Google / Apple users, and the email step in place when HoYoverse asks. Tested
+      against a fake HoYoverse only; a real HoYoLAB account hasn't tried it.
    3. **Keeping sign-ins alive.** Refresh by expiry instead of age (web cookies from the stoken when they
       lapse); "sign in again" once, with a notification, when the stoken itself is refused; SMS-code sign-in
       for Miyoushe as a second way in.

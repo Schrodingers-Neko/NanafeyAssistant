@@ -283,9 +283,9 @@ def test_signing_in_with_a_texted_code(qtbot, passports, parent):
     assert dialog.yesButton.isEnabled()
     dialog.validate()  # The dialog's 登录 button.
     qtbot.waitUntil(lambda: bool(signed), timeout=5000)
+    qtbot.waitUntil(lambda: not model.busy, timeout=5000)  # The profile load rewrites the saved tokens.
     saved = passports.tokens("cn_10001")
     assert (saved.stuid, saved.mid, saved.stoken) == ("10001", "mid1", "v2_stoken")
-    qtbot.waitUntil(lambda: not model.busy, timeout=5000)
 
 
 def test_a_captcha_before_the_text_goes_through_the_browser_page(qtbot, passports, parent):
@@ -314,3 +314,45 @@ def test_a_captcha_before_the_text_goes_through_the_browser_page(qtbot, passport
     qtbot.waitUntil(lambda: page.action_type == "login", timeout=6000)
     assert sent_headers[0] == "" and sent_headers[1].startswith("s1;")  # Sent again with the solved captcha.
     dialog.reject()
+
+
+def test_signing_in_to_hoyolab_with_an_email_check(qtbot, passports, parent):
+    import json
+    from module.hoyo import hoyolab
+    risk = json.dumps({"risk_ticket": "rt1", "verify_str": json.dumps({"ticket": "at1"})})
+    answers = {
+        hoyolab.APP_LOGIN: [(200, {"retcode": -3239, "message": "需要验证"}, {}, {"x-rpc-verify": risk}),
+                            (200, ok({"token": {"token": "os_stoken"}, "user_info": {"aid": "20001", "mid": "osmid"}}))],
+        hoyolab.ACTION_TICKET_INFO: (200, ok({"user_info": {"email": "m***@example.com"}, "captcha_sent": False})),
+        hoyolab.EMAIL_CAPTCHA: (200, ok({})),
+        hoyolab.VERIFY_ACTION: (200, ok({})),
+        hoyolab.OS_LTOKEN_BY_STOKEN: (200, ok({"ltoken": "lt"})),
+        hoyolab.OS_COOKIE_TOKEN_BY_STOKEN: (200, ok({"cookie_token": "ct"})),
+        hoyolab.OS_USER_FULL_INFO: (200, ok({"user_info": {"uid": "20001", "nickname": "Traveler"}})),
+        hoyolab.OS_GAME_ROLES: (200, ok({"list": []})),
+    }
+
+    def send(method, url, headers, params=None, body=None):
+        answer = answers[url]
+        return answer.pop(0) if isinstance(answer, list) else answer
+
+    model = PassportModel(store=passports, send=send)
+    dialog = PassportSignInDialog(model, parent, send=send, server="global")
+    signed = []
+    dialog.signedIn.connect(signed.append)
+    page = dialog.hoyolabPage
+    qtbot.waitUntil(lambda: dialog.stack.currentWidget() is page, timeout=2000)
+    assert not dialog.yesButton.isEnabled()
+    page.accountEdit.setText("me@example.com")
+    page.passwordEdit.setText("pw")
+    assert dialog.yesButton.isEnabled() and dialog.yesButton.text() == "登录"
+    dialog.validate()
+    qtbot.waitUntil(lambda: page.check is not None and not page.busy, timeout=5000)
+    assert not page.emailStep.isHidden() and "m***@example.com" in page.emailLabel.text()
+    assert dialog.yesButton.text() == "验证并登录"
+    page.codeEdit.setText("123456")
+    dialog.validate()
+    qtbot.waitUntil(lambda: bool(signed), timeout=5000)
+    assert signed[0].id == "global_20001" and page.passwordEdit.text() == ""
+    qtbot.waitUntil(lambda: not model.busy, timeout=5000)
+    assert model.passports()[0].nickname == "Traveler" and model.passports()[0].server == "global"

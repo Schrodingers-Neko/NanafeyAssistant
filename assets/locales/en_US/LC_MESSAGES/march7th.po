@@ -1172,7 +1172,7 @@ msgstr "No used redemption codes"
 msgid "已使用兑换码"
 msgstr "Used Redemption Codes"
 
-#: app/accounts/passport_dialog.py:489
+#: app/accounts/passport_dialog.py:709
 msgid "关闭"
 msgstr "Close"
 
@@ -9846,7 +9846,7 @@ msgstr "On this page"
 msgid "新"
 msgstr "New"
 
-#: app/help/page.py:58
+#: app/accounts/passport_dialog.py:449
 msgid "返回"
 msgstr "Back"
 
@@ -13652,7 +13652,7 @@ msgstr "Loading your Miyoushe profile…"
 msgid "资料没有读取成功，点右侧刷新重试"
 msgstr "Profile not loaded, press refresh on the right to try again"
 
-#: app/accounts/passport_dialog.py:488
+#: app/accounts/passport_dialog.py:708
 msgid "无法保存登录：{error}"
 msgstr "Couldn't save the sign-in: {error}"
 
@@ -14242,26 +14242,26 @@ msgstr "Sign in to HoYoLAB"
 msgid "米游社 / HoYoLAB 登录"
 msgstr "Miyoushe / HoYoLAB sign-ins"
 
-#: app/accounts/passport_dialog.py:411
+#: app/accounts/passport_dialog.py:630
 msgid "登录米游社 / HoYoLAB"
 msgstr "Sign in to Miyoushe / HoYoLAB"
 
-#: app/accounts/passport_dialog.py:413
+#: app/accounts/passport_dialog.py:632
 msgid "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
 msgstr ""
 "Shows your avatar and nickname and finds your Honkai: Nexus Anima characters"
 " by UID. Only the sign-in itself is saved, never your password or phone "
 "number."
 
-#: app/accounts/passport_dialog.py:417
+#: app/accounts/passport_dialog.py:636
 msgid "米游社（国服）"
 msgstr "Miyoushe (China)"
 
-#: app/accounts/passport_dialog.py:418
+#: app/accounts/passport_dialog.py:637
 msgid "HoYoLAB（国际服）"
 msgstr "HoYoLAB (global)"
 
-#: app/accounts/passport_dialog.py:420
+#: app/accounts/passport_dialog.py:639
 msgid "扫码"
 msgstr "QR code"
 
@@ -14274,7 +14274,6 @@ msgstr ""
 "SMS code sign-in is coming soon. For now, scan the QR code with the Miyoushe"
 " app."
 
-#: app/accounts/passport_dialog.py:433
 msgid "HoYoLAB 登录即将支持（账号和密码）。国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现。"
 msgstr ""
 "HoYoLAB sign-in (account and password) is coming soon. Global-server "
@@ -14354,3 +14353,67 @@ msgid "用绑定米游社的中国大陆手机号接收验证码登录。"
 msgstr ""
 "Sign in with a code texted to the mainland China phone number on your "
 "Miyoushe account."
+
+#: app/accounts/passport_dialog.py:413
+msgid "用 HoYoverse 账号（邮箱或用户名）和密码登录。密码只用于这一次登录，不会保存。"
+msgstr ""
+"Sign in with your HoYoverse account (email or username) and password. The "
+"password is used for this sign-in only and never saved."
+
+#: app/accounts/passport_dialog.py:416
+msgid "邮箱或用户名"
+msgstr "Email or username"
+
+#: app/accounts/passport_dialog.py:422
+msgid "用 Google、Apple 等账号登录 HoYoLAB 的，请先在 HoYoverse 账号中心设置密码。"
+msgstr ""
+"If you sign in to HoYoLAB with Google, Apple or similar, set a password in "
+"the HoYoverse account center first."
+
+#: app/accounts/passport_dialog.py:424
+msgid "打开账号中心"
+msgstr "Open the account center"
+
+#: app/accounts/passport_dialog.py:443
+msgid "邮箱验证码"
+msgstr "Email code"
+
+#: app/accounts/passport_dialog.py:471
+msgid "国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现，在那之前只显示头像和昵称。"
+msgstr ""
+"Global-server characters appear once Honkai: Nexus Anima's global server "
+"launches; until then only your avatar and nickname show."
+
+#: app/accounts/passport_dialog.py:482
+msgid "验证并登录"
+msgstr "Verify and sign in"
+
+#: app/accounts/passport_dialog.py:549
+msgid "已登录，正在读取 HoYoLAB 资料…"
+msgstr "Signed in, loading your HoYoLAB profile…"
+
+#: app/accounts/passport_dialog.py:554
+msgid "正在读取邮箱验证…"
+msgstr "Loading the email check…"
+
+#: app/accounts/passport_dialog.py:566
+msgid "HoYoverse 需要确认是你本人在新设备上登录。验证码会发到 {email}。"
+msgstr ""
+"HoYoverse wants to confirm it's you signing in on a new device. A code goes "
+"to {email}."
+
+#: app/accounts/passport_dialog.py:567
+msgid "账号绑定的邮箱"
+msgstr "the account's email"
+
+#: app/accounts/passport_dialog.py:570
+msgid "验证码已发送，请查看邮箱"
+msgstr "Code sent. Check your email."
+
+#: app/accounts/passport_dialog.py:578
+msgid "正在发送邮箱验证码…"
+msgstr "Sending the email code…"
+
+#: app/accounts/passport_dialog.py:597
+msgid "正在验证…"
+msgstr "Verifying…"
