@@ -12,12 +12,13 @@ The QR code is made and checked off the GUI thread; an expired code is replaced 
 import io
 import re
 
-from PySide6.QtCore import QObject, QRegularExpression, QRunnable, QThreadPool, Qt, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, QRegularExpression, Qt, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QPixmap, QRegularExpressionValidator
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QStackedWidget, QVBoxLayout, QWidget
 from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, LineEdit, MessageBoxBase, PasswordLineEdit,
                             PushButton, SegmentedWidget, StrongBodyLabel, SubtitleLabel)
 
+from app.common import background
 from app.overview.widgets import LinkButton
 from app.pages.common import secondary, style_primary
 from module.hoyo import captcha, client, hoyolab, oauth
@@ -39,39 +40,11 @@ def qr_pixmap(text, size=QR_SIZE):
     return pixmap.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.FastTransformation)
 
 
-class _Signals(QObject):
-    done = Signal(object, object)
-
-
-class _Call(QRunnable):
-    def __init__(self, work):
-        super().__init__()
-        self.work = work
-        self.signals = _Signals()
-
-    def run(self):
-        try:
-            result, error = self.work(), None
-        except Exception as caught:  # Reported to the page; client errors never carry secrets.
-            result, error = None, caught
-        try:
-            self.signals.done.emit(result, error)
-        except RuntimeError:
-            pass
-
-
 class _Calls:
-    """Background calls that report back on the GUI thread, kept alive until they do."""
-
-    def __init__(self):
-        self._calls = set()
+    """Background calls that report back on the GUI thread (app.common.background)."""
 
     def run(self, work, done):
-        call = _Call(work)
-        call.signals.done.connect(done)
-        call.signals.done.connect(lambda *_args, call=call: self._calls.discard(call))
-        self._calls.add(call)
-        QThreadPool.globalInstance().start(call)
+        background.run(work, done)
 
 
 class CaptchaFlow(QObject):

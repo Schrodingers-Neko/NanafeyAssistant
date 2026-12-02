@@ -8,9 +8,10 @@ Home's button. Slow work (attaching, ending, cancelling) runs on the thread pool
 """
 import time
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, Qt, QTimer, Signal, Slot
 from qfluentwidgets import InfoBar, InfoBarPosition
 
+from app.common import background
 from module.config import cfg
 from module.hna import attach as hna_attach
 from module.hna import process as game_process
@@ -20,26 +21,13 @@ from module.logger import log
 POLL_MS = 3000
 
 
-class _Signals(QObject):
-    done = Signal(object)
-
-
-class _Work(QRunnable):
-    def __init__(self, work):
-        super().__init__()
-        self.work = work
-        self.signals = _Signals()
-
-    def run(self):
-        try:
-            result = self.work()
-        except Exception as error:  # The worker must always report back.
-            log.warning(f"游戏进程操作出错：{error}")
-            result = error
-        try:
-            self.signals.done.emit(result)
-        except RuntimeError:
-            pass  # The window closed meanwhile.
+def _logged(work):
+    """work(), or the error it raised (logged): the caller always gets an answer."""
+    try:
+        return work()
+    except Exception as error:
+        log.warning(f"游戏进程操作出错：{error}")
+        return error
 
 
 class GameMonitor(QObject):
@@ -57,7 +45,6 @@ class GameMonitor(QObject):
         self.ending = False
         self.attempted = set()        # Game PIDs automatic attaching already tried
         self.companions = []          # Programs started with the game (module.hna.companions.Started)
-        self._jobs = set()
         self.timer = QTimer(self)
         self.timer.setInterval(interval)
         self.timer.timeout.connect(self.poll)
@@ -131,11 +118,7 @@ class GameMonitor(QObject):
             return 600
 
     def _run(self, work, done):
-        job = _Work(work)
-        job.signals.done.connect(done)
-        self._jobs.add(job)
-        job.signals.done.connect(lambda _result, job=job: self._jobs.discard(job))
-        QThreadPool.globalInstance().start(job)
+        background.run(lambda: _logged(work), lambda result, _error: done(result))
 
     # Launch ----------------------------------------------------------------------------------------
 
