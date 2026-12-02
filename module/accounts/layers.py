@@ -38,7 +38,7 @@ def supported(config, index, *, switching=True):
         and configured_backend(config) == "local"
         and index["enabled"]
         and index["accounts"]
-        and (not switching or not os.getenv("MARCH7TH_DESKTOP_TWIN"))
+        and (not switching or not os.getenv("NANAFEY_DESKTOP_TWIN"))
     )
 
 
@@ -71,7 +71,7 @@ def bind_desktop(config, store):
     if not supported(config, index, switching=False):
         return
     uid = index["current"]
-    if os.getenv("MARCH7TH_DESKTOP_TWIN"):
+    if os.getenv("NANAFEY_DESKTOP_TWIN"):
         from .runtime import current_login
 
         logged = str(current_login(config.shared_value("game_path")))
@@ -94,7 +94,7 @@ def set_enabled(store, config, enabled, *, logged_uid=None):
             not ids
             or sys.platform != "win32"
             or configured_backend(config) != "local"
-            or os.getenv("MARCH7TH_DESKTOP_TWIN")
+            or os.getenv("NANAFEY_DESKTOP_TWIN")
         ):
             raise ValueError("多账号需要 Windows 本地客户端和至少一个账号")
         uid = str(logged_uid) if str(logged_uid) in ids else (ids[0] if enabled else index["current"])

@@ -5,48 +5,48 @@ from utils.console import is_gui_started, is_docker_started, should_skip_pause
 
 class TestConsole:
     def test_is_gui_started_true(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_GUI_STARTED", "true")
+        monkeypatch.setenv("NANAFEY_GUI_STARTED", "true")
         assert is_gui_started() is True
 
     def test_is_gui_started_false(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_GUI_STARTED", raising=False)
+        monkeypatch.delenv("NANAFEY_GUI_STARTED", raising=False)
         assert is_gui_started() is False
 
     def test_is_gui_started_case_insensitive(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_GUI_STARTED", "TRUE")
+        monkeypatch.setenv("NANAFEY_GUI_STARTED", "TRUE")
         assert is_gui_started() is True
 
     def test_is_docker_started_true(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_DOCKER_STARTED", "true")
+        monkeypatch.setenv("NANAFEY_DOCKER_STARTED", "true")
         assert is_docker_started() is True
 
     def test_is_docker_started_tolerant(self, monkeypatch):
         for value in ("true", "TRUE", "1"):
-            monkeypatch.setenv("MARCH7TH_DOCKER_STARTED", value)
+            monkeypatch.setenv("NANAFEY_DOCKER_STARTED", value)
             assert is_docker_started() is True, f"{value!r} 应被认可"
 
     def test_is_docker_started_false(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_DOCKER_STARTED", raising=False)
+        monkeypatch.delenv("NANAFEY_DOCKER_STARTED", raising=False)
         assert is_docker_started() is False
 
     def test_should_skip_pause_gui(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_GUI_STARTED", "true")
-        monkeypatch.delenv("MARCH7TH_DOCKER_STARTED", raising=False)
+        monkeypatch.setenv("NANAFEY_GUI_STARTED", "true")
+        monkeypatch.delenv("NANAFEY_DOCKER_STARTED", raising=False)
         assert should_skip_pause() is True
 
     def test_should_skip_pause_docker(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_GUI_STARTED", raising=False)
-        monkeypatch.setenv("MARCH7TH_DOCKER_STARTED", "true")
+        monkeypatch.delenv("NANAFEY_GUI_STARTED", raising=False)
+        monkeypatch.setenv("NANAFEY_DOCKER_STARTED", "true")
         assert should_skip_pause() is True
 
     def test_should_skip_pause_neither(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_GUI_STARTED", raising=False)
-        monkeypatch.delenv("MARCH7TH_DOCKER_STARTED", raising=False)
+        monkeypatch.delenv("NANAFEY_GUI_STARTED", raising=False)
+        monkeypatch.delenv("NANAFEY_DOCKER_STARTED", raising=False)
         assert should_skip_pause() is False
 
 
 class TestGuiStartedEnvContract:
-    """读写契约：所有 MARCH7TH_GUI_STARTED 写入方的值必须被 is_gui_started 认可。
+    """读写契约：所有 NANAFEY_GUI_STARTED 写入方的值必须被 is_gui_started 认可。
 
     一旦失配（如历史上的 "1" vs "true"），GUI 启动的子进程会被误判为终端程序，
     报错路径的 pause_on_error() 阻塞在 input() 上，GUI 侧表现为任务永不结束。
@@ -57,46 +57,46 @@ class TestGuiStartedEnvContract:
         import re
         from pathlib import Path
         source = (Path(__file__).resolve().parents[2] / 'app' / 'content' / 'run_controller.py').read_text(encoding='utf-8')
-        written = re.findall(r'env\.insert\("MARCH7TH_GUI_STARTED", "([^"]+)"\)', source)
-        assert written, "app/run_controller.py 中应存在 MARCH7TH_GUI_STARTED 写入点"
+        written = re.findall(r'env\.insert\("NANAFEY_GUI_STARTED", "([^"]+)"\)', source)
+        assert written, "app/run_controller.py 中应存在 NANAFEY_GUI_STARTED 写入点"
         for value in written:
-            monkeypatch.setenv("MARCH7TH_GUI_STARTED", value)
+            monkeypatch.setenv("NANAFEY_GUI_STARTED", value)
             assert is_gui_started() is True, f"写入值 {value!r} 未被 is_gui_started() 认可"
 
     def test_tolerant_reader_accepts_both_styles(self, monkeypatch):
         # 宽容写法："true"/"1" 两种风格都认可（覆盖历史写入方）
         for value in ("true", "TRUE", "1"):
-            monkeypatch.setenv("MARCH7TH_GUI_STARTED", value)
+            monkeypatch.setenv("NANAFEY_GUI_STARTED", value)
             assert is_gui_started() is True, f"{value!r} 应被认可"
 
     def test_unrecognized_values_are_false(self, monkeypatch):
         for value in ("", "0", "false", "yes"):
-            monkeypatch.setenv("MARCH7TH_GUI_STARTED", value)
+            monkeypatch.setenv("NANAFEY_GUI_STARTED", value)
             assert is_gui_started() is False, f"{value!r} 不应被认可"
 
 
 class TestNonInteractive:
-    """非交互模式（--non-interactive / MARCH7TH_NON_INTERACTIVE）：脚本、计划任务与 AI Agent 运行时不等待回车。"""
+    """非交互模式（--non-interactive / NANAFEY_NON_INTERACTIVE）：脚本、计划任务与 AI Agent 运行时不等待回车。"""
 
     @pytest.fixture(autouse=True)
     def _clean_env(self, monkeypatch):
-        for name in ("MARCH7TH_GUI_STARTED", "MARCH7TH_DOCKER_STARTED", "MARCH7TH_NON_INTERACTIVE"):
+        for name in ("NANAFEY_GUI_STARTED", "NANAFEY_DOCKER_STARTED", "NANAFEY_NON_INTERACTIVE"):
             monkeypatch.delenv(name, raising=False)
 
     def test_flag_values(self, monkeypatch):
         from utils.console import is_non_interactive
         assert is_non_interactive() is False
         for value in ("1", "true", "TRUE"):
-            monkeypatch.setenv("MARCH7TH_NON_INTERACTIVE", value)
+            monkeypatch.setenv("NANAFEY_NON_INTERACTIVE", value)
             assert is_non_interactive() is True
-        monkeypatch.setenv("MARCH7TH_NON_INTERACTIVE", "0")
+        monkeypatch.setenv("NANAFEY_NON_INTERACTIVE", "0")
         assert is_non_interactive() is False
 
     def test_skips_every_pause(self, monkeypatch):
         import builtins
         from utils import console
 
-        monkeypatch.setenv("MARCH7TH_NON_INTERACTIVE", "1")
+        monkeypatch.setenv("NANAFEY_NON_INTERACTIVE", "1")
         assert should_skip_pause() is True
 
         def fail_input(*args, **kwargs):

@@ -16,7 +16,7 @@
 
 AI 助手会从 GitHub 下载最新正式版，核对官方 SHA-256 后解压到一个新目录（默认 `~\Games\March7thAssistant`），不会覆盖或删除已有的安装。
 
-安装完成后，请你本人打开 `March7th Launcher.exe`，阅读并确认免责声明，之后就可以让 AI 助手运行任务了。
+安装完成后，请你本人打开 `Nanafey Launcher.exe`，阅读并确认免责声明，之后就可以让 AI 助手运行任务了。
 
 ### 已经安装
 
@@ -72,19 +72,19 @@ AI 助手按照说明操作，下面这些始终由你本人决定：
 - 远程运行时，电脑需要保持开机、已登录并且没有锁屏：锁屏时任务虽然能启动，但小助手无法操作游戏。
 - 删除小助手前，请先关闭这个开关。
 
-它的实现是一个名为 `March7thAssistantNoUAC` 的计划任务：没有定时触发，只在 `m7a.exe` 运行任务时启动，并且只有你的账户能启动它。
+它的实现是一个名为 `NanafeyAssistantNoUAC` 的计划任务：没有定时触发，只在 `nanafey.exe` 运行任务时启动，并且只有你的账户能启动它。
 
-## 命令行入口 m7a.exe
+## 命令行入口 nanafey.exe
 
-AI 助手使用的是安装目录里的 `m7a.exe`。它和 `March7th Assistant.exe` 是同一份程序、参数相同，但不需要以管理员身份启动：查询类命令直接返回；运行任务时默认弹出一次 UAC（开启免 UAC 运行后不弹），输出实时转回当前终端，结束后返回任务的真实退出码。你也可以在自己的脚本里使用它。
+AI 助手使用的是安装目录里的 `nanafey.exe`。它和 `Nanafey Assistant.exe` 是同一份程序、参数相同，但不需要以管理员身份启动：查询类命令直接返回；运行任务时默认弹出一次 UAC（开启免 UAC 运行后不弹），输出实时转回当前终端，结束后返回任务的真实退出码。你也可以在自己的脚本里使用它。
 
 ```powershell
-.\m7a.exe --status                           # 安装、配置与运行状态（JSON）
-.\m7a.exe --list --json                      # 全部任务
-.\m7a.exe daily --after-finish None          # 运行每日实训，不执行完成后操作
-.\m7a.exe main --after-finish None --detach  # 启动完整运行后立即返回运行编号
-.\m7a.exe --follow latest                    # 跟随最近一次运行的输出直到结束
-.\m7a.exe --control current stop             # 暂停 / 继续 / 停止正在运行的任务（pause / resume / stop）
+.\nanafey.exe --status                           # 安装、配置与运行状态（JSON）
+.\nanafey.exe --list --json                      # 全部任务
+.\nanafey.exe daily --after-finish None          # 运行每日实训，不执行完成后操作
+.\nanafey.exe main --after-finish None --detach  # 启动完整运行后立即返回运行编号
+.\nanafey.exe --follow latest                    # 跟随最近一次运行的输出直到结束
+.\nanafey.exe --control current stop             # 暂停 / 继续 / 停止正在运行的任务（pause / resume / stop）
 ```
 
 | 退出码 | 含义 |
@@ -97,7 +97,7 @@ AI 助手使用的是安装目录里的 `m7a.exe`。它和 `March7th Assistant.e
 | 5 | 没有获得管理员权限（UAC 被取消，或免 UAC 运行没能启动任务） |
 | 6 | 任务被停止指令中止 |
 
-运行 `m7a.exe --status` 可查到数据目录 `data_dir`、配置文件 `config_file` 和日志目录 `logs_dir`。每次运行在 `runs_dir` 指向的目录留下记录：`<运行编号>.log` 是完整输出，`<运行编号>.json` 是状态、原因、错误与失败截图。
+运行 `nanafey.exe --status` 可查到数据目录 `data_dir`、配置文件 `config_file` 和日志目录 `logs_dir`。每次运行在 `runs_dir` 指向的目录留下记录：`<运行编号>.log` 是完整输出，`<运行编号>.json` 是状态、原因、错误与失败截图。
 
 抽卡记录按 UID 分文件保存。默认或自定义数据目录使用 `<data_dir>/gacha/<UID>.json`，旧布局使用 `<logs_dir>/gacha/<UID>.json`。在桌面端的「抽卡记录」页打开「更多操作」可找到当前数据文件夹。
 
@@ -106,28 +106,28 @@ AI 助手使用的是安装目录里的 `m7a.exe`。它和 `March7th Assistant.e
 查询 `--status` 的 `accounts`。`enabled` 是已保存的开关，`effective` 表示本次环境可按账号运行。`current` 是界面当前查看的 UID，`list` 按顺序列出 `uid`、`name` 和是否参与轮流的 `rotate`。Windows 主桌面的本地客户端启用多账号后，可以使用以下命令。
 
 ```powershell
-.\m7a.exe daily --account "开拓者 · 主号" --after-finish None
-.\m7a.exe main --account all --after-finish None --detach
-.\m7a.exe --control <父运行编号> skip
+.\nanafey.exe daily --account "开拓者 · 主号" --after-finish None
+.\nanafey.exe main --account all --after-finish None --detach
+.\nanafey.exe --control <父运行编号> skip
 ```
 
 将尖括号中的编号换成启动时返回的编号。名称重复时用 UID；省略 `--account` 会沿用当前登录。轮流按参与顺序逐个启动子运行，`skip` 跳过当前账号，`stop` 停止整轮。在 `runs_dir` 里打开父编号的 JSON，读取 `rotation.accounts` 每项的 `status`、`reason` 和子 `run_id`。子记录的 `parent_run_id` 指回父记录，`steps`、`detail` 和同编号日志说明这个账号执行到哪一步。
 
 遇到 `account_login_expired`，请账号持有人重新登录并保存快照。`account_mismatch` 表示 UID 核对失败，`account_server_mismatch` 表示客户端选错服务器。`account_no_login`、`account_switch_failed` 分别表示缺少可用登录或切换失败。`account_unsupported` 或 `account_not_found` 要先核对运行方式、开关和账号标识。`account_timeout` 表示该账号超时。`child_crashed`、`child_error`、`child_failed`、`child_record_missing` 指向子运行，`rotation_parent_lost`、`rotation_finish_failed` 指向整轮。先看对应记录的 `error` 和日志，再决定是否重试。
 
-AI 助手可只对本次命令设置环境变量 `M7A_RUN_TRIGGER=ai`，让运行记录标出 AI 来源。计划和启动任务会记录各自的触发方式。
+AI 助手可只对本次命令设置环境变量 `NANAFEY_RUN_TRIGGER=ai`，让运行记录标出 AI 来源。计划和启动任务会记录各自的触发方式。
 
-全部参数见 `.\m7a.exe --help`，给 AI 助手看的完整说明见 [SKILL.md](https://github.com/moesnow/March7thAssistant/blob/main/assets/agent/skills/march7th-assistant/SKILL.md)。
+全部参数见 `.\nanafey.exe --help`，给 AI 助手看的完整说明见 [SKILL.md](https://github.com/moesnow/March7thAssistant/blob/main/assets/agent/skills/march7th-assistant/SKILL.md)。
 
 ## 常见问题
 
-### 安装目录里没有 m7a.exe
+### 安装目录里没有 nanafey.exe
 
-说明小助手的版本较旧，`m7a.exe` 与「复制提示词」随 AI 助手功能一起加入。请先在图形界面中检查更新；更新前 AI 助手也能按说明里的替代做法运行任务，只是看不到实时输出，退出码也不可靠，需要结合日志判断结果。
+说明小助手的版本较旧，`nanafey.exe` 与「复制提示词」随 AI 助手功能一起加入。请先在图形界面中检查更新；更新前 AI 助手也能按说明里的替代做法运行任务，只是看不到实时输出，退出码也不可靠，需要结合日志判断结果。
 
 ### 提示需要先确认免责声明（退出码 3）
 
-首次使用必须由你本人打开 `March7th Launcher.exe` 并确认免责声明，确认后再让 AI 助手运行任务。
+首次使用必须由你本人打开 `Nanafey Launcher.exe` 并确认免责声明，确认后再让 AI 助手运行任务。
 
 ### UAC 弹窗被取消（退出码 5）
 

@@ -75,7 +75,7 @@ def test_split_with_existing(tmp_path, conflict):
 def test_observer_does_not_create_or_migrate(tmp_path, monkeypatch):
     store = GachaStore(layout_for(tmp_path, "legacy"))
     raw = put(store.legacy_file, data()).read_bytes()
-    monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", "true")
+    monkeypatch.setenv("NANAFEY_CONFIG_READONLY", "true")
     assert load_summary(store=store).accounts == ()
     with pytest.raises(ValueError, match="只读"):
         store.write("111", data(uid="111"))

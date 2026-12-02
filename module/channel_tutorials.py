@@ -16,7 +16,7 @@ TUTORIALS = {
 <li>复制 Webhook 地址中的 <b>key</b> 参数</li>
 </ol>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -49,7 +49,7 @@ TUTORIALS = {
 <p>也可以手动填写：单聊对应 <code>C2C_MESSAGE_CREATE</code> / <code>FRIEND_ADD</code> 事件中的 openid，群聊对应 <code>GROUP_AT_MESSAGE_CREATE</code> / <code>GROUP_ADD_ROBOT</code> 事件中的 group_openid。</p>
 <p>二者可只填一个，也可同时填写（同时推送）。</p>
 
-<h4>四、配置到 March7thAssistant</h4>
+<h4>四、配置到 Nanafey 小助手</h4>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -88,7 +88,7 @@ TUTORIALS = {
 <li>复制这个授权码</li>
 </ol>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -144,7 +144,7 @@ TUTORIALS = {
 <li>如果设置了安全校验，记住关键词或签名密钥</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -156,7 +156,7 @@ TUTORIALS = {
 
 <div class="tip">💡 <b>提示</b>：Webhook 地址格式类似 <code>https://open.feishu.cn/open-apis/bot/v2/hook/xxx</code></div>""",
     "telegram": """<h4>一、什么是 Telegram？</h4>
-<p>Telegram 是一款跨平台的即时通讯软件，支持手机和电脑。通过配置 Telegram Bot，可以让 March7thAssistant 自动向你发送任务完成通知。</p>
+<p>Telegram 是一款跨平台的即时通讯软件，支持手机和电脑。通过配置 Telegram Bot，可以让 Nanafey 小助手 自动向你发送任务完成通知。</p>
 
 <h4>二、配置步骤</h4>
 
@@ -179,7 +179,7 @@ TUTORIALS = {
 <li>复制这个 ID</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -228,7 +228,7 @@ TUTORIALS = {
 <li>从 Webhook 地址中提取 Token（URL 最后的那段字符串）</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -262,7 +262,7 @@ TUTORIALS = {
 <li>或者在网页版登录后获取</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -308,7 +308,7 @@ TUTORIALS = {
 <li>重启 Lagrange 使配置生效</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -351,7 +351,7 @@ TUTORIALS = {
 <li>复制这个 SendKey</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -396,7 +396,7 @@ TUTORIALS = {
 <li>点击「复制」按钮复制这个密钥</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -448,7 +448,7 @@ TUTORIALS = {
 <li>在应用详情页获取 <b>Secret</b>（应用密钥）</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -486,7 +486,7 @@ TUTORIALS = {
 <li>关注公众号以接收推送消息</li>
 </ol>
 
-<p><b>第 4 步：配置到 March7thAssistant</b></p>
+<p><b>第 4 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -517,7 +517,7 @@ TUTORIALS = {
 <li>点击「复制 Webhook 地址」</li>
 </ol>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -546,7 +546,7 @@ TUTORIALS = {
 <li>记住你在 APP 中设置的昵称</li>
 </ol>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -577,11 +577,11 @@ TUTORIALS = {
 <li>登录 Gotify 管理界面</li>
 <li>点击「Apps」标签</li>
 <li>点击「Create Application」</li>
-<li>填写应用名称（如：March7thAssistant）</li>
+<li>填写应用名称（如：Nanafey 小助手）</li>
 <li>创建后会显示 <b>Token</b>，复制它</li>
 </ol>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -624,7 +624,7 @@ TUTORIALS = {
 <li>如果要频道消息：右键点击频道 → 复制 ID（需开启开发者模式）</li>
 </ol>
 
-<p><b>第 4 步：配置到 March7thAssistant</b></p>
+<p><b>第 4 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -652,7 +652,7 @@ TUTORIALS = {
 <li>如需群发等其他能力，可按实际需要填写「发送模式」</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -702,7 +702,7 @@ TUTORIALS = {
 <li>复制这个 ID（通常是 10 位大写字母或数字）</li>
 </ol>
 
-<p><b>第 5 步：配置到 March7thAssistant</b></p>
+<p><b>第 5 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -743,7 +743,7 @@ TUTORIALS = {
 <li>这就是你的推送 Token</li>
 </ol>
 
-<p><b>第 3 步：配置到 March7thAssistant</b></p>
+<p><b>第 3 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -768,7 +768,7 @@ TUTORIALS = {
 <li>已配置好 HTTP 服务端口</li>
 </ol>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -812,7 +812,7 @@ TUTORIALS = {
 <li>其他支持 Webhook 的服务</li>
 </ul>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>
@@ -856,7 +856,7 @@ TUTORIALS = {
 <li>是否需要认证</li>
 </ul>
 
-<p><b>第 2 步：配置到 March7thAssistant</b></p>
+<p><b>第 2 步：配置到 Nanafey 小助手</b></p>
 <ol>
 <li>在本软件中，找到「消息推送」设置</li>
 <li>开启「启用消息推送」总开关</li>

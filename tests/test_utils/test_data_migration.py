@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.fixture
 def install(tmp_path, monkeypatch):
     monkeypatch.setenv(paths.SESSION_ENV, "")
-    monkeypatch.setenv("M7A_DATA_DIR", "")
+    monkeypatch.setenv("NANAFEY_DATA_DIR", "")
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local-app-data"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "local-app-data"))
     monkeypatch.setattr(paths, "_layout", None)
@@ -177,7 +177,7 @@ def test_cross_volume_copy_and_readonly(install, monkeypatch):
     populate(install, [paths.CONFIG, "settings/accounts/one.acc"])
     source = install / "settings/accounts/one.acc"
     source.chmod(0o444)
-    cross_root = os.getenv("M7A_TEST_CROSS_VOLUME")
+    cross_root = os.getenv("NANAFEY_TEST_CROSS_VOLUME")
     if cross_root and os.name == 'nt':
         # Temporary destination on the authorized second volume, also exercises a directory junction.
         import _winapi
@@ -206,7 +206,7 @@ def test_observer_respects_layout_and_leaves_pending_restore_alone(install, monk
     journal = custom.storage / "backup" / paths.RESTORE_RECORD
     journal.parent.mkdir(parents=True)
     journal.write_bytes(b"pending")
-    monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", "true")
+    monkeypatch.setenv("NANAFEY_CONFIG_READONLY", "true")
     monkeypatch.setenv(paths.RECOVERY_ENV, "")
     monkeypatch.setattr("utils.data_backup.recover", lambda *_: pytest.fail("observer tried to restore"))
     monkeypatch.setattr(migration, "_choose", lambda *_: pytest.fail("observer tried to migrate or pin"))
@@ -237,7 +237,7 @@ def test_cli_observer_reads_legacy_install_without_writing(install, args):
                 for p in install.rglob("*")}
 
     before = snapshot()
-    env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1", MARCH7TH_CONFIG_READONLY="true")
+    env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1", NANAFEY_CONFIG_READONLY="true")
     query = subprocess.run([sys.executable, str(install / "main.py"), *args], cwd=install, env=env,
                            capture_output=True, timeout=60, check=True)
     if args[0] == "--status":
@@ -258,15 +258,15 @@ def test_status_entry_concurrent_and_second_launch(install, monkeypatch):
     (install / sponsor).parent.mkdir(parents=True)
     shutil.copy2(ROOT / sponsor, install / sponsor)
     env = dict(os.environ, PYTHONPATH=str(ROOT))
-    env.pop("M7A_DATA_DIR", None)
+    env.pop("NANAFEY_DATA_DIR", None)
     env.pop(paths.SESSION_ENV, None)
     command = [sys.executable, str(install / "main.py"), "--status"]
-    env.pop("MARCH7TH_DOCKER_STARTED", None)
+    env.pop("NANAFEY_DOCKER_STARTED", None)
     # Real entry processes use the actual host policy, independent of this test's unit-test fixture.
     automatic = sys.platform == "win32" and not Path("/.dockerenv").is_file()
     expected_root = install / paths.USERDATA if automatic else install
     explicit = subprocess.run(command + ["--data-dir", "selected"], cwd=install,
-                              env=dict(env, M7A_DATA_DIR=str(install / "from-env")),
+                              env=dict(env, NANAFEY_DATA_DIR=str(install / "from-env")),
                               capture_output=True, timeout=60, check=True)
     status = json.loads(explicit.stdout)
     assert status["data_layout"] == "custom" and Path(status["data_dir"]) == install / "selected"

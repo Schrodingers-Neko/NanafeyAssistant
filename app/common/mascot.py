@@ -17,7 +17,6 @@ class Mascot(str, Enum):
     SERIOUS = "chibi_serious"
     SEARCH = "chibi_search"
     VIEWFINDER = "chibi_viewfinder"
-    CLOUD = "chibi_cloud"
     DIZZY = "chibi_dizzy"
     LATER = "chibi_later"
     STAMP = "chibi_stamp"

@@ -16,28 +16,28 @@
 
 `March7thAssistant_full.zip` または `March7thAssistant_full.7z` のような名前のフルパッケージをダウンロードします。
 
-> March7thAssistant はサードパーティサービスの [Mirror酱](https://mirrorchyan.com/?source=m7a-tutorial) を利用しています。
+> March7thAssistant はサードパーティサービスの [Mirror酱](https://mirrorchyan.com/?source=nanafey-tutorial) を利用しています。
 >
-> 中国本土でダウンロードが遅い場合は、[Mirror酱 高速ダウンロード](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-tutorial) を試してください。
+> 中国本土でダウンロードが遅い場合は、[Mirror酱 高速ダウンロード](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-tutorial) を試してください。
 
 ダウンロード後、右クリックして「すべて展開」を選ぶか、サードパーティの解凍ソフトを使って展開してください。
 
 展開後のフォルダーには通常、少なくとも次のファイル / フォルダーが含まれます。
 
-- `March7th Launcher.exe`
-- `March7th Assistant.exe`
-- `March7th Updater.exe`
+- `Nanafey Launcher.exe`
+- `Nanafey Assistant.exe`
+- `Nanafey Updater.exe`
 - `assets`
 - `libraries`
 - `3rdparty`
 
-`March7th Launcher.exe` をダブルクリックして GUI を起動し、免責事項に同意してください。
+`Nanafey Launcher.exe` をダブルクリックして GUI を起動し、免責事項に同意してください。
 
-Windows タスクスケジューラと併用したい場合や、完全実行を直接開始したい場合は `March7th Assistant.exe` も使用できます。
+Windows タスクスケジューラと併用したい場合や、完全実行を直接開始したい場合は `Nanafey Assistant.exe` も使用できます。
 
 ### コマンドライン起動
 
-`March7th Launcher.exe` はコマンドライン引数に対応しており、GUI を起動しながら特定タスクを自動で開始できます。
+`Nanafey Launcher.exe` はコマンドライン引数に対応しており、GUI を起動しながら特定タスクを自動で開始できます。
 
 Windows でターミナルから実行する場合は、管理者権限で PowerShell、Windows Terminal、または CMD を開いてください。
 
@@ -49,15 +49,15 @@ Microsoft のドキュメントによれば、`Sudo for Windows` は Windows 11 
 
 よく使う例：
 
-March7th Launcher.exe -h （ヘルプを表示）
+Nanafey Launcher.exe -h （ヘルプを表示）
 
-March7th Launcher.exe daily （GUI を起動し、デイリー訓練を実行）
+Nanafey Launcher.exe daily （GUI を起動し、デイリー訓練を実行）
 
-March7th Launcher.exe main -e （タスクが正常終了したら自動で閉じる）
+Nanafey Launcher.exe main -e （タスクが正常終了したら自動で閉じる）
 
 代表的なタスク名には、`main`（完全実行）、`routine`（日常）、`daily`（デイリー訓練）、`power`（開拓力消化）、`currencywars`（貨幣戦争）などがあります。
 
-実行したいタスクは覚えているが名前を忘れた場合は、`March7th Launcher.exe -l` を実行して最新一覧を確認してください。
+実行したいタスクは覚えているが名前を忘れた場合は、`Nanafey Launcher.exe -l` を実行して最新一覧を確認してください。
 
 > このプログラムは無料のオープンソースプロジェクトです。もし料金を払って入手したなら、すぐに返金を申請してください。
 >
@@ -225,7 +225,7 @@ Telegram、Matrix、SMTP、OneBot、WeCom、飞书、KOOK、Webhook などは、
 
 ## 更新
 
-新バージョンのポップアップが表示されたらダウンロードをクリックしてください。設定画面最下部の `更新を確認` を使うか、`March7th Updater.exe` を手動で起動しても更新できます。
+新バージョンのポップアップが表示されたらダウンロードをクリックしてください。設定画面最下部の `更新を確認` を使うか、`Nanafey Updater.exe` を手動で起動しても更新できます。
 
 手動更新する場合は、`March7thAssistant.zip` または `March7thAssistant.7z` のようなフルパッケージをダウンロードし、
 

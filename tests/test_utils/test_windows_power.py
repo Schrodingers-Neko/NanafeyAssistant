@@ -23,7 +23,7 @@ def test_only_requests_system_power_and_releases_once(power):
     request.acquire(log)
     context = api.PowerCreateRequest.call_args.args[0]._obj
     assert (context.version, context.flags) == (0, 1)
-    assert context.reason.simple == "三月七助手正在执行游戏任务"
+    assert context.reason.simple == "Nanafey 小助手正在执行游戏任务"
 
     request.release(log)
     request.release(log)

@@ -16,7 +16,7 @@ GUI 通过控制文件下发暂停/继续指令，CLI 侧在动作卡点（`chec
   ``stopping`` 表示已收到停止指令且后台输入已释放，任务将在下一个卡点抛出 `RunStopRequested` 结束，
   图形界面据此即可安全结束进程树。
 
-指令文件路径由环境变量 ``MARCH7TH_CONTROL_FILE`` 传入（GUI 启动任务时注入；
+指令文件路径由环境变量 ``NANAFEY_CONTROL_FILE`` 传入（GUI 启动任务时注入；
 命令行运行时由 utils/runs.py 为每次运行分配 ``logs/runs/<run_id>.control``）。
 未设置该环境变量时整个功能惰性关闭（Docker 等场景），`checkpoint()` 仅剩一次布尔判断。
 """
@@ -39,8 +39,8 @@ class _LazyLog:
 
 log = _LazyLog()
 
-# GUI 注入的指令文件路径（环境变量名与 MARCH7TH_GUI_STARTED 等保持同一命名风格）
-CONTROL_FILE_ENV = "MARCH7TH_CONTROL_FILE"
+# GUI 注入的指令文件路径（环境变量名与 NANAFEY_GUI_STARTED 等保持同一命名风格）
+CONTROL_FILE_ENV = "NANAFEY_CONTROL_FILE"
 
 # 指令文件内容
 COMMAND_PAUSE = "pause"
@@ -212,7 +212,7 @@ class PauseController:
     def start(self, control_path=None):
         """启动控制器。
 
-        :param control_path: 指令文件路径；None 时读取环境变量 MARCH7TH_CONTROL_FILE。
+        :param control_path: 指令文件路径；None 时读取环境变量 NANAFEY_CONTROL_FILE。
                              两者都没有则功能惰性关闭。
         """
         if self._enabled:
@@ -310,7 +310,7 @@ class PauseController:
     def _watch_loop(self):
         while not self._watcher_stop.is_set():
             try:
-                cancel = os.getenv("M7A_ROTATION_CANCEL")
+                cancel = os.getenv("NANAFEY_ROTATION_CANCEL")
                 if cancel and not self._stop_requested and (_read_json(cancel) or {}).get("command") == COMMAND_STOP:
                     self._apply_command(COMMAND_STOP)
                     continue

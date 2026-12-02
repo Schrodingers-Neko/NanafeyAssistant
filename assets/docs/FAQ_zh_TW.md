@@ -30,7 +30,7 @@ A：升級後第一次在可寫的 Windows 賬號頁開啟列表，會把原來�
 
 ### Q：小助手總是更新失敗/下載速度緩慢 怎麼辦？
 
-A：March7thAssistant 接入了第三方服務 [Mirror醬](https://mirrorchyan.com/?source=m7a-faq)（一個給開源社群做有償內容分發的平臺）。
+A：March7thAssistant 接入了第三方服務 [Mirror醬](https://mirrorchyan.com/?source=nanafey-faq)（一個給開源社群做有償內容分發的平臺）。
 
 它為我們提供了免費的檢查更新介面，但它的下載是有償的，需要使用者付費使用。
 
@@ -40,7 +40,7 @@ A：March7thAssistant 接入了第三方服務 [Mirror醬](https://mirrorchyan.c
 
 同時 CDK 也可以用於其他接入 Mirror醬 的專案，例如 MAA 等。
 
-[首次下載可點我前往 Mirror醬 高速下載](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-faq)
+[首次下載可點我前往 Mirror醬 高速下載](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-faq)
 
 ### Q：小助手啟動慢/未找到執行檔/程序啟動失敗/總是被防毒軟體刪除 怎麼辦？
 
@@ -120,7 +120,7 @@ A：如果出現記憶體佔用異常偏高、程式無故閃退，或執行途�
 
 A：這幾種現象通常可以放在一起排查。
 
-如果你是直接雙擊 `March7th Launcher.exe` 或其他執行檔後，發現終端視窗一閃而過、圖形介面根本沒有開啟，
+如果你是直接雙擊 `Nanafey Launcher.exe` 或其他執行檔後，發現終端視窗一閃而過、圖形介面根本沒有開啟，
 
 建議改用終端手動啟動，這樣更容易看到具體報錯資訊。
 
@@ -131,13 +131,13 @@ A：這幾種現象通常可以放在一起排查。
 PowerShell 使用：
 
 ```powershell
-& '.\March7th Launcher.exe' -S
+& '.\Nanafey Launcher.exe' -S
 ```
 
 CMD 使用：
 
 ```cmd
-"March7th Launcher.exe" -S
+"Nanafey Launcher.exe" -S
 ```
 
 如果你的系統支援 [Sudo for Windows](https://learn.microsoft.com/zh-cn/windows/advanced-settings/sudo/)，也可以直接使用 `sudo`。
@@ -148,4 +148,4 @@ CMD 使用：
 
 常見原因仍然是許可權不足、防毒軟體誤刪檔案、依賴被攔截，或者工作目錄不正確。
 
-如果圖形介面閃退，終端裡也看不到報錯，請檢視`m7a.exe --status` 返回的 `logs_dir` 目錄中的 `crash.log`（預設是 `userdata\logs\crash.log`）：裡面記錄了未捕獲的異常和崩潰資訊。只有「圖形介面啟動」而沒有對應的「圖形介面退出」時，說明程式被防毒軟體等外部程式結束，或發生了無法捕獲的崩潰。
+如果圖形介面閃退，終端裡也看不到報錯，請檢視`nanafey.exe --status` 返回的 `logs_dir` 目錄中的 `crash.log`（預設是 `userdata\logs\crash.log`）：裡面記錄了未捕獲的異常和崩潰資訊。只有「圖形介面啟動」而沒有對應的「圖形介面退出」時，說明程式被防毒軟體等外部程式結束，或發生了無法捕獲的崩潰。

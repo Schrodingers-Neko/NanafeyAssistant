@@ -437,8 +437,6 @@ class Screen(metaclass=SingletonMeta):
         if backend == "local":
             self.logger.error("请关闭帧率监控HUD、微星小飞机、游戏加加、HDR或N卡游戏滤镜等等任何可能影响游戏画面的软件")
             self.logger.error("你可以通过 工具箱-游戏截图 判断当前游戏画面是否被正确获取")
-        elif backend == "cloud":
-            self.logger.error("使用云·星穹铁道请确保网络正常，浏览器能正常加载游戏画面")
         raise RuntimeError(error_message)
 
     def ensure_current_screen_is_clean(self, *, autotry=True):

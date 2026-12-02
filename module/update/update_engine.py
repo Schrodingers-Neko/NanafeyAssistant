@@ -128,7 +128,7 @@ class UpdateEngine:
         self.process_names = [
             "Nanafey Assistant.exe",
             "Nanafey Launcher.exe",
-            "m7a.exe",
+            "nanafey.exe",
             "flet.exe",
             "gui.exe",
             "Fhoe-Rail.exe",
@@ -446,7 +446,7 @@ class UpdateEngine:
         launcher = os.path.abspath("./Nanafey Launcher.exe")
         env = build_independent_process_env()
         # 主程序需要写配置，不能继承更新器的只读角色；仅修改子进程环境。
-        env.pop("MARCH7TH_CONFIG_READONLY", None)
+        env.pop("NANAFEY_CONFIG_READONLY", None)
         env.pop(paths.SESSION_ENV, None)
         command = [launcher]
         if start_minimized_to_tray:

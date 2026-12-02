@@ -265,10 +265,10 @@ class Group(SimpleCardWidget):
         return row
 
     def setRowVisible(self, row, visible):
-        row.setProperty("m7aShown", bool(visible))
+        row.setProperty("nanafeyShown", bool(visible))
         first = True
         for line, item in self._rows:
-            shown = item.property("m7aShown") is not False
+            shown = item.property("nanafeyShown") is not False
             item.setVisible(shown)
             line.setVisible(shown and not first)
             if shown:

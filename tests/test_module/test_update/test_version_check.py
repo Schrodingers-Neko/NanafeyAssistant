@@ -93,13 +93,13 @@ class TestPickAsset:
         ]
         assert pick_asset(assets, full=True) is None
 
-    @pytest.mark.parametrize("full, expected", [(False, "update.7z"), (True, "March7thAssistant_full.7z")])
+    @pytest.mark.parametrize("full, expected", [(False, "update.7z"), (True, "NanafeyAssistant_full.7z")])
     def test_mixed_android_and_desktop_release(self, full, expected):
         names = [
-            "March7thAssistant_full_android.apk",
+            "NanafeyAssistant_full_android.apk",
             "NanafeyAssistant-android.apk",
-            "March7thAssistant_full.7z",
-            "March7thAssistant_full.zip",
+            "NanafeyAssistant_full.7z",
+            "NanafeyAssistant_full.zip",
             "update.7z",
         ]
         assets = [
@@ -312,8 +312,8 @@ def test_403_uses_official_release_page_and_tag_assets(github_api, monkeypatch, 
     assets = Mock(status_code=200, text=f'''
         <li><a href="https://example.com/example/NanafeyAssistant/releases/download/{tag}/fake_full.7z">镜像</a></li>
         <li><a href="{releases}/download/v2026.11.17/old_full.7z">旧版</a></li>
-        <li><a href="{releases}/download/{tag}/March7thAssistant_full_android.apk">APK</a></li>
-        <li><a href="/example/NanafeyAssistant/releases/download/{tag}/March7thAssistant_full.7z">完整包</a>
+        <li><a href="{releases}/download/{tag}/NanafeyAssistant_full_android.apk">APK</a></li>
+        <li><a href="/example/NanafeyAssistant/releases/download/{tag}/NanafeyAssistant_full.7z">完整包</a>
             <clipboard-copy value="sha256:{'a' * 64}"></clipboard-copy></li>
         <li><a href="{releases}/download/{tag}/update.7z">更新包</a>
             <clipboard-copy value="sha256:{'b' * 64}"></clipboard-copy></li>
@@ -321,7 +321,7 @@ def test_403_uses_official_release_page_and_tag_assets(github_api, monkeypatch, 
     get.side_effect = [Mock(status_code=403), page, assets]
     result = version_check._check_github(prerelease, "v2026.11.17", full)
 
-    name = "March7thAssistant_full.7z" if full else "update.7z"
+    name = "NanafeyAssistant_full.7z" if full else "update.7z"
     assert result.version == tag
     assert result.html_url == f"{releases}/tag/{tag}"
     assert result.url == f"{releases}/download/{tag}/{name}"

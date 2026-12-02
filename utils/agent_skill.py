@@ -27,7 +27,7 @@ SKILL_NAME = "nanafey-assistant"
 BUNDLED_SKILL_DIR = Path("assets", "agent", "skills", SKILL_NAME)
 
 # 副本里的标记文件：记录写入它的小助手版本与当时的内容摘要
-STAMP_NAME = ".m7a-skill.json"
+STAMP_NAME = ".nanafey-skill.json"
 
 # 相对用户主目录的技能目录。多数 AI 助手是 ~/.<名称>/skills，用通配覆盖，新的 AI 助手不用改代码；
 # 范围宽也不会误改别的内容：只有内容是小助手发布过的副本才会被替换

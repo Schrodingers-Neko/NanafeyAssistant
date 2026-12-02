@@ -33,21 +33,21 @@ class TestParseReleaseBody:
     def test_removes_hidden_block(self):
         body = (
             "前言\n"
-            "<!-- m7a:hide -->\n"
+            "<!-- nanafey:hide -->\n"
             "[推广内容](https://example.com)\n"
-            "<!-- /m7a:hide -->\n"
+            "<!-- /nanafey:hide -->\n"
             "后记"
         )
         result = _parse_release_body(body)
         assert "推广内容" not in result
-        assert "m7a:hide" not in result
+        assert "nanafey:hide" not in result
         assert "前言" in result
         assert "后记" in result
 
     def test_removes_multiple_hidden_blocks(self):
         body = (
-            "A\n<!-- m7a:hide -->\n隐藏一\n<!-- /m7a:hide -->\n"
-            "B\n<!-- m7a:hide -->\n隐藏二\n<!-- /m7a:hide -->\nC"
+            "A\n<!-- nanafey:hide -->\n隐藏一\n<!-- /nanafey:hide -->\n"
+            "B\n<!-- nanafey:hide -->\n隐藏二\n<!-- /nanafey:hide -->\nC"
         )
         result = _parse_release_body(body)
         assert "隐藏" not in result
@@ -56,22 +56,22 @@ class TestParseReleaseBody:
         assert "C" in result
 
     def test_hidden_block_tolerates_whitespace_variants(self):
-        body = "<!--m7a:hide-->隐藏<!--/m7a:hide-->"
+        body = "<!--nanafey:hide-->隐藏<!--/nanafey:hide-->"
         assert "隐藏" not in _parse_release_body(body)
 
     def test_hidden_block_glued_to_previous_line(self):
         # build.py 的双兼容布局：开头标记紧贴上一行行尾
-        body = "- [文档](https://x)<!-- m7a:hide -->\n\n[推广](https://example.com)\n<!-- /m7a:hide -->"
+        body = "- [文档](https://x)<!-- nanafey:hide -->\n\n[推广](https://example.com)\n<!-- /nanafey:hide -->"
         result = _parse_release_body(body)
         assert "推广" not in result
-        assert "m7a:hide" not in result
+        assert "nanafey:hide" not in result
         assert "[文档](https://x)" in result
 
     def test_removes_mirror_link_inside_hidden_block(self):
         body = (
-            "<!-- m7a:hide -->\r\n"
+            "<!-- nanafey:hide -->\r\n"
             "[Mirror酱CDK下载](https://www.mirrorchyan.com/test)\r\n"
-            "<!-- /m7a:hide -->"
+            "<!-- /nanafey:hide -->"
         )
         result = _parse_release_body(body)
         assert "Mirror酱" not in result

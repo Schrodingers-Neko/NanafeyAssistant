@@ -16,28 +16,28 @@ Open [Releases](https://github.com/moesnow/March7thAssistant/releases/latest) an
 
 Download the full package named like `March7thAssistant_full.zip` or `March7thAssistant_full.7z`.
 
-> March7thAssistant integrates the third-party service [MirrorChyan](https://mirrorchyan.com/?source=m7a-tutorial).
+> March7thAssistant integrates the third-party service [MirrorChyan](https://mirrorchyan.com/?source=nanafey-tutorial).
 >
-> If downloads are slow in Mainland China, you can try [MirrorChyan high-speed download](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-tutorial).
+> If downloads are slow in Mainland China, you can try [MirrorChyan high-speed download](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-tutorial).
 
 After the download finishes, right-click the archive and choose “Extract All”, or use a third-party archive tool.
 
 The extracted directory should usually contain at least these files and folders:
 
-- `March7th Launcher.exe`
-- `March7th Assistant.exe`
-- `March7th Updater.exe`
+- `Nanafey Launcher.exe`
+- `Nanafey Assistant.exe`
+- `Nanafey Updater.exe`
 - `assets`
 - `libraries`
 - `3rdparty`
 
-Double-click `March7th Launcher.exe` to open the GUI and accept the disclaimer.
+Double-click `Nanafey Launcher.exe` to open the GUI and accept the disclaimer.
 
-If you need to work with Windows Task Scheduler, or you want to run the full workflow directly, you can also use `March7th Assistant.exe`.
+If you need to work with Windows Task Scheduler, or you want to run the full workflow directly, you can also use `Nanafey Assistant.exe`.
 
 ### Launch from Command Line
 
-`March7th Launcher.exe` supports command-line arguments, so you can open the GUI and start a specific task at the same time.
+`Nanafey Launcher.exe` supports command-line arguments, so you can open the GUI and start a specific task at the same time.
 
 When launching from a terminal on Windows, use PowerShell, Windows Terminal, or CMD with administrator privileges.
 
@@ -49,15 +49,15 @@ and it must be enabled in system settings before use. See: [Sudo for Windows](ht
 
 Common examples:
 
-`March7th Launcher.exe -h` (show help)
+`Nanafey Launcher.exe -h` (show help)
 
-`March7th Launcher.exe daily` (launch the GUI and start Daily Training)
+`Nanafey Launcher.exe daily` (launch the GUI and start Daily Training)
 
-`March7th Launcher.exe main -e` (exit automatically after the task finishes successfully)
+`Nanafey Launcher.exe main -e` (exit automatically after the task finishes successfully)
 
 Common task names include: `main` (full workflow), `routine` (Daily), `daily` (Daily Training), `power` (Spend Trailblaze Power), `currencywars` (Currency Wars), and more.
 
-If you know you want to run a task but forgot the exact task name, run `March7th Launcher.exe -l` to see the latest list.
+If you know you want to run a task but forgot the exact task name, run `Nanafey Launcher.exe -l` to see the latest list.
 
 > This program is a free open-source project. If you paid for it, request a refund immediately.
 >
@@ -225,7 +225,7 @@ This feature carries some risk and should only be used when you fully understand
 
 ## Update
 
-When a new version pop-up appears, click download. You can also click `Check for updates` at the bottom of the settings page, or manually double-click `March7th Updater.exe`.
+When a new version pop-up appears, click download. You can also click `Check for updates` at the bottom of the settings page, or manually double-click `Nanafey Updater.exe`.
 
 If you update manually, download the full package named like `March7thAssistant.zip` or `March7thAssistant.7z`,
 

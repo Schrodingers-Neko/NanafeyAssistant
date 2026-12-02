@@ -100,10 +100,10 @@ class TestMoRoundtrip:
         po.append(_make_entry("src2", {"ref": "", "plural": True}, "en_US", msgstr="one", plural_msgstr="many"))
         loc = tmp_path / "xx_XX" / "LC_MESSAGES"
         loc.mkdir(parents=True)
-        po.save(str(loc / "march7th.po"))
-        po.save_as_mofile(str(loc / "march7th.mo"))
+        po.save(str(loc / "nanafey.po"))
+        po.save_as_mofile(str(loc / "nanafey.mo"))
 
-        t = gettext.translation("march7th", str(tmp_path), languages=["xx_XX"])
+        t = gettext.translation("nanafey", str(tmp_path), languages=["xx_XX"])
         assert t.gettext("src1") == "dst1"
         assert t.ngettext("src2", "src2|plural", 1) == "one"
         assert t.ngettext("src2", "src2|plural", 5) == "many"

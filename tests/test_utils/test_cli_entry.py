@@ -92,15 +92,15 @@ class TestWorkerCommand:
     def test_frozen_mode_uses_assistant_exe(self, tmp_path, monkeypatch):
         (tmp_path / "Nanafey Assistant.exe").write_bytes(b"")
         monkeypatch.setattr(sys, "frozen", True, raising=False)
-        monkeypatch.setattr(sys, "executable", str(tmp_path / "m7a.exe"))
+        monkeypatch.setattr(sys, "executable", str(tmp_path / "nanafey.exe"))
         cmd = cli_entry.worker_command(["power"], "20261030-000001-aaaa")
         assert cmd[0] == str(tmp_path / "Nanafey Assistant.exe")
         assert cmd[1:] == ["power", "--run-id", "20261030-000001-aaaa", "--non-interactive"]
 
     def test_frozen_mode_falls_back_to_self(self, tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "frozen", True, raising=False)
-        monkeypatch.setattr(sys, "executable", str(tmp_path / "m7a.exe"))
-        assert cli_entry.worker_command(["power"], "20261030-000001-aaaa")[0] == str(tmp_path / "m7a.exe")
+        monkeypatch.setattr(sys, "executable", str(tmp_path / "nanafey.exe"))
+        assert cli_entry.worker_command(["power"], "20261030-000001-aaaa")[0] == str(tmp_path / "nanafey.exe")
 
 
 class TestRunTaskElevated:
@@ -195,7 +195,7 @@ class TestRunViaUacFreeTask:
 
     def test_launch_failure_does_not_fall_back_to_uac(self, workdir, task_on, monkeypatch):
         def broken(args, run_id, **kwargs):
-            raise uac_free.LaunchError("启动计划任务 March7thAssistantNoUAC 失败：任务被禁用。（0x80041326）")
+            raise uac_free.LaunchError("启动计划任务 NanafeyAssistantNoUAC 失败：任务被禁用。（0x80041326）")
 
         monkeypatch.setattr(uac_free, "launch", broken)
         out = io.StringIO()
@@ -343,14 +343,14 @@ class TestControl:
 
 @pytest.fixture(autouse=True)
 def isolated_install(tmp_path, monkeypatch):
-    monkeypatch.setenv("M7A_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("NANAFEY_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "local"))
     monkeypatch.delenv(paths.SESSION_ENV, raising=False)
 
 
 def _run_main(*args):
-    env = dict(os.environ, MARCH7TH_CONFIG_READONLY="1")
+    env = dict(os.environ, NANAFEY_CONFIG_READONLY="1")
     return subprocess.run([sys.executable, str(REPO / "main.py"), *args], capture_output=True, timeout=120, env=env)
 
 
@@ -376,8 +376,8 @@ sys.argv = [entry, *args]
 runpy.run_path(entry, run_name="__main__")
 """
     # 复现 Windows CI 重定向输出时的编码。
-    env = dict(os.environ, MARCH7TH_CONFIG_READONLY="1", PYTHONIOENCODING="cp1252")
-    env.pop("MARCH7TH_DESKTOP_TWIN", None)
+    env = dict(os.environ, NANAFEY_CONFIG_READONLY="1", PYTHONIOENCODING="cp1252")
+    env.pop("NANAFEY_DESKTOP_TWIN", None)
     return subprocess.run(
         [sys.executable, "-c", script, json.dumps(values), str(tmp_path), entry, *args],
         cwd=REPO, capture_output=True, timeout=30, env=env,
@@ -437,12 +437,12 @@ class TestReadOnlyCommands:
         )
         result = subprocess.run([sys.executable, "-c", code, lang, str(compiled_locales)], cwd=REPO,
                                 capture_output=True, timeout=120,
-                                env=dict(os.environ, MARCH7TH_CONFIG_READONLY="1"))
+                                env=dict(os.environ, NANAFEY_CONFIG_READONLY="1"))
         assert result.returncode == 0, result.stderr.decode("utf-8", "replace")
         tasks = json.loads(result.stdout)
         assert all(set(task) == {"id", "name"} for task in tasks)
         assert {"routine", "missing"} <= {task["id"] for task in tasks}
-        catalog = gettext.translation("march7th", compiled_locales, languages=[lang])
+        catalog = gettext.translation("nanafey", compiled_locales, languages=[lang])
         daily = next(task for task in tasks if task["id"] == "routine")
         assert daily["name"] == catalog.gettext(AVAILABLE_TASKS["routine"])
 
@@ -464,7 +464,7 @@ class TestReadOnlyCommands:
     def test_saved_accounts_in_readonly_queries(self, backend):
         from module.accounts.files import write_yaml
 
-        root = Path(os.environ["M7A_DATA_DIR"])
+        root = Path(os.environ["NANAFEY_DATA_DIR"])
         uid = "100000789"
         write_yaml(root / "config.yaml", {"control_backend": backend, "auto_set_game_path_enable": False})
         index = root / "accounts" / "accounts.yaml"
@@ -481,7 +481,7 @@ class TestReadOnlyCommands:
         assert not (root / "backup" / ".accounts.lock").exists()
 
     def test_status_json(self):
-        root = Path(os.environ["M7A_DATA_DIR"])
+        root = Path(os.environ["NANAFEY_DATA_DIR"])
         config = root / "config.yaml"
         before = config.read_bytes() if config.exists() else None
         result = _run_main("--status")
@@ -512,7 +512,7 @@ class TestReadOnlyCommands:
         """回归：入口转交的进程没拿到管理员权限时（如免 UAC 计划任务被改成不以最高权限运行），
         不能再转交一次，否则会不断重复启动自己"""
         run_id = runs.new_run_id()
-        runs_path = Path(os.environ["M7A_DATA_DIR"]) / "logs" / "runs"
+        runs_path = Path(os.environ["NANAFEY_DATA_DIR"]) / "logs" / "runs"
         try:
             result = _run_main("--workflow-name", "__不存在的流程__", "--run-id", run_id, "--non-interactive")
             assert result.returncode == runs.EXIT_ELEVATION_FAILED

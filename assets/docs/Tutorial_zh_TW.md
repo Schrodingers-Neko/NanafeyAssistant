@@ -18,7 +18,7 @@
 
 抽卡記錄按賬號分別儲存在 `userdata/gacha/<UID>.json`。使用自定義資料目錄時，位置是該目錄下的 `gacha/<UID>.json`。沿用舊佈局時，位置是程式目錄下的 `logs/gacha/<UID>.json`。首次開啟「抽卡記錄」會把原有的 `warp.json` 按 UID 整理，並在新記錄旁保留原檔案的 `.bak` 備份。舊檔案損壞或內容衝突時，頁面會提示原因，並提供開啟所在資料夾的按鈕。
 
-要單獨使用另一個數據目錄，可指定 `--data-dir "D:\M7A-data"` 或設定環境變數 `M7A_DATA_DIR`。明確指定的目錄會直接使用，舊資料可通過「從舊版資料夾匯入」複製過來。
+要單獨使用另一個數據目錄，可指定 `--data-dir "D:\M7A-data"` 或設定環境變數 `NANAFEY_DATA_DIR`。明確指定的目錄會直接使用，舊資料可通過「從舊版資料夾匯入」複製過來。
 
 ## 下載安裝
 
@@ -26,22 +26,22 @@
 
 下載名稱類似 `March7thAssistant_full.zip` 或 `March7thAssistant_full.7z` 的完整包。
 
-> March7thAssistant 接入了第三方服務 [Mirror醬](https://mirrorchyan.com/?source=m7a-tutorial)。
+> March7thAssistant 接入了第三方服務 [Mirror醬](https://mirrorchyan.com/?source=nanafey-tutorial)。
 >
-> 如果中國大陸下載緩慢，可以嘗試 [點我前往 Mirror醬 高速下載](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-tutorial)。
+> 如果中國大陸下載緩慢，可以嘗試 [點我前往 Mirror醬 高速下載](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-tutorial)。
 
 下載完成後，右鍵選擇 “全部解壓縮” 或使用 [第三方壓縮軟體](https://yasuo.360.cn/) 解壓。
 
 解壓後的目錄中通常至少包含以下檔案（夾）：
 
-- `March7th Launcher.exe`
-- `March7th Assistant.exe`
-- `March7th Updater.exe`
+- `Nanafey Launcher.exe`
+- `Nanafey Assistant.exe`
+- `Nanafey Updater.exe`
 - `assets`
 - `libraries`
 - `3rdparty`
 
-雙擊 `March7th Launcher.exe` 開啟圖形介面，並同意《免責宣告》。
+雙擊 `Nanafey Launcher.exe` 開啟圖形介面，並同意《免責宣告》。
 
 ### 首次配置嚮導
 
@@ -57,9 +57,9 @@
 
 ### 命令列啟動
 
-如果你需要配合系統任務計劃程式定時執行，或希望直接執行完整執行，也可以使用 `March7th Assistant.exe`。
+如果你需要配合系統任務計劃程式定時執行，或希望直接執行完整執行，也可以使用 `Nanafey Assistant.exe`。
 
-`March7th Launcher.exe` 支援命令列引數，可以在啟動圖形介面的同時自動開始指定任務。
+`Nanafey Launcher.exe` 支援命令列引數，可以在啟動圖形介面的同時自動開始指定任務。
 
 通過終端執行時，請使用 `管理員模式` 開啟的 PowerShell、Windows Terminal 或 CMD；
 
@@ -71,15 +71,15 @@
 
 常用示例：
 
-March7th Launcher.exe -h （檢視幫助）
+Nanafey Launcher.exe -h （檢視幫助）
 
-March7th Launcher.exe daily （啟動圖形介面並執行每日實訓）
+Nanafey Launcher.exe daily （啟動圖形介面並執行每日實訓）
 
-March7th Launcher.exe main -e （任務正常完成後自動退出程式）
+Nanafey Launcher.exe main -e （任務正常完成後自動退出程式）
 
 常見任務名稱包括：`main`（完整執行）、`routine`（日常）、`daily`（每日實訓）、`power`（清體力）、`currencywars`（貨幣戰爭）等。
 
-如果你只記得要執行某個任務，但忘了引數名，直接執行 `March7th Launcher.exe -l` 檢視最新列表即可。
+如果你只記得要執行某個任務，但忘了引數名，直接執行 `Nanafey Launcher.exe -l` 檢視最新列表即可。
 
 > 此程式為免費開源專案，如果你付了錢請立刻退款。
 >
@@ -213,7 +213,7 @@ Epic 版請選擇對應的 `StarRail.exe`，展開 `遊戲路徑` 並將 `遊戲
 - `啟用自動配置遊戲路徑`：會嘗試從快捷方式、官方啟動器或正在執行的遊戲程序中自動識別路徑。
 - `優先使用後臺截圖`：預設建議開啟，可以減少懸浮窗、覆蓋層等對截圖識別的干擾。
 - `在使用者登入時啟動`：登入 Windows 後自動啟動（由計劃任務靜默提權，啟動時不會彈出 UAC 提示）；點選「配置」可以選擇啟動後是否開啟圖形介面、是否最小化到托盤以及自動執行的任務（不開啟圖形介面時會彈出命令列視窗執行所選任務，與手動執行命令列版一致）。如果想完全無人值守，通常還需要你自己配置系統自動登入。舊版本首次使用請點選「升級到新版」清理舊的計劃任務。
-- `免 UAC 執行`：開啟後，AI 助手或指令碼通過 `m7a.exe` 執行任務時不再彈出 UAC 確認視窗，適合人不在電腦前、讓 AI 助手遠端執行任務（由計劃任務以管理員許可權啟動）。開啟前會彈窗說明風險：這臺電腦上以你的賬戶執行的其他程式也能借助小助手獲得管理員許可權，建議只在自己的電腦上、並且信任所用的 AI 助手時開啟。更新小助手後不用重新開啟，移動安裝目錄後需要重新開啟。詳見 [AI 助手](/assets/docs/Agent.md)。
+- `免 UAC 執行`：開啟後，AI 助手或指令碼通過 `nanafey.exe` 執行任務時不再彈出 UAC 確認視窗，適合人不在電腦前、讓 AI 助手遠端執行任務（由計劃任務以管理員許可權啟動）。開啟前會彈窗說明風險：這臺電腦上以你的賬戶執行的其他程式也能借助小助手獲得管理員許可權，建議只在自己的電腦上、並且信任所用的 AI 助手時開啟。更新小助手後不用重新開啟，移動安裝目錄後需要重新開啟。詳見 [AI 助手](/assets/docs/Agent.md)。
 
 關於 `OCR 加速模式`：建議先保持 `自動`。各模式說明如下：
 
@@ -290,7 +290,7 @@ Epic 版請選擇對應的 `StarRail.exe`，展開 `遊戲路徑` 並將 `遊戲
 
 ## 更新
 
-出現新版本彈窗後，點選下載即可；你也可以在「設定 → 關於」點選 `檢查更新`，或者手動雙擊 `March7th Updater.exe`。
+出現新版本彈窗後，點選下載即可；你也可以在「設定 → 關於」點選 `檢查更新`，或者手動雙擊 `Nanafey Updater.exe`。
 
 如果你手動更新，請下載名稱類似 `March7thAssistant.zip` 或 `March7thAssistant.7z` 的完整包，
 

@@ -27,7 +27,7 @@ def parse_args():
         prog='Nanafey Assistant',
         description='Nanafey 小助手 - 崩坏：因缘精灵启动器与助手 (CLI)',
         epilog='运行自定义流程: Nanafey Assistant.exe --workflow-name "流程名称"\n'
-               '脚本与 AI Agent 请使用不需要管理员权限的 m7a.exe（参数相同），说明见 assets/agent/skills/nanafey-assistant/SKILL.md\n'
+               '脚本与 AI Agent 请使用不需要管理员权限的 nanafey.exe（参数相同），说明见 assets/agent/skills/nanafey-assistant/SKILL.md\n'
                '退出码: 0 成功 / 1 失败 / 2 参数错误 / 3 需先在图形界面完成首次使用确认 / '
                '4 已有任务在运行 / 5 未获得管理员权限 / 6 任务被停止',
         add_help=False,
@@ -156,12 +156,12 @@ def parse_args():
 
     # AI 助手里已安装的 Skill 副本跟随小助手更新（仅打包版；不输出内容，不影响下面查询类命令的结果）
     from utils.agent_skill import sync_installed_skills
-    if not paths.readonly_role() and not os.environ.get("MARCH7TH_DESKTOP_TWIN"):
+    if not paths.readonly_role() and not os.environ.get("NANAFEY_DESKTOP_TWIN"):
         sync_installed_skills()
 
-    # 查询类命令只读配置：可能由未提权的 m7a.exe 调用，安装目录不一定可写
+    # 查询类命令只读配置：可能由未提权的 nanafey.exe 调用，安装目录不一定可写
     if args.list or args.list_workflows:
-        os.environ["MARCH7TH_CONFIG_READONLY"] = "1"
+        os.environ["NANAFEY_CONFIG_READONLY"] = "1"
 
     # 处理 --version 参数
     if args.version:
@@ -249,7 +249,7 @@ from module.accounts.runtime import configure_worker
 configure_worker("workflow" if args.workflow_name else args.task or "main", args.account)
 
 desktop_twin_context = None
-if sys.platform == "win32" and os.environ.get("MARCH7TH_DESKTOP_TWIN"):
+if sys.platform == "win32" and os.environ.get("NANAFEY_DESKTOP_TWIN"):
     from utils.desktop_twin import SessionContext
 
     try:
@@ -264,9 +264,9 @@ if sys.platform == "win32" and os.environ.get("MARCH7TH_DESKTOP_TWIN"):
 
 # 仅本次运行生效的覆盖项：写入当前进程的环境变量，复用配置模块的环境变量覆盖机制，不改动 config.yaml
 if args.non_interactive:
-    os.environ["MARCH7TH_NON_INTERACTIVE"] = "1"
+    os.environ["NANAFEY_NON_INTERACTIVE"] = "1"
 if args.after_finish:
-    os.environ["MARCH7TH_AFTER_FINISH"] = args.after_finish
+    os.environ["NANAFEY_AFTER_FINISH"] = args.after_finish
 
 
 import atexit
@@ -279,7 +279,7 @@ if sys.platform == 'win32':
     if requires_admin and not is_user_admin():
         from unittest.mock import patch
 
-        with patch.dict(os.environ, {"MARCH7TH_CONFIG_READONLY": "1"}):
+        with patch.dict(os.environ, {"NANAFEY_CONFIG_READONLY": "1"}):
             from module.config import cfg
             from module.config.platform import InvalidGameConnection, get_control_backend, get_ui_profile
 
@@ -292,7 +292,7 @@ if sys.platform == 'win32':
             requires_admin = False  # 由运行记录入口报告无效配置，无需提权。
     # 带 --run-id 的是入口转交出来的管理员进程：即使没拿到管理员权限也不能再转交一次，否则会不断重复启动自己
     if requires_admin and not is_user_admin() and not args.run_id:
-        # 未提权（终端、脚本或 AI Agent 通过 m7a.exe 调用，或源码运行）：把任务交给管理员进程执行，
+        # 未提权（终端、脚本或 AI Agent 通过 nanafey.exe 调用，或源码运行）：把任务交给管理员进程执行，
         # 同时在当前终端跟随输出，结束后返回任务的真实退出码
         from utils.cli_entry import run_task_elevated
         sys.exit(run_task_elevated(sys.argv[1:], json_output=args.json, detach=args.detach))
@@ -318,7 +318,7 @@ def _run_invoker():
     if is_docker_started():
         return "docker"
     if args.run_id:
-        return "entry"  # 由未提权的入口（m7a.exe / 源码 main.py）转交给管理员进程
+        return "entry"  # 由未提权的入口（nanafey.exe / 源码 main.py）转交给管理员进程
     if is_non_interactive():
         return "non_interactive"
     return "cli"
@@ -334,7 +334,7 @@ run_session = RunSession.begin(
     invoker=_run_invoker(),
     retry_step=args.retry_step,
     trigger=('startup' if args.startup_task else 'scheduled' if args.scheduled else 'manual' if is_gui_started()
-             else 'ai' if os.getenv('M7A_RUN_TRIGGER') == 'ai' else None),
+             else 'ai' if os.getenv('NANAFEY_RUN_TRIGGER') == 'ai' else None),
     version=read_version(),
 )
 if args.page_task:
@@ -376,7 +376,7 @@ except InvalidGameConnection as error:
 from module.accounts.runtime import AccountError, begin_account_run
 
 try:
-    if args.account == "all" or os.getenv("M7A_ROTATION_PARENT"):
+    if args.account == "all" or os.getenv("NANAFEY_ROTATION_PARENT"):
         from module.accounts.rotation import join_parent, rotate
         if args.account == "all":
             rotation_code = rotate(run_session, cfg, args)
@@ -407,7 +407,7 @@ except (KeyboardInterrupt, Exception) as error:
 
 from module.logger import log
 import logging
-logging.getLogger("March7thAssistant").addHandler(run_session.error_log_handler())
+logging.getLogger("NanafeyAssistant").addHandler(run_session.error_log_handler())
 from module.notification import notif
 from module.telemetry import telemetry
 from module.notification.notification import NotificationLevel
@@ -610,7 +610,7 @@ def run_sub_task(action, task_override=None):
 
 
 def run_notify_action():
-    notif.notify(content=cfg.notify_template['TestMessage'], image="./assets/screenshot/March7th.png", level=NotificationLevel.ALL)
+    notif.notify(content=cfg.notify_template['TestMessage'], image="./assets/screenshot/Nanafey.png", level=NotificationLevel.ALL)
     pause_always()
     sys.exit(0)
 
@@ -668,7 +668,7 @@ def _run_action(action=None, no_run_immediately=False, workflow_name=None, workf
     touch = get_ui_profile(cfg).name == "touch_720"
     backend = get_control_backend(cfg)
     first_run()
-    # 启动暂停控制器（仅在 GUI 注入了 MARCH7TH_CONTROL_FILE 时生效，其余场景惰性关闭）
+    # 启动暂停控制器（仅在 GUI 注入了 NANAFEY_CONTROL_FILE 时生效，其余场景惰性关闭）
     pause_ctl.start()
     telemetry.track_startup(backend)
 

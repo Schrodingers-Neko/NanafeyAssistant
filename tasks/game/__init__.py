@@ -207,7 +207,7 @@ def stop(detect_loop=False, *, success=True):
 
     from utils.runs import effective_after_finish
     action = effective_after_finish(cfg.after_finish)
-    child = bool(os.getenv("M7A_ROTATION_PARENT"))
+    child = bool(os.getenv("NANAFEY_ROTATION_PARENT"))
     if detect_loop and action == "Loop":
         if cfg.play_audio and not child:
             play_finish_audio()

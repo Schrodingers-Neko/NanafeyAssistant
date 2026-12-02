@@ -20,9 +20,9 @@ from module.hna import GAME_EXE
 from .runtime import AccountError, ROTATABLE, require_supported
 from .store import AccountStore
 
-PARENT_ENV = "M7A_ROTATION_PARENT"
-JOB_ENV = "M7A_ROTATION_JOB"
-CANCEL_ENV = "M7A_ROTATION_CANCEL"
+PARENT_ENV = "NANAFEY_ROTATION_PARENT"
+JOB_ENV = "NANAFEY_ROTATION_JOB"
+CANCEL_ENV = "NANAFEY_ROTATION_CANCEL"
 GRACE = 8.0
 
 
@@ -177,11 +177,11 @@ def _run_child(
             PARENT_ENV: session.run_id,
             JOB_ENV: job.name,
             CANCEL_ENV: cancel,
-            "M7A_ROTATION_MERGE": "1" if session.record["rotation"]["merge"] else "0",
+            "NANAFEY_ROTATION_MERGE": "1" if session.record["rotation"]["merge"] else "0",
             CONTROL_FILE_ENV: control,
-            "MARCH7TH_NO_RUN_IMMEDIATELY": "0",
+            "NANAFEY_NO_RUN_IMMEDIATELY": "0",
             "PYTHONUNBUFFERED": "1",
-            "MARCH7TH_NON_INTERACTIVE": "1",
+            "NANAFEY_NON_INTERACTIVE": "1",
         }
         process = spawn(
             worker_command(command, child_id),

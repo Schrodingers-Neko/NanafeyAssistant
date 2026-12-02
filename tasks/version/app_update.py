@@ -19,10 +19,10 @@ from utils.runs import EXIT_FAILED
 def start_minimized_to_tray() -> bool:
     """是否应以最小化到托盘方式重启主程序。
 
-    GUI 处于托盘最小化状态时，会通过环境变量 MARCH7TH_START_MINIMIZED_TO_TRAY
+    GUI 处于托盘最小化状态时，会通过环境变量 NANAFEY_START_MINIMIZED_TO_TRAY
     告知任务子进程，以便更新完成后恢复最小化到托盘状态。
     """
-    return os.environ.get("MARCH7TH_START_MINIMIZED_TO_TRAY", "").lower() in ("1", "true")
+    return os.environ.get("NANAFEY_START_MINIMIZED_TO_TRAY", "").lower() in ("1", "true")
 
 
 def start():

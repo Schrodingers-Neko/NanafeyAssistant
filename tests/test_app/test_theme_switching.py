@@ -38,7 +38,7 @@ def test_startup_restores_saved_theme_or_defaults_to_system(startup_theme, windo
     assert isDarkTheme() is expected_dark
     assert window.settingInterface.themeCard.comboBox.currentData() == preference
     assert window.titleBar.iconLabel.pixmap().toImage() == QIcon(
-        './assets/logo/March7th.ico').pixmap(window.titleBar.iconLabel.size()).toImage()
+        './assets/logo/Nanafey.ico').pixmap(window.titleBar.iconLabel.size()).toImage()
 
 
 def test_standalone_theme_card_saves_and_applies_regular_themes(qtbot, monkeypatch):
@@ -83,7 +83,7 @@ def test_theme_preferences_follow_system_only_in_auto_without_icon_refresh(windo
         check_theme_change.applyTheme(window, Theme.LIGHT if expected_dark else Theme.DARK)
         assert isDarkTheme() is (not expected_dark if mode == 'auto' else expected_dark)
     refresh_icon.assert_not_called()
-    assert window.windowIcon().pixmap(32, 32).toImage() == QIcon('./assets/logo/March7th.ico').pixmap(32, 32).toImage()
+    assert window.windowIcon().pixmap(32, 32).toImage() == QIcon('./assets/logo/Nanafey.ico').pixmap(32, 32).toImage()
 
 
 def test_fixed_themes_stop_qt_following_the_system_color_scheme(window, monkeypatch):
@@ -267,6 +267,6 @@ def test_overview_mascot_and_window_icon_follow_regular_themes(window):
         assert page.greeting.mascot.pose() == Mascot.TYPING
         assert not page.greeting.mascot._pixmap.isNull()
         assert page.greeting.mascot._pixmap.hasAlphaChannel()
-        icon = QIcon('./assets/logo/March7th.ico')
+        icon = QIcon('./assets/logo/Nanafey.ico')
         assert window.windowIcon().pixmap(32, 32).toImage() == icon.pixmap(32, 32).toImage()
         assert window.titleBar.iconLabel.pixmap().toImage() == icon.pixmap(window.titleBar.iconLabel.size()).toImage()

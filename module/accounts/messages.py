@@ -45,7 +45,7 @@ def _inbox(run_id):
 
 
 def collect(notif, record, content, image, level):
-    if not record.get("parent_run_id") or os.getenv("M7A_ROTATION_MERGE") != "1":
+    if not record.get("parent_run_id") or os.getenv("NANAFEY_ROTATION_MERGE") != "1":
         return False
     run_id = record["run_id"]
     try:

@@ -21,7 +21,7 @@ def save_reading(config, key, value):
         from module.accounts.errors import AccountError
         if isinstance(error, AccountError):
             raise
-        logging.getLogger("March7thAssistant").warning("无法保存总览读数 %s，本次任务继续", key, exc_info=True)
+        logging.getLogger("NanafeyAssistant").warning("无法保存总览读数 %s，本次任务继续", key, exc_info=True)
 
 
 def power_now(reading, now):

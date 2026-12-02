@@ -144,7 +144,7 @@ scheduled_run_time: "04:00" # 旧配置：单一定时运行时间（仅用于�
 # - name: 任务显示名称
 # - time: 运行时间，HH:mm（24小时制）
 # - weekdays: 执行星期，1 表示周一，7 表示周日；省略时默认每天，例如 [1, 3, 5]
-# - program: 程序路径，填写 'self' 表示启动程序自身（即 March7th Assistant）
+# - program: 程序路径，填写 'self' 表示启动程序自身（即 Nanafey 小助手）
 # - args: 启动参数（可选），当 program 为 'self' 时填写任务ID（如 main/daily）
 # - timeout: 超时（秒），0 表示不启用
 # - notify: 是否在任务完成后推送通知（布尔值，true/false）
@@ -284,8 +284,8 @@ notify_serverchan3_sendkey: "" # Server酱·3 版的 SendKey。
 # 推荐 iOS 用户使用，直接在 App Store 下载安装
 notify_bark_enable: false # 是否启用 Bark 通知。true 开启，false 关闭。
 notify_bark_key: ""
-notify_bark_group: "March7thAssistant" # 可选参数，Bark 通知的分组名。
-notify_bark_icon: "https://cdn.jsdelivr.net/gh/moesnow/March7thAssistant@main/assets/screenshot/March7th.png" # 可选参数，Bark 通知的图标 URL。
+notify_bark_group: "NanafeyAssistant" # 可选参数，Bark 通知的分组名。
+notify_bark_icon: "https://cdn.jsdelivr.net/gh/Schrodingers-Neko/NanafeyAssistant@main/assets/screenshot/Nanafey.png" # 可选参数，Bark 通知的图标 URL。
 notify_bark_isarchive: "1" # 可选参数，Bark 通知是否归档。
 notify_bark_sound: "" # 可选参数
 notify_bark_url: "" # 可选参数，通知点击后跳转的 URL。

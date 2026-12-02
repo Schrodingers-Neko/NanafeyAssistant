@@ -272,7 +272,7 @@ class DesktopTwinDialog(QDialog):
         self.setWindowFlag(Qt.WindowType.WindowMinMaxButtonsHint)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setObjectName("desktopTwinDialog")
-        self.setWindowIcon(QIcon("./assets/logo/March7th.ico"))
+        self.setWindowIcon(QIcon("./assets/logo/Nanafey.ico"))
         self._log = log_page
         self._check_ready = check_ready
         self._lease = None
@@ -324,7 +324,7 @@ class DesktopTwinDialog(QDialog):
         self._docs_button.setIcon(FIF.HELP)
         self._credentials_button = PushButton(FIF.FINGERPRINT, "", self._footerBar)
         self._connect_button = PrimaryPushButton(self._footerBar)
-        self._assistant_button = PushButton(QIcon("./assets/logo/March7th.ico"), "", self._footerBar)
+        self._assistant_button = PushButton(QIcon("./assets/logo/Nanafey.ico"), "", self._footerBar)
         self._mute_button = PushButton(self._footerBar)
         self._mute_button.setCheckable(True)
         self._hide_button = PushButton(FIF.HIDE, "", self._footerBar)

@@ -43,9 +43,9 @@ def test_gui_startup_config_role(tmp_path, startup_args, readonly, expected_read
     for name in ("example.yaml", "config.yaml"):
         (tmp_path / name).write_text("game_launch_method: direct\n", encoding="utf-8")
     env = os.environ.copy()
-    env.pop("MARCH7TH_CONFIG_READONLY", None)
+    env.pop("NANAFEY_CONFIG_READONLY", None)
     if readonly is not None:
-        env["MARCH7TH_CONFIG_READONLY"] = readonly
+        env["NANAFEY_CONFIG_READONLY"] = readonly
     script = """
 import builtins
 import json

@@ -362,9 +362,9 @@ def elide_descriptions(card):
     if isinstance(own, QLabel) and own not in labels:
         labels.append(own)
     for label in labels:
-        if label.property("m7aElide"):
+        if label.property("nanafeyElide"):
             continue
-        label.setProperty("m7aElide", True)
+        label.setProperty("nanafeyElide", True)
         _ElideDescription(label)
 
 

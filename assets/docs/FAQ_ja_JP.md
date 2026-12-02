@@ -6,7 +6,7 @@
 
 ### Q: アシスタントの更新がいつも失敗する、またはダウンロード速度が遅いです。どうすればいいですか？
 
-A: March7thAssistant は、オープンソース向け有償配信サービスの [Mirror酱](https://mirrorchyan.com/?source=m7a-faq) を利用しています。
+A: March7thAssistant は、オープンソース向け有償配信サービスの [Mirror酱](https://mirrorchyan.com/?source=nanafey-faq) を利用しています。
 
 更新確認 API は無料ですが、実際の高速ダウンロードは有料サービスです。
 
@@ -16,7 +16,7 @@ CDK を購入して入力していれば、自分のネットワーク環境に�
 
 同じ CDK は MAA など、Mirror酱 を使っている他のプロジェクトでも利用できます。
 
-[Mirror酱 高速ダウンロードはこちら](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-faq)
+[Mirror酱 高速ダウンロードはこちら](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-faq)
 
 ### Q: 起動が遅い / 実行ファイルが見つからない / 2147942402 エラーが出る / アンチウイルスに毎回削除されます。どうすればいいですか？
 
@@ -94,7 +94,7 @@ DirectML GPU 加速でクラッシュや認識不良が出る場合も、まず 
 
 A: この種の症状は、まとめて切り分けできます。
 
-`March7th Launcher.exe` や他の実行ファイルをダブルクリックした直後にターミナルが点滅して消えたり、GUI がまったく開かなかったりする場合は、
+`Nanafey Launcher.exe` や他の実行ファイルをダブルクリックした直後にターミナルが点滅して消えたり、GUI がまったく開かなかったりする場合は、
 
 ターミナルから直接起動して実際のエラーメッセージを見る方が確実です。
 
@@ -105,13 +105,13 @@ A: この種の症状は、まとめて切り分けできます。
 PowerShell:
 
 ```powershell
-& '.\March7th Launcher.exe' -S
+& '.\Nanafey Launcher.exe' -S
 ```
 
 CMD:
 
 ```cmd
-"March7th Launcher.exe" -S
+"Nanafey Launcher.exe" -S
 ```
 
 システムが [Sudo for Windows](https://learn.microsoft.com/zh-cn/windows/advanced-settings/sudo/) に対応しているなら、`sudo` を使っても構いません。

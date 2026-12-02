@@ -840,7 +840,7 @@ def test_host_window_explains_why_pages_are_disabled(main_window):
 def test_twin_title_bar_marks_the_child_assistant(main_window, monkeypatch):
     from app.components.pill_label import PillLabel
 
-    monkeypatch.setenv("MARCH7TH_DESKTOP_TWIN", "2 200 1 1")
+    monkeypatch.setenv("NANAFEY_DESKTOP_TWIN", "2 200 1 1")
     window = main_window()
     badges = window.titleBar.findChildren(PillLabel)
     assert len(badges) == 1 and badges[0].isVisible()

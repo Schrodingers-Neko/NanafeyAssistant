@@ -7,7 +7,7 @@ from module.update.update_engine import UpdateEngine, UpdateError
 from utils import paths
 
 
-@pytest.mark.parametrize("package", ["update", "March7thAssistant_full"])
+@pytest.mark.parametrize("package", ["update", "NanafeyAssistant_full"])
 def test_package_preserves_data_through_cover_and_cleanup(tmp_path, monkeypatch, package):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(paths, "_layout", paths.select(tmp_path))

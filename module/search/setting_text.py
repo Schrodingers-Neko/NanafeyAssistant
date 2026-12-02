@@ -58,7 +58,7 @@ DESCRIPTIONS = {
     'refresh_hour': '用于判断游戏每日刷新及任务状态，默认凌晨四点',
     'start_game_timeout': '启动游戏超时时间（分）',
     'telemetry_enable': '帮助开发者了解程序使用情况，改进功能',
-    'uacFreeCard': '开启后，AI 助手或脚本通过 m7a.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务',
+    'uacFreeCard': '开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务',
     'update_download_proxy': '更新下载代理，留空则使用系统代理',
     'update_full_enable': '更新将包含依赖组件，建议保持开启。若关闭此选项，需自行手动更新依赖组件，可能会导致出现不可预期的错误。',
     'use_background_screenshot': '默认开启，可以避免悬浮窗等干扰',

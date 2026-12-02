@@ -30,7 +30,7 @@ from . import (
     placeholders,
 )
 
-PO_DOMAIN = "march7th"
+PO_DOMAIN = "nanafey"
 
 # 原文含汉字（用于识别"目标语言直接沿用英文"的占位译文）
 CJK_RE = re.compile(r"[\u3400-\u9fff]")
@@ -61,7 +61,7 @@ def nplurals_of(lang: str) -> int:
 
 def base_metadata(lang: str, is_pot: bool = False) -> dict:
     meta = {
-        "Project-Id-Version": "march7th",
+        "Project-Id-Version": "nanafey",
         "Report-Msgid-Bugs-To": "",
         "POT-Creation-Date": "2026-09-24 00:00+0800",
         "PO-Revision-Date": "2026-09-24 00:00+0800",
@@ -309,7 +309,7 @@ def check_po(strict: set[str]) -> tuple[list[str], list[str]]:
     try:
         pot = _read_po(pot_path())
     except Exception as exc:
-        errors.append(f"march7th.pot 缺失或不可解析（{exc}）")
+        errors.append(f"nanafey.pot 缺失或不可解析（{exc}）")
         return errors, warnings
     pot_keys = po_keyset(pot)
     template = _index(pot)

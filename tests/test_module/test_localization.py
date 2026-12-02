@@ -41,9 +41,9 @@ def _build(tmp_path, lang, entries=None, plurals=None, contexts=None, nplurals=2
         po.append(polib.POEntry(msgid=k, msgstr=v, msgctxt=ctx))
     d = tmp_path / lang / "LC_MESSAGES"
     d.mkdir(parents=True, exist_ok=True)
-    po.save(str(d / "march7th.po"))
-    po.save_as_mofile(str(d / "march7th.mo"))
-    return gettext.translation("march7th", str(tmp_path), languages=[lang])
+    po.save(str(d / "nanafey.po"))
+    po.save_as_mofile(str(d / "nanafey.mo"))
+    return gettext.translation("nanafey", str(tmp_path), languages=[lang])
 
 
 @pytest.fixture()
@@ -218,10 +218,10 @@ class TestLoadLanguage:
         po.metadata = {"Language": lang, "Content-Type": "text/plain; charset=UTF-8"}
         for k, v in entries.items():
             po.append(polib.POEntry(msgid=k, msgstr=v))
-        po.save(str(d / "march7th.po"))
-        os.utime(d / "march7th.po", (po_mtime, po_mtime))
+        po.save(str(d / "nanafey.po"))
+        os.utime(d / "nanafey.po", (po_mtime, po_mtime))
         if mo_mtime is not None:
-            os.utime(d / "march7th.mo", (mo_mtime, mo_mtime))
+            os.utime(d / "nanafey.mo", (mo_mtime, mo_mtime))
 
     def _load(self, monkeypatch, tmp_path, lang):
         monkeypatch.setattr(loc, "_locale_dir", str(tmp_path))
@@ -243,7 +243,7 @@ class TestLoadLanguage:
     def test_notice_before_logger_is_written_once_logger_is_ready(self, tmp_path, monkeypatch, env):
         import sys
         _build(tmp_path, "xx_XX", entries={"s1": "tX"})
-        (tmp_path / "xx_XX" / "LC_MESSAGES" / "march7th.mo").unlink()
+        (tmp_path / "xx_XX" / "LC_MESSAGES" / "nanafey.mo").unlink()
         monkeypatch.delitem(sys.modules, "module.logger", raising=False)  # app.py：先加载语言，后导入日志
         self._load(monkeypatch, tmp_path, "xx_XX")
         assert tr("s1") == "tX"
@@ -266,7 +266,7 @@ class TestLoadLanguage:
 
     def test_source_run_reads_po_when_mo_missing(self, tmp_path, monkeypatch, env):
         _build(tmp_path, "xx_XX", entries={"s1": "tX"})
-        (tmp_path / "xx_XX" / "LC_MESSAGES" / "march7th.mo").unlink()
+        (tmp_path / "xx_XX" / "LC_MESSAGES" / "nanafey.mo").unlink()
         self._load(monkeypatch, tmp_path, "xx_XX")
         assert tr("s1") == "tX"
 
@@ -293,7 +293,7 @@ class TestLoadLanguage:
     def test_frozen_build_never_reads_po(self, tmp_path, monkeypatch, env):
         import sys
         _build(tmp_path, "xx_XX", entries={"s1": "tX"})
-        (tmp_path / "xx_XX" / "LC_MESSAGES" / "march7th.mo").unlink()
+        (tmp_path / "xx_XX" / "LC_MESSAGES" / "nanafey.mo").unlink()
         monkeypatch.setattr(sys, "frozen", True, raising=False)
         self._load(monkeypatch, tmp_path, "xx_XX")
         assert tr("s1") == "s1"

@@ -23,9 +23,9 @@ A, B = "100000789", "100000456"
 @pytest.fixture
 def setup(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "_layout", paths.select(tmp_path, tmp_path))
-    monkeypatch.delenv("MARCH7TH_CONTROL_FILE", raising=False)
-    monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
-    monkeypatch.delenv("MARCH7TH_DESKTOP_TWIN", raising=False)
+    monkeypatch.delenv("NANAFEY_CONTROL_FILE", raising=False)
+    monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
+    monkeypatch.delenv("NANAFEY_DESKTOP_TWIN", raising=False)
     monkeypatch.setattr(runs, "_current_session", None)
     s = AccountStore(role="ui")
     write_yaml(
@@ -200,7 +200,7 @@ def test_notification_prefix_spool_and_failure_level(setup, monkeypatch):
     n.notify("第一条")
     assert target.send.call_args.args[:2] == ("测试标题", "【虚构甲】第一条")
     session.record["parent_run_id"] = runs.new_run_id()
-    monkeypatch.setenv("M7A_ROTATION_MERGE", "1")
+    monkeypatch.setenv("NANAFEY_ROTATION_MERGE", "1")
     n.start_batch()
     n.notify("已产生的消息")
     target.send.assert_called_once()
@@ -332,7 +332,7 @@ raise SystemExit(code)
 
 
 def real_children(monkeypatch, tmp_path, mode):
-    monkeypatch.setenv("M7A_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("NANAFEY_DATA_DIR", str(tmp_path))
     monkeypatch.setenv(paths.SESSION_ENV, "")
     monkeypatch.setattr(rotation, "worker_command",
                         lambda command, run_id: [sys.executable, "-B", "-c", CHILD, mode, run_id])
@@ -397,7 +397,7 @@ def test_stored_images_are_bounded_and_single_delivery(setup, monkeypatch):
     from io import BytesIO
 
     store, config, args, session = setup
-    monkeypatch.setenv("M7A_ROTATION_MERGE", "1")
+    monkeypatch.setenv("NANAFEY_ROTATION_MERGE", "1")
     session.record["parent_run_id"] = runs.new_run_id()
     n = Mock(image_enable=True)
     n._process_image.return_value = BytesIO(b"x" * (messages.IMAGE_BYTES + 1))
@@ -486,7 +486,7 @@ finally:
         timeout=30,
         capture_output=True,
         encoding="utf-8",
-        env={**os.environ, "M7A_DATA_DIR": str(root), "M7A_SESSION_LAYOUT": ""},
+        env={**os.environ, "NANAFEY_DATA_DIR": str(root), "NANAFEY_SESSION_LAYOUT": ""},
     )
     assert result.returncode == (1 if expected_reason == "account_mismatch" else 2), result.stderr
     record = json.loads(result.stdout.splitlines()[-1])
@@ -519,7 +519,7 @@ def test_account_error_notification_uses_selected_name_and_child_inbox(setup, mo
     error = AccountError("account_no_login", "没有检测到登录")
     messages.notify_account_error(session, B, error, notifier=n)
     assert target.send.call_args.args[1] == "【虚构乙】没有检测到登录"
-    monkeypatch.setenv("M7A_ROTATION_MERGE", "1")
+    monkeypatch.setenv("NANAFEY_ROTATION_MERGE", "1")
     session.update_record(parent_run_id=runs.new_run_id(), account={"uid": B, "name": "虚构乙"})
     messages.notify_account_error(session, B, error, notifier=n)
     assert messages._inbox(session.run_id)["error"] and target.send.call_count == 1
@@ -553,5 +553,5 @@ runpy.run_path("main.py", run_name="__main__")
 """
     result = subprocess.run([sys.executable, "-B", "-c", worker], capture_output=True, text=True, encoding="utf-8",
                             timeout=30, cwd=Path(__file__).resolve().parents[2],
-                            env={**os.environ, "M7A_DATA_DIR": str(root), "M7A_SESSION_LAYOUT": ""})
+                            env={**os.environ, "NANAFEY_DATA_DIR": str(root), "NANAFEY_SESSION_LAYOUT": ""})
     assert result.returncode == 0 and "verified-rotation-timeout" in result.stdout

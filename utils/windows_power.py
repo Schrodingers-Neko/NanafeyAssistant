@@ -49,7 +49,7 @@ class WindowsSystemPowerRequest:
             return
         try:
             api = _kernel32()
-            context = _ReasonContext(_CONTEXT_VERSION, _SIMPLE_STRING, _Reason(simple="三月七助手正在执行游戏任务"))
+            context = _ReasonContext(_CONTEXT_VERSION, _SIMPLE_STRING, _Reason(simple="Nanafey 小助手正在执行游戏任务"))
             handle = api.PowerCreateRequest(ctypes.byref(context))
             if handle in (None, _INVALID_HANDLE):
                 raise ctypes.WinError(ctypes.get_last_error())

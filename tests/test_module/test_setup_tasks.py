@@ -16,8 +16,8 @@ def test_untouched_uses_original_values_for_every_registered_key(monkeypatch):
     config = Config.__new__(Config)
     config._account_defaults = defaults
     config.config = deepcopy(defaults)
-    monkeypatch.setenv("MARCH7TH_AFTER_FINISH", "Shutdown")
-    monkeypatch.setenv("MARCH7TH_DESKTOP_TWIN", "1")
+    monkeypatch.setenv("NANAFEY_AFTER_FINISH", "Shutdown")
+    monkeypatch.setenv("NANAFEY_DESKTOP_TWIN", "1")
     assert state.untouched(config)
     for item in SETTINGS:
         for key in item.keys:

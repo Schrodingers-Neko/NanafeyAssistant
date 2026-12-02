@@ -1,4 +1,4 @@
-"""向导左侧：标题、五个步骤和 Q 版三月七。"""
+"""向导左侧：标题、五个步骤和 Q 版小人。"""
 from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPainterPath, QPixmap
 from PySide6.QtWidgets import QAbstractButton, QVBoxLayout, QWidget

@@ -34,7 +34,7 @@ def _failure(error):
 
 def check(config, row, store, actual):
     """任务开始前先确认能切过去。没登录过、但保存了账号密码时，交给客户端的登录页。"""
-    if os.getenv("MARCH7TH_DESKTOP_TWIN"):
+    if os.getenv("NANAFEY_DESKTOP_TWIN"):
         raise AccountError("account_unsupported", "桌面分身里不能切换账号", 2)
     try:
         snapshots.check(store, row["uid"], config.game_path)
@@ -109,7 +109,7 @@ def renew(config):
         or not layer.runtime
         or layer.renewed
         or layer.verify_identity is None
-        or os.getenv("MARCH7TH_DESKTOP_TWIN")
+        or os.getenv("NANAFEY_DESKTOP_TWIN")
     ):
         return False
     layer.renewed = True
@@ -118,5 +118,5 @@ def renew(config):
         return snapshots.renew(layer.store, layer.uid, config.game_path)
     except Exception as error:
         # 快照只影响下一次切号，不能让已经完成的任务失败。
-        logging.getLogger("March7thAssistant").warning(f"登录快照没有更新，保留原来的快照：{error}")
+        logging.getLogger("NanafeyAssistant").warning(f"登录快照没有更新，保留原来的快照：{error}")
         return False

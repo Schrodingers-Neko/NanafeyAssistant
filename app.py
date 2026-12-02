@@ -89,14 +89,14 @@ def parse_args():
 
     # 旧更新器可能传入只读角色；操作入口在加载配置前清除，查询入口保留。
     if not args.list:
-        os.environ.pop("MARCH7TH_CONFIG_READONLY", None)
+        os.environ.pop("NANAFEY_CONFIG_READONLY", None)
 
     # 处理 --list 参数
     if args.list:
         from utils.data_migration import initialize
         # 初始化先识别继承的只读角色。普通启动仍遵循平台的首次迁移策略。
         initialize(override=args.data_dir, session=args.data_session)
-        os.environ["MARCH7TH_CONFIG_READONLY"] = "1"
+        os.environ["NANAFEY_CONFIG_READONLY"] = "1"
         from module.localization import load_language
         from utils.tasks import task_display_names, tasks_for_listing
 
@@ -119,7 +119,7 @@ def parse_args():
 args = parse_args()
 
 _desktop_twin_context = None
-os.environ.pop("MARCH7TH_DESKTOP_TWIN", None)
+os.environ.pop("NANAFEY_DESKTOP_TWIN", None)
 if args.desktop_twin_session:
     from utils.desktop_twin import SESSION_ENV, SessionContext
 
@@ -372,7 +372,7 @@ if __name__ == "__main__":
             bind_desktop(cfg, AccountStore(role="observer" if in_desktop_twin() else "ui"))
         except (OSError, ValueError) as error:
             import logging
-            logging.getLogger("March7thAssistant").warning("账号设置暂时无法读取（%s）", type(error).__name__)
+            logging.getLogger("NanafeyAssistant").warning("账号设置暂时无法读取（%s）", type(error).__name__)
 
     from app.main_window import MainWindow
     w = MainWindow(

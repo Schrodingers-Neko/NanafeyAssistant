@@ -126,10 +126,10 @@ class TestContextCatalog:
         (locales / "zh_CN" / "LC_MESSAGES").mkdir(parents=True)
         monkeypatch.setattr(po_mod, "LOCALE_DIR", locales)
         monkeypatch.setattr(po_mod, "LOCALES", ["zh_CN"])
-        monkeypatch.setattr(po_mod, "pot_path", lambda: locales / "march7th.pot")
+        monkeypatch.setattr(po_mod, "pot_path", lambda: locales / "nanafey.pot")
         monkeypatch.setattr(
             po_mod, "po_path",
-            lambda lang: locales / lang / "LC_MESSAGES" / "march7th.po",
+            lambda lang: locales / lang / "LC_MESSAGES" / "nanafey.po",
         )
         monkeypatch.setattr(
             po_mod, "source_entries",
@@ -211,8 +211,8 @@ class TestPrune:
         (locales / "zh_CN" / "LC_MESSAGES").mkdir(parents=True)
         monkeypatch.setattr(po_mod, "LOCALE_DIR", locales)
         monkeypatch.setattr(po_mod, "LOCALES", ["zh_CN"])
-        monkeypatch.setattr(po_mod, "pot_path", lambda: locales / "march7th.pot")
-        monkeypatch.setattr(po_mod, "po_path", lambda lang: locales / lang / "LC_MESSAGES" / "march7th.po")
+        monkeypatch.setattr(po_mod, "pot_path", lambda: locales / "nanafey.pot")
+        monkeypatch.setattr(po_mod, "po_path", lambda lang: locales / lang / "LC_MESSAGES" / "nanafey.po")
         monkeypatch.setattr(i18n, "LOCALES", ["zh_CN"])
         monkeypatch.setattr(i18n, "LEGACY_WHITELIST_PATH", tmp_path / "legacy_keys.txt")
 
@@ -278,8 +278,8 @@ class TestStrictRules:
             (locales / lang / "LC_MESSAGES").mkdir(parents=True, exist_ok=True)
         monkeypatch.setattr(po_mod, "LOCALE_DIR", locales)
         monkeypatch.setattr(po_mod, "LOCALES", list(langs))
-        monkeypatch.setattr(po_mod, "pot_path", lambda: locales / "march7th.pot")
-        monkeypatch.setattr(po_mod, "po_path", lambda lang: locales / lang / "LC_MESSAGES" / "march7th.po")
+        monkeypatch.setattr(po_mod, "pot_path", lambda: locales / "nanafey.pot")
+        monkeypatch.setattr(po_mod, "po_path", lambda lang: locales / lang / "LC_MESSAGES" / "nanafey.po")
         monkeypatch.setattr(po_mod, "source_entries", lambda: source)
 
         pot = polib.POFile()
@@ -364,7 +364,7 @@ class TestStrictRules:
 
         monkeypatch.setattr(polib.POFile, "save_as_mofile", fail_after_write)
         assert cli.main(args) == 1
-        assert "[en_US] march7th.po 编译失败（disk full）" in capsys.readouterr().err
+        assert "[en_US] nanafey.po 编译失败（disk full）" in capsys.readouterr().err
         assert path.read_bytes() == previous
 
     @pytest.mark.parametrize("fault", ["missing", "syntax", "write", "unreadable", "wrong_translation", "tempdir"])
@@ -403,7 +403,7 @@ class TestStrictRules:
         if fault != "tempdir":
             assert "[ja_JP]" not in message
         if fault in {"missing", "syntax"}:
-            assert "march7th.po 缺失或不可解析" in message
+            assert "nanafey.po 缺失或不可解析" in message
         elif fault == "wrong_translation":
             assert "gettext 读取的条目或译文与 .po 不一致" in message
         else:

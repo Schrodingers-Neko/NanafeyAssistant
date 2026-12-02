@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: march7th\n"
+"Project-Id-Version: nanafey\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-24 00:00+0800\n"
 "PO-Revision-Date: 2026-09-24 00:00+0800\n"
@@ -621,217 +621,217 @@ msgstr ""
 msgid "登录后显示头像和昵称，并按 UID 找到你的角色"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:181
+#: app/accounts/passport_dialog.py:154
 msgid "重新获取二维码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:217
+#: app/accounts/passport_dialog.py:190
 msgid "正在获取二维码…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:227
+#: app/accounts/passport_dialog.py:200
 msgid "无法获取二维码：{error}"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:232
+#: app/accounts/passport_dialog.py:205
 msgid "请用米游社 App 扫码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:249
+#: app/accounts/passport_dialog.py:222
 msgid "查询扫码状态失败：{error}"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:253
+#: app/accounts/passport_dialog.py:226
 msgid "已扫码，请在手机上确认登录"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:260
+#: app/accounts/passport_dialog.py:233
 msgid "二维码已过期"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:289
+#: app/accounts/passport_dialog.py:262
 msgid "用绑定米游社的中国大陆手机号接收验证码登录。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:293
+#: app/accounts/passport_dialog.py:266
 msgid "手机号"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:305
+#: app/accounts/passport_dialog.py:278
 msgid "短信验证码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:312
+#: app/accounts/passport_dialog.py:285
 msgid "重新打开验证页面"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:345
+#: app/accounts/passport_dialog.py:318
 msgid "重新发送（{seconds} 秒）"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:346
+#: app/accounts/passport_dialog.py:319
 msgid "获取验证码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:346
+#: app/accounts/passport_dialog.py:319
 msgid "重新发送"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:368
+#: app/accounts/passport_dialog.py:341
 msgid "需要人机验证，但没能读取验证信息，请稍后重试"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:373
+#: app/accounts/passport_dialog.py:346
 msgid "已在浏览器中打开人机验证，完成后会自动继续"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:381
+#: app/accounts/passport_dialog.py:354
 msgid "人机验证没有完成，可以重试"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:386
+#: app/accounts/passport_dialog.py:359
 msgid "请输入 11 位手机号"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:389
+#: app/accounts/passport_dialog.py:362
 msgid "正在发送验证码…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:404
+#: app/accounts/passport_dialog.py:377
 msgid "验证码已发送，请查看短信"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:411
+#: app/accounts/passport_dialog.py:384
 msgid "请先获取验证码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:414
+#: app/accounts/passport_dialog.py:387
 msgid "正在登录…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:428
+#: app/accounts/passport_dialog.py:401
 msgid "已登录，正在读取米游社资料…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:466
+#: app/accounts/passport_dialog.py:439
 msgid "用 HoYoverse 账号（邮箱或用户名）和密码登录。密码只用于这一次登录，不会保存。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:469
+#: app/accounts/passport_dialog.py:442
 msgid "邮箱或用户名"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:477
+#: app/accounts/passport_dialog.py:450
 msgid "或使用以下账号登录："
 msgstr ""
 
-#: app/accounts/passport_dialog.py:489
+#: app/accounts/passport_dialog.py:462
 msgid ""
 "这台电脑缺少 Microsoft Edge WebView2 运行时，暂时不能用 Google、Apple 等账号登录。可以先在 HoYoverse "
 "账号中心设置密码，再用密码登录。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:491
+#: app/accounts/passport_dialog.py:464
 msgid "当前版本不能用 Google、Apple 等账号登录。可以先在 HoYoverse 账号中心设置密码，再用密码登录。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:493
+#: app/accounts/passport_dialog.py:466
 msgid "打开账号中心"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:518
+#: app/accounts/passport_dialog.py:491
 msgid "邮箱验证码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:524
+#: app/accounts/passport_dialog.py:497
 msgid "返回"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:546
+#: app/accounts/passport_dialog.py:519
 msgid "国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现，在那之前只显示头像和昵称。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:557
+#: app/accounts/passport_dialog.py:530
 msgid "验证并登录"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:631
+#: app/accounts/passport_dialog.py:604
 msgid "已登录，正在读取 HoYoLAB 资料…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:642
+#: app/accounts/passport_dialog.py:615
 msgid "无法打开 {name} 登录窗口，请稍后重试"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:644
+#: app/accounts/passport_dialog.py:617
 msgid "已打开 {name} 登录窗口，请在窗口中完成登录…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:653
+#: app/accounts/passport_dialog.py:626
 msgid "登录窗口长时间没有完成，已自动关闭，可以重试"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:655
+#: app/accounts/passport_dialog.py:628
 msgid "无法打开登录窗口：Microsoft Edge WebView2 运行时缺失或无法启动。可以改用密码登录。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:657
+#: app/accounts/passport_dialog.py:630
 msgid "登录窗口没有返回登录结果，可以重试"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:659
+#: app/accounts/passport_dialog.py:632
 msgid "已关闭 {name} 登录窗口"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:663
+#: app/accounts/passport_dialog.py:636
 msgid "正在读取邮箱验证…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:675
+#: app/accounts/passport_dialog.py:648
 msgid "HoYoverse 需要确认是你本人在新设备上登录。验证码会发到 {email}。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:676
+#: app/accounts/passport_dialog.py:649
 msgid "账号绑定的邮箱"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:679
+#: app/accounts/passport_dialog.py:652
 msgid "验证码已发送，请查看邮箱"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:687
+#: app/accounts/passport_dialog.py:660
 msgid "正在发送邮箱验证码…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:706
+#: app/accounts/passport_dialog.py:679
 msgid "正在验证…"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:741
+#: app/accounts/passport_dialog.py:714
 msgid "登录米游社 / HoYoLAB"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:743
+#: app/accounts/passport_dialog.py:716
 msgid "登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:747
+#: app/accounts/passport_dialog.py:720
 msgid "米游社（国服）"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:748
+#: app/accounts/passport_dialog.py:721
 msgid "HoYoLAB（国际服）"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:750
+#: app/accounts/passport_dialog.py:723
 msgid "扫码"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:820
+#: app/accounts/passport_dialog.py:793
 msgid "无法保存登录：{error}"
 msgstr ""
 
-#: app/accounts/passport_dialog.py:821
+#: app/accounts/passport_dialog.py:794
 msgid "关闭"
 msgstr ""
 
@@ -1550,7 +1550,7 @@ msgstr ""
 
 #: app/card/uac_free_setting_card.py:52
 msgid ""
-"开启后，AI 助手或脚本通过 m7a.exe 运行任务时，不会再弹出“你要允许此应用对你的设备进行更改吗？”的确认窗口。你不在电脑前时，也能让 AI 助手帮你远程运行任务。\n"
+"开启后，AI 助手或脚本通过 nanafey.exe 运行任务时，不会再弹出“你要允许此应用对你的设备进行更改吗？”的确认窗口。你不在电脑前时，也能让 AI 助手帮你远程运行任务。\n"
 "\n"
 "这个确认窗口原本是 Windows 的一道安全防线，开启前请了解：\n"
 "\n"
@@ -2206,55 +2206,55 @@ msgstr ""
 msgid "检查游戏文件是否缺失或损坏，并从官方服务器修复"
 msgstr ""
 
-#: app/content/game_monitor.py:101
+#: app/content/game_monitor.py:88
 msgid "游戏没有出现"
 msgstr ""
 
-#: app/content/game_monitor.py:101
+#: app/content/game_monitor.py:88
 msgid "在启动超时时间内没有发现游戏进程，可以再试一次"
 msgstr ""
 
-#: app/content/game_monitor.py:188
+#: app/content/game_monitor.py:171
 msgid "没能结束游戏"
 msgstr ""
 
-#: app/content/game_monitor.py:188
+#: app/content/game_monitor.py:171
 msgid "请手动关闭游戏"
 msgstr ""
 
-#: app/content/game_monitor.py:227
+#: app/content/game_monitor.py:210
 msgid "HNAUnlocker 已应用到游戏"
 msgstr ""
 
-#: app/content/game_monitor.py:233
+#: app/content/game_monitor.py:216
 msgid "需要更新 HNAUnlocker"
 msgstr ""
 
-#: app/content/game_monitor.py:234
+#: app/content/game_monitor.py:217
 msgid "附加到已打开的游戏需要 HNAUnlocker 0.5.0 或以上，可在「设置 → 游戏与启动」中更新"
 msgstr ""
 
-#: app/content/game_monitor.py:238
+#: app/content/game_monitor.py:221
 msgid "未安装 HNAUnlocker"
 msgstr ""
 
-#: app/content/game_monitor.py:238
+#: app/content/game_monitor.py:221
 msgid "可在「设置 → 游戏与启动」中安装"
 msgstr ""
 
-#: app/content/game_monitor.py:242
+#: app/content/game_monitor.py:225
 msgid "HNAUnlocker 未能应用到游戏"
 msgstr ""
 
-#: app/content/game_monitor.py:243
+#: app/content/game_monitor.py:226
 msgid "原因：{reason}"
 msgstr ""
 
-#: app/content/game_monitor.py:243
+#: app/content/game_monitor.py:226
 msgid "未知"
 msgstr ""
 
-#: app/content/game_monitor.py:244
+#: app/content/game_monitor.py:227
 msgid "可以稍后在主页再试，或重新通过助手启动游戏"
 msgstr ""
 
@@ -2763,7 +2763,7 @@ msgid "免 UAC 运行"
 msgstr ""
 
 #: app/content/settings/advanced.py:63
-msgid "开启后，AI 助手或脚本通过 m7a.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"
+msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"
 msgstr ""
 
 #: app/content/settings/advanced.py:68
@@ -3891,7 +3891,7 @@ msgid "游戏正式上线后提供"
 msgstr ""
 
 #: app/gacha/placeholder.py:55
-msgid "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法像星穹铁道那样从游戏更新记录。"
+msgid "测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法从游戏更新记录。"
 msgstr ""
 
 #: app/gacha/placeholder.py:56
@@ -7533,7 +7533,7 @@ msgstr ""
 msgid "条件"
 msgstr ""
 
-#: tasks/game/__init__.py:160
+#: tasks/game/__init__.py:158
 msgid "启动游戏失败"
 msgstr ""
 
@@ -7859,10 +7859,6 @@ msgstr ""
 msgid "抽卡记录备份校验失败：{path}"
 msgstr ""
 
-#: module/search/terms.py:7
-msgid "ADB"
-msgstr ""
-
 #: module/channel_catalog.py:95
 msgid "Bark"
 msgstr ""
@@ -8133,14 +8129,6 @@ msgstr ""
 
 #: app/content/settings_state.py:65
 msgid "主题切换由主窗口管理"
-msgstr ""
-
-#: module/search/terms.py:7
-msgid "云·星穹铁道"
-msgstr ""
-
-#: module/search/terms.py:7
-msgid "云游戏"
 msgstr ""
 
 #: module/settings_registry.py:161
@@ -8755,10 +8743,6 @@ msgstr ""
 msgid "子进程意外退出"
 msgstr ""
 
-#: module/search/terms.py:7
-msgid "安卓设备"
-msgstr ""
-
 #: module/hna/setup.py:53
 msgid "安装在开始前被取消"
 msgstr ""
@@ -9215,10 +9199,6 @@ msgstr ""
 msgid "检查版本，访问项目主页和社区。"
 msgstr ""
 
-#: module/search/terms.py:7
-msgid "模拟器"
-msgstr ""
-
 #: module/accounts/status.py:15
 msgid "正在运行"
 msgstr ""
@@ -9647,7 +9627,7 @@ msgstr ""
 msgid "资讯"
 msgstr ""
 
-#: module/search/terms.py:7
+#: module/settings_registry.py:165
 msgid "跃迁"
 msgstr ""
 

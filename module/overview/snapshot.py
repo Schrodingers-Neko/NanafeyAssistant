@@ -99,7 +99,7 @@ def build_snapshot(config, *, now=None, live=None, history_reader=read_history, 
         try:
             return get()
         except Exception:
-            logging.getLogger("March7thAssistant").warning("总览无法读取 %s", key, exc_info=True)
+            logging.getLogger("NanafeyAssistant").warning("总览无法读取 %s", key, exc_info=True)
             unavailable.append(key)
             return fallback
 

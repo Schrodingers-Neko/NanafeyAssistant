@@ -146,7 +146,7 @@ def test_second_plan_of_the_same_minute_is_logged_once(schedule_runtime, schedul
 def test_desktop_twin_update_schedule_cannot_stop_active_task(schedule_runtime, schedule_clock, monkeypatch):
     from utils.tasks import supported_tasks
 
-    monkeypatch.setenv('MARCH7TH_DESKTOP_TWIN', '1')
+    monkeypatch.setenv('NANAFEY_DESKTOP_TWIN', '1')
     blocked = scheduled_task(args='app_update', kill_processes=['game.exe'])
     schedule_runtime.settings.update(scheduled_tasks=[blocked], scheduled_on_conflict='stop')
     schedule_runtime.process = SimpleNamespace(state=lambda: QProcess.Running)

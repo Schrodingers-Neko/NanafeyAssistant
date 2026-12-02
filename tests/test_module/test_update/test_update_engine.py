@@ -75,15 +75,15 @@ class TestLaunchApplicationEnvironment:
     @pytest.mark.parametrize("minimized", [False, True])
     def test_launch_environment(self, monkeypatch, readonly, fallback, minimized):
         if readonly is None:
-            monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
+            monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
         else:
-            monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", readonly)
+            monkeypatch.setenv("NANAFEY_CONFIG_READONLY", readonly)
         qt_keys = ("QT_PLUGIN_PATH", "QT_QPA_PLATFORM_PLUGIN_PATH",
                    "QML2_IMPORT_PATH", "QT_QPA_FONTDIR")
         for key in qt_keys:
             monkeypatch.setenv(key, "updater-qt-path")
-        monkeypatch.setenv("MARCH7TH_START_MINIMIZED_TO_TRAY", "1")
-        monkeypatch.setenv("M7A_SESSION_LAYOUT", "previous process")
+        monkeypatch.setenv("NANAFEY_START_MINIMIZED_TO_TRAY", "1")
+        monkeypatch.setenv("NANAFEY_SESSION_LAYOUT", "previous process")
         original_env = os.environ.copy()
         engine = self._engine()
         effects = [OSError("detached launch failed"), Mock()] if fallback else None
@@ -92,12 +92,12 @@ class TestLaunchApplicationEnvironment:
 
         assert popen.call_count == (2 if fallback else 1)
         expected_env = original_env.copy()
-        for key in (*qt_keys, "MARCH7TH_CONFIG_READONLY", "M7A_SESSION_LAYOUT"):
+        for key in (*qt_keys, "NANAFEY_CONFIG_READONLY", "NANAFEY_SESSION_LAYOUT"):
             expected_env.pop(key, None)
         expected_env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
         for call in popen.call_args_list:
             env = call.kwargs["env"]
-            assert env.get("MARCH7TH_CONFIG_READONLY") is None
+            assert env.get("NANAFEY_CONFIG_READONLY") is None
             assert env == expected_env
             assert call.kwargs["close_fds"] is True
             expected_command = [os.path.abspath("./Nanafey Launcher.exe")]
@@ -107,7 +107,7 @@ class TestLaunchApplicationEnvironment:
         assert dict(os.environ) == original_env
 
     def test_cleanup_keeps_readonly_after_launch(self, tmp_path, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", "1")
+        monkeypatch.setenv("NANAFEY_CONFIG_READONLY", "1")
         backup = tmp_path / "Nanafey Updater.old.exe"
         backup.touch()
         engine = self._engine()
@@ -117,15 +117,15 @@ class TestLaunchApplicationEnvironment:
             engine.launch_application()
         assert popen.call_count == 2
         application, cleanup = popen.call_args_list
-        assert application.kwargs["env"].get("MARCH7TH_CONFIG_READONLY") is None
-        assert cleanup.kwargs["env"]["MARCH7TH_CONFIG_READONLY"] == "1"
+        assert application.kwargs["env"].get("NANAFEY_CONFIG_READONLY") is None
+        assert cleanup.kwargs["env"]["NANAFEY_CONFIG_READONLY"] == "1"
         assert cleanup.args[0] == ["updater", "--mode", "cleanup-backup"]
-        assert os.environ["MARCH7TH_CONFIG_READONLY"] == "1"
+        assert os.environ["NANAFEY_CONFIG_READONLY"] == "1"
 
     @pytest.mark.parametrize("application", [False, True])
     def test_child_config_persistence(self, tmp_path, monkeypatch, application):
         """Real child process: application writes disk, observer changes memory only."""
-        monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", "1")
+        monkeypatch.setenv("NANAFEY_CONFIG_READONLY", "1")
         env = build_independent_process_env()
         if application:
             with patch("module.update.update_engine.subprocess.Popen") as popen:

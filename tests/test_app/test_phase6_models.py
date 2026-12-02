@@ -338,7 +338,7 @@ def test_account_list_keeps_other_rows_when_snapshot_date_is_unusable(host):
 
 @pytest.mark.parametrize(("platform", "environment", "backend"), [
     ("darwin", {}, "local"), ("linux", {}, "local"),
-    ("linux", {"MARCH7TH_DOCKER_STARTED": "1"}, "cloud"),
+    ("linux", {"NANAFEY_DOCKER_STARTED": "1"}, "cloud"),
     ("linux", {"TERMUX_VERSION": "test"}, "adb"),
 ])
 def test_unsupported_host_keeps_single_account_behavior(

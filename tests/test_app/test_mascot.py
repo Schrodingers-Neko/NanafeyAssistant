@@ -16,7 +16,7 @@ def test_all_assets():
     names = {p.stem for p in directory.glob("*.webp")}
     readme = (directory / "README.md").read_text(encoding="utf-8")
     assert names == {m.value for m in Mascot} == set(POSES.values()) == set(re.findall(r"(chibi_\w+)\.webp", readme))
-    assert len(names) == 16
+    assert len(names) == 15
     assert b"webp" in [bytes(fmt) for fmt in QImageReader.supportedImageFormats()]
     assert sum(p.stat().st_size for p in directory.glob("*.webp")) < 1_200_000
     for pose in Mascot:

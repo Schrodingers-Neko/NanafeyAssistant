@@ -58,7 +58,7 @@ class TestTaskAction:
     def test_frozen_mode_runs_assistant_exe(self, tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "frozen", True, raising=False)
         monkeypatch.setattr(sys, "executable", str(tmp_path / "Nanafey Launcher.exe"))
-        # 图形界面（Launcher）与 m7a.exe 在同一目录，得到同一个管理员进程
+        # 图形界面（Launcher）与 nanafey.exe 在同一目录，得到同一个管理员进程
         assert uac_free.task_action() == (str(tmp_path / "Nanafey Assistant.exe"), uac_free.ARGS_PLACEHOLDER)
 
 

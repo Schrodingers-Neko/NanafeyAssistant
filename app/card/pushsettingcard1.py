@@ -208,7 +208,7 @@ class PushSettingCardMirrorchyan(SettingCard):
             )
 
     def __onclicked2(self):
-        QDesktopServices.openUrl(QUrl("https://mirrorchyan.com/?source=m7a-app"))
+        QDesktopServices.openUrl(QUrl("https://mirrorchyan.com/?source=nanafey-app"))
 
     def __onclicked3(self):
         QDesktopServices.openUrl(QUrl("https://pd.qq.com/g/MirrorChyan"))

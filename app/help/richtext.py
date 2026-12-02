@@ -217,7 +217,7 @@ class RichText(QWidget):
             # Qt 按这个格式的字体摆放居中的行内图片，必须和正文同一字体，基线才算得准。
             fmt.setFont(body_font, QTextCharFormat.FontPropertiesInheritanceBehavior.FontPropertiesSpecifiedOnly)
             key = self._anchor(fmt, span, color=False)
-            name = f"m7a-pill:{key}"
+            name = f"nanafey-pill:{key}"
             self._pills[key] = (name, text, kind, width, height)
             doc.addResource(IMAGE_RESOURCE, QUrl(name), self._pillImage(text, kind, width, height, False))
             fmt.setName(name)
@@ -227,7 +227,7 @@ class RichText(QWidget):
             fmt.setProperty(P_TEXT, text)
             cursor.insertImage(fmt)
         elif isinstance(span, Status):
-            name = f"m7a-status:{span.value}"
+            name = f"nanafey-status:{span.value}"
             if doc.resource(IMAGE_RESOURCE, QUrl(name)) is None:
                 doc.addResource(IMAGE_RESOURCE, QUrl(name), self._statusImage(span.value))
             fmt = QTextImageFormat()

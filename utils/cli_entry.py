@@ -1,7 +1,7 @@
 # coding:utf-8
 """命令行入口中无需管理员权限的部分：状态查询、跟随运行输出、发送控制指令，以及提权运行任务。
 
-供 main.py（源码运行）与 m7a.exe（打包后的非提权命令行入口）共用。
+供 main.py（源码运行）与 nanafey.exe（打包后的非提权命令行入口）共用。
 
 Nanafey Assistant.exe 在清单里要求管理员权限，未提权的终端、脚本或 AI Agent 无法直接运行它；
 即使通过 UAC 启动，任务也在新开的控制台窗口里执行，调用方既看不到输出，也拿不到退出码。
@@ -50,9 +50,9 @@ _SKILL_PATH = os.path.join("assets", "agent", "skills", "nanafey-assistant", "SK
 
 
 def _say(out, message):
-    """输出一行入口自身的提示（加 [m7a] 前缀，与任务输出区分）。"""
+    """输出一行入口自身的提示（加 [nanafey] 前缀，与任务输出区分）。"""
     try:
-        out.write(f"[m7a] {message}\n")
+        out.write(f"[nanafey] {message}\n")
         out.flush()
     except (OSError, ValueError):
         pass
@@ -120,7 +120,7 @@ def _dir_writable(path: str, *, probe: bool = True) -> bool:
             return True
         return os.access(path, os.W_OK | os.X_OK)
     try:
-        with tempfile.NamedTemporaryFile(dir=path, prefix=".m7a_write_test_", delete=True):
+        with tempfile.NamedTemporaryFile(dir=path, prefix=".nanafey_write_test_", delete=True):
             pass
         return True
     except OSError:
@@ -129,7 +129,7 @@ def _dir_writable(path: str, *, probe: bool = True) -> bool:
 
 def _entrypoints(install_dir: str) -> dict:
     if getattr(sys, "frozen", False):
-        names = {"gui": "Nanafey Launcher.exe", "cli": "Nanafey Assistant.exe", "agent_cli": "m7a.exe"}
+        names = {"gui": "Nanafey Launcher.exe", "cli": "Nanafey Assistant.exe", "agent_cli": "nanafey.exe"}
         return {key: os.path.join(install_dir, name) for key, name in names.items()
                 if os.path.exists(os.path.join(install_dir, name))}
     return {
@@ -152,7 +152,7 @@ def collect_status() -> dict:
     """汇总安装、配置与运行状态。只读：以只读方式加载配置，不写 config.yaml。"""
 
     observer = paths.readonly_role()
-    os.environ["MARCH7TH_CONFIG_READONLY"] = "1"
+    os.environ["NANAFEY_CONFIG_READONLY"] = "1"
     from module.config import cfg
     from module.config.platform import get_control_backend, get_ui_profile
     from utils import data_migration, uac_free

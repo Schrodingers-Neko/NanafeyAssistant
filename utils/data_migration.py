@@ -522,7 +522,7 @@ def _under_lock(old, new):
 def initialize(install=None, override=None, session=None):
     global result
     install = Path(install or os.getcwd()).absolute()
-    explicit = override or os.getenv("M7A_DATA_DIR")
+    explicit = override or os.getenv("NANAFEY_DATA_DIR")
     inherited = paths.inherited(install, session or os.getenv(paths.SESSION_ENV))
     if session and inherited and not override:
         explicit = str(inherited.root) if inherited.mode == "custom" else None
@@ -573,9 +573,9 @@ def initialize(install=None, override=None, session=None):
     paths._layout = chosen
     os.environ[paths.SESSION_ENV] = chosen.serialize()
     if chosen.mode == "custom":
-        os.environ["M7A_DATA_DIR"] = str(chosen.root)
+        os.environ["NANAFEY_DATA_DIR"] = str(chosen.root)
     elif session and inherited:
-        os.environ.pop("M7A_DATA_DIR", None)
+        os.environ.pop("NANAFEY_DATA_DIR", None)
     if result.get("reason"):
         logging.warning("数据目录：%s", result["reason"])
     return result

@@ -867,7 +867,7 @@ class RunController(QObject):
             env = QProcessEnvironment.systemEnvironment()
             env.insert("PYTHONUNBUFFERED", "1")
             # 与 _startTask 分支保持一致写 "true"（is_gui_started() 宽容接受 "true"/"1"）
-            env.insert("MARCH7TH_GUI_STARTED", "true")
+            env.insert("NANAFEY_GUI_STARTED", "true")
             # 支持暂停的目标（workflow）：注入暂停控制文件路径并清理陈旧状态
             if self._pause_supported:
                 self._injectPauseControlEnv(env)
@@ -1024,7 +1024,7 @@ class RunController(QObject):
         # 设置环境变量，继承系统环境变量并确保 Python 输出不缓冲
         env = QProcessEnvironment.systemEnvironment()
         env.insert("PYTHONUNBUFFERED", "1")
-        env.insert("MARCH7TH_GUI_STARTED", "true")  # 标记为图形界面启动
+        env.insert("NANAFEY_GUI_STARTED", "true")  # 标记为图形界面启动
         # 内置任务：注入暂停控制文件路径并清理陈旧状态，使 CLI 侧支持暂停/继续
         if self._pause_supported:
             self._injectPauseControlEnv(env)
@@ -1033,7 +1033,7 @@ class RunController(QObject):
         try:
             main_window = self.parent()
             if getattr(main_window, "is_minimized_to_tray", None) and main_window.is_minimized_to_tray():
-                env.insert("MARCH7TH_START_MINIMIZED_TO_TRAY", "1")
+                env.insert("NANAFEY_START_MINIMIZED_TO_TRAY", "1")
         except Exception:
             pass
         # 避免将当前进程的 Qt 环境变量传给子进程（会造成 "no qt platform plugin could be initialized" 错误）
@@ -1357,7 +1357,7 @@ class RunController(QObject):
         return str(command_or_task) in PAUSABLE_TASKS
 
     def _pauseControlPath(self):
-        """暂停指令文件路径（CLI 通过环境变量 MARCH7TH_CONTROL_FILE 读取同一路径）。"""
+        """暂停指令文件路径（CLI 通过环境变量 NANAFEY_CONTROL_FILE 读取同一路径）。"""
         name = f'pause-{os.getpid()}.json' if in_desktop_twin() else 'pause.json'
         return os.path.abspath(os.path.join(paths.cache_dir(), name))
 
@@ -1367,7 +1367,7 @@ class RunController(QObject):
             reset_files(self._pauseControlPath())
         except Exception:
             pass
-        env.insert("MARCH7TH_CONTROL_FILE", self._pauseControlPath())
+        env.insert("NANAFEY_CONTROL_FILE", self._pauseControlPath())
 
     def _updateOverlayHotkeyHint(self):
         """按当前任务是否支持暂停、是否已暂停，刷新悬浮窗快捷键提示。"""

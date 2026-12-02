@@ -83,7 +83,7 @@ class HitRow(QWidget):
 
 
 class EmptyState(QWidget):
-    """搜不到时：拿放大镜的三月七和「换个说法试试」。"""
+    """搜不到时：拿放大镜的 Q 版小人和「换个说法试试」。"""
 
     suggestionClicked = Signal(str)
     MASCOT_HEIGHT = 200

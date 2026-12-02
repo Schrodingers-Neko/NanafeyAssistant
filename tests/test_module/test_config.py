@@ -26,7 +26,7 @@ def test_effective_game_hotkey_keeps_manual_config(
 
     config = Config.__new__(Config)
     config.config = {"game_path": "StarRail.exe", "hotkey_map": "n", **settings}
-    monkeypatch.delenv("MARCH7TH_NO_RUN_IMMEDIATELY", raising=False)
+    monkeypatch.delenv("NANAFEY_NO_RUN_IMMEDIATELY", raising=False)
     monkeypatch.setattr(game_hotkeys, "sys", SimpleNamespace(platform=system))
     reader = MagicMock(return_value=detected)
     monkeypatch.setitem(sys.modules, "utils.registry.star_rail_setting", SimpleNamespace(read_game_hotkeys=reader))
@@ -46,48 +46,48 @@ class TestGetEnvOverride:
         assert value is None
 
     def test_env_not_set(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_NO_RUN_IMMEDIATELY", raising=False)
+        monkeypatch.delenv("NANAFEY_NO_RUN_IMMEDIATELY", raising=False)
         has_override, value = _get_env_override("no_run_immediately")
         assert has_override is False
         assert value is None
 
     def test_bool_true(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", "true")
+        monkeypatch.setenv("NANAFEY_NO_RUN_IMMEDIATELY", "true")
         has_override, value = _get_env_override("no_run_immediately")
         assert has_override is True
         assert value is True
 
     def test_bool_false(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", "false")
+        monkeypatch.setenv("NANAFEY_NO_RUN_IMMEDIATELY", "false")
         has_override, value = _get_env_override("no_run_immediately")
         assert has_override is True
         assert value is False
 
     def test_bool_1(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", "1")
+        monkeypatch.setenv("NANAFEY_NO_RUN_IMMEDIATELY", "1")
         has_override, value = _get_env_override("no_run_immediately")
         assert has_override is True
         assert value is True
 
     def test_string_passthrough(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_LOG_LEVEL", "debug")
+        monkeypatch.setenv("NANAFEY_LOG_LEVEL", "debug")
         has_override, value = _get_env_override("log_level")
         assert has_override is True
         assert value == "DEBUG"  # 转换函数会转大写
 
     def test_after_finish(self, monkeypatch):
-        monkeypatch.setenv("MARCH7TH_AFTER_FINISH", "Shutdown")
+        monkeypatch.setenv("NANAFEY_AFTER_FINISH", "Shutdown")
         has_override, value = _get_env_override("after_finish")
         assert has_override is True
         assert value == "Shutdown"
 
     @pytest.mark.parametrize("env_value, expected", [("true", True), ("1", True), ("false", False), ("0", False)])
     def test_no_run_immediately(self, monkeypatch, env_value, expected):
-        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", env_value)
+        monkeypatch.setenv("NANAFEY_NO_RUN_IMMEDIATELY", env_value)
         assert _get_env_override("no_run_immediately") == (True, expected)
 
     def test_no_run_immediately_unset(self, monkeypatch):
-        monkeypatch.delenv("MARCH7TH_NO_RUN_IMMEDIATELY", raising=False)
+        monkeypatch.delenv("NANAFEY_NO_RUN_IMMEDIATELY", raising=False)
         assert _get_env_override("no_run_immediately") == (False, None)
 
 
@@ -621,7 +621,7 @@ class TestPowerLoopMigration:
         from pathlib import Path
         from module.config.config import Config
 
-        monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
+        monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
         root = Path(__file__).resolve().parents[2]
         path = tmp_path / "config.yaml"
         text = f"loop_mode: {mode}\npower_limit: 160\nrefresh_hour: 5\nafter_finish: Loop\n"
@@ -652,7 +652,7 @@ class TestPowerLoopMigration:
         from pathlib import Path
         from module.config.config import Config
 
-        monkeypatch.setenv("MARCH7TH_CONFIG_READONLY", "1")
+        monkeypatch.setenv("NANAFEY_CONFIG_READONLY", "1")
         monkeypatch.setattr(Config, "_readonly", False)
         root = Path(__file__).resolve().parents[2]
         path = tmp_path / "config.yaml"
@@ -680,7 +680,7 @@ class TestMessageHotkeyConfig:
         if saved_key is not None:
             text += f"hotkey_message: {saved_key}\n"
         path.write_text(text, encoding="utf-8")
-        monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
+        monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
         monkeypatch.setattr(Config, "_readonly", False)
         config = Config.__new__(Config)
         config.__init__(str(root / "assets/config/version.txt"),
@@ -699,7 +699,7 @@ def test_star_rail_game_settings_switch_to_nexus_anima(tmp_path, monkeypatch):
     from pathlib import Path
     from module.config.config import Config
 
-    monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
+    monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
     monkeypatch.setattr(Config, "_readonly", False)
     root = Path(__file__).resolve().parents[2]
     path = tmp_path / "config.yaml"

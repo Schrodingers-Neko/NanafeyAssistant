@@ -78,7 +78,7 @@ agent_exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='m7a',
+    name='nanafey',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

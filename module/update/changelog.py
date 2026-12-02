@@ -17,7 +17,7 @@ from module.update.version_check import GITHUB_API_BASE, GITHUB_API_BASES, GITHU
 from utils.version import Version
 
 
-_HIDDEN_BLOCK_RE = re.compile(r"<!--\s*m7a:hide\s*-->.*?<!--\s*/m7a:hide\s*-->", re.DOTALL)
+_HIDDEN_BLOCK_RE = re.compile(r"<!--\s*nanafey:hide\s*-->.*?<!--\s*/nanafey:hide\s*-->", re.DOTALL)
 _IMAGE_RE = re.compile(r"!\[.*?\]\(.*?\)")
 _HEADING_RE = re.compile(r"^##[ \t]+([^ \t#]+)(?:[ \t]+#+)?[ \t]*$")
 _CACHE = OrderedDict()

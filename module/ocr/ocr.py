@@ -134,7 +134,7 @@ class OCR:
             return
 
         try:
-            if getattr(OptInChecker, "_march7th_telemetry_disabled", False):
+            if getattr(OptInChecker, "_nanafey_telemetry_disabled", False):
                 return
 
             def disabled_check(_checker_self, enable_opt_in_dialog=False, disable_in_ci=False):
@@ -149,7 +149,7 @@ class OCR:
             OptInChecker.check = disabled_check
             OptInChecker.create_or_check_consent_dir = disabled_create_or_check_consent_dir
             OptInChecker.update_result = disabled_update_result
-            OptInChecker._march7th_telemetry_disabled = True
+            OptInChecker._nanafey_telemetry_disabled = True
             if self.logger is not None:
                 self.logger.debug("已通过进程内补丁禁用 OpenVINO telemetry")
         except Exception as e:
@@ -165,7 +165,7 @@ class OCR:
                 self.logger.debug(f"加载 RapidOCR OpenVINO 配置失败: {e}")
             return
 
-        if getattr(CPUConfig, "_march7th_runtime_cache_disabled", False):
+        if getattr(CPUConfig, "_nanafey_runtime_cache_disabled", False):
             return
 
         original_get_config = CPUConfig.get_config
@@ -177,7 +177,7 @@ class OCR:
             return config
 
         CPUConfig.get_config = patched_get_config
-        CPUConfig._march7th_runtime_cache_disabled = True
+        CPUConfig._nanafey_runtime_cache_disabled = True
         if self.logger is not None:
             self.logger.debug("已禁用 OpenVINO CPU runtime cache")
 
@@ -186,7 +186,7 @@ class OCR:
         # RapidOCR 3.8.1 没有暴露 ORT 的 session config entry。
         from rapidocr.inference_engine.onnxruntime import OrtInferSession
 
-        if getattr(OrtInferSession, "_march7th_kleidiai_disabled", False):
+        if getattr(OrtInferSession, "_nanafey_kleidiai_disabled", False):
             return
         original_init = OrtInferSession._init_sess_opts
 
@@ -196,7 +196,7 @@ class OCR:
             return options
 
         OrtInferSession._init_sess_opts = staticmethod(init_session_options)
-        OrtInferSession._march7th_kleidiai_disabled = True
+        OrtInferSession._nanafey_kleidiai_disabled = True
 
     def _get_config(self):
         """延迟获取配置对象，避免循环导入"""

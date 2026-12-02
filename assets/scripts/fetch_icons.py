@@ -129,7 +129,7 @@ def fetch(url: str, retries: int = 5) -> bytes:
     delay = 1.0
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "March7thAssistant-build"})
+            req = urllib.request.Request(url, headers={"User-Agent": "NanafeyAssistant-build"})
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:

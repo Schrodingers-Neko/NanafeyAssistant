@@ -55,6 +55,6 @@ class TestCurrentCommandLine:
     def test_frozen_run(self, monkeypatch):
         from utils.admin import current_command_line
         monkeypatch.setattr(sys, "frozen", True, raising=False)
-        monkeypatch.setattr(sys, "executable", r"C:\M7A\m7a.exe")
-        monkeypatch.setattr(sys, "argv", [r"C:\M7A\m7a.exe", "daily", "--non-interactive"])
-        assert current_command_line() == [r"C:\M7A\m7a.exe", "daily", "--non-interactive"]
+        monkeypatch.setattr(sys, "executable", r"C:\Nanafey\nanafey.exe")
+        monkeypatch.setattr(sys, "argv", [r"C:\Nanafey\nanafey.exe", "daily", "--non-interactive"])
+        assert current_command_line() == [r"C:\Nanafey\nanafey.exe", "daily", "--non-interactive"]

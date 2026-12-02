@@ -140,5 +140,5 @@ def read_history(now, config=None):
                 full = info
         except (TypeError, ValueError, KeyError, OverflowError, OSError) as exc:
             unreadable = True
-            logging.getLogger("March7thAssistant").warning("跳过无效的运行记录 %s：%s", run_id, exc)
+            logging.getLogger("NanafeyAssistant").warning("跳过无效的运行记录 %s：%s", run_id, exc)
     return History(last, full, live, unreadable and last is None)

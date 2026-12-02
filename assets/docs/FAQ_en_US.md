@@ -6,7 +6,7 @@
 
 ### Q: The assistant often fails to update or downloads very slowly. What should I do?
 
-A: March7thAssistant integrates the third-party service [MirrorChyan](https://mirrorchyan.com/?source=m7a-faq), a paid content distribution platform for open-source projects.
+A: March7thAssistant integrates the third-party service [MirrorChyan](https://mirrorchyan.com/?source=nanafey-faq), a paid content distribution platform for open-source projects.
 
 It provides us with a free update-check API, but the actual download service is paid.
 
@@ -16,7 +16,7 @@ If you purchased and entered a CDK, updates no longer depend as much on your own
 
 The same CDK can also be used for other projects that integrate MirrorChyan, such as MAA.
 
-[First-time download from MirrorChyan high-speed channel](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-faq)
+[First-time download from MirrorChyan high-speed channel](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-faq)
 
 ### Q: The assistant starts slowly / cannot find an executable / shows error 2147942402 / keeps getting deleted by antivirus. What should I do?
 
@@ -94,7 +94,7 @@ If DirectML GPU acceleration causes crashes or recognition issues, it is also re
 
 A: These symptoms can usually be investigated together.
 
-If you directly double-click `March7th Launcher.exe` or another executable and the terminal flashes then disappears or the GUI never opens,
+If you directly double-click `Nanafey Launcher.exe` or another executable and the terminal flashes then disappears or the GUI never opens,
 
 switch to starting it from a terminal so you can actually see the error message.
 
@@ -105,13 +105,13 @@ For example:
 PowerShell:
 
 ```powershell
-& '.\March7th Launcher.exe' -S
+& '.\Nanafey Launcher.exe' -S
 ```
 
 CMD:
 
 ```cmd
-"March7th Launcher.exe" -S
+"Nanafey Launcher.exe" -S
 ```
 
 If your system supports [Sudo for Windows](https://learn.microsoft.com/zh-cn/windows/advanced-settings/sudo/), you can also use `sudo`.

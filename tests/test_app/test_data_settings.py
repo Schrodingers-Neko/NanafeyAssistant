@@ -23,12 +23,12 @@ def test_settings_and_migration_notices(qtbot, tmp_path, monkeypatch):
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "local"))
     monkeypatch.setenv(paths.SESSION_ENV, "")
-    monkeypatch.delenv("M7A_DATA_DIR", raising=False)
+    monkeypatch.delenv("NANAFEY_DATA_DIR", raising=False)
     monkeypatch.setattr(paths, "_layout", None)
     monkeypatch.setattr(data_migration, "sys", SimpleNamespace(platform="win32"))
     monkeypatch.setattr(data_migration, "_in_container", lambda: False)
     monkeypatch.setattr(data_migration, "result", {})
-    install = tmp_path / "March7thAssistant"
+    install = tmp_path / "NanafeyAssistant"
     install.mkdir()
     (install / paths.CONFIG).write_bytes(b"language: zh_CN\n")
     success = data_migration.initialize(install)
@@ -39,7 +39,7 @@ def test_settings_and_migration_notices(qtbot, tmp_path, monkeypatch):
     hints = QApplication.instance().styleHints()
     previous_scheme = hints.colorScheme()
     previous_color = qconfig.get(qconfig.themeColor)
-    output = Path(os.environ.get("M7A_TEST_SCREENSHOTS", tmp_path))
+    output = Path(os.environ.get("NANAFEY_TEST_SCREENSHOTS", tmp_path))
     try:
         hints.setColorScheme(Qt.ColorScheme.Light)
         setTheme(Theme.LIGHT, save=False)

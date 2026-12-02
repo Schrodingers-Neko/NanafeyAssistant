@@ -35,7 +35,7 @@ class Logger(metaclass=SingletonMeta):
 
     def _create_logger(self):
         """创建并配置日志器，包括控制台和文件输出."""
-        self.logger = logging.getLogger('March7thAssistant')
+        self.logger = logging.getLogger('NanafeyAssistant')
         self.logger.propagate = False
         self.logger.setLevel(self._level)
 
@@ -50,7 +50,7 @@ class Logger(metaclass=SingletonMeta):
 
     def _create_logger_title(self):
         """创建专用于标题日志的日志器."""
-        self.logger_title = logging.getLogger('March7thAssistant_title')
+        self.logger_title = logging.getLogger('NanafeyAssistant_title')
         self.logger_title.propagate = False
         self.logger_title.setLevel(self._level)
 

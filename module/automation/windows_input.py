@@ -44,7 +44,7 @@ class MouseProtection:
         self._active = threading.Event()
         self._error = None
         self._expected = None
-        self._thread = threading.Thread(target=self._run, name='M7AMouseProtection', daemon=True)
+        self._thread = threading.Thread(target=self._run, name='NanafeyMouseProtection', daemon=True)
         self._thread.start()
         if not self._ready.wait(2) or self._error or not self.active:
             self.close()
@@ -158,7 +158,7 @@ class ForegroundWatch:
         self.focus_requested = None
         self._flush = threading.Event()
         self._flushed = threading.Event()
-        self._thread = threading.Thread(target=self._run, name='M7AForegroundWatch', daemon=True)
+        self._thread = threading.Thread(target=self._run, name='NanafeyForegroundWatch', daemon=True)
         self._thread.start()
         if not self._ready.wait(2) or self._error:
             self.close()
@@ -392,7 +392,7 @@ class WindowsInputApi:
             except Exception as error:
                 failure.append(error)
 
-        worker = threading.Thread(target=release, name='M7AActivationRelease', daemon=True)
+        worker = threading.Thread(target=release, name='NanafeyActivationRelease', daemon=True)
         self._activation_release = worker
         worker.start()
         worker.join(ACTIVATION_RELEASE_TIMEOUT)

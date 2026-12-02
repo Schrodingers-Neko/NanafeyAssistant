@@ -412,7 +412,7 @@ def publish_progress(**fields):
                 fields.setdefault("detail", None)
             _current_session.update_record(**fields)
         except Exception:
-            logging.getLogger("March7thAssistant").warning("本次运行进度未能保存", exc_info=True)
+            logging.getLogger("NanafeyAssistant").warning("本次运行进度未能保存", exc_info=True)
 
 
 DETAIL_TEXT = {"instance": "{name} 第 {index} / {total} 次", "challenge": "第 {level} 层"}
@@ -469,7 +469,7 @@ def observe_step(key, action, skipped=None):
                 try:
                     skip = skipped()
                 except Exception:
-                    logging.getLogger("March7thAssistant").debug("无法判断步骤跳过原因", exc_info=True)
+                    logging.getLogger("NanafeyAssistant").debug("无法判断步骤跳过原因", exc_info=True)
             result = action()
             state = "failed" if result is False else "skipped" if skip else "success"
             return result
@@ -589,7 +589,7 @@ class RunSession:
             self._record_write_failed = False
         except Exception:
             if not self._record_write_failed:
-                logging.getLogger("March7thAssistant").warning("本次运行记录未能写入，任务继续", exc_info=True)
+                logging.getLogger("NanafeyAssistant").warning("本次运行记录未能写入，任务继续", exc_info=True)
                 self._record_write_failed = True
 
     def update_record(self, **fields):

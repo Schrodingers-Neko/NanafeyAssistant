@@ -52,7 +52,7 @@ class GachaPlaceholder(QWidget):
     def retranslateUi(self):
         self.titleLabel.setText(tr("抽卡记录"))
         self.heading.setText(tr("游戏正式上线后提供"))
-        self.body.setText(tr("测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法像星穹铁道那样从游戏更新记录。"))
+        self.body.setText(tr("测试版的抽卡记录直接显示在游戏内，没有可以读取的网页链接，所以暂时无法从游戏更新记录。"))
         self.planned.setText(tr("正式版提供网页记录或米游社接口后，这里会支持从游戏更新记录、统计保底，以及 UIGF 格式导入和导出。"))
 
     def showEvent(self, event):

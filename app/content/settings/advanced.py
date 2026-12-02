@@ -60,7 +60,7 @@ def build(host):
         host.uacFreeCard = UacFreeSettingCard(
             FIF.COMMAND_PROMPT,
             tr('免 UAC 运行'),
-            tr("开启后，AI 助手或脚本通过 m7a.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"),
+            tr("开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"),
             parent=host.card_parent,
         )
         host.debugModeEnableCard = SwitchSettingCard1(

@@ -28,8 +28,8 @@ def snapshot(uid=A, server="cn"):
 
 @pytest.fixture
 def store(tmp_path, monkeypatch):
-    monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
-    monkeypatch.delenv("MARCH7TH_DESKTOP_TWIN", raising=False)
+    monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
+    monkeypatch.delenv("NANAFEY_DESKTOP_TWIN", raising=False)
     monkeypatch.delenv(paths.RECOVERY_ENV, raising=False)
     s = AccountStore(tmp_path / "accounts", role="ui")
     for uid in (A, B):
@@ -143,7 +143,7 @@ def test_problems_are_translated_and_old_copies_expire(store):
 @pytest.mark.parametrize("role", ["task", "observer", "ui"])
 def test_unconverted_password_still_works(tmp_path, monkeypatch, role):
     """只用命令行、还没打开过账号页的用户，登录过期时的自动填写不能失效。"""
-    monkeypatch.delenv("MARCH7TH_CONFIG_READONLY", raising=False)
+    monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
     root = tmp_path / "accounts"
     root.mkdir()
     (root / (A + ".reg")).write_bytes(snapshot())
@@ -285,7 +285,7 @@ def test_unsupported_and_implicit_binding(config, store, monkeypatch):
         runtime.prepare(config, A, "daily", session, store=store)
     layers.set_enabled(store, config, True, logged_uid=A)
     monkeypatch.setattr(runtime, "gamereg_uid", lambda _: int(B))
-    monkeypatch.setenv("MARCH7TH_DESKTOP_TWIN", "1")
+    monkeypatch.setenv("NANAFEY_DESKTOP_TWIN", "1")
     runtime.prepare(config, None, "daily", session, store=store)
     assert config.bound_account == B
     with pytest.raises(runtime.AccountError):
@@ -598,7 +598,7 @@ def test_snapshot_is_kept_when_it_should_not_be_renewed(config, store, client, m
     if case == "expired":
         runtime.mark_expired(config)
     elif case == "twin":
-        monkeypatch.setenv("MARCH7TH_DESKTOP_TWIN", "1")
+        monkeypatch.setenv("NANAFEY_DESKTOP_TWIN", "1")
     elif case == "no_snapshot":
         store.path(A, "login.reg").unlink()
     elif case == "unbound":

@@ -9,7 +9,7 @@ POSES = {
     "全身站立": "chibi_full", "敲电脑": "chibi_typing", "挥手": "chibi_wave",
     "拿地图发懵": "chibi_lost", "探头比OK": "chibi_ok", "举相机": "chibi_camera",
     "抱礼盒": "chibi_gift", "认真": "chibi_serious", "放大镜": "chibi_search",
-    "取景器": "chibi_viewfinder", "云端": "chibi_cloud", "眼花": "chibi_dizzy",
+    "取景器": "chibi_viewfinder", "眼花": "chibi_dizzy",
     "下次一定": "chibi_later", "盖章": "chibi_stamp", "吓一跳": "chibi_startled",
     "抱纸箱": "chibi_box",
 }

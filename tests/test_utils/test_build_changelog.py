@@ -31,8 +31,8 @@ class TestGenerateChangelog:
 
     def test_promo_block_wrapped_in_hidden_markers(self, tmp_path, monkeypatch):
         body = self._generate(tmp_path, monkeypatch)
-        assert "<!-- m7a:hide -->" in body
-        assert "<!-- /m7a:hide -->" in body
+        assert "<!-- nanafey:hide -->" in body
+        assert "<!-- /nanafey:hide -->" in body
 
     def test_promo_block_matches_legacy_client_regex(self, tmp_path, monkeypatch):
         body = self._generate(tmp_path, monkeypatch)

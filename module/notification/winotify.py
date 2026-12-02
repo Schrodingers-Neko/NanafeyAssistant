@@ -9,7 +9,7 @@ class WinotifyNotifier(Notifier):
         toast = Notification(app_id="NanafeyAssistant",
                              title=title,
                              msg=content,
-                             icon=os.path.join(os.getcwd(), "assets", "screenshot", "March7th.png"),
+                             icon=os.path.join(os.getcwd(), "assets", "screenshot", "Nanafey.png"),
                              duration="short")
         toast.set_audio(audio.Mail, loop=False)
         toast.show()

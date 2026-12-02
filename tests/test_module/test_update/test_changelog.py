@@ -41,9 +41,9 @@ def test_parser_skips_fences_hidden_headings_and_invalid_versions():
 ```
 ## v9.0
 ```
-<!-- m7a:hide -->
+<!-- nanafey:hide -->
 ## v8.0
-<!-- /m7a:hide -->
+<!-- /nanafey:hide -->
 ## v2.0
 - 重复版本不覆盖
 ## v1.5-garbage

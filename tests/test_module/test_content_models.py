@@ -161,7 +161,7 @@ def test_channel_field_validation(provider, draft, errors):
 def test_samples_do_not_load_user_configuration(tmp_path):
     import os
     import subprocess
-    env = dict(os.environ, M7A_DATA_DIR=str(tmp_path / "unused"))
+    env = dict(os.environ, NANAFEY_DATA_DIR=str(tmp_path / "unused"))
     subprocess.run([sys.executable, "-B", "-c",
                     "import sys; from module.content_samples import sample_state; sample_state(); "
                     "assert 'module.config' not in sys.modules and 'PySide6' not in sys.modules"],

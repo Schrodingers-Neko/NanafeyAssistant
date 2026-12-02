@@ -58,9 +58,9 @@ def main(argv=None) -> int:
             try:
                 size = compile_po(lang, args.output_dir)
             except Exception as exc:
-                print(f"[{lang}] march7th.po 编译失败（{exc}）", file=sys.stderr)
+                print(f"[{lang}] nanafey.po 编译失败（{exc}）", file=sys.stderr)
                 return 1
-            print(f"[{lang}] march7th.mo 编译完成（{size} 字节）")
+            print(f"[{lang}] nanafey.mo 编译完成（{size} 字节）")
         return 0
 
     # check

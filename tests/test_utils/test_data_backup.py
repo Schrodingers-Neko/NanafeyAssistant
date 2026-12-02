@@ -20,7 +20,7 @@ def current(tmp_path, monkeypatch):
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "local"))
     monkeypatch.setenv(paths.SESSION_ENV, "")
-    monkeypatch.setenv("M7A_DATA_DIR", "")
+    monkeypatch.setenv("NANAFEY_DATA_DIR", "")
     monkeypatch.setattr(data_migration, "result", {})
     monkeypatch.setenv(paths.RECOVERY_ENV, "")
     return layout
@@ -243,7 +243,7 @@ def test_persistent_rollback_error_blocks_tasks_until_recovery(current, tmp_path
         result = data_migration.initialize(current.install, override=current.root)
         assert result["status"] == "recovery_pending"
         assert os.getenv(paths.RECOVERY_ENV) == "1"
-        patch.setenv("MARCH7TH_CONTROL_FILE", str(tmp_path / "control"))
+        patch.setenv("NANAFEY_CONTROL_FILE", str(tmp_path / "control"))
         with pytest.raises(SystemExit) as stopped:
             data.runs.RunSession.begin(task="test", capture=False)
         assert stopped.value.code == data.runs.EXIT_BUSY

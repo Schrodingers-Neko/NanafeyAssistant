@@ -16,28 +16,28 @@
 
 `March7thAssistant_full.zip` 또는 `March7thAssistant_full.7z`와 비슷한 이름의 전체 패키지를 다운로드하세요.
 
-> March7thAssistant는 제3자 서비스인 [Mirror짱](https://mirrorchyan.com/?source=m7a-tutorial)을 사용합니다.
+> March7thAssistant는 제3자 서비스인 [Mirror짱](https://mirrorchyan.com/?source=nanafey-tutorial)을 사용합니다.
 >
-> 중국 본토에서 다운로드가 느리다면 [Mirror짱 고속 다운로드](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-tutorial)를 시도해 보세요.
+> 중국 본토에서 다운로드가 느리다면 [Mirror짱 고속 다운로드](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-tutorial)를 시도해 보세요.
 
 다운로드가 끝나면 압축 파일을 마우스 오른쪽 버튼으로 눌러 “모두 압축 풀기”를 선택하거나, 별도의 압축 프로그램으로 해제하세요.
 
 압축을 푼 폴더에는 보통 최소한 다음 파일과 폴더가 있어야 합니다.
 
-- `March7th Launcher.exe`
-- `March7th Assistant.exe`
-- `March7th Updater.exe`
+- `Nanafey Launcher.exe`
+- `Nanafey Assistant.exe`
+- `Nanafey Updater.exe`
 - `assets`
 - `libraries`
 - `3rdparty`
 
-`March7th Launcher.exe`를 더블 클릭해 GUI를 열고 면책 조항에 동의하세요.
+`Nanafey Launcher.exe`를 더블 클릭해 GUI를 열고 면책 조항에 동의하세요.
 
-Windows 작업 스케줄러와 함께 쓰거나 전체 실행을 바로 수행하고 싶다면 `March7th Assistant.exe`를 사용할 수도 있습니다.
+Windows 작업 스케줄러와 함께 쓰거나 전체 실행을 바로 수행하고 싶다면 `Nanafey Assistant.exe`를 사용할 수도 있습니다.
 
 ### 명령줄 실행
 
-`March7th Launcher.exe`는 명령줄 인수를 지원하므로 GUI를 열면서 특정 작업을 바로 시작할 수 있습니다.
+`Nanafey Launcher.exe`는 명령줄 인수를 지원하므로 GUI를 열면서 특정 작업을 바로 시작할 수 있습니다.
 
 Windows에서 터미널로 실행할 때는 관리자 권한으로 연 PowerShell, Windows Terminal, CMD를 사용하는 것이 좋습니다.
 
@@ -49,15 +49,15 @@ Microsoft 문서에 따르면 `Sudo for Windows`는 Windows 11 24H2 이상에서
 
 자주 쓰는 예시는 다음과 같습니다.
 
-`March7th Launcher.exe -h` (도움말 보기)
+`Nanafey Launcher.exe -h` (도움말 보기)
 
-`March7th Launcher.exe daily` (GUI를 열고 일일 훈련 실행)
+`Nanafey Launcher.exe daily` (GUI를 열고 일일 훈련 실행)
 
-`March7th Launcher.exe main -e` (작업이 정상 종료되면 자동 종료)
+`Nanafey Launcher.exe main -e` (작업이 정상 종료되면 자동 종료)
 
 대표적인 작업 이름으로는 `main`(전체 실행), `routine`(일상), `daily`(일일 훈련), `power`(개척력 소모), `currencywars`(화폐 전쟁) 등이 있습니다.
 
-실행하고 싶은 작업은 기억나는데 이름이 생각나지 않는다면 `March7th Launcher.exe -l`로 최신 목록을 확인하세요.
+실행하고 싶은 작업은 기억나는데 이름이 생각나지 않는다면 `Nanafey Launcher.exe -l`로 최신 목록을 확인하세요.
 
 > 이 프로그램은 무료 오픈소스 프로젝트입니다. 돈을 주고 구입했다면 즉시 환불을 요청하세요.
 >
@@ -225,7 +225,7 @@ Telegram, Matrix, SMTP, OneBot, WeCom, Feishu, KOOK, Webhook 등은 더 풍부�
 
 ## 업데이트
 
-새 버전 팝업이 뜨면 다운로드를 누르세요. 설정 페이지 맨 아래의 `업데이트 확인`을 눌러도 되고, `March7th Updater.exe`를 직접 실행해도 됩니다.
+새 버전 팝업이 뜨면 다운로드를 누르세요. 설정 페이지 맨 아래의 `업데이트 확인`을 눌러도 되고, `Nanafey Updater.exe`를 직접 실행해도 됩니다.
 
 수동 업데이트를 하려면 `March7thAssistant.zip` 또는 `March7thAssistant.7z`와 비슷한 전체 패키지를 다운로드한 뒤,
 

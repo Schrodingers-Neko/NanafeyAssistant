@@ -122,9 +122,9 @@ def _is_retryable_io_error(e):
 # 环境变量覆盖映射：环境变量名 -> (配置键, 转换函数)
 # 环境变量值为 "true"/"1" 时为 True，"false"/"0" 时为 False
 _ENV_OVERRIDE_MAP = {
-    "MARCH7TH_LOG_LEVEL": ("log_level", lambda v: v.upper()),  # 日志等级：INFO, DEBUG, WARNING, ERROR
-    "MARCH7TH_AFTER_FINISH": ("after_finish", lambda v: v),  # 任务完成后操作：None, Exit, Loop, Shutdown, Sleep, Hibernate, Restart, Logoff, TurnOffDisplay, RunScript
-    "MARCH7TH_NO_RUN_IMMEDIATELY": ("no_run_immediately", lambda v: v.lower() in ("true", "1")),
+    "NANAFEY_LOG_LEVEL": ("log_level", lambda v: v.upper()),  # 日志等级：INFO, DEBUG, WARNING, ERROR
+    "NANAFEY_AFTER_FINISH": ("after_finish", lambda v: v),  # 任务完成后操作：None, Exit, Loop, Shutdown, Sleep, Hibernate, Restart, Logoff, TurnOffDisplay, RunScript
+    "NANAFEY_NO_RUN_IMMEDIATELY": ("no_run_immediately", lambda v: v.lower() in ("true", "1")),
 }
 
 # 反向映射：配置键 -> 环境变量名
@@ -150,7 +150,7 @@ def _get_env_override(config_key):
     :param config_key: 配置键名
     :return: (has_override, value) 如果有覆盖返回 (True, 覆盖值)，否则返回 (False, None)
     """
-    if config_key in _DESKTOP_TWIN_OVERRIDES and os.environ.get("MARCH7TH_DESKTOP_TWIN"):
+    if config_key in _DESKTOP_TWIN_OVERRIDES and os.environ.get("NANAFEY_DESKTOP_TWIN"):
         return True, _DESKTOP_TWIN_OVERRIDES[config_key]
     env_name = _CONFIG_KEY_TO_ENV.get(config_key)
     if env_name:
@@ -170,7 +170,7 @@ class Config(metaclass=SingletonMeta):
     _config_error_notified = False
 
     # 只读角色（更新器/清理器等旁观进程）：只读取配置、绝不写入。
-    # 进程启动时通过环境变量 MARCH7TH_CONFIG_READONLY=1 声明。
+    # 进程启动时通过环境变量 NANAFEY_CONFIG_READONLY=1 声明。
     _listeners = ()  # Lightweight instances without GUI listeners can skip change tracking.
     _readonly = False
     writes_suspended = False

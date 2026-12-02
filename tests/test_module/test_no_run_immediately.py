@@ -16,9 +16,9 @@ from tasks.base.task_steps import GameRecoveryError
 ])
 def test_startup_wait_uses_cli_or_environment(monkeypatch, env_value, cli, expected):
     if env_value is None:
-        monkeypatch.delenv("MARCH7TH_NO_RUN_IMMEDIATELY", raising=False)
+        monkeypatch.delenv("NANAFEY_NO_RUN_IMMEDIATELY", raising=False)
     else:
-        monkeypatch.setenv("MARCH7TH_NO_RUN_IMMEDIATELY", env_value)
+        monkeypatch.setenv("NANAFEY_NO_RUN_IMMEDIATELY", env_value)
 
     source = Path(__file__).resolve().parents[2] / "main.py"
     tree = ast.parse(source.read_text(encoding="utf-8-sig"))

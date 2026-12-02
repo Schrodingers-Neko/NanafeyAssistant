@@ -35,7 +35,7 @@ _game_process.LIVE = False
 def pytest_configure(config):
     # Several modules import cfg and open log files during collection, before tmp_path fixtures run.
     from utils import paths
-    if not os.environ.get("M7A_DATA_DIR") and not os.environ.get(paths.SESSION_ENV):
+    if not os.environ.get("NANAFEY_DATA_DIR") and not os.environ.get(paths.SESSION_ENV):
         data = config._tmp_path_factory.mktemp("userdata")
         patch = pytest.MonkeyPatch()
         layout = paths.select(Path.cwd(), data)

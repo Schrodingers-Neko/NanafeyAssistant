@@ -1,12 +1,12 @@
 # coding:utf-8
-"""免 UAC 运行（Windows）：m7a.exe 通过计划任务以管理员权限启动任务，不再弹出 UAC。
+"""免 UAC 运行（Windows）：nanafey.exe 通过计划任务以管理员权限启动任务，不再弹出 UAC。
 
 设计说明：
 - 由用户在图形界面「设置 → 高级」中自行开启：已提权的图形界面注册一个没有触发器、以最高权限运行的
   计划任务，操作为 ``Nanafey Assistant.exe $(Arg0)``（源码运行时为 ``python main.py $(Arg0)``）。
-- 任务的安全描述符只给当前用户读取与执行权限：未提权的 m7a.exe 可以按需启动它，但不能修改它；
+- 任务的安全描述符只给当前用户读取与执行权限：未提权的 nanafey.exe 可以按需启动它，但不能修改它；
   其他 Windows 账户无法使用。
-- m7a.exe 运行任务时，若该任务存在、已启用且指向本安装，就把本次参数替换进 $(Arg0) 启动它，
+- nanafey.exe 运行任务时，若该任务存在、已启用且指向本安装，就把本次参数替换进 $(Arg0) 启动它，
   再按运行记录（logs/runs/）跟随输出、取得退出码；否则照旧通过 UAC 提权（见 utils/cli_entry.py）。
 - 任务只记录程序路径：小助手更新是原地覆盖，更新后无需重新开启；移动安装目录后需要重新开启。
 - 是否开启只以计划任务为准，不另存配置，避免两处状态不一致。
@@ -78,7 +78,7 @@ def is_enabled() -> bool:
 
 
 def task_sddl(user_sid: str) -> str:
-    """任务的安全描述符：系统与管理员完全控制；当前用户只能读取和运行（未提权的 m7a.exe 要能启动它，但不能改它）。"""
+    """任务的安全描述符：系统与管理员完全控制；当前用户只能读取和运行（未提权的 nanafey.exe 要能启动它，但不能改它）。"""
     return f"D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;FRFX;;;{user_sid})"
 
 
@@ -97,7 +97,7 @@ def enable() -> bool:
             program_path=program,
             program_args=arguments,
             working_dir=os.getcwd(),
-            description="Nanafey 小助手：供 m7a.exe 免 UAC 以管理员权限运行任务（在图形界面「设置 → 高级」中开启或关闭）",
+            description="Nanafey 小助手：供 nanafey.exe 免 UAC 以管理员权限运行任务（在图形界面「设置 → 高级」中开启或关闭）",
             sddl=task_sddl(user_sid),
             user_sid=user_sid,
         )

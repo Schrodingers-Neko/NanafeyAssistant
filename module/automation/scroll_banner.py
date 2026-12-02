@@ -21,7 +21,7 @@ class ScrollBanner:
             self._request = (window.hwnd, message or tr('滚轮操作需临时切换游戏到前台'))
             self._hide_at = float('inf')
             if self._thread is None:
-                self._thread = threading.Thread(target=self._run, name='M7AScrollBanner', daemon=True)
+                self._thread = threading.Thread(target=self._run, name='NanafeyScrollBanner', daemon=True)
                 self._thread.start()
         self._wake.set()
         if not self._ready.wait(2) or self._error:

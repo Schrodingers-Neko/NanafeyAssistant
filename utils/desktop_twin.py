@@ -17,7 +17,7 @@ from utils.runs import process_create_time
 from utils.windows_session import SessionIdentity, child_session_id, process_session_id, session_info
 
 SESSION_ARG = "--desktop-twin-session"
-SESSION_ENV = "MARCH7TH_DESKTOP_TWIN"
+SESSION_ENV = "NANAFEY_DESKTOP_TWIN"
 _CONNECTION_MUTEX = r"Global\NanafeyAssistant_DesktopTwin"
 
 
@@ -69,7 +69,7 @@ def launcher_path():
 def launcher_server_key(session_id=None):
     """主 GUI 沿用安装路径的键，分身 GUI 追加 Windows 会话 ID。"""
     path_hash = hashlib.sha1(launcher_path().encode("utf-8")).hexdigest()
-    key = f"March7thAssistant_{path_hash}"
+    key = f"NanafeyAssistant_{path_hash}"
     return key if session_id is None else f"{key}_{session_id}"
 
 
@@ -230,7 +230,7 @@ class ScheduledLauncher:
     """独占一个无触发器的任务和 RunEx 返回的运行实例。"""
 
     def __init__(self):
-        self._task_name = f"M7A-DesktopTwin-{uuid4().hex}"
+        self._task_name = f"Nanafey-DesktopTwin-{uuid4().hex}"
         self._root = None
         self._running = None
 

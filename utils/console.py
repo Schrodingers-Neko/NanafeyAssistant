@@ -34,22 +34,22 @@ def is_gui_started():
     """检查是否从图形界面启动"""
     # 宽容写法（与 config.py/build.py 的环境变量布尔解析同一风格）：
     # 兼容 "true"/"1"，避免写入方与读取方取值习惯不一致导致误判
-    return os.environ.get("MARCH7TH_GUI_STARTED", "").lower() in ("true", "1")
+    return os.environ.get("NANAFEY_GUI_STARTED", "").lower() in ("true", "1")
 
 
 def is_docker_started():
     """检查是否从Docker启动"""
     # 与 is_gui_started() 同风格的宽容写法："true"/"1" 均认可
-    return os.environ.get("MARCH7TH_DOCKER_STARTED", "").lower() in ("true", "1")
+    return os.environ.get("NANAFEY_DOCKER_STARTED", "").lower() in ("true", "1")
 
 
 def is_non_interactive():
-    """检查是否为非交互模式（命令行 --non-interactive 或环境变量 MARCH7TH_NON_INTERACTIVE）。
+    """检查是否为非交互模式（命令行 --non-interactive 或环境变量 NANAFEY_NON_INTERACTIVE）。
 
     供脚本、计划任务与 AI Agent 使用：任何情况下都不等待按回车。
     不能靠 isatty() 自动判断——Windows 上 stdin 重定向到 NUL 时 isatty() 仍返回 True。
     """
-    return os.environ.get("MARCH7TH_NON_INTERACTIVE", "").lower() in ("true", "1")
+    return os.environ.get("NANAFEY_NON_INTERACTIVE", "").lower() in ("true", "1")
 
 
 def should_skip_pause():

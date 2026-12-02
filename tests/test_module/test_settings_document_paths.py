@@ -27,6 +27,6 @@ def test_breadcrumbs_read_the_whole_path(text, expected):
 
 @pytest.mark.parametrize("language", ["zh_TW", "en_US", "ja_JP", "ko_KR"])
 def test_every_setting_path_label_has_a_translation(language, compiled_locales):
-    catalog = gettext.translation("march7th", compiled_locales, languages=[language])
+    catalog = gettext.translation("nanafey", compiled_locales, languages=[language])
     labels = {label for path in desktop_paths() for label in path}
     assert not labels.difference(catalog._catalog)

@@ -10,7 +10,7 @@ USERDATA = "userdata"
 CONFIG = "config.yaml"
 MIGRATION_RECORD = "migration.json"
 RESTORE_RECORD = ".restore.json"
-RECOVERY_ENV = "M7A_DATA_RECOVERY_PENDING"
+RECOVERY_ENV = "NANAFEY_DATA_RECOVERY_PENDING"
 COOKIES = "browser/cookies.enc"
 PROFILE = "3rdparty/WebBrowser/UserProfile"
 LEGACY_MARKERS = (CONFIG, CONFIG + ".bak", "settings", "config/workflows")
@@ -38,7 +38,7 @@ OPTIONAL = {LOGS: LOGS, SCREENSHOTS: SCREENSHOTS, "browser": PROFILE}
 # {kind: setting file names}. M7A's HSR tools were removed; Nanafey has none yet.
 TOOL_DIRS: dict[str, str] = {}
 EXTERNAL: dict[str, tuple[str, ...]] = {}
-SESSION_ENV = "M7A_SESSION_LAYOUT"
+SESSION_ENV = "NANAFEY_SESSION_LAYOUT"
 
 
 @dataclass(frozen=True)
@@ -121,7 +121,7 @@ def inherited(install, value):
 
 def readonly_role():
     """The updater and other observers declare this role before importing the app."""
-    return os.environ.get("MARCH7TH_CONFIG_READONLY", "").lower() in ("1", "true")
+    return os.environ.get("NANAFEY_CONFIG_READONLY", "").lower() in ("1", "true")
 
 
 _layout = None
@@ -131,7 +131,7 @@ def layout():
     global _layout
     if _layout is None:
         install = Path.cwd()
-        _layout = inherited(install, os.getenv(SESSION_ENV)) or select(install, os.getenv("M7A_DATA_DIR"))
+        _layout = inherited(install, os.getenv(SESSION_ENV)) or select(install, os.getenv("NANAFEY_DATA_DIR"))
     return _layout
 
 

@@ -209,5 +209,5 @@ def preview_steps(task, config):
                                    backend=get_control_backend(config)))
     except (AttributeError, ValueError, TypeError, KeyError, OSError) as exc:
         import logging
-        logging.getLogger("March7thAssistant").warning("无法预览步骤，将按运行记录更新：%s", exc)
+        logging.getLogger("NanafeyAssistant").warning("无法预览步骤，将按运行记录更新：%s", exc)
         return ()

@@ -6,7 +6,7 @@
 
 ### Q: 업데이트가 자주 실패하거나 다운로드가 너무 느립니다. 어떻게 해야 하나요?
 
-A: March7thAssistant는 오픈소스 프로젝트용 유료 콘텐츠 배포 플랫폼인 [Mirror짱](https://mirrorchyan.com/?source=m7a-faq)과 연동되어 있습니다.
+A: March7thAssistant는 오픈소스 프로젝트용 유료 콘텐츠 배포 플랫폼인 [Mirror짱](https://mirrorchyan.com/?source=nanafey-faq)과 연동되어 있습니다.
 
 업데이트 확인 기능은 무료로 제공되지만, 실제 다운로드 서비스는 유료입니다.
 
@@ -16,7 +16,7 @@ CDK를 구매해 입력하면 네트워크 상태에 덜 영향을 받고 더 �
 
 같은 CDK는 MAA처럼 Mirror짱을 사용하는 다른 프로젝트에도 사용할 수 있습니다.
 
-[Mirror짱 고속 다운로드 바로가기](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=m7a-faq)
+[Mirror짱 고속 다운로드 바로가기](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-faq)
 
 ### Q: 실행이 느리거나 실행 파일을 찾을 수 없고, 2147942402 오류가 뜨거나, 백신이 자꾸 파일을 지웁니다. 어떻게 해야 하나요?
 
@@ -94,7 +94,7 @@ DirectML GPU 가속에서 크래시나 인식 문제가 생길 때도 먼저 `CP
 
 A: 이런 현상은 보통 한 번에 묶어서 점검할 수 있습니다.
 
-`March7th Launcher.exe`나 다른 실행 파일을 더블 클릭했는데 터미널 창이 번쩍 뜨고 사라지거나 GUI가 전혀 열리지 않는다면,
+`Nanafey Launcher.exe`나 다른 실행 파일을 더블 클릭했는데 터미널 창이 번쩍 뜨고 사라지거나 GUI가 전혀 열리지 않는다면,
 
 터미널에서 직접 실행해 실제 오류 메시지를 보는 것이 좋습니다.
 
@@ -105,13 +105,13 @@ A: 이런 현상은 보통 한 번에 묶어서 점검할 수 있습니다.
 PowerShell:
 
 ```powershell
-& '.\March7th Launcher.exe' -S
+& '.\Nanafey Launcher.exe' -S
 ```
 
 CMD:
 
 ```cmd
-"March7th Launcher.exe" -S
+"Nanafey Launcher.exe" -S
 ```
 
 시스템이 [Sudo for Windows](https://learn.microsoft.com/zh-cn/windows/advanced-settings/sudo/)를 지원한다면 `sudo`를 써도 됩니다.

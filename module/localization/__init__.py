@@ -3,7 +3,7 @@
 Localization Module
 Support for Chinese, Japanese, Korean, and English UI languages
 
-翻译后端为 gettext（assets/locales/{lang}/LC_MESSAGES/march7th.mo）；
+翻译后端为 gettext（assets/locales/{lang}/LC_MESSAGES/nanafey.mo）；
 msgid 即中文原文。缺失回退链：目标语言 → zh_TW 简转繁 → en_US → 中文原文。
 """
 import gettext
@@ -101,7 +101,7 @@ def _catalog_from_po(lang_code: str):
     """
     if getattr(sys, 'frozen', False):
         return None
-    base = os.path.join(_locale_dir, lang_code, "LC_MESSAGES", "march7th")
+    base = os.path.join(_locale_dir, lang_code, "LC_MESSAGES", "nanafey")
     po_file, mo_file = base + ".po", base + ".mo"
     try:
         if not os.path.isfile(po_file):
@@ -127,7 +127,7 @@ def _load_translation(lang_code: str):
     if catalog is not None:
         return catalog
     try:
-        return gettext.translation("march7th", _locale_dir, languages=[lang_code], fallback=False)
+        return gettext.translation("nanafey", _locale_dir, languages=[lang_code], fallback=False)
     except Exception:
         return gettext.NullTranslations()
 

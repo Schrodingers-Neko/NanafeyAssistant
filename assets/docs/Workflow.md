@@ -196,13 +196,13 @@
 
 ```bash
 # 列出所有可用的流程名称
-March7th Assistant.exe --list-workflows
+Nanafey Assistant.exe --list-workflows
 
 # 运行整个流程
-March7th Assistant.exe --workflow-name "流程名称"
+Nanafey Assistant.exe --workflow-name "流程名称"
 
 # 仅运行指定步骤（步骤路径的含义见下文）
-March7th Assistant.exe --workflow-name "流程名称" --workflow-step-path 1/1
+Nanafey Assistant.exe --workflow-name "流程名称" --workflow-step-path 1/1
 ```
 
 #### 仅运行指定步骤
@@ -239,7 +239,7 @@ March7th Assistant.exe --workflow-name "流程名称" --workflow-step-path 1/1
 
 - 流程名称以 `--list-workflows` 列出的为准，包含空格或特殊字符时请使用引号。
 - 运行前会自动检查并切换到游戏窗口；游戏未启动、或流程名称写错时会直接报错退出。
-- 执行 `March7th Assistant.exe -h` 可查看全部参数。
+- 执行 `Nanafey Assistant.exe -h` 可查看全部参数。
 
 ### 日志怎么看
 

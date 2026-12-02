@@ -203,8 +203,8 @@ class TestDisableOpenVINOTelemetry:
         original_check = OptInChecker.check
         original_create_or_check_consent_dir = OptInChecker.create_or_check_consent_dir
         original_update_result = OptInChecker.update_result
-        had_flag = hasattr(OptInChecker, "_march7th_telemetry_disabled")
-        original_flag = getattr(OptInChecker, "_march7th_telemetry_disabled", None)
+        had_flag = hasattr(OptInChecker, "_nanafey_telemetry_disabled")
+        original_flag = getattr(OptInChecker, "_nanafey_telemetry_disabled", None)
 
         monkeypatch.setenv("HOME", str(tmp_path))
         ocr = OCR.__new__(OCR)
@@ -226,9 +226,9 @@ class TestDisableOpenVINOTelemetry:
             OptInChecker.create_or_check_consent_dir = original_create_or_check_consent_dir
             OptInChecker.update_result = original_update_result
             if had_flag:
-                OptInChecker._march7th_telemetry_disabled = original_flag
-            elif hasattr(OptInChecker, "_march7th_telemetry_disabled"):
-                delattr(OptInChecker, "_march7th_telemetry_disabled")
+                OptInChecker._nanafey_telemetry_disabled = original_flag
+            elif hasattr(OptInChecker, "_nanafey_telemetry_disabled"):
+                delattr(OptInChecker, "_nanafey_telemetry_disabled")
 
 
 @pytest.fixture
