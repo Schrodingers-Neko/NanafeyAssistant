@@ -11,7 +11,7 @@ The workflow editor is a good fit for things like:
 - Combined actions such as loop detection, switching screens, pressing keys, waiting and notifications.
 - Turning scattered operations into a small workflow you can reuse.
 
-If a built-in home page task already covers your need, such as spending power, daily training or Divergent Universe, use that task instead.
+If a built-in home page task already covers your need, such as starting or updating the game or checking in, use that task instead.
 
 The workflow editor is better suited to "custom supplementary logic".
 
@@ -97,7 +97,6 @@ Used to drag a list inside a menu, or to move the mouse with the left button hel
 - Drag Start and Drag End use normalised coordinates relative to the game window, for example `100 / 1920, 540 / 1080`.
 - Drag Duration is 0 to 60 seconds and sets the speed from start to end; a longer duration moves more slowly.
 - On execution it moves to the start point, presses the left mouse button, moves to the end point and then releases.
-- In cloud game mode, browser pointer lock prevents rotating the camera with this step; menu dragging still needs to be verified in the actual game.
 
 ### Find Image / Find Text
 

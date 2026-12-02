@@ -7,7 +7,7 @@ To keep using your computer while the assistant runs tasks, choose one of the fo
 | Approach | For | Your keyboard and mouse | Setup |
 |------|------|-----------|---------|
 | Windows background mode (recommended) | Local game on Windows | Briefly borrows the mouse for clicks and returns it | Switch in settings |
-| Cloud Honkai: Star Rail | Cloud game | Not used | Enable in settings |
+| Desktop twin (experimental) | Local game on Windows | Your current desktop is not used | Open from the Toolbox |
 | Remote local multi-user desktop (advanced) | Local game on Windows | Does not use your current desktop | Requires modifying system components |
 
 ## Windows Background Mode (Recommended)
@@ -24,8 +24,6 @@ You can also edit the configuration file directly:
 local_control_mode: background
 background_mouse_protection: false
 ```
-
-The cloud game uses its own input method and is not affected by this setting.
 
 ### Requirements
 
@@ -61,17 +59,15 @@ Pausing and stopping first release the keys and mouse held by the backend and en
 
 ### Known Limitations
 
-- The launcher and standalone programs such as Fhoe-Rail and third-party Simulated Universe tools do not gain background capability; run them in the foreground as they require.
+- The launcher and programs that start with the game do not gain background capability; run them in the foreground as they require.
 - While you keep using the mouse, steps that need clicks keep waiting for the mouse to become idle; mouse protection only blocks the physical mouse and cannot guarantee that clicks complete while you keep operating it.
 - Text input clicks the most recently located input box again within the same activation session and then sends the characters; IME candidates and appending text in arbitrary editors are not supported.
-- Currency Wars reward orbs are collected with short sweeps that release the mouse after each segment; if a step is not completed, the current stage is kept and checked again in the next round instead of going straight to purchasing or deploying.
 - If you run into recognition or operation problems, switch back to foreground mode first to confirm whether the problem is related to background mode, then report it with the logs.
 
 ## Remote Local Multi-User Desktop (Advanced)
 
 > On the same computer (no second computer needed), sign in to another Windows user session through local Remote Desktop and let the game and the assistant run there in foreground mode, without using the keyboard and mouse of your current desktop at all. This requires patching the system to allow multiple simultaneous sign-ins, the setup is more involved, and the patch may stop working after system updates. In most cases, try Windows background mode first.
 
- * Emulators have many drawbacks such as stuttering and high resource usage; running directly on the PC costs less than an emulator
  * We recommend the Remote Desktop service built into Windows
  * Tutorials for enabling multi-user Remote Desktop on Windows (in Chinese):
    * [Detailed tutorial by_Rin](https://www.bilibili.com/read/cv24286313/) (⭐Recommended⭐)

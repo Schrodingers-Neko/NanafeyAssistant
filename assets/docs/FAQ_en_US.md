@@ -1,125 +1,82 @@
 # FAQ
 
-> This document was translated from the Simplified Chinese version using AI. Last updated: 2026-04-24. If anything differs, the Simplified Chinese version takes precedence.
+> This document was translated from the Simplified Chinese version using AI. Last updated: 2026-12-02. If anything differs, the Simplified Chinese version takes precedence.
 
-[Follow our Bilibili account for updates and tutorials](https://space.bilibili.com/3706960664857075)
+### Q: Nothing happens when I click "Start game", or the game can't be found?
 
-### Q: The assistant often fails to update or downloads very slowly. What should I do?
+A: Open "Settings → Run mode → Game Path" and check that you picked the game itself, `NexusAnima.exe`, not the launcher. If the path changed (for example, you moved the game folder), choose it again. If the game isn't installed yet, the Home button shows "Install game"; click it to download.
 
-A: March7thAssistant integrates the third-party service [MirrorChyan](https://mirrorchyan.com/?source=nanafey-faq), a paid content distribution platform for open-source projects.
+### Q: Frame rate, field of view or anti-fade isn't working?
 
-It provides us with a free update-check API, but the actual download service is paid.
+A: First look at HNAUnlocker's status above the Home button:
 
-Even if you do not buy MirrorChyan download service, you can still switch the download source to the overseas source (GitHub) in settings after an update is detected.
+- "HNAUnlocker not installed": click it to go to settings and install it.
+- "HNAUnlocker not applied": the game was opened outside the assistant; click it to attach to the game. You can also turn on "Attach to an already open game automatically" in "Settings → Game and launch".
+- "… available": click it to go to settings and update.
 
-If you purchased and entered a CDK, updates no longer depend as much on your own network conditions and downloads will usually be faster and more stable.
+All options are under "Settings → Game and launch → Launch the game through HNAUnlocker".
 
-The same CDK can also be used for other projects that integrate MirrorChyan, such as MAA.
+### Q: Updating or downloading the game is slow or fails midway?
 
-[First-time download from MirrorChyan high-speed channel](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-faq)
+A: Downloads resume. After you pause, close the assistant or lose your connection, click "Update Game" or "Install game" again and it continues from what was already downloaded. If the speed is unstable, lower "Download threads" in "Settings → Game and launch", or move the "Download cache location" to a larger, faster drive. If the game behaves oddly, click "Verify game files" to download again only the missing or damaged parts.
 
-### Q: The assistant starts slowly / cannot find an executable / shows error 2147942402 / keeps getting deleted by antivirus. What should I do?
+### Q: Miyoushe / HoYoLAB sign-in fails?
 
-A: Add the `assistant folder` to your antivirus exclusions / allowlist / trust zone, then extract the package again and overwrite the old files.
+A:
 
-Windows Defender: `Virus & threat protection` → `Manage settings` → `Add or remove exclusions`. You can refer to the illustrations in [#373](https://github.com/moesnow/March7thAssistant/issues/373).
+- When the QR code has expired, scan a new one with the Miyoushe app.
+- If the sign-in window won't open, the Microsoft Edge WebView2 runtime may be missing. Sign in with a phone code or password instead.
+- HoYoLAB can't sign in with third-party accounts such as Google or Apple directly. Set a password in the HoYoverse account center first, then sign in with it.
+- When it says you've been signed out, sign in again on the Accounts page.
 
-(You may also need to set `App & browser control` → `Smart App Control settings` → `Off`.)
+The assistant saves only the sign-in credentials, never your password or phone number.
 
-Huorong Security: `Main screen` → `top-right menu` → `Trust Zone`. You can refer to this [tutorial](https://cs.xunyou.com/html/282/15252.shtml).
+### Q: Check-in says there's no game to check in for?
 
-### Q: After enabling filters, FPS overlays, or performance-monitoring tools, why does recognition keep failing or why do I get “failed to switch to interface”?
+A: Honkai: Nexus Anima will be added once it is officially released and has a check-in event. For now you can check in for other games on the same Miyoushe / HoYoLAB account; tick them in the account's "Daily check-in settings…".
 
-A: These tools add extra text or visual effects on top of the game image, which can break the assistant’s image recognition and OCR checks.
+### Q: The assistant often fails to update or downloads slowly?
 
-Common troublemakers include `NVIDIA Freestyle filters`, `HDR`, `FPS monitoring HUDs`, `MSI Afterburner`, `RTSS`, `GamePP`,
+A: First fill in a proxy in "Settings → Updates → Download Proxy", or leave it empty to use the system proxy. If GitHub access is limited, you can also fill in your own token in "Settings → Updates → GitHub Token" to raise the request limit. If it still fails, download the full package manually from [Releases](https://github.com/Schrodingers-Neko/NanafeyAssistant/releases/latest), extract it and overwrite your existing folder.
 
-as well as any floating overlay that shows `FPS / CPU / GPU` information.
+### Q: The assistant starts slowly, can't find an executable, or keeps getting deleted by antivirus?
 
-Some laptop or motherboard vendor utilities can also cause similar issues, such as `Eye Care Mode`, `Vivid Mode`, `Game Enhancement`, `Color Optimization`, or `Scene Mode`.
+A: Add the assistant's folder to your antivirus exclusions (allow list, trusted zone), then extract the package over it once more.
 
-Even if they do not show obvious overlays, they may still change color, brightness, or contrast in the captured image.
+Windows Security: `Virus & threat protection` → `Manage settings` → `Add or remove exclusions`. If it's still blocked, you may also need to turn off `App & browser control` → `Smart App Control settings`.
 
-Completely disable these filters, monitoring utilities, and enhancement tools first, then try again.
+### Q: Can I still use the keyboard and mouse once a run starts?
 
-Sometimes the hardest thing to notice is the filter you already got used to. If you do not see many other users reporting the same error, you should usually investigate your own PC environment first.
+A: The local game runs in the foreground by default, so don't use the keyboard or mouse during a run. To keep using your computer while it runs, you can choose:
 
-If the log shows something like `detected suspected monitoring overlay text`, this is almost certainly the cause.
+- **Windows background mode (recommended)**: choose "Background" in "Settings → Run mode → Local control mode". The game window can stay behind other windows but can't be minimized, and the system must stay unlocked during the run.
+- **Desktop twin**: run the assistant and the game on a separate Windows desktop, leaving your current desktop free.
+- **Local multi-user remote desktop (advanced)**: run in another Windows user session; this needs system components to be modified.
 
-You can also open `Toolbox → Game Screenshot` and inspect whether the image captured by the assistant is clean or blocked by overlays.
+See [Background Running](/assets/docs/Background.md) for details.
 
-### Q: After starting a task, can I no longer use the keyboard or mouse or switch to the background?
+### Q: Screenshot recognition is inaccurate with filters, FPS counters or performance overlays on?
 
-A: The local game uses foreground mode by default, so please leave the keyboard and mouse alone while it runs. If you want to keep using your computer while tasks run, you can choose:
+A: These tools draw text over the game or change its colors, which affects the assistant's image recognition and OCR. Common ones are `NVIDIA game filters`, `HDR`, `MSI Afterburner`, `RTSS` and overlays that show `FPS / CPU / GPU`, as well as eye-care, vivid or color-enhancement modes that come with laptops.
 
-- **Windows background mode (recommended)**: select `Background` in `Settings → Miscellaneous → Local control mode` and confirm the notice; it takes effect the next time a task starts (turn Auto Dialogue off and on again). The game window can stay behind other windows but must not be minimized, and the system must stay unlocked. Clicks and drags briefly borrow the mouse, tasks wait while you are moving it, and scrolling temporarily brings the game to the front.
-- **Cloud Honkai: Star Rail**: tasks such as spending Trailblaze Power, Daily Training, Currency Wars, and Divergent Universe support background running; Field farming and Simulated Universe still require the game to stay fullscreen in the foreground.
-- **Remote Local Multi-User Desktop (advanced)**: runs in another Windows user session without touching your current desktop, but requires patching system components.
+Turn these off and try again. You can open `Toolbox → Game Screenshot` to check whether the image the assistant gets is clean.
 
-See [Background Running](https://m7a.top/docs/#/assets/docs/Background_en_US) for details on all three options.
+### Q: Memory use keeps growing, or the game crashes?
 
-### Q: What does Full Workflow do?
+A: First switch "Settings → Advanced → OCR Acceleration Mode" to `CPU (ONNXRuntime)` and run again. If the problem goes away, the previous mode isn't compatible with your computer; keep ONNXRuntime CPU.
 
-A: `Full Workflow` automatically handles currently enabled and refreshed content. It usually includes:
+### Q: The window flashes and closes when I double-click, or the graphical interface won't open?
 
-redeem codes, Daily Training, activities, Echo of War, spending Trailblaze Power, Currency Wars score rewards, Divergent Universe score rewards,
-
-field farming, Simulated Universe / Divergent Universe, Memory of Chaos, Pure Fiction, Apocalyptic Shadow, and finally reward collection.
-
-Completed tasks or tasks that have not refreshed yet are skipped automatically. The default daily refresh time is 4:00 AM, and weekly content usually refreshes every Monday at 4:00 AM.
-
-### Q: What should I do if the prompt window cannot be found?
-
-A: Check whether the in-game language is set to Simplified Chinese.
-
-### Q: What should I do if memory usage keeps rising during runtime, the game suddenly freezes or crashes, or the whole system restarts?
-
-A: If memory usage becomes abnormally high, the program crashes unexpectedly, or the game image becomes unstable during execution, first check OCR acceleration compatibility.
-
-By default, the assistant uses ONNXRuntime DirectML GPU acceleration on Windows 10 build 18362 or later.
-
-On environments that do not support DirectML, such as Linux or some ARM devices, it will use OpenVINO CPU inference automatically if OpenVINO is detected.
-
-**The current version applies a temporary workaround for the OpenVINO CPU runtime cache issue**. In most cases, the assistant no longer needs to periodically rebuild the inference engine just to suppress memory growth,
-
-and automatically falls back to ONNXRuntime CPU when available physical memory drops below 1 GB. However, if the machine itself has very little memory or the system load is already high, noticeable fluctuations may still occur.
-
-**It is recommended to switch OCR acceleration mode manually to `CPU (ONNXRuntime)` first** (`Settings → Miscellaneous → OCR Acceleration Mode`).
-
-After switching, run the assistant again and observe whether memory behavior and stability improve. If the problem disappears, it means the previous mode is incompatible with your environment and you can keep using ONNXRuntime CPU.
-
-If DirectML GPU acceleration causes crashes or recognition issues, it is also recommended to fall back to `CPU (ONNXRuntime)` first.
-
-### Q: What should I do if the window flashes and closes right after double-clicking launch, the GUI never opens, or the terminal window closes immediately when running commands?
-
-A: These symptoms can usually be investigated together.
-
-If you directly double-click `Nanafey Launcher.exe` or another executable and the terminal flashes then disappears or the GUI never opens,
-
-switch to starting it from a terminal so you can actually see the error message.
-
-Open PowerShell, Windows Terminal, or CMD as administrator, then navigate to the assistant folder and run the corresponding command.
-
-For example:
-
-PowerShell:
+A: Start it from a terminal so you can see the error. Open PowerShell as administrator, go to the assistant's folder and run:
 
 ```powershell
 & '.\Nanafey Launcher.exe' -S
 ```
 
-CMD:
+If you see an error, troubleshoot based on it. Common causes are missing permissions, antivirus deleting files, or blocked dependencies.
 
-```cmd
-"Nanafey Launcher.exe" -S
-```
+If the graphical interface crashes and the terminal shows no error, look at `userdata\logs\crash.log` (with a custom data directory, its location is the `logs_dir` returned by `nanafey.exe --status`). If the log has 「图形界面启动」 (GUI started) without a matching 「图形界面退出」 (GUI exited), the program was ended by something outside it, such as antivirus, or crashed in a way that couldn't be caught.
 
-If your system supports [Sudo for Windows](https://learn.microsoft.com/zh-cn/windows/advanced-settings/sudo/), you can also use `sudo`.
+### Q: How do I report a problem to the developers?
 
-According to Microsoft documentation, `Sudo for Windows` is only available on Windows 11 version 24H2 or later, and it must also be enabled in system settings first.
-
-If the terminal shows an error after launching this way, troubleshoot based on the actual error first.
-
-Common causes are still insufficient permissions, antivirus deleting files, blocked dependencies, or an incorrect working directory.
-
-If the GUI crashes and the terminal shows no error either, check `logs\crash.log` in the assistant folder: it records uncaught exceptions and crash details. A 「图形界面启动」 (GUI started) entry with no matching 「图形界面退出」 (GUI exited) entry means the program was ended by something external, such as antivirus software, or hit a crash that could not be captured.
+A: In "Settings → Data and backups", choose "Export diagnostic bundle". It hides tokens, passwords, cookies and push keys, then packs your settings and the log of the last run. Then describe the problem in [Issues](https://github.com/Schrodingers-Neko/NanafeyAssistant/issues) and attach the bundle.

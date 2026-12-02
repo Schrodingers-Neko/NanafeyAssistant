@@ -1,172 +1,172 @@
 # Tutorial
 
+> This document was translated from the Simplified Chinese version using AI. Last updated: 2026-12-02. If anything differs, the Simplified Chinese version takes precedence.
+
 ## Before You Run
 
 Only the Windows PC client of Honkai: Nexus Anima (`NexusAnima.exe`) is supported for now.
 
-Automated game tasks will be added after the official release. You can already use game launch, scheduled runs, workflows, notifications and the screenshot tool.
+You can already use: starting the game; installing, updating and pre-downloading the game; Miyoushe / HoYoLAB sign-in and daily check-in; scheduled runs; workflows; notifications; the screenshot hotkey and screenshot gallery. In-game automation tasks will be added after the game's official release.
 
-Frame rate, field of view and character anti-fade come from the bundled HNAUnlocker and are applied when the game starts.
+Frame rate, field of view and anti-fade come from HNAUnlocker. Once you turn on "Settings → Game and launch → Launch the game through HNAUnlocker", they are applied automatically when the game starts.
 
-To keep using your computer while tasks run on the local client, turn on Windows background mode under `Settings → Run mode → Local control mode`. If you need the current desktop left alone entirely, use a remote local multi-user desktop. See [Background Running](/assets/docs/Background.md).
+To keep using your computer while a task runs, turn on Windows background mode in "Settings → Run mode → Local control mode". If you don't want your current desktop used at all, you can use the desktop twin or a local multi-user remote desktop. See [Background Running](/assets/docs/Background.md).
+
+## Where Your Data Is Saved
+
+Settings, accounts, workflows and run history are saved in the `userdata` folder of the program directory by default. Logs are in `userdata/logs/`, and screenshots saved with the screenshot hotkey are in `userdata/screenshots/` by default.
+
+In "Settings → Data and backups" you can open the data folder, back up your data, restore from a backup, or import settings from an older assistant folder. When you need to send a problem to someone, choose "Export diagnostic bundle"; it hides tokens, passwords, cookies and push keys first.
+
+To use a separate data directory, start with `--data-dir "D:\Nanafey-data"` or set the environment variable `NANAFEY_DATA_DIR`.
 
 ## Download and Installation
 
-Open [Releases](https://github.com/moesnow/March7thAssistant/releases/latest) and scroll to the bottom of the page.
+Open [Releases](https://github.com/Schrodingers-Neko/NanafeyAssistant/releases/latest) and download the full package named like `NanafeyAssistant_full.zip` or `NanafeyAssistant_full.7z`.
 
-Download the full package named like `March7thAssistant_full.zip` or `March7thAssistant_full.7z`.
+After downloading, right-click and choose "Extract All", or extract it with an archive tool. Don't run it from inside the archive. The extracted folder usually contains:
 
-> March7thAssistant integrates the third-party service [MirrorChyan](https://mirrorchyan.com/?source=nanafey-tutorial).
->
-> If downloads are slow in Mainland China, you can try [MirrorChyan high-speed download](https://mirrorchyan.com/zh/download?rid=March7thAssistant&os=&arch=&channel=stable&source=nanafey-tutorial).
+- `Nanafey Launcher.exe`: the graphical interface
+- `Nanafey Assistant.exe`: the command-line version
+- `Nanafey Updater.exe`: the updater
+- `nanafey.exe`: the command for scripts and AI assistants
+- `assets`, `libraries`
 
-After the download finishes, right-click the archive and choose “Extract All”, or use a third-party archive tool.
+Double-click `Nanafey Launcher.exe` to open the graphical interface, and accept the disclaimer.
 
-The extracted directory should usually contain at least these files and folders:
+> This program is a free, open-source project. If you paid for it, please ask for a refund right away.
 
-- `Nanafey Launcher.exe`
-- `Nanafey Assistant.exe`
-- `Nanafey Updater.exe`
-- `assets`
-- `libraries`
-- `3rdparty`
+### First-time Setup Wizard
 
-Double-click `Nanafey Launcher.exe` to open the GUI and accept the disclaimer.
+The first time you open the main window normally, the setup wizard appears. It walks you through where the game is, what to do, when to run and how to notify you. You can skip the notification step.
 
-If you need to work with Windows Task Scheduler, or you want to run the full workflow directly, you can also use `Nanafey Assistant.exe`.
+Each step is saved when you click "Next". If you close the wizard halfway, the steps you already saved are kept. You can open it again later from "Settings → Advanced → Setup wizard".
 
 ### Launch from Command Line
 
-`Nanafey Launcher.exe` supports command-line arguments, so you can open the GUI and start a specific task at the same time.
+To use the assistant with Windows Task Scheduler or scripts, run `Nanafey Assistant.exe`. `Nanafey Launcher.exe` can also open the graphical interface and start a given task at the same time.
 
-When launching from a terminal on Windows, use PowerShell, Windows Terminal, or CMD with administrator privileges.
-
-If your system supports `Sudo for Windows`, you can also use `sudo`.
-
-According to Microsoft documentation, `Sudo for Windows` is available only on Windows 11 version 24H2 or later,
-
-and it must be enabled in system settings before use. See: [Sudo for Windows](https://learn.microsoft.com/zh-cn/windows/advanced-settings/sudo/)
+Run it from PowerShell, Windows Terminal or CMD opened as administrator. On Windows 11 24H2 or later with [Sudo for Windows](https://learn.microsoft.com/windows/advanced-settings/sudo/) enabled, you can also use `sudo`.
 
 Common examples:
 
-`Nanafey Launcher.exe -h` (show help)
+- `Nanafey Launcher.exe -h`: show help
+- `Nanafey Launcher.exe game`: open the graphical interface and start the game
+- `Nanafey Launcher.exe main -e`: full run, then exit the program after it finishes normally
 
-`Nanafey Launcher.exe daily` (launch the GUI and start Daily Training)
+Common task names: `main` (full run), `game` (start the game), `game_update` (update the game), `game_pre_download` (pre-download the game), `daily_checkin` (Miyoushe / HoYoLAB check-in), `notify` (test notifications). Run `Nanafey Launcher.exe -l` to see the current list.
 
-`Nanafey Launcher.exe main -e` (exit automatically after the task finishes successfully)
+## Home and Sidebar
 
-Common task names include: `main` (full workflow), `routine` (Daily), `daily` (Daily Training), `power` (Spend Trailblaze Power), `currencywars` (Currency Wars), and more.
+From top to bottom, the sidebar has Home, Assistant overview, Tasks, Run, Gacha history, Toolbox, Workflow and Help. The account card and Settings are at the bottom. Click the search box or press `Ctrl+K` to find settings, tasks, tools and help sections. Use the arrow keys to pick a result, Enter to open it and Esc to close.
 
-If you know you want to run a task but forgot the exact task name, run `Nanafey Launcher.exe -l` to see the latest list.
+`Home` shows the game's official background, event banners and news. The button at the bottom right changes with the game's state: "Install game", "Update Game", "Start game" or "End game". When a pre-download is available, a "Pre-download" button appears next to it. HNAUnlocker's status is shown above the button; click it to install or update HNAUnlocker or open its settings.
 
-> This program is a free open-source project. If you paid for it, request a refund immediately.
->
-> This project has been seriously affected by reselling. Please help report resellers.
+`Assistant overview` shows the current run status, the last run and the next scheduled run. When ready, click "Start full run" in the greeting area, or click "Run one task" to pick a single task. Right-click the greeting area to change the background or show or hide the chibi.
 
-## Home Tasks
+### Full Run
 
-### Full Workflow
+`Full Run` runs what you've turned on, in order: it checks in and updates the game if those are set, then starts the game. In-game automation tasks will join the full run after the official release.
 
-`Full Workflow` is the recommended entry point for unattended daily use.
+### Game Files
 
-Based on your current settings, the assistant runs only content that is both enabled and refreshed. In the current version, the full workflow usually handles the following in sequence:
+In "Settings → Game and launch" you can install, update, verify and pre-download the game.
 
-Redeem codes, Daily Training, activities, Echo of War, spending Trailblaze Power, Currency Wars score rewards, Divergent Universe score rewards,
+- **Update and pre-download**: if you pause or close the assistant midway, the download resumes from what was already downloaded next time.
+- **Verify game files**: checks every file and downloads again only the missing or damaged parts.
+- **Update the game automatically before tasks**: when on, a full run first updates the game to the latest version. If it takes longer than the update time limit, it stops for now and continues next time.
+- **Download threads**, **download speed limit (MB/s)** and **download cache location** can be adjusted for your network and disk.
 
-field farming, Simulated Universe / Divergent Universe, Memory of Chaos, Pure Fiction, Apocalyptic Shadow, and finally reward collection.
+In "Programs that start with the game" you can add tools such as screen recorders, voice chat or frame-rate tools; they open automatically when the game starts. Turn on "Close with the game" to also close the one the assistant started when the game exits.
 
-Disabled tasks are skipped automatically. Tasks already completed or not yet refreshed for the next cycle are not repeated.
+### Miyoushe / HoYoLAB Sign-in and Check-in
 
-The default daily refresh time is 4:00 AM. Weekly content usually refreshes every Monday at 4:00 AM.
+On the Accounts page, click "Sign in to Miyoushe / HoYoLAB". For the CN server, scan the QR code with the Miyoushe app or sign in with a phone verification code; for the global server, sign in with your HoYoverse account and password. After signing in, your avatar and nickname are shown, and your Honkai: Nexus Anima characters are found by UID. The assistant saves only the sign-in credentials, never your password or phone number.
+
+After signing in, click "Check in now", or open "Daily check-in settings…" to choose which games to check in for, and choose "Check in automatically every day while Nanafey is open" or "Check in at the start of a full run". Honkai: Nexus Anima will be added once it is officially released and has a check-in event.
 
 ### Toolbox
 
-The `Toolbox` in the left navigation bar provides several commonly used helper features:
+- **Screenshots**: view game screenshots saved with the screenshot hotkey; you can copy them, open their folder or delete them.
+- **Game screenshot**: click "Capture game window" to check the image the assistant gets, or "Choose image manually" to open a local image. Either way, you can select text in it for OCR.
+- **Desktop twin**: run the assistant and the game on a separate Windows desktop. See [Desktop Twin](/assets/docs/DesktopTwin.md).
 
-- `Game Screenshot`: Check whether the program is capturing the correct game image, and also OCR selected text.
-- `Auto Dialogue`: Start it after entering a story dialogue scene. Not supported in Cloud Honkai: Star Rail.
-- `Redeem Code`: Execute the redemption codes currently configured.
-- `FPS Unlock`: Switch between 60 / 120 FPS on supported platforms.
-- `Touchscreen Mode`: Launch the game using the mobile cloud-game UI, implemented through a [third-party project](https://github.com/winTEuser/Genshin_StarRail_fps_unlocker).
+The screenshot hotkey is `F12` by default. Change it in "Settings → Hotkeys → Screenshot key"; the save location is in "Settings → Hotkeys → Screenshot folder".
 
-If you encounter image recognition issues, the first thing to do is open `Toolbox → Game Screenshot` and confirm that the captured image is correct.
+## Workflows
+
+`Workflows` in the sidebar lets you chain steps such as image clicks, text clicks, coordinate clicks, waits, key presses and notifications into your own workflow. It also supports control logic such as `if`, `for`, `while`, `break` and `continue`.
+
+When you start, try a very short workflow first, for example: find a button, click it, wait 1 second. While debugging, use "Run Selected Step" to make sure one step is stable before you extend the workflow.
+
+For details, see the [Workflow Tutorial](/assets/docs/Workflow.md).
 
 ## Configuration Guide
 
-Click `Settings` in the lower-left corner to open the settings page.
+Open "Settings" at the bottom of the sidebar and choose a category on the left, or search for a setting by name.
 
-### Program Settings
+### Run Page
+
+Open "Run" in the sidebar to switch between three sections.
+
+- **Current run** shows the step being run and the elapsed time. The log shows "Important" by default; choose "All" for detailed output or "Warnings and errors" to focus on problems. Click "Open Log Folder" to find the full log.
+- **Run history** lists results by day. Click a record to see its steps, the reason it failed and its log.
+- **Schedule** shows the plan for the seven days starting today. Click "Add schedule" to set the task, weekdays and time.
+
+If you want to keep using the computer this time, click "Skip this time" at the bottom of the current run card. It affects only this run.
 
 #### Log Level
 
-Usually the default `Brief` level is enough. If you encounter issues, switch to `Detailed` to help troubleshooting.
+In "Settings → Advanced → Log Level", the default `Simple` is usually fine. When something goes wrong, switch to `Detailed` to make troubleshooting easier.
 
-#### Game Path / Launcher Path
+#### Game Path
 
-In Settings → Game connection, set Game location to Local game to configure the game and launcher paths.
-
-If you start the game before launching the assistant, the `Game Path` is usually detected automatically. If you set it manually,
-
-do not accidentally choose the launcher `miHoYo Launcher\launcher.exe`. The actual game executable is `Star Rail Game\StarRail.exe`.
-
-For the Epic edition, select its `StarRail.exe`, expand `Game Path`, and set `Game launch method` to `Launch via Epic`. Before an unattended run, start the Epic Games Launcher as administrator and sign in to avoid a UAC prompt when HoYoPlay opens. If Epic is already running, exit it from the system tray first, then right-click its shortcut and select `Run as administrator`.
-
-If you want to update the game or pre-download through the HoYoverse launcher, you also need to configure the `HoYoverse Launcher Path`.
+Choose the game in "Settings → Run mode → Game Path". If you've started the game before opening the assistant, the game path is usually found automatically. When choosing it yourself, pick the game itself, `NexusAnima.exe`, not the launcher.
 
 #### After Task Completion
 
-The current version supports `None`, `Exit`, `Shutdown`, `Sleep`, `Hibernate`, `Restart`, `Log off`, `Turn off display`, `Run script`, `Loop`, and more.
+In "Settings → After tasks finish → After Task" you can choose `None`, `Exit`, `Shutdown`, `Sleep`, `Hibernate`, `Restart`, `Log off`, `Turn off Monitor`, `Run Script`, `Loop` and more.
 
-`Exit` means exiting the game. `Run script` requires an additional script path. Operations such as `Shutdown` and `Sleep` will show a prompt and wait for a short time so you can cancel them.
+`Exit` means exiting the game, and `Run Script` needs a path. `Shutdown`, `Sleep` and similar actions show a prompt and wait for a while first, so you can cancel.
 
 #### Scheduled Run
 
-`Loop mode` is still kept for compatibility with older configs, but the new version recommends using `Scheduled Tasks` on the `Logs` page instead.
+In "Run → Schedule", click "Add schedule". The graphical interface must stay open; you can minimize it to the tray.
 
-Scheduled tasks support:
+Schedules can:
 
-- Starting built-in tasks such as `Full Workflow`, `Spend Trailblaze Power`, and `Currency Wars`
-- Starting external programs or scripts
-- Setting a timeout and force-stopping a single task
-- Sending notifications after completion
-- Configuring an action after completion
-- Automatically terminating specified processes after completion
+- start a built-in task, such as `Full Run`, `Launch` or `Update Game`;
+- start an external program or script;
+- run on any days from Monday to Sunday (every day by default);
+- force-stop a single schedule after a timeout;
+- send a notification, run an after-task action or end a given process when finished.
 
-If you run the assistant 24/7, prefer `Scheduled Tasks` on the Logs page instead of relying on the old loop mode.
+Schedules trigger when the minute of the system clock changes. Nothing runs in the minute when the graphical interface opens; matching starts from the next minute, and missed schedules are not run later, so open the assistant before the scheduled time. "Run Now" isn't limited by this.
 
-### Miscellaneous Settings
+Click "More → Duplicate" on the right of a schedule to open a window with the same contents. Change the time or weekdays, then click "Confirm" to add it.
 
-The `Miscellaneous` page mainly contains helper switches that improve stability and automation. Common ones include:
+### Startup and Permissions
 
-- `Enable auto battle and 2x speed detection`: Try to enable auto battle and 2x speed before the game starts, and keep them active during built-in combat scenes such as Trailblaze Power farming.
-- `Enable automatic resolution change and disable Auto HDR`: When launching the game through the assistant, automatically switch to 1920×1080 and disable Auto HDR. Recommended for local mode users.
-- `Enable automatic game-path configuration`: Try to detect the path automatically from shortcuts, the official launcher, or a running game process.
-- `Prefer background screenshots`: Recommended by default. It can reduce interference from overlays and floating windows.
-- `Launch when user signs in`: Start through Windows Task Scheduler at sign-in. For truly unattended use, you usually also need to configure system auto-login yourself.
+In "Settings → Advanced → Startup and permissions":
 
-About `OCR Acceleration Mode`: keeping it on `Auto` is recommended first. The modes work as follows:
+- `Launch on User Login`: opens the assistant automatically after you sign in to Windows, without a UAC prompt. Click "Config" to choose whether to open the graphical interface, whether to minimize to the tray, and which task to run. For fully unattended runs, you also need to set up Windows automatic sign-in yourself.
+- `Run Without UAC Prompts`: when on, AI assistants or scripts that run tasks through `nanafey.exe` no longer get a UAC prompt. Before you turn it on, the risk is explained: other programs running under your account on this computer could also get administrator rights through the assistant. Turn it on only on your own computer and only if you trust the AI assistant you use. See [AI Assistant](/assets/docs/Agent.md).
 
-- `Auto` (default): On Windows 10 18362 and later, prefer ONNXRuntime (DirectML) GPU acceleration.
-- Otherwise, if OpenVINO is detected, use OpenVINO CPU. If neither applies, fall back to ONNXRuntime CPU.
-- `GPU (ONNXRuntime DirectML)`: Force DirectML GPU acceleration and fall back automatically if the environment is unsupported.
-- `CPU (OpenVINO)`: Force OpenVINO CPU inference. On pure CPU workloads, OpenVINO is often faster than ONNXRuntime CPU,
-- and the current version applies a temporary workaround for the OpenVINO CPU runtime cache issue. If available physical memory drops below 1 GB, it will automatically fall back to ONNXRuntime CPU.
-- `CPU (ONNXRuntime)`: Force ONNXRuntime CPU inference. It has the best compatibility and the most stable memory behavior.
-- If you encounter recognition issues, crashes, or unusually high memory usage, switch manually to `CPU (ONNXRuntime)` first.
+Keep `OCR Acceleration Mode` on `Auto`. If you see recognition problems, crashes or high memory use, switch to `CPU (ONNXRuntime)`.
 
 ### Notifications
 
-The current version supports more notification channels than older versions. Common ones include:
+Open "Settings → Push Notification", choose a channel and fill in what it needs. After saving, you can test, edit, disable or delete it in the channel list. Supported channels include:
 
-- Windows native notification
+- Native Windows notifications
 - Telegram
 - Matrix
 - ServerChan Turbo
-- ServerChan 3
+- ServerChan³
 - Bark
 - SMTP (email)
 - OneBot
-- QQ Official Bot
+- QQ official bot
 - Go-cqhttp
 - DingTalk
 - Pushplus
@@ -181,52 +181,22 @@ The current version supports more notification channels than older versions. Com
 - Webhook
 - Custom notification
 
-In addition to choosing the channel, you can also configure:
+You can also set the `Notification Level`, `Notification merge`, `Send images with notifications` and `Notification Format`. Whether images are sent depends on the channel and your settings.
 
-- `Notification level`
-- `Merge notifications`
-- `Send images`
-- `Notification format`
+### Hotkeys
 
-Telegram, Matrix, SMTP, OneBot, WeCom, Feishu, KOOK, Webhook, and similar channels support richer notification content.
+Stop task, pause / resume task and the screenshot hotkey are in "Settings → Hotkeys". Stop and pause are global hotkeys and also work while the assistant is in the background.
 
-Whether images are actually sent depends on both the selected channel and your configuration.
+### Multiple Accounts
 
-### Hotkey Settings
+The Accounts page lists your game accounts. Usually you add them by signing in to Miyoushe / HoYoLAB and clicking a character that was found; you can also import the game's current login from the add menu.
 
-Hotkey settings are located on the `Miscellaneous` page and only affect built-in assistant functions. They can configure shortcuts such as Technique, Map, Warp, and Stop Task.
+With two or more accounts, you can save each account's game login in its details and turn on "Account rotation" to run them in order. During rotation, the assistant closes the game, writes back the next account's login, then starts the game. If one account fails, the reason is recorded and the remaining accounts continue.
 
-Among them, the `Technique` hotkey mainly affects built-in tasks such as Trailblaze Power farming and Treasures Lightward.
-
-If you need to modify hotkeys for Simulated Universe or field farming, check the documentation and config files of the corresponding third-party project.
-
-### Account Management (Windows only)
-
-The `Account` page is shown only on Windows. It is mainly used to export and switch multiple local game accounts, and does not support `Cloud Honkai: Star Rail`.
-
-The recommended order is:
-
-1. Fully enter the game until you see your character standing in the overworld.
-2. Click `Export current game account` to save the current account into the local list.
-3. When you want to switch later, select the target account in the list and click `Import selected account`.
-
-The account page also supports:
-
-- `Rename account`: give the saved local account a more recognizable name
-- `Delete account`: remove saved local account data
-- `Refresh`: reload the local account list
-- `Clear registry`: clean up related account information stored on the current machine, useful when troubleshooting account-switching issues
-
-`Auto login` additionally stores the username and password you entered for that account, and tries to fill them in automatically when the login expires.
-
-This feature carries some risk and should only be used when you fully understand what you are doing.
-
-> Important: if you export an account before fully entering the game, the assistant may read the UID of the previous account, causing the saved file to mismatch the actual account.
+Saved passwords are encrypted with Windows DPAPI, and only the current Windows user can decrypt them. After moving to another computer or Windows user, save them again.
 
 ## Update
 
-When a new version pop-up appears, click download. You can also click `Check for updates` at the bottom of the settings page, or manually double-click `Nanafey Updater.exe`.
+When the new-version prompt appears, click download. You can also click "Check for Updates" in "Settings → About", or double-click `Nanafey Updater.exe` manually.
 
-If you update manually, download the full package named like `March7thAssistant.zip` or `March7thAssistant.7z`,
-
-then extract it and overwrite the old installation directory with all files.
+To update manually, download the full package named like `NanafeyAssistant_full.zip`, extract it and overwrite your existing folder.
