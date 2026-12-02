@@ -50,6 +50,59 @@ Windows blocks input from a non-elevated process into an elevated window, so the
 run elevated for automation to work. M7A already handles this (`utils/admin.py`, UAC-free start
 through `utils/uac_free.py`). Keep that model.
 
+## Remaining work (plan of 2026-12-02)
+
+Everything that can be built before the official release is in, apart from daily check-ins and some polish.
+What's left, in the recommended order. Each phase lands with tests before the next starts.
+
+**Phase A — Prove what's built (short, needs the user).** Much of M4–M6 has only run against fakes or from
+source. Before adding features:
+1. **A packaged build on this PC** (`build.py`, all three exes) and a smoke checklist run from it: the launcher
+   starts elevated, Home loads, the game starts through HNAUnlocker, the WebView2 sign-in window opens from
+   the elevated launcher (`--oauth-window`), OCR loads, the updater runs. Fix whatever only breaks frozen.
+2. **Live trials with the user**, one sitting, each one a checkbox in this file: Miyoushe SMS sign-in (their
+   phone); HoYoLAB password + email code and Google / Apple (their HoYoverse account, if they have one);
+   a Geetest captcha in the browser (whichever sign-in asks first); the screenshot hotkey and HNAUnlocker
+   `--attach` against the running game. Not part of this: a real 17 GB fresh install (optional, needs the
+   disk space) and an update between two versions (only possible at the next game version).
+3. Write down what failed and fix it before Phase B.
+
+**Phase B — Automated daily check-ins (M5 step 4, the main pre-release feature).**
+1. **Spike S9** with the user's Miyoushe sign-in: forum 打卡 for Nexus Anima (gid 9) and one other game;
+   one `event/luna` game reward (e.g. Star Rail); what each needs (DS salt, `x-rpc-device_fp` from `getFp`,
+   captcha answers). HoYoLAB: the Genshin check-in only if the user has a HoYoLAB account. Record act ids
+   and answers in the table. Stop the spike at the first captcha: it decides how unattended runs report.
+2. **Library** `module/hoyo/checkin.py` (no Qt): community tasks (打卡, browse, like, share, coin total) and
+   per-game rewards (list of supported games with act ids; status, sign, already-signed = success), using
+   `session.refresh` first. Pacing between requests; a captcha or risk answer becomes a per-item result,
+   never an exception that stops the rest.
+3. **Task** `daily_checkin`: every sign-in in turn, its chosen games, one merged notification and a run-history
+   entry; available on its own, in the run-all chain and in schedules. Unattended runs never wait on a captcha:
+   that item is reported as "open Nanafey and check in by hand".
+4. **UI** on the Accounts page, per sign-in: which games and which community tasks, "check in now" (where a
+   captcha opens the browser page as in sign-in), today's results. Replaces the check-in placeholder.
+
+**Phase C — Polish (small items, any order).**
+- Light theme: walk every page over Mica and the Home background and fix contrast (M3).
+- Home background slideshow from a chosen folder (M3).
+- Miyoushe avatar frame (pendant) on the profile card and switcher (M5 UI).
+- Placeholder pages for daily note, data center and calculator, one shared "available after the official
+  release" page (M5 step 2, M6), so the sidebar shows what's coming.
+
+**Phase D — Alpha release (M8, needs the user's OK to publish).**
+1. Collect the dependencies' license files into the package (THIRD_PARTY_NOTICES "Python dependencies").
+2. Refresh the v0.1.0-alpha draft from current `main` (it's 38 commits behind): version, changelog,
+   `SHA256SUMS.txt`, the update feed pointing at Nanafey's releases; CI release and test workflows green.
+3. Publish only when the user says so. Code signing stays optional.
+
+**Phase E — After the official release** (nothing to do before it):
+- S4 / S7 again: the game's id on Miyoushe / HoYoLAB, ticket login (would replace the saved game login, M2
+  step 6); global-server endpoints for HoYoPlay and Sophon (M4 open questions).
+- The game's own check-in, daily note, data center, gacha history (S3), redemption codes (M5 step 5).
+- A real update between two game versions (M4 step 4 end to end).
+- Automation (M7): controller, tasks, templates, and turning on the task, run-log, workflow and schedule pages.
+- Later, if wanted: FPS overlay (M6), version-to-version patch builds (M4).
+
 ## Milestones
 
 ### M0 — Fork and baseline
