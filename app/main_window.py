@@ -226,22 +226,8 @@ class MainWindow(FluentWindow):
             start_task({"program": "self", "args": self.startup_task, "trigger": "startup", "account": "all"})
 
     def initWindow(self):
-        # 开启 “在标题栏和窗口边框上显示强调色” 后，会导致窗口顶部出现异色横条 bug 已经修复
-        # https://github.com/zhiyiYo/PyQt-Frameless-Window/pull/186
-        # 要求 PySideSix-Frameless-Window>=0.7.0
-        # self.setMicaEffectEnabled(False)
-
         setThemeColor(BRAND_COLOR, lazy=True)
         applyTheme(self)
-
-        # 禁用最大化
-        # self.titleBar.maxBtn.setHidden(True)
-        # self.titleBar.maxBtn.setDisabled(True)
-        # self.titleBar.setDoubleClickEnabled(False)
-        # self.setResizeEnabled(False)
-
-        # self.setWindowFlags(Qt.WindowCloseButtonHint)
-        # self.setWindowFlags(Qt.WindowMinimizeButtonHint | Qt.WindowCloseButtonHint)
 
         # 设置最小尺寸：这是所有设置卡和任务卡都能完整显示的最小宽度。
         # 屏幕比它还窄时（如 1080p 屏幕 150% 缩放）以屏幕为准，卡片说明会省略显示，按钮不会溢出。
@@ -510,15 +496,8 @@ class MainWindow(FluentWindow):
         self.addSubInterface(self.workflowInterface, FIF.CODE, tr('流程编排'))
         navigation.addSeparator()
         self.addSubInterface(self.helpInterface, FIF.BOOK_SHELF, tr('帮助'))
-        # self.addSubInterface(self.changelogInterface, FIF.UPDATE, '更新日志')
 
         # Start Game lives on Home (and the tray): a sidebar button would only duplicate it.
-
-        # self.navigationInterface.addWidget(
-        #     'refreshButton',
-        #     NavigationBarPushButton(FIF.SYNC, '刷新', isSelectable=False),
-        #     self._on_config_file_changed,
-        #     NavigationItemPosition.BOTTOM)
 
         # The account avatar sits at the bottom, just above Settings.
         from .accounts.nav_card import AccountNavCard
@@ -1333,12 +1312,6 @@ class MainWindow(FluentWindow):
             # 直接最小化到托盘
             e.ignore()
             self.hide()
-            # self.tray_icon.showMessage(
-            #     'Nanafey Assistant',
-            #     '程序已最小化到托盘',
-            #     QSystemTrayIcon.Information,
-            #     2000
-            # )
         elif close_action == 'close':
             # 直接关闭程序
             self._do_quit(e)
