@@ -77,13 +77,27 @@ source. Before adding features:
    - [x] OCR models and both engines (OpenVINO, ONNX Runtime) are in the package; running OCR needs the game
      (automation, Phase E).
    - [ ] The game starting through HNAUnlocker from the packaged launcher: part of the live trials below.
-   - [x] Phase C: the agent entry is now `nanafey.exe` and the Help docs describe Nanafey (2026-12-02). The
-     packaged build in `dist/` predates this and still has `m7a.exe`: rebuild before the live trials.
-2. **Live trials with the user**, one sitting, each one a checkbox in this file: Miyoushe SMS sign-in (their
-   phone); HoYoLAB password + email code and Google / Apple (their HoYoverse account, if they have one);
-   a Geetest captcha in the browser (whichever sign-in asks first); the screenshot hotkey and HNAUnlocker
-   `--attach` against the running game. Not part of this: a real 17 GB fresh install (optional, needs the
+   - [x] Phase C: the agent entry is now `nanafey.exe` and the Help docs describe Nanafey (2026-12-02).
+     Rebuilt the same day from `8417228b`: `nanafey.exe` replaces `m7a.exe`, 556 MB; `--status` / `--list`
+     work frozen and read M7A's `auto_update` key as the accepted disclaimer.
+2. **Live trials with the user**, one sitting, from `dist\NanafeyAssistant\Nanafey Launcher.exe` (its own
+   `userdata`, log level DEBUG; logs in `userdata\logs`). PC checked 2026-12-02: CN client 0.75.0 installed,
+   HNAUnlocker installed, WebView2 158. Not part of this: a real 17 GB fresh install (optional, needs the
    disk space) and an update between two versions (only possible at the next game version).
+   - [ ] **Start:** one UAC prompt; Home loads its news; the config now says `disclaimer_accepted: true`
+     (migrated) and no disclaimer appears.
+   - [ ] **Game through HNAUnlocker:** Home → 开始游戏; the game opens with the HNAUnlocker settings applied
+     (60 FPS, anti-fade); Home shows it running; closing the game ends the session cleanly.
+   - [ ] **Attach:** start the game from HoYoPlay instead; Nanafey applies HNAUnlocker by itself
+     (`hnaunlocker_auto_attach`), and Home says it's applied.
+   - [ ] **Screenshot hotkey:** Settings → 快捷键 → turn on 游戏截图; F12 in the game saves a picture to
+     「图片\Nanafey Assistant」 and it shows in 工具箱 → 截图库.
+   - [ ] **Miyoushe SMS sign-in** (the user's phone): Accounts → 米游社登录 → phone code; the sign-in row shows
+     the avatar (and frame, if worn), nickname and the Nexus Anima character it found.
+   - [ ] **Geetest captcha** in the browser, whichever sign-in asks first (sending the SMS code may).
+   - [ ] **Check-in now** on the signed-in account, only with the user's go-ahead at the time (it really
+     checks in): results show per game, and a second press says already checked in.
+   - [ ] **HoYoLAB** password + email code, and Google / Apple, only if the user has a HoYoverse account.
 3. Write down what failed and fix it before Phase B.
 
 **Phase B — Automated daily check-ins (M5 step 4, the main pre-release feature).** Steps 1–4 done for the
