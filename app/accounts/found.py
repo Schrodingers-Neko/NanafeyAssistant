@@ -1,4 +1,4 @@
-"""Characters Miyoushe found with no saved account yet: a faded row each, with 「添加」.
+"""Characters Miyoushe found with no saved account yet: a faded row each, with 「添加为游戏账号」.
 
 Adding one saves an account record straight away; its game login still has to be saved once in the game
 (ticket login doesn't sign the beta client in, PLAN.md S7), and the account says so.
@@ -34,12 +34,12 @@ class FoundRow(QWidget):
         title = " · ".join(filter(None, (role.region_name or role.region, f"Lv.{role.level}" if role.level else "")))
         self.nameLabel = StrongBodyLabel(title, self)
         self.nameLabel.setStyleSheet(f"color: {style.muted().name()};")
-        self.lineLabel = secondary(CaptionLabel(tr("米游社找到的角色 · UID {uid}").format(uid=masked_uid(role.game_uid)), self))
-        self.addButton = PushButton(tr("添加"), self)
+        self.lineLabel = secondary(CaptionLabel(tr("来自米游社 · UID {uid}").format(uid=masked_uid(role.game_uid)), self))
+        self.addButton = PushButton(tr("添加为游戏账号"), self)
         self.addButton.setFixedHeight(28)
         name = role.nickname if role.nickname and role.nickname != "因缘师" else ""
         self.addButton.clicked.connect(lambda: self.addClicked.emit(role.game_uid, server, name))
-        self.addButton.setToolTip(tr("添加为账号。之后在游戏里登录这个账号，再保存它的登录"))
+        self.addButton.setToolTip(tr("添加为游戏账号。如需切换到该账号，请先在游戏中登录，再保存登录信息"))
         text = QVBoxLayout()
         text.setSpacing(1)
         text.addWidget(self.nameLabel)

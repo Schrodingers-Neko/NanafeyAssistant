@@ -32,7 +32,7 @@ def save(passports, stuid, *roles, status="ok"):
 def test_every_sign_in_is_checked_in_recorded_and_summed_up(passports, quiet):
     save(passports, "10001", GI, SR)
     save(passports, "10002", BH3)
-    save(passports, "10003", GI, status="expired")          # Left for the user to sign in again
+    save(passports, "10003", GI, status="expired")          # Can't check in: reported, not tried
     first = Site([GI, SR], sign_answers={"hkrpg_cn": {"retcode": -1, "message": "活动太火爆了"}})
     second = Site([BH3])
 
@@ -40,12 +40,23 @@ def test_every_sign_in_is_checked_in_recorded_and_summed_up(passports, quiet):
         target = second if "account_id_v2=10002" in headers.get("Cookie", "") else first
         return target(method, url, headers, params, body)
     results = task.run_checkins(store=passports, send=site)
-    assert set(results) == {"cn_10001", "cn_10002"}
+    assert set(results) == {"cn_10001", "cn_10002", "cn_10003"}
     assert [r.state for r in results["cn_10001"]] == ["signed", "failed"]
+    assert [(r.game, r.state) for r in results["cn_10003"]] == [("", "expired")]
     journal = checkin.journal(passports)
     assert journal.results("cn_10001")[0].state == "signed" and not journal.done_today("cn_10001")
-    assert len(quiet) == 1 and "完成 2/3" in quiet[0]["content"] and "活动太火爆了" in quiet[0]["content"]
+    assert journal.results("cn_10003") is None              # Checks in as soon as it's signed in again
+    assert len(quiet) == 1 and "完成 2/4" in quiet[0]["content"] and "活动太火爆了" in quiet[0]["content"]
+    assert "用户10003 · 登录已失效" in quiet[0]["content"]
     assert "100000002" not in quiet[0]["content"]           # UIDs masked in what goes out
+
+
+def test_a_lapsed_sign_in_alone_still_sends_a_notification(passports, quiet):
+    save(passports, "10003", GI, status="expired")
+    site = Site([GI])
+    results = task.run_checkins(store=passports, send=site, skip_done=True)
+    assert list(results) == ["cn_10003"] and not site.calls
+    assert len(quiet) == 1 and "登录已失效" in quiet[0]["content"]
 
 
 def test_the_automatic_run_skips_what_is_done_today(passports, quiet):
@@ -91,7 +102,7 @@ def test_a_full_run_checks_in_first_but_never_fails_over_it(monkeypatch):
 
 def test_results_read_as_plain_lines():
     line = task.describe(checkin.Result("hk4e_cn", "123456789", "cn_gf01", "signed", 5, "原石 ×60"))
-    assert line.startswith("原神（12****89）") and "第 5 天" in line and "原石 ×60" in line
+    assert line.startswith("原神（12****89）") and "累计签到 5 天" in line and "原石 ×60" in line
     assert "HoYoLAB" in task.describe(checkin.Result("hk4e_global", "8", "os_asia", "already"))
     assert "网络错误" in task.describe(checkin.Result("", "", "", "failed", message="网络错误"))
     assert task.describe(checkin.Result("", "", "", "expired")) == "登录已失效，请重新登录"

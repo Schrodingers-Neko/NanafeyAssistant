@@ -153,7 +153,7 @@ class WarpClient:
             except Exception:
                 self.show_info_message(tr('等待5秒后重试，剩余重试次数：') + str(max_retry - i) + '', tr("请求出错"))
                 time.sleep(5)
-        self.fail(tr("跃迁数据获取失败(´▔∀▔`)"), tr("请求出错"))
+        self.fail(tr("抽卡数据获取失败(´▔∀▔`)"), tr("请求出错"))
         return None
 
     def init_info(self, response):

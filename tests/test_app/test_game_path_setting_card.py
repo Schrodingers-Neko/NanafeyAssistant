@@ -81,8 +81,7 @@ def test_native_card_layout_and_persistence(qtbot, config, language, theme, tmp_
         qtbot.mouseClick(card.button, Qt.MouseButton.LeftButton)
         assert clicked == [True] and not card.isExpand
         qtbot.mouseClick(card.card.expandButton, Qt.MouseButton.LeftButton)
-        qtbot.wait(250)
-        assert card.isExpand and card.height() > card.card.height()
+        qtbot.waitUntil(lambda: card.isExpand and card.height() > card.card.height(), timeout=3000)
         # Nexus Anima has no Epic release: direct launch is the only choice.
         assert card.comboBox.count() == 1
         # 自动探测与手选路径共用的写入操作不会改变启动方式。
@@ -109,8 +108,8 @@ def test_native_card_layout_and_persistence(qtbot, config, language, theme, tmp_
         qtbot.wait(50)
         assert reload_config(config).game_launch_method == "direct"
         qtbot.mouseClick(card.card.expandButton, Qt.MouseButton.LeftButton)
-        qtbot.wait(250)
-        assert not card.isExpand and card.height() == card.card.height()
+        # The collapse animates; a fixed wait was sometimes too short on a busy PC.
+        qtbot.waitUntil(lambda: not card.isExpand and card.height() == card.card.height(), timeout=3000)
     finally:
         localization.load_language(previous_language)
         setTheme(Theme.LIGHT)
@@ -137,6 +136,5 @@ def test_settings_page_integrates_path_card(qtbot, config, monkeypatch):
     assert card.height() > initial
     assert page.view.height() >= page.viewport().height()
     card.setExpand(False)
-    qtbot.wait(250)
-    assert card.height() == card.card.height()
+    qtbot.waitUntil(lambda: card.height() == card.card.height(), timeout=3000)
     assert card.height() == initial

@@ -90,6 +90,33 @@ def test_expired_qr_and_errors_never_echo_secrets():
     assert "v2_stoken" not in str(error.value)
 
 
+def test_failed_requests_are_logged_without_secrets(monkeypatch):
+    """The log says which step failed and the server's retcode and message; never a phone number or token."""
+    from module.logger import log
+    lines = []
+    monkeypatch.setattr(log, "warning", lambda text, *args, **kwargs: lines.append(text))
+    aigis = '{"session_id": "s1", "data": {"gt": "g", "challenge": "c"}}'
+
+    def asks(method, url, headers, params=None, body=None):
+        return 200, {"retcode": -3101, "message": "risk"}, {}, {"x-rpc-aigis": aigis}
+    with pytest.raises(client.CaptchaRequired):
+        client.send_sms_code(DEVICE, "13800000000", aigis="s1;answer", send=asks)
+    server = Server({client.AUTH_TICKET_BY_GAME_BIZ: {"retcode": -1, "message": "game not supported"}})
+    with pytest.raises(HoyoError):
+        client.auth_ticket(TOKENS, "abc_cn", send=server)
+    assert "-3101" in lines[0] and "risk" in lines[0] and "是" in lines[0]
+    assert "game not supported" in lines[1]
+    refused = Server({client.COOKIE_TOKEN_BY_STOKEN: {"retcode": -464, "message": "latest version"}})
+    with pytest.raises(HoyoError):
+        client._call(refused, "GET", client.COOKIE_TOKEN_BY_STOKEN, {}, what="x",
+                     expected=client.WEB_TOKENS_REFUSED)
+    assert len(lines) == 2  # The expected refusal, worked around by the web QR route, isn't a warning.
+    expired = Server({client.APP_QR_QUERY: {"retcode": -3501, "message": "expired"}})
+    assert client.poll_qr(DEVICE, QrCode("u", "t"), send=expired).state == "expired"
+    assert len(lines) == 2  # Nor is a QR code running out; the dialog makes a new one.
+    assert not any(secret in line for line in lines for secret in ("13800000000", "v2_stoken", "s1;answer"))
+
+
 def test_profile_roles_and_ticket():
     server = Server({
         client.USER_FULL_INFO: ok({"user_info": {"uid": "10001", "nickname": "测试昵称", "avatar_url": "https://a/1.png",

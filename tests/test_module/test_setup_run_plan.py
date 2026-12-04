@@ -10,7 +10,7 @@ from module.setup.run_plan import RunPlanner
 class Settings:
     def __init__(self):
         self.values = dict(scheduled_tasks=[], after_finish="Exit", autostart_open_gui=True,
-                           autostart_gui_task="", autostart_headless_task="main", autostart_minimize=False, refresh_hour=4)
+                           autostart_gui_task="", autostart_headless_task="main", autostart_minimize=False, game_region="auto")
         self.writes = []
 
     def get_value(self, key, default=None):
@@ -188,14 +188,15 @@ def test_external_replacement_with_another_id_is_never_overwritten(env):
     assert not result.ok and not cfg.writes
 
 
-def test_refresh_hour_only_when_visible_and_keep_external_changes(env):
+def test_region_only_when_visible_and_keep_external_changes(env):
     cfg, login, save_rows, planner = env
     old = planner.read()
+    assert old.region == "auto"
     cfg.values["after_finish"] = "RunScript"
-    assert planner.save(replace(old, refresh_hour=8), False).ok and not cfg.writes
-    assert planner.save(replace(planner.read(), refresh_hour=23), True).ok
-    assert cfg.writes == [{"refresh_hour": 23}]
-    assert not planner.save(replace(planner.read(), refresh_hour=24), True).ok
+    assert planner.save(replace(old, region="europe"), False).ok and not cfg.writes
+    assert planner.save(replace(planner.read(), region="america"), True).ok
+    assert cfg.writes == [{"game_region": "america"}]
+    assert not planner.save(replace(planner.read(), region="mars"), True).ok
     assert "RunScript" in dict(planner.after_options("manual"))
     login.is_supported.return_value = False
     assert not planner.save(replace(planner.read(), mode="login"), False).ok
@@ -203,16 +204,14 @@ def test_refresh_hour_only_when_visible_and_keep_external_changes(env):
     save_rows.assert_not_called()
 
 
-def test_refresh_hour_edits_global_and_preserves_account_override(env):
+def test_region_is_the_global_setting_even_with_an_account_bound(env):
     cfg, _, _, planner = env
     cfg.bound_account = "100000123"
     cfg.shared_value = cfg.get_value
-    read = cfg.get_value
-    cfg.get_value = lambda key, default=None: 15 if key == "refresh_hour" else read(key, default)
-    assert planner.read().refresh_hour == 4
-    assert planner.save(replace(planner.read(), refresh_hour=15), True).ok
-    assert cfg.writes == [{"refresh_hour": 15}]
-    assert planner.read().refresh_hour == 15
+    assert planner.read().region == "auto"
+    assert planner.save(replace(planner.read(), region="asia"), True).ok
+    assert cfg.writes == [{"game_region": "asia"}]
+    assert planner.read().region == "asia"
 
 
 def test_reopen_reuses_first_disabled_everyday_plan(env):

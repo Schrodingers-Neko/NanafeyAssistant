@@ -7,7 +7,7 @@ from app.content import hna_live
 
 
 def make(qtbot, monkeypatch, values=None):
-    values = {"hnaunlocker_enable": True, **(values or {})}
+    values = {"hnaunlocker_enable": True, "hnaunlocker_risk_accepted": True, **(values or {})}
     monkeypatch.setattr(hna_live, "cfg", SimpleNamespace(get_value=lambda key, default=None: values.get(key, default)))
     window = QWidget()
     qtbot.addWidget(window)

@@ -221,9 +221,18 @@ def default_send(method, url, headers, params=None, body=None):
         key.lower(): value for key, value in response.headers.items()}
 
 
-def _call(send, method, url, headers, *, params=None, body=None, what, with_cookies=False):
+def _note(text):
+    """A failed request, for the log: the step, the server's retcode and message, never a request's secrets."""
+    try:
+        from module.logger import log
+        log.warning(text)
+    except Exception:  # Logging must never break a sign-in.
+        pass
+
+
+def _call(send, method, url, headers, *, params=None, body=None, what, with_cookies=False, expected=()):
     """The `data` of a retcode-0 answer (and the cookies it set, with_cookies). Raises HoyoError
-    without the request's secrets."""
+    without the request's secrets. Retcodes in `expected` (a refusal the caller works around) aren't logged."""
     if body is not None:
         headers = {**headers, "Content-Type": "application/json"}
     try:
@@ -232,18 +241,25 @@ def _call(send, method, url, headers, *, params=None, body=None, what, with_cook
         cookies = answer[2] if len(answer) > 2 else {}
         answer_headers = answer[3] if len(answer) > 3 else {}
     except Exception as error:  # Network problems; the message comes from the HTTP library, not our headers.
+        _note(f"{what}：网络错误（{type(error).__name__}）")
         raise HoyoError(f"{what}：网络错误（{type(error).__name__}）") from None
     if status != 200 or not isinstance(payload, dict):
+        _note(f"{what}：HTTP {status}")
         raise HoyoError(f"{what}：HTTP {status}")
     code = payload.get("retcode")
     if code != 0:
+        message = str(payload.get("message") or "")[:200]
         aigis = (answer_headers or {}).get("x-rpc-aigis")
         if aigis:
+            _note(f"{what}：服务器要求人机验证（retcode {code}，{message}，已带验证结果：{'是' if headers.get('x-rpc-aigis') else '否'}）")
             raise CaptchaRequired(f"{what}：需要先完成人机验证（{code}）", code, aigis)
         risk = (answer_headers or {}).get("x-rpc-verify")
         if risk:
+            _note(f"{what}：服务器要求验证邮箱（retcode {code}，{message}）")
             raise VerificationRequired(f"{what}：需要验证邮箱（{code}）", code, risk)
-        raise HoyoError(f"{what}：{payload.get('message') or '未知错误'}（{code}）", code)
+        if code not in expected:
+            _note(f"{what}：失败（retcode {code}，{message}）")
+        raise HoyoError(f"{what}：{message or '未知错误'}（{code}）", code)
     data = payload.get("data")
     data = data if isinstance(data, dict) else {}
     return (data, cookies) if with_cookies else data
@@ -268,7 +284,8 @@ def poll_qr(device: Device, qr: QrCode, *, send=default_send) -> QrStatus:
     """One status check. On "confirmed" the result carries the passport's tokens (stoken, mid, stuid)."""
     body = _json({"ticket": qr.ticket})
     try:
-        data = _call(send, "POST", APP_QR_QUERY, _qr_headers(device, body), body=body, what="查询扫码状态")
+        data = _call(send, "POST", APP_QR_QUERY, _qr_headers(device, body), body=body, what="查询扫码状态",
+                     expected=QR_EXPIRED)
     except HoyoError as error:
         if error.code in QR_EXPIRED:
             return QrStatus("expired")
@@ -327,6 +344,9 @@ def sign_in_with_sms(device: Device, mobile: str, code: str, action_type: str, *
     return Tokens(stuid=stuid, mid=mid, stoken=stoken)
 
 
+WEB_TOKENS_REFUSED = (-464,)   # "Use the latest version": expected, the web QR route below takes over
+
+
 def exchange_web_tokens(device: Device, tokens: Tokens, *, send=default_send, sleep=time.sleep) -> Tokens:
     """Fill in cookie_token and ltoken from the stoken (also how they're refreshed later).
 
@@ -337,8 +357,9 @@ def exchange_web_tokens(device: Device, tokens: Tokens, *, send=default_send, sl
     cookie = tokens.stoken_cookie()
     try:
         account = _call(send, "GET", COOKIE_TOKEN_BY_STOKEN, _passport_headers(device, cookie),
-                        what="获取网页登录凭据")
-        ltoken = _call(send, "GET", LTOKEN_BY_STOKEN, _passport_headers(device, cookie), what="获取网页登录凭据")
+                        what="获取网页登录凭据", expected=WEB_TOKENS_REFUSED)
+        ltoken = _call(send, "GET", LTOKEN_BY_STOKEN, _passport_headers(device, cookie), what="获取网页登录凭据",
+                       expected=WEB_TOKENS_REFUSED)
         cookie_token, lt = str(account.get("cookie_token") or ""), str(ltoken.get("ltoken") or "")
         if cookie_token and lt:
             return Tokens(tokens.stuid, tokens.mid, tokens.stoken, cookie_token, lt)

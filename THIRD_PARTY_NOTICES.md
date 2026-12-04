@@ -38,15 +38,16 @@ It builds on the projects below. Each keeps its own license and copyright.
   > Portions ported from FufuLauncher, Copyright (c) 2025 Dev. CodeCubist, licensed under the MIT
   > License.
 
-## Planned dependencies
-
-### genshin.py *(considered for milestone M5, not used so far)*
+### genshin.py
 
 - Source: https://github.com/thesadru/genshin.py
-- License: MIT
-- Use: was planned for HoYoLAB / Miyoushe login, check-in and gacha APIs. Miyoushe sign-in, profile,
-  roles and auth tickets are instead a small `requests`-based port of FufuLauncher's C#
-  (`module/hoyo/client.py`), which avoids genshin.py's async stack (aiohttp, pydantic).
+- License: MIT (copyright notice in the project's LICENSE file)
+- Use: reference only, not a dependency. The HoYoLAB daily check-in endpoints and activity ids for the
+  games other than Genshin Impact (`module/hoyo/checkin.py`) come from it, and the captcha flow
+  (`module/hoyo/captcha.py`) follows the same approach. It was first planned as the library for
+  HoYoLAB / Miyoushe; sign-in, profile, roles, auth tickets and check-in are instead a small
+  `requests`-based port of FufuLauncher's C# (`module/hoyo/`), which avoids genshin.py's async stack
+  (aiohttp, pydantic).
 
 ## Removed from the fork
 
@@ -62,5 +63,12 @@ neutral placeholders until Nanafey has its own art.
 ## Python dependencies
 
 Packages listed in `pyproject.toml` and `uv.lock` (including PySide6, PySide6-Fluent-Widgets,
-OpenCV, ONNX Runtime and RapidOCR) are distributed under their own licenses. Collecting their
-license files into release builds is part of milestone M8.
+OpenCV, ONNX Runtime and RapidOCR) are distributed under their own licenses. Release packages carry
+their license files in the `licenses` folder, one folder per package, with an index (`licenses/README.md`)
+of every package inside the programs: its version, license and home page, also for the few that ship
+no license file. It includes Python itself (PSF) and PyInstaller, whose bootloader is in each program
+(GPL-2.0-or-later with the bootloader exception). `python -m tools.licenses <folder>` rebuilds it.
+
+Qt for Python (PySide6, Shiboken6) is used under the LGPL-3.0. Its source is at
+https://code.qt.io/cgit/pyside/pyside-setup.git/, and the Qt libraries are separate DLLs in the
+package that can be replaced.

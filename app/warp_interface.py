@@ -289,7 +289,7 @@ class WarpInterface(QWidget):
         self.emptyState.setUpdateEnabled(available and not running)
         self.spinner.setVisible(running)
         if running:
-            self.statusLabel.setFullText(tr("正在获取跃迁记录…"))
+            self.statusLabel.setFullText(tr("正在获取抽卡记录…"))
         elif self.summary is not None:
             self.statusLabel.setFullText(self.summary.updated_label if self.summary.selected is not None
                                          else tr("还没有数据"))

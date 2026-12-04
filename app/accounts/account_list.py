@@ -93,7 +93,7 @@ class AccountDelegate(QStyledItemDelegate):
         faded = view.movable and not info.rotate
         link = linked(info.uid, info.server)
         paint_avatar(painter, QRectF(x, center - 17, 34, 34), info.color, info.name, faded=faded,
-                     pixmap=link.photo if link else None, badge=link is not None)
+                     pixmap=link.photo if link else None)
         x += 46
         right = rect.right() - 14
         kind, text = view.statusOf(info)

@@ -75,14 +75,13 @@ def list_accounts(config, store=None, *, now=None, logged_uid=None, records=None
     store = store or AccountStore()
     index = store.index()
     now = now or datetime.now()
-    global_hour = config.shared_value("refresh_hour", 4)
     global_path = config.shared_value("game_path", "")
     if logged_uid is None and index["accounts"]:
         logged_uid = current_login(global_path)
-    hours = {
-        row["uid"]: global_hour if row["refresh_hour"] is None else row["refresh_hour"]
-        for row in index["accounts"]
-    }
+    from module import game_day as reset
+    passports = reset._passports() if any(row["server"] == "global" for row in index["accounts"]) else ()
+    regions = {row["uid"]: reset.account_region(row, config, passports) for row in index["accounts"]}
+    hours = {uid: reset.local_hour(region) for uid, region in regions.items()}
     active, days = _history(index, hours, records)
     rows = []
     for row in index["accounts"]:
@@ -139,6 +138,7 @@ def list_accounts(config, store=None, *, now=None, logged_uid=None, records=None
                 "configured_game_path": row["game_path"],
                 "game_path": own_path,
                 "masked_uid": masked_uid(uid),
+                "reset_region": regions[uid],  # Whose 4:00 starts this account's game day
                 "is_logged_in": uid == str(logged_uid),
                 "login_status": login,
                 "snapshot_saved_at": saved,

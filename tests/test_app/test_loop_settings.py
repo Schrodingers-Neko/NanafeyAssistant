@@ -9,7 +9,7 @@ def test_settings_load_migrated_loop_config(qtbot, page_config, content_window, 
     qtbot.addWidget(page)
     assert cfg.loop_mode == "scheduled" and cfg.scheduled_time == "7:35"
     assert page.pages["after_run"].host.afterFinishCard.comboBox.currentData() == "Loop"
-    assert page.pages["game"].host.refreshHourEnableCard.configname == "refresh_hour"
+    assert page.pages["game"].host.gameRegionCard.configname == "game_region"
     assert find_setting("loop_mode") is None
     content_window.switchTo = Mock()
     content_window.logInterface = Mock()

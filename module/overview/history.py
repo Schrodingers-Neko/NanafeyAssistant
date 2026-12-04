@@ -5,6 +5,7 @@ import logging
 from math import isfinite
 
 from module.localization import tr
+from module.game_day import hour_of
 from utils import runs
 from utils.tasks import TASK_NAMES, PAUSABLE_TASKS
 from .plan import STEP_NAMES
@@ -87,7 +88,7 @@ def read_history(now, config=None):
         config = getattr(sys.modules.get("module.config"), "cfg", None)
     uid = getattr(config, "bound_account", None)
     inherited = getattr(config, "account_inherited", None)
-    hour = config.refresh_hour if isinstance(uid, str) else 4
+    hour = hour_of(config)
     last = full = live = None
     unreadable = False
     holder = runs.read_active_run() or {}

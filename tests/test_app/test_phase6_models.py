@@ -436,12 +436,46 @@ def test_page_lists_found_characters_and_adds_one(host, qtbot, monkeypatch):
     monkeypatch.setattr(accounts_interface.InfoBar, "success", lambda *a, **k: None)
     page = accounts_interface.AccountsInterface(host)
     page.refresh()
-    assert [row.role.game_uid for row in page.panel.found.rows] == ["100000999"]
-    assert [row.passport.id for row in page.panel.passports.rows] == ["cn_10001"]
-    page.panel.found.rows[0].addButton.click()
-    assert "100000999" in [a.uid for a in host.accountModel.accounts()]
-    assert page.panel.found.rows == [] and page.selected() == "100000999"
+    # Found characters are on their sign-in's card, at the top of the page.
+    assert [row.passport.id for row in page.passportSection.rows] == ["cn_10001"]
+    assert [row.role.game_uid for row in page.passportSection.rows[0].found.rows] == ["100000999"]
+    page.passportSection.foundRows()[0].addButton.click()
+    qtbot.waitUntil(lambda: "100000999" in [a.uid for a in host.accountModel.accounts()], timeout=2000)
+    assert page.passportSection.foundRows() == [] and page.selected() == "100000999"
     assert passports.unclaimed([a.uid for a in host.accountModel.accounts()]) == ()
+
+
+def test_signed_in_without_game_accounts_shows_the_page_not_the_welcome(host, qtbot, monkeypatch):
+    """The sign-ins are the top of the Accounts page: with one and no game account yet, the page shows it
+    and its characters, and the game-account half says how to get one instead of an empty detail."""
+    from app import accounts_interface
+    _passports(host, [_role(A)])
+    import shutil
+    store = host.accountModel.store
+    for uid in (A, B):
+        shutil.rmtree(store.path(uid, "login.reg").parent)
+    store.index_path.unlink()
+    host.accountModel.refresh()
+    assert not host.accountModel.accounts()
+    page = accounts_interface.AccountsInterface(host)
+    page.refresh()
+    assert page.stack.currentWidget() is page.body
+    assert [row.role.game_uid for row in page.passportSection.foundRows()] == [A]
+    assert not page.panel.emptyCard.isHidden() and page.panel.listCard.isHidden() and page.detail.isHidden()
+    opened = []
+
+    class Dialog:
+        def __init__(self, *_args):
+            opened.append(True)
+
+        def exec(self):
+            return False
+    monkeypatch.setattr(accounts_interface, "AddAccountDialog", Dialog)
+    page.panel.importButton.click()     # Imports the game's current login
+    assert opened == [True]
+    host.passportModel.sign_out("cn_10001")
+    page.refresh()
+    assert page.stack.currentWidget() is page.empty      # Nothing at all: the welcome page again
 
 
 def test_profile_card_links_and_unlinks_miyoushe(host, qtbot):
@@ -499,6 +533,17 @@ def test_switcher_shows_the_current_account_and_opens_upward(host, qtbot):
     flyout.close()
 
 
+def test_switcher_explains_the_sidebar_mark_when_the_check_in_needs_the_user(host, qtbot):
+    from app.accounts.switcher import AccountSwitcher
+    passports = _passports(host, [_role(A)])
+    assert AccountSwitcher(host.accountModel, passports).profile.stateLabel.isHidden()
+    passports.store.mark_expired("cn_10001")
+    passports.reload()
+    assert passports.attention()[0] == "warning"
+    label = AccountSwitcher(host.accountModel, passports).profile.stateLabel
+    assert not label.isHidden() and "登录已失效" in label.text()
+
+
 def test_switcher_without_accounts_offers_both_ways_in(host, qtbot, monkeypatch):
     from app.accounts.switcher import AccountSwitcher
     from app.content.passport_model import PassportModel
@@ -532,7 +577,7 @@ def test_one_account_keeps_its_game_login_out_of_the_way(host, qtbot):
     assert detail.login.isHidden() and not detail.more.loginRows.isHidden()
     assert detail.header.switchButton.isHidden()
     assert page._rowStatus(next(iter(host.accountModel.accounts()))) == ("login", "游戏当前登录")
-    assert "保存的游戏登录" in detail.more.summaryLabel.text()
+    assert "游戏登录信息" in detail.more.summaryLabel.text()
 
 
 def test_two_accounts_bring_the_switching_card_forward(host, qtbot):
@@ -560,5 +605,5 @@ def test_the_empty_page_leads_with_the_miyoushe_sign_in(host, qtbot, monkeypatch
     page.refresh()
     empty = page.empty
     assert page.stack.currentWidget() is empty
-    assert empty.cardTitle.text() == "扫码登录米游社" and isinstance(empty.addButton, LinkButton)
+    assert empty.cardTitle.text() == "登录米游社 / HoYoLAB" and isinstance(empty.addButton, LinkButton)
     assert page.addActions[0].text() == "登录米游社（国服）" and page.addActions[1].text() == "登录 HoYoLAB（国际服）"

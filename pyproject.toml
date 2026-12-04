@@ -1,6 +1,6 @@
 [project]
 name = "nanafeyassistant"
-version = "0.1.0"
+version = "0.1.1"
 description = "Nanafey Assistant: launcher and automation assistant for Honkai: Nexus Anima"
 readme = "README.md"
 # 当前锁定的 ONNX Runtime 依赖尚未提供 CPython 3.15 的 wheel。

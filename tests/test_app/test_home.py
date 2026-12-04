@@ -52,15 +52,15 @@ def test_custom_image_wins_and_broken_one_falls_back(qtbot, tmp_path, monkeypatc
 def test_unlocker_summary_describes_what_start_game_applies(monkeypatch):
     from app import home_interface
     from module.hna import unlocker
-    values = {"hnaunlocker_enable": True, "hnaunlocker_fps": 144, "hnaunlocker_fov": 5,
+    values = {"hnaunlocker_enable": True, "hnaunlocker_risk_accepted": True, "hnaunlocker_fps": 144, "hnaunlocker_fov": 5,
               "hnaunlocker_anti_fade": True}
     config = SimpleNamespace(get_value=lambda key, default=None: values.get(key, default))
     monkeypatch.setattr(unlocker, "resolve_path", lambda cfg: "C:/HNAUnlocker.exe")
-    assert home_interface.unlocker_summary(config) == "HNAUnlocker · 144 FPS · 视场角 +5° · 防淡出"
+    assert home_interface.unlocker_summary(config) == "HNAUnlocker · 144 FPS · 视场角 +5° · 反虚化"
     monkeypatch.setattr(unlocker, "resolve_path", lambda cfg: None)
     assert "未安装" in home_interface.unlocker_summary(config)
     values["hnaunlocker_enable"] = False
-    assert "已关闭" in home_interface.unlocker_summary(config)
+    assert "未启用" in home_interface.unlocker_summary(config)
 
 
 def test_banner_carousel_cycles_and_skips_missing_images(qtbot):
@@ -91,6 +91,14 @@ class FakeWindow(QWidget):
 def home(qtbot, tmp_path, monkeypatch):
     monkeypatch.setattr(content, "cache_dir", lambda: str(tmp_path))
     monkeypatch.setattr(bg, "_instance", None)
+    from module.hna import unlocker
+    monkeypatch.setattr(unlocker, "resolve_path", lambda config: None)  # Never this PC's own HNAUnlocker.
+    # A game is set up, as on most PCs, and never this PC's own: with none, the big button installs
+    # one, and clicking it opens the install dialog (a CI runner has no game).
+    from module.hna import game_files
+    game = tmp_path / "game"
+    game.mkdir()
+    monkeypatch.setattr(game_files, "game_folder", lambda config: str(game))
 
     def build():
         window = FakeWindow()
@@ -111,6 +119,13 @@ def test_cached_content_shows_without_network(home, tmp_path):
     assert page.newsCard.rows[0].isVisibleTo(page.newsCard) and page.newsCard.rows[0]._full == "缓存的资讯"
     page.launchPanel.startButton.click()
     window.startGame.assert_called_once()
+
+
+def test_no_game_offers_to_install_it(home, monkeypatch):
+    from module.hna import game_files
+    monkeypatch.setattr(game_files, "game_folder", lambda config: None)
+    window, page = home()
+    assert page.launchPanel.mode == "install" and page.launchPanel.startButton.text() == "安装游戏"
 
 
 def test_failed_refresh_keeps_page_usable(home, qtbot):
@@ -279,3 +294,47 @@ def test_home_background_card_offers_an_image_or_a_slideshow_folder(qtbot, tmp_p
     assert card.contentLabel.text() == f"{folder}（轮播，每 5 分钟换一张）"
     card.rightButton.click()
     assert cfg.get_value("home_background_path") == "" and card.contentLabel.text() == "游戏官方背景"
+
+
+def test_home_asks_before_hnaunlocker_first_touches_the_game(qtbot, page_config, risk_answers, monkeypatch):
+    from unittest.mock import Mock
+    import app.home_interface as home
+    from module.hna import unlocker
+    cfg = page_config("hnaunlocker_enable: true\n")
+    monkeypatch.setattr(unlocker, "resolve_path", lambda config: "C:/HNAUnlocker.exe")
+    assert home.unlocker_unconfirmed()  # Installed and on, never confirmed: the label asks first.
+
+    view = SimpleNamespace(refreshLaunchPanel=Mock())
+    risk_answers.answers.append(False)  # 不启用: HNAUnlocker goes off and the label says so.
+    assert not home.HomeInterface._confirmUnlocker(view)
+    assert cfg.get_value("hnaunlocker_enable") is False and not home.unlocker_unconfirmed()
+
+    cfg.set_value("hnaunlocker_enable", True)
+    risk_answers.answers.append(True)
+    assert home.HomeInterface._confirmUnlocker(view)
+    assert unlocker.active(cfg) and not home.unlocker_unconfirmed()
+    assert len(risk_answers.shown) == 2
+
+    cfg.set_value("hnaunlocker_risk_accepted", False)
+    monkeypatch.setattr(unlocker, "resolve_path", lambda config: None)
+    assert not home.unlocker_unconfirmed()  # Not installed: installing asks instead.
+
+
+def test_start_game_asks_once_then_starts_either_way(qtbot, page_config, risk_answers, monkeypatch):
+    from unittest.mock import Mock
+    import app.home_interface as home
+    from module.hna import unlocker
+    cfg = page_config("hnaunlocker_enable: true\n")
+    monkeypatch.setattr(unlocker, "resolve_path", lambda config: "C:/HNAUnlocker.exe")
+    window = SimpleNamespace(startGame=Mock())
+    view = SimpleNamespace(launchPanel=SimpleNamespace(mode="start"), _window=window, refreshLaunchPanel=Mock(),
+                           monitor=SimpleNamespace(unlocker_unconfirmed=home.unlocker_unconfirmed))
+    view._confirmUnlocker = lambda: home.HomeInterface._confirmUnlocker(view)
+
+    risk_answers.answers.append(False)
+    home.HomeInterface._startClicked(view)
+    window.startGame.assert_called_once()  # Started directly, without HNAUnlocker.
+    assert cfg.get_value("hnaunlocker_enable") is False
+
+    home.HomeInterface._startClicked(view)  # Off now: no second question.
+    assert len(risk_answers.shown) == 1 and window.startGame.call_count == 2

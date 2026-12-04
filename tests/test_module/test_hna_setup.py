@@ -122,17 +122,6 @@ def test_missing_result_is_a_failure_not_success(tmp_path, installed, download):
         setup.install(Config(), release=release(), folder=str(tmp_path / "cache"), run=run, running=lambda: False)
 
 
-def test_outdated_custom_path_is_cleared_but_working_one_kept(tmp_path, installed, download):
-    exe, run = installed
-    download()
-    old = tmp_path / "old" / "HNAUnlocker.exe"
-    old.parent.mkdir()
-    old.write_bytes(b"old")  # file_version reports 0.2.0 for it.
-    config = Config(hnaunlocker_path=str(old))
-    setup.install(config, release=release(), folder=str(tmp_path / "a"), run=run, running=lambda: False)
-    assert config.values["hnaunlocker_path"] == ""
-
-
 def test_status_reports_missing_old_and_current(monkeypatch, tmp_path):
     monkeypatch.setattr(unlocker, "resolve_path", lambda config: None)
     assert not setup.status(Config()).usable and setup.status(Config()).update_available
@@ -149,8 +138,8 @@ def test_registered_install_folder_is_used(tmp_path):
 
 def test_pinned_release_matches_published_checksum():
     assert setup.RELEASE.url == (
-        "https://github.com/Schrodingers-Neko/HNAUnlocker/releases/download/v0.5.0/"
-        "HNAUnlocker-0.5.0-win-x64-Setup.exe")
+        "https://github.com/Schrodingers-Neko/HNAUnlocker/releases/download/v0.5.1/"
+        "HNAUnlocker-0.5.1-win-x64-Setup.exe")
     assert len(setup.RELEASE.sha256) == 64 and setup.RELEASE.version >= unlocker.ATTACH_VERSION
 
 
@@ -161,8 +150,8 @@ def test_automatic_updates_only_bring_an_installed_copy_up_to_the_pin():
     installed = "C:/Program Files/HNAUnlocker/HNAUnlocker.exe"
     old = setup.Status(installed, (0, 4, 0))
 
-    def block(status, *, enabled=True, running=False, path=installed):
-        return setup.auto_update_block(config(enabled), status, running=lambda: running, installed_path=lambda: path)
+    def block(status, *, enabled=True, running=False):
+        return setup.auto_update_block(config(enabled), status, running=lambda: running)
 
     assert block(old) == ""
     assert block(old, running=True) == "running"           # Waits for HNAUnlocker to exit.
@@ -170,5 +159,110 @@ def test_automatic_updates_only_bring_an_installed_copy_up_to_the_pin():
     assert block(setup.Status(None, None)) == "not_installed"  # Never installs it unasked.
     assert block(setup.Status(installed, setup.RELEASE.version)) == "current"
     assert block(setup.Status(installed, None)) == "current"    # Unknown version: leave it alone.
-    assert block(setup.Status("D:/Tools/HNAUnlocker.exe", (0, 4, 0))) == "custom"  # The user's own copy.
-    assert block(old, path=None) == "custom"
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.now += seconds
+
+
+def uninstall_world(tmp_path, monkeypatch, *, running=False, stays_running=False, removes=True,
+                    stop_outcome=("stopped", 0), code=0):
+    """A fake installed HNAUnlocker with its unins000.exe; the fake uninstaller removes it."""
+    folder = tmp_path / "HNAUnlocker"
+    folder.mkdir()
+    exe = folder / "HNAUnlocker.exe"
+    exe.write_bytes(b"exe")
+    (folder / "unins000.exe").write_bytes(b"uninstaller")
+    monkeypatch.setattr(unlocker, "_read_uninstall_entry", lambda name: None)
+    state = SimpleNamespace(running=running, present=True, calls=[], stops=[])
+
+    def run(command, **kwargs):
+        state.calls.append(command)
+        if removes:
+            state.present = False
+        return SimpleNamespace(returncode=code)
+
+    def stop(path):
+        state.stops.append(path)
+        if not stays_running:
+            state.running = False
+        return stop_outcome
+
+    clock = FakeClock()
+    kwargs = dict(run=run, running=lambda: state.running, stop=stop,
+                  installed=lambda: str(exe) if state.present else None, clock=clock, sleep=clock.sleep)
+    return state, kwargs, exe
+
+
+def test_uninstall_runs_the_silent_uninstaller(tmp_path, monkeypatch):
+    state, kwargs, exe = uninstall_world(tmp_path, monkeypatch)
+    assert setup.uninstall(**kwargs) == ""
+    assert state.calls == [[str(exe.parent / "unins000.exe"), "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"]]
+    assert state.stops == []  # Not running: nothing to stop.
+
+
+def test_uninstall_stops_a_running_hnaunlocker_first(tmp_path, monkeypatch):
+    state, kwargs, exe = uninstall_world(tmp_path, monkeypatch, running=True)
+    setup.uninstall(**kwargs)
+    assert state.stops == [str(exe)] and state.calls
+
+
+def test_uninstall_reports_a_failed_restore(tmp_path, monkeypatch):
+    state, kwargs, _ = uninstall_world(tmp_path, monkeypatch, running=True, stop_outcome=("restore_failed", 5))
+    assert setup.uninstall(**kwargs)  # A note for the user, but it still uninstalls.
+    assert state.calls
+
+
+def test_uninstall_refuses_while_hnaunlocker_keeps_running(tmp_path, monkeypatch):
+    state, kwargs, _ = uninstall_world(tmp_path, monkeypatch, running=True, stays_running=True)
+    with pytest.raises(setup.InstallError):
+        setup.uninstall(**kwargs)
+    assert state.calls == []  # Never uninstalled from under a running copy.
+
+
+def test_uninstall_failures_are_errors_not_success(tmp_path, monkeypatch):
+    _, kwargs, _ = uninstall_world(tmp_path, monkeypatch, code=2)
+    with pytest.raises(setup.InstallError, match="2"):
+        setup.uninstall(**kwargs)
+
+    (tmp_path / "left").mkdir()
+    _, kwargs, _ = uninstall_world(tmp_path / "left", monkeypatch, removes=False)
+    with pytest.raises(setup.InstallError):
+        setup.uninstall(**kwargs)  # Waited, gave up, and said so.
+    assert kwargs["clock"]() >= setup.UNINSTALL_TIMEOUT
+
+
+def test_uninstall_timeout_and_missing_uninstaller(tmp_path, monkeypatch):
+    _, kwargs, exe = uninstall_world(tmp_path, monkeypatch)
+
+    def slow(command, **options):
+        raise subprocess.TimeoutExpired(command, options["timeout"])
+    with pytest.raises(setup.InstallError):
+        setup.uninstall(**{**kwargs, "run": slow})
+
+    (exe.parent / "unins000.exe").unlink()
+    with pytest.raises(setup.InstallError):
+        setup.uninstall(**kwargs)
+    with pytest.raises(setup.InstallError):
+        setup.uninstall(**{**kwargs, "installed": lambda: None})
+
+
+def test_uninstaller_comes_from_the_registry_or_beside_the_program(tmp_path):
+    exe = tmp_path / "HNAUnlocker" / "HNAUnlocker.exe"
+    exe.parent.mkdir()
+    registered = tmp_path / "elsewhere" / "unins001.exe"
+    registered.parent.mkdir()
+    registered.write_bytes(b"")
+    assert unlocker.uninstaller_path(str(exe), lambda name: f'"{registered}" /SILENT') == str(registered)
+    assert unlocker.uninstaller_path(str(exe), lambda name: f"{registered} /SILENT") == str(registered)
+    assert unlocker.uninstaller_path(str(exe), lambda name: None) is None
+    (exe.parent / "unins000.exe").write_bytes(b"")
+    assert unlocker.uninstaller_path(str(exe), lambda name: f'"{tmp_path / "gone" / "unins000.exe"}"') == str(
+        exe.parent / "unins000.exe")

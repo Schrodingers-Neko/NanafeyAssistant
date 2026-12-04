@@ -77,19 +77,19 @@ def test_launch_is_detached_and_runs_from_unlocker_folder(tmp_path):
     assert kwargs["cwd"] == str(tmp_path)
 
 
-def test_resolve_path_prefers_configured_then_falls_back(tmp_path, monkeypatch):
-    configured = tmp_path / "custom" / "HNAUnlocker.exe"
+def test_only_the_installed_copy_is_used(tmp_path, monkeypatch):
+    """HNAUnlocker always runs as administrator, so only the copy its installer put in place counts; an
+    old `hnaunlocker_path` left in a config changes nothing."""
     installed = tmp_path / "installed" / "HNAUnlocker.exe"
-    for path in (configured, installed):
-        path.parent.mkdir()
-        path.write_bytes(b"")
+    other = tmp_path / "custom" / "HNAUnlocker.exe"
+    for exe in (installed, other):
+        exe.parent.mkdir()
+        exe.write_bytes(b"x")
     monkeypatch.setattr(unlocker, "registered_path", lambda: None)
     monkeypatch.setattr(unlocker, "INSTALLED_PATH", str(installed))
-    config = SimpleNamespace(get_value=lambda key, default=None: str(configured))
-    assert unlocker.resolve_path(config) == str(configured)
-    config = SimpleNamespace(get_value=lambda key, default=None: "")
+    config = SimpleNamespace(get_value=lambda key, default=None: str(other) if key == "hnaunlocker_path" else default)
     assert unlocker.resolve_path(config) == str(installed)
-    monkeypatch.setattr(unlocker, "INSTALLED_PATH", str(tmp_path / "nothing.exe"))
+    installed.unlink()
     assert unlocker.resolve_path(config) is None
 
 
@@ -134,7 +134,7 @@ def test_status_file_is_read_tolerantly_and_summarized(tmp_path):
     write_status(path, state="applied", fps={"requested": 144, "applied": 144},
                  fov={"applied": 5, "status": "active"}, antiFade={"status": "unavailable", "error": "no"})
     outcome, text = unlocker.summarize_status(unlocker.read_status(str(path)))
-    assert outcome == "applied" and "144" in text and "5°" in text and "防淡出不可用" in text
+    assert outcome == "applied" and "144" in text and "5°" in text and "反虚化不可用" in text
 
     write_status(path, state="error", final=True, exitCode=6, error={"code": "unsupported-game", "message": "old"})
     assert unlocker.summarize_status(unlocker.read_status(str(path))) == ("failed", "old")
@@ -146,7 +146,7 @@ def test_format_2_trouble_states(tmp_path):
     path = tmp_path / "status.json"
     write_status(path, format=2, state="degraded", final=False, exitCode=None, leftover=["antiFade"],
                  error={"code": "access-lost", "cause": "handle-access-lost", "message": "lost"})
-    assert unlocker.trouble(unlocker.read_status(str(path))) == ("degraded", "lost（仍留在游戏中：防淡出）")
+    assert unlocker.trouble(unlocker.read_status(str(path))) == ("degraded", "lost（仍留在游戏中：反虚化）")
     write_status(path, format=2, state="error", final=True, exitCode=5, restoreComplete=True,
                  error={"code": "access-lost", "message": "gone"})
     assert unlocker.trouble(unlocker.read_status(str(path))) == ("stopped", "gone")
@@ -260,3 +260,46 @@ def test_live_apply_never_starts_hnaunlocker_and_reports_outcomes():
     def broken():
         raise OSError("psutil")
     assert unlocker.apply_live("x.exe", options, running=broken, run=Mock())[0] == "unknown"
+
+
+def test_stop_session_asks_hnaunlocker_to_restore_and_reads_its_answer():
+    import subprocess
+    run = Mock(return_value=SimpleNamespace(returncode=0))
+    assert unlocker.stop_session("x.exe", run=run, version_of=lambda _: (0, 5, 1)) == ("stopped", 0)
+    assert run.call_args.args[0] == ["x.exe", "--stop"]  # --stop must be used alone.
+    assert run.call_args.kwargs["timeout"] == unlocker.STOP_TIMEOUT
+    for code, status in ((5, "restore_failed"), (9, "not_running"), (8, "failed"), (2, "failed")):
+        answer = Mock(return_value=SimpleNamespace(returncode=code))
+        assert unlocker.stop_session("x.exe", run=answer, version_of=lambda _: (0, 5, 1)) == (status, code)
+    slow = Mock(side_effect=subprocess.TimeoutExpired("x", 60))
+    assert unlocker.stop_session("x.exe", run=slow, version_of=lambda _: (0, 5, 1)) == ("timeout", None)
+    missing = Mock(side_effect=OSError("gone"))
+    assert unlocker.stop_session("x.exe", run=missing, version_of=lambda _: (0, 5, 1)) == ("unreachable", None)
+
+
+def test_stop_session_needs_a_version_with_stop():
+    run = Mock()
+    for version in ((0, 3, 0), None):  # Too old, or unreadable: --stop might open a window instead.
+        assert unlocker.stop_session("x.exe", run=run, version_of=lambda _, v=version: v) == ("unsupported", None)
+    run.assert_not_called()
+
+
+def test_unattended_launch_never_uses_unconfirmed_hnaunlocker(monkeypatch):
+    """Scheduled runs and the command line can't ask: until the risk is confirmed in the window, the game
+    starts directly, with a log line saying how to turn HNAUnlocker on."""
+    from types import SimpleNamespace
+    launch = Mock()
+    monkeypatch.setattr(unlocker, "launch", launch)
+    monkeypatch.setattr(unlocker, "resolve_path", lambda config: "C:/HNAUnlocker.exe")
+    controller = make_controller(None)
+    values = {"hnaunlocker_enable": True}
+    controller._config = SimpleNamespace(get_value=lambda key, default=None: values.get(key, default))
+
+    assert controller._launch_with_unlocker() is False
+    launch.assert_not_called()
+    assert "确认" in controller.logger.warning.call_args.args[0]
+
+    values["hnaunlocker_risk_accepted"] = True
+    assert unlocker.active(controller._config)
+    values["hnaunlocker_enable"] = False
+    assert not unlocker.active(controller._config)

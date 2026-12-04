@@ -219,7 +219,11 @@ def test_notification_prefix_spool_and_failure_level(setup, monkeypatch):
 
 def test_history_isolation_game_days_and_retention(setup, monkeypatch):
     store, config, args, session = setup
-    store.update(B, refresh_hour=0)
+    from module import game_day
+    # B plays on a server whose day starts at 0:00 on this PC; A's starts at 4:00 (module.game_day).
+    monkeypatch.setattr(game_day, "account_region",
+                        lambda row, config, passports=None, now=None: "europe" if row["uid"] == B else "cn")
+    monkeypatch.setattr(game_day, "local_hour", lambda region, now=None: 0 if region == "europe" else 4)
     now = datetime(2026, 11, 24, 5)
 
     def write(rid, when, **fields):

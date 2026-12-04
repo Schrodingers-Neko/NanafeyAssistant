@@ -29,17 +29,21 @@ features re-implemented without any injection.
 
 ```
 Nanafey Assistant (Python, GPL-3.0, runs elevated)
-├─ app/        M7A GUI shell, restyled: Home, Launch, Accounts, Check-in*, Gacha*, Tasks**, Run log**,
-│              Workflow**, Toolbox, Help, Settings
+├─ app/        M7A GUI shell, restyled: Home, Accounts (with sign-ins and check-in), Gacha*, Game data*,
+│              Tasks**, Run log**, Workflow**, Toolbox, Help, Settings
 ├─ module/     M7A engine: config, localization (gettext .po), notifications, scheduler, workflow,
 │              self-update, screen/input/OCR, accounts, gacha
-│              + new: hna/ (game discovery, launch, registry), hoyo/ (genshin.py wrapper),
-│                content/ (announcements, banners), download/ (repair, update)
-├─ tasks/      task framework only; Nexus Anima tasks added in M7
+│              + new: hna/ (game discovery, launch, HNAUnlocker setup and attach, announcements and
+│                banners in content.py, sophon/ for install, update, pre-download and repair),
+│                hoyo/ (Miyoushe / HoYoLAB sign-in, captcha and check-in, ported from Fufu's C#),
+│                game_day.py (the daily reset from the server), consent.py (one-time risk confirmations)
+├─ tasks/      task framework, daily_checkin; Nexus Anima tasks added in M7
 └─ HNAUnlocker (installed separately from its official Setup.exe, GPL-3.0)
         ▲
-        └── launched with: --launch|--attach --game <path> --fps N --fov D --anti-fade on|off
-                           --exit-with-game on|off --minimized -- <game args>
+        └── launched with: [--headless] --launch|--attach --game <path> --fps N --fov D
+                           --anti-fade on|off [--status-file <path>] [--timeout S]
+                           (window mode: --exit-with-game on|off --minimized) -- <game args>
+            stopped with:  --stop   (restores the game; exit codes 0 stopped, 5 restore failed, 9 not running)
 
 *  placeholder until Nexus Anima supports HoYoLAB/Miyoushe
 ** hidden until M7 (automation)
@@ -52,8 +56,8 @@ through `utils/uac_free.py`). Keep that model.
 
 ## Remaining work (plan of 2026-12-02)
 
-Everything that can be built before the official release is in, apart from daily check-ins and some polish.
-What's left, in the recommended order. Each phase lands with tests before the next starts.
+Everything that can be built before the official release is in (daily check-ins since 2026-12-02; only the
+forum check-in, 米游币, is left in Phase B). What's left, in the recommended order. Each phase lands with tests before the next starts.
 
 **Phase A — Prove what's built (short, needs the user).** Much of M4–M6 has only run against fakes or from
 source. Before adding features:
@@ -84,21 +88,135 @@ source. Before adding features:
    `userdata`, log level DEBUG; logs in `userdata\logs`). PC checked 2026-12-02: CN client 0.75.0 installed,
    HNAUnlocker installed, WebView2 158. Not part of this: a real 17 GB fresh install (optional, needs the
    disk space) and an update between two versions (only possible at the next game version).
-   - [ ] **Start:** one UAC prompt; Home loads its news; the config now says `disclaimer_accepted: true`
-     (migrated) and no disclaimer appears.
-   - [ ] **Game through HNAUnlocker:** Home → 开始游戏; the game opens with the HNAUnlocker settings applied
-     (60 FPS, anti-fade); Home shows it running; closing the game ends the session cleanly.
-   - [ ] **Attach:** start the game from HoYoPlay instead; Nanafey applies HNAUnlocker by itself
-     (`hnaunlocker_auto_attach`), and Home says it's applied.
-   - [ ] **Screenshot hotkey:** Settings → 快捷键 → turn on 游戏截图; F12 in the game saves a picture to
-     「图片\Nanafey Assistant」 and it shows in 工具箱 → 截图库.
-   - [ ] **Miyoushe SMS sign-in** (the user's phone): Accounts → 米游社登录 → phone code; the sign-in row shows
-     the avatar (and frame, if worn), nickname and the Nexus Anima character it found.
+   - [x] **Start:** one UAC prompt; Home loads its news; the config now says `disclaimer_accepted: true`
+     (migrated) and no disclaimer appears. Passed 2026-12-02.
+   - [x] **Game through HNAUnlocker:** Home → 开始游戏; the game opens with the HNAUnlocker settings applied
+     (60 FPS, anti-fade); Home shows it running; closing the game ends the session cleanly. Passed
+     2026-12-02 (HNAUnlocker 0.5.0 `applied`; ending the game from Nanafey left `game-exited`, final, exit 0).
+   - [x] **Attach:** start the game from HoYoPlay instead; Nanafey applies HNAUnlocker by itself
+     (`hnaunlocker_auto_attach`), and Home says it's applied. Passed 2026-12-02; changing the FPS cap to 120
+     in Settings reached the running game at once (the game kept resetting it; HNAUnlocker restored it).
+   - [x] **Screenshot hotkey:** Settings → 快捷键 → turn on 游戏截图; F12 in the game saves a picture to
+     「图片\Nanafey Assistant」 and it shows in 工具箱 → 截图库. Passed 2026-12-02 (3 pictures).
+   - [x] **Miyoushe SMS sign-in** (the user's phone): Accounts → 米游社登录 → phone code; the sign-in row shows
+     the avatar (and frame, if worn), nickname and the Nexus Anima character it found. Second try
+     2026-12-02 (rebuilt package) signed in and saved the passport; no captcha was asked this time. The
+     web-token step got the expected -464 and the web QR route took over (that refusal is no longer logged
+     as a warning). The sign-in row showed the avatar, nickname and character. Passed 2026-12-02.
    - [ ] **Geetest captcha** in the browser, whichever sign-in asks first (sending the SMS code may).
-   - [ ] **Check-in now** on the signed-in account, only with the user's go-ahead at the time (it really
-     checks in): results show per game, and a second press says already checked in.
+     First try 2026-12-02 failed: sending the code asked for a captcha, the user solved it in the browser,
+     and the dialog still said it failed. Nothing was logged, so the cause isn't known. Since then: every
+     failed Miyoushe/HoYoLAB request logs its step, retcode and the server's message (never the number, a
+     code or a token); the captcha logs how the page ended (solved / page error / no result / timeout);
+     the dialog names that reason; and a server that keeps asking after solved captchas is stopped after
+     3 rounds with a message. Retry and read `userdata\logs\<date>.log`. The one difference from
+     FufuLauncher's working flow: it also sends `x-rpc-device_fp` (from `getFp`, with a simulated Android
+     device profile); if the log shows the server refusing solved captchas, that's the next thing to look at.
+   - [x] **Check-in now** on the signed-in account, only with the user's go-ahead at the time (it really
+     checks in): results show per game, and a second press says already checked in. 2026-12-02, with the
+     user's go-ahead: 6 characters in 4 games (崩坏3 ×3, 原神, 星穹铁道, 绝区零) got today's reward. Records
+     checked 2026-12-03 (Beijing day 12-04): the journal shows 原神, 星穹铁道 and 绝区零 as already checked in,
+     which counts as success; 崩坏3 had been unticked by the user, so it wasn't tried. Consistent. The user then asked to pick *characters*, not only games: 每日签到设置 now lists
+     each character under its game (UID masked); a fully ticked game is saved as the game (characters found
+     later included), otherwise the ticked characters one by one (`checkin.role_key`); old per-game choices
+     still work.
+     Also found: a QR status check under way when switching to SMS made the hidden QR page refresh its code
+     every 2 minutes after the dialog closed (fixed: a hidden page never makes a new code; closing on
+     success stops the pages too), and expected refusals (-464, QR expiry) are no longer logged as warnings.
+     Crash found 2026-12-02 22:20 (access violation, `crash.log`): saving 每日签到设置 re-renders the sign-in rows
+     while the dialog, opened from inside a row's own menu click, still held that row on the stack. The
+     section now runs its rows' clicks from a zero-delay timer of its own, after the click returns (a queued
+     connection was tried first and made the test suite crash now and then). Also: closing the sign-in
+     dialog drops a captcha answer that arrives afterwards, and the captcha's worker no longer reads a Qt
+     object off the GUI thread. The same log showed a re-render writing `daily_checkin_auto` back to the
+     config: the section now sets its 每天自动签到 switch with the switch's signals blocked (2026-12-03), and a
+     regression test covers opening the settings from a row and re-rendering while it's open.
+     A second access violation, found 2026-12-03 from Windows crash dumps of the test suite (a timer event
+     sent to a freed object): Python collected reference cycles on background threads, so a window, dialog
+     or model without a parent could be destroyed there and Qt couldn't stop its timers. The app now turns
+     automatic collection off and collects on the GUI thread (`app/common/collector.py`); the tests do the
+     same between tests (`tests/conftest.py`).
    - [ ] **HoYoLAB** password + email code, and Google / Apple, only if the user has a HoYoverse account.
-3. Write down what failed and fix it before Phase B.
+   - [ ] **Built after the last package** (2026-12-03; rebuild first): the risk dialog when 启用 HNAUnlocker is
+     switched on and on the first 开始游戏; 卸载 on the HNAUnlocker program card (with the game running, so
+     HNAUnlocker restores it first), the grey settings and Home's 未安装 · 点击安装 afterwards, then installing
+     again restores the settings; Home's label while it installs or uninstalls; the daily reset shown in
+     Settings (国服 4:00, 本地 15:00 on this PC) and in the account's 更多设置.
+3. Write down what failed and fix it before Phase B (the captcha, above); the user's requests from the
+   trials (2026-12-02), to do after them:
+   - [x] **HNAUnlocker settings in two groups** (2026-12-03, Settings → 游戏与启动): the game settings (frame
+     rate, field of view, anti-fade) stay in 启用 HNAUnlocker's drop-down; HNAUnlocker itself (the program
+     card with install / update / uninstall, run in the background, attach to an open game, close with the
+     game) is a new 「HNAUnlocker」 group below it. The main switch still greys both.
+   - [x] **Say that it attaches** (2026-12-03): the main switch is now 启用 HNAUnlocker, the master switch for
+     every HNAUnlocker feature. Its description says it also attaches to a game opened another way (turned
+     off below it, `hnaunlocker_auto_attach`), its sub-settings grey out while it's off, and turning it off
+     asks a running HNAUnlocker to restore the game and exit (`--stop`). Home has a stop button next to
+     结束游戏 while HNAUnlocker is attached; it turns the switch off, and the label then reads
+     HNAUnlocker 未启用 · 点击前往设置. Turning it back on during the same game offers 点击应用 but doesn't
+     attach by itself.
+   - [x] **Confirm the risks once** (2026-12-03): before HNAUnlocker first touches the game, the user confirms
+     a plain-language risk dialog (`app/tools/risk_consent.py`, kept in `hnaunlocker_risk_accepted`, global
+     for all accounts; `module/consent.py` lists the risks). It's asked when 启用 HNAUnlocker is switched on,
+     before installing, on Home's 启动游戏, and from the Home label HNAUnlocker 待确认 · 点击确认 (shown while
+     HNAUnlocker is on and installed but unconfirmed). "不启用" turns the switch off. Scheduled runs and the
+     command line never ask: until it's confirmed they start the game directly and log why.
+     `unlocker.active()` (on and confirmed) gates launching, attaching and live changes. Tests fail at once
+     on an unexpected confirmation instead of hanging (`risk_answers` in `tests/test_app/conftest.py`).
+   - [x] **Uninstall HNAUnlocker** (2026-12-03): the program card has 卸载 (shown while installed). It asks
+     first, asks a running HNAUnlocker to restore the game and exit (`--stop`, never killed; gives up after
+     30 s), runs HNAUnlocker's own uninstaller silently (`unins000.exe /VERYSILENT`, from the registry's
+     `UninstallString`) and waits until the program is gone. While HNAUnlocker isn't installed, 启用
+     HNAUnlocker and everything under it is grey and nothing uses it; the switch keeps its value, so
+     reinstalling brings back what was there. Home shows 未安装 · 点击安装 whether it's switched on or off.
+     Start Game and attaching wait while it installs or uninstalls. HNAUnlocker's own settings are left to
+     its uninstaller. Only the installed copy is used now: the custom `hnaunlocker_path` setting is gone
+     (an old value is dropped on load). Not yet run against the real uninstaller.
+   - [x] **Daily reset from the server** (2026-12-03): the hour pickers (Settings 游戏刷新时间, the setup
+     wizard, the account's 更多设置) are gone. Every server resets at 4:00 its own time (`module/game_day.py`:
+     国服 / 亚服 / 港澳台服 UTC+8, 美服 UTC-5, 欧服 UTC+1), converted to this PC's time for the current date
+     (rounded up to a whole hour for half-hour time zones). `refresh_hour` is now worked out, not stored:
+     the bound account's server, else the game server setting. 国际服 regions: picked on the account, else
+     read from its HoYoLAB role (`os_usa` → 美服 …; HNA's own global region names aren't known yet, it only
+     has a CN test server), else Settings → 国际服服务器 (`game_region`), else the region nearest this PC's
+     time zone. Check-ins keep their own day (Beijing midnight).
+   - [x] **Taskbar and shortcut icon** (2026-12-03): after `March7th.ico` was renamed the taskbar showed a
+     blank page, because Explorer keeps its saved shortcut for a taskbar ID and the ID only followed the icon's
+     bytes. The ID now also follows the icon path, the relaunch command and the display name
+     (`app/common/window_icon.py`), so any change gets a fresh shortcut.
+   - [x] **A flaky test was a real race** (2026-12-03):
+     `test_data_migration.py::test_status_entry_concurrent_and_second_launch` failed about 1 run in 8 under
+     load. Two processes starting at once (the launcher and a scheduled run, say): while one replaced
+     `migration.json`, the other was reading it, Windows refused the replace (`WinError 5`) and the first
+     process fell back to the old data location for that run. Writes now retry for up to 2 s while a reader
+     holds the file (`utils/data_files.replace`); 0 failures in 40 runs under the same load.
+   - [x] **Screenshot notification** (2026-12-03): the hotkey's tray notice 已保存截图 shows the file name
+     and a thumbnail as its icon; clicking it opens the 截图库 with the new picture. Every tray notice now
+     goes through `show_tray_message`, which records whose notice it is, so clicking another one (a run
+     finished, an error) doesn't open the gallery.
+   - [x] **CI tests hung for six hours** (2026-12-03): every Tests run since 2026-12-01 (`9950e8a8`, install
+     the game) was cancelled at GitHub's 6-hour limit. A CI runner has no game, so Home's button became
+     安装游戏, and `test_home.py::test_cached_content_shows_without_network` clicked it: the install dialog's
+     `exec()` waited for a click forever (it passed here because this PC has the game). That test and two in
+     `test_game_monitor.py` now set their own game folder (a full run with the default game path hidden
+     finds no other test that needs this PC's game). In tests, a modal dialog still open after 30 s is
+     closed and the test fails naming it (`tests/conftest.py`), and the job stops after 30 minutes.
+   - [x] **Nanafey's own log:** it is written (the file's modified time looked stale); what was missing was
+     any sign-in logging, added 2026-12-02 (see the captcha item above).
+   - [x] **Sign-in prompts name HoYoLAB** (2026-12-02): the account switcher, the empty Accounts page and
+     the link menu said only 扫码登录米游社; they now say 登录米游社 / HoYoLAB and what each server uses.
+   - [x] **A lapsed sign-in no longer stops check-ins silently** (2026-12-03): the automatic check-in
+     (once a day) and every full run report it in their notification; the sidebar avatar carries a "!"
+     mark (yellow: a sign-in lapsed; red: today's check-in didn't finish) that the switcher explains. The
+     blue 米 mark on linked avatars is gone.
+   - [x] **Accounts page, planned again** (user request 2026-12-03): the page scrolls as a whole. On top,
+     「米游社 / HoYoLAB」 with the 每天自动签到 switch (moved out of the check-in settings dialog) and the
+     sign-in button; each sign-in is a full-width card with today's check-in, 立即签到, 签到设置, refresh and
+     "…", and the Nexus Anima characters it found, each with 添加为游戏账号. A lapsed sign-in has a warning
+     outline and only 重新登录. Below, 「游戏账号」 with the rotation switch beside its heading, the list on the
+     left and the detail (no longer its own scroll area) on the right. The welcome page shows only when
+     there's neither a game account nor a sign-in; signed in without game accounts, the lower half says how
+     to get one. The header's subtitle is gone.
 
 **Phase B — Automated daily check-ins (M5 step 4, the main pre-release feature).** Steps 1–4 done for the
 per-game rewards (2026-12-02, see M5 step 4); the forum check-in (米游币) is left, and needs a way to test it.
@@ -131,10 +249,29 @@ per-game rewards (2026-12-02, see M5 step 4); the forum check-in (米游币) is 
   (M5 step 2, M6). Each becomes its own page once its data source exists.
 
 **Phase D — Alpha release (M8, needs the user's OK to publish).**
-1. Collect the dependencies' license files into the package (THIRD_PARTY_NOTICES "Python dependencies").
-2. Refresh the v0.1.0-alpha draft from current `main` (it's 38 commits behind): version, changelog,
-   `SHA256SUMS.txt`, the update feed pointing at Nanafey's releases; CI release and test workflows green.
-3. Publish only when the user says so. Code signing stays optional.
+1. [x] Dependencies' license files (2026-12-04): `tools/licenses.py` follows the runtime dependencies in
+   `pyproject.toml` (extras and markers, transitively), copies each package's own license files into
+   `licenses/<name>-<version>/` in the package and writes `licenses/README.md` (package, version, license,
+   home page), with Python and PyInstaller's bootloader too; the release workflow runs it after assembling.
+   101 packages, 95 with license files; antlr4-python3-runtime, flatbuffers, MouseInfo, proxy_tools,
+   PyGetWindow and rapidocr ship none in their wheels and are listed by license and home page.
+   THIRD_PARTY_NOTICES points there and says how Qt (LGPL-3.0) is used.
+2. Refresh the v0.1.0-alpha draft from current `main`: version, changelog, `SHA256SUMS.txt`, the update
+   feed pointing at Nanafey's releases; CI release and test workflows green.
+   - [x] Changelog rewritten for everything built since the first draft (2026-12-04; zh, en, ja, ko by
+     hand, zh_TW generated). The release notes are the Chinese section (`build.py --task changelog`).
+   - [x] Released as **v0.1.1-alpha** instead of moving the `v0.1.0-alpha` tag (2026-12-04, the user's
+     call): v0.1.0-alpha stays an unpublished draft, listed in the changelog as an internal build.
+   - [x] **Pre-releases are opt-in** (user's decision 2026-12-04, no users yet): `-alpha` / `-beta` / `-rc`
+     tags are GitHub pre-releases, and only installs that choose 预览版 next to 「设置 → 更新 → 更新源」
+     (`update_prerelease_enable`, default off) are offered them; the stable channel reads
+     `/releases/latest`, which skips pre-releases. The choice was labelled 公测版 / Beta; it's now
+     预览版 / Pre-release, and the Tutorial's update section explains it.
+3. Publish only when the user says so. Code signing stays optional: the release workflow signs the four
+   programs (Assistant, `nanafey.exe`, Launcher, Updater; SHA-256 with a timestamp) when the repository
+   has the secrets `SIGNING_CERT_BASE64` (the .pfx, base64) and `SIGNING_CERT_PASSWORD`, and builds them
+   unsigned otherwise. Needs a code-signing certificate (or SignPath's free open-source plan, as Fufu
+   uses, which would replace that step with SignPath's action).
 
 **Phase E — After the official release** (nothing to do before it):
 - S4 / S7 again: the game's id on Miyoushe / HoYoLAB, ticket login (would replace the saved game login, M2
@@ -306,7 +443,8 @@ saved accounts.
   it's lost, a non-final `degraded` state while patches remain (exit code 10 for forwarded changes),
   status format 2 (`leftover`, `adopted`, `restoreComplete`, structured errors), and a real `--attach`
   that takes over its own leftover patches and forwards a second request instead of refusing it.
-  Nanafey pins 0.5.0, reads formats 1 and 2, reports `degraded` as well as stopped sessions, and
+  Nanafey pins 0.5.1 since 2026-12-03 (only the Chinese feature name changed, 防止角色淡出 → 反虚化; the
+  command line and status file are 0.5.0's), reads formats 1 and 2, reports `degraded` as well as stopped sessions, and
   attaches to a running game (`module/hna/attach.py`, 0.5.0+ only): automatically once per game
   process when the game runs without HNAUnlocker (`hnaunlocker_auto_attach`, default on), never for a
   game process an earlier session already handled (its status file names the PID), and from Home's
@@ -322,7 +460,7 @@ saved accounts.
 - HNAUnlocker updates follow Nanafey (2026-11-30). The release stays pinned in `module/hna/setup.py`
   (no online check). When a new Nanafey pins a newer release, `UnlockerAutoUpdater` installs it on its
   own a few seconds after start: only over a copy installed through its installer and older than the
-  pin; never a first install, never over a custom `hnaunlocker_path` copy, never while HNAUnlocker
+  pin; never a first install, never while HNAUnlocker
   runs (it waits until it exits), once per session. Home shows "updating HNAUnlocker…" and Start Game
   waits; the Settings card and Home's "update to x.y.z" note remain for the cases it skips.
 - Open: account switching (step 6): the client's registry key is known, but it doesn't store a UID
@@ -754,6 +892,17 @@ the official release.
       the browser page and retrying with the `x-rpc-challenge` headers is a later step. Not yet tried:
       `sign` itself on a real account (the user's Genshin, Star Rail and ZZZ were already signed today;
       崩坏3 wasn't), and any HoYoLAB check-in (no HoYoLAB account).
+      **星布谷地 (Petit Planet) checks in since 2026-12-04.** It launched 2026-12-03 (`hyg_cn`, server 露卡之心
+      `prod_gf_cn`, forum board gid 10); its 每日签到 opened on 2026-12-04, linked from the board's navigator
+      as a new page, `act.mihoyo.com/planet/community/signin` (act id `e202611241658231`). The page's config
+      sends `x-rpc-signgame: hyg` to `api-takumi.mihoyo.com/event/luna/<biz>`; plain `event/luna` answered
+      the same. `info` and `home` were checked read-only with the user's sign-in (not signed yet, 0 days this
+      month); `sign` hasn't run against it yet. HoYoLAB (`hyg_global`, HoYoLAB game_id 10) opened the same day:
+      its Check In tool (from `community/painter/wapi/circle/info?game_id=10`) opens
+      `act.hoyolab.com/planet/mx-community/signin`, act id `e202611201450041`, API
+      `sg-act-public-api.hoyolab.com/event/luna/hyg/os` with `x-rpc-signgame: hyg`. Only `home` was checked
+      (no HoYoLAB sign-in; `info` answers -100 without one). Names: Petit Planet, プチプラネット, 쁘띠플래닛.
+      The scheduled watch tasks (`petit-planet-checkin-*`) are done or paused.
       **Forum check-in (米游币) still to do.** Miyoushe's coin tasks are now only 打卡 (`continuous_sign`,
       30 coins; browse, like and share are gone). Fufu signs the forum through the app API
       (`apihub/app/api/signIn`, X6 DS with body and query, client type 2) with a registered device
@@ -803,6 +952,11 @@ the official release.
 3. Template images per language and resolution, kept in data so they can be fixed without code
    changes.
 4. Turn on the task, run log, workflow and schedule pages.
+5. A one-time risk confirmation for game automation, through `module/consent.py` and
+   `app/tools/risk_consent.py` like HNAUnlocker's: asked the first time a run includes game tasks and when
+   the first schedule is created (scheduled runs start while nobody watches). It says that the assistant
+   operates the game automatically and what that risks for the account. Unattended runs skip the game
+   tasks until it's confirmed, log why, and go on with the rest.
 
 **Star Rail pieces kept for this milestone** (2026-12-02). The M7A names are gone from what users see, but
 these Star Rail parts stay in the code because M7 rebuilds them for Nexus Anima rather than from scratch:

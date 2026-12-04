@@ -4,7 +4,9 @@
 Runs on its own (CLI, `Nanafey Assistant.exe daily_checkin`), at the start of a full run
 (`daily_checkin_in_run`) and from the window once a day (`daily_checkin_auto`, app/content/checkin.py).
 Nothing here raises: every sign-in and game ends as a logged result, today's results are kept for the
-Accounts page, and one notification sums them up. A captcha is reported for the user to do by hand.
+Accounts page, and one notification sums them up. A captcha is reported for the user to do by hand, and
+so is a sign-in that has lapsed: it can't check in until the user signs in again, and nobody watching an
+unattended run would notice otherwise.
 """
 from module.hoyo import checkin
 from module.hoyo.store import PassportStore
@@ -30,7 +32,7 @@ def describe(result) -> str:
     uid = result.uid[:2] + "****" + result.uid[-2:] if len(result.uid) > 4 else result.uid
     line = f"{game_name(result.game)}（{uid}）：{tr(checkin.STATE_TEXT.get(result.state, '签到失败'))}"
     if result.ok and result.days:
-        line += tr("，本月第 {days} 天").format(days=result.days)
+        line += tr("，本月累计签到 {days} 天").format(days=result.days)
     if result.ok and result.reward:
         line += tr("，获得 {reward}").format(reward=result.reward)
     if result.state == "failed" and result.message:
@@ -39,19 +41,24 @@ def describe(result) -> str:
 
 
 def run_checkins(*, store=None, only=None, skip_done=False, send=None, notify=True) -> dict:
-    """Check in every saved sign-in that isn't signed out (or only `only`, a list of ids). Returns
-    {pid: [Result]}. `skip_done` leaves out sign-ins already finished today (the automatic run)."""
+    """Check in every saved sign-in (or only `only`, a list of ids). Returns {pid: [Result]}. A signed-out
+    sign-in isn't tried: it's reported as one "expired" result and left out of the journal, so it checks
+    in as soon as the user signs in again. `skip_done` leaves out sign-ins already finished today."""
     store = store or PassportStore()
     journal = checkin.journal(store)
     done = {}
     for passport in store.list():
         if only is not None and passport.id not in only:
             continue
-        if passport.status != "ok" or not checkin.chosen_roles(passport):
+        if not checkin.chosen_roles(passport):
+            continue
+        name = passport.nickname or passport.id
+        if passport.status != "ok":
+            log.warning(tr("米游社 / HoYoLAB 签到：「{name}」登录已失效，未能签到，请前往账号页重新登录").format(name=name))
+            done[passport.id] = (name, [checkin.Result("", "", "", "expired")])
             continue
         if skip_done and journal.done_today(passport.id):
             continue
-        name = passport.nickname or passport.id
         log.info(tr("米游社 / HoYoLAB 签到：{name}").format(name=name))
         kwargs = {"send": send} if send is not None else {}
         try:
@@ -63,7 +70,7 @@ def run_checkins(*, store=None, only=None, skip_done=False, send=None, notify=Tr
         try:
             journal.record(passport.id, results)
         except OSError as error:
-            log.warning(tr("签到结果没能保存：{error}").format(error=type(error).__name__))
+            log.warning(tr("签到结果保存失败：{error}").format(error=type(error).__name__))
         done[passport.id] = (name, results)
     if notify and done:
         _notify(done)
@@ -87,7 +94,7 @@ def _notify(done):
     try:
         notif.notify(content="\n".join(lines), level=level)
     except Exception as error:
-        log.warning(tr("签到通知没能发送：{error}").format(error=type(error).__name__))
+        log.warning(tr("签到通知发送失败：{error}").format(error=type(error).__name__))
 
 
 def daily_checkin(config=None) -> bool:
@@ -95,7 +102,7 @@ def daily_checkin(config=None) -> bool:
     log.hr(tr("米游社 / HoYoLAB 签到"), 2)
     results = run_checkins()
     if not results:
-        log.info(tr("没有需要签到的米游社 / HoYoLAB 登录"))
+        log.info(tr("没有需要签到的米游社 / HoYoLAB 账号"))
         return True
     return all(r.ok for found in results.values() for r in found)
 
@@ -110,4 +117,4 @@ def checkin_before_run(config) -> None:
             return
         run_checkins(skip_done=True)
     except Exception as error:
-        log.warning(tr("米游社 / HoYoLAB 签到没能完成，继续运行：{error}").format(error=type(error).__name__))
+        log.warning(tr("米游社 / HoYoLAB 签到未完成，继续执行后续任务：{error}").format(error=type(error).__name__))

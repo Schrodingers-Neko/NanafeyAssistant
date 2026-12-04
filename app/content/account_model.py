@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QApplication
 
 from module.accounts import layers, snapshots, status
 from module.accounts.differences import differences
-from module.accounts.reasons import reason_text
+from module.accounts.reasons import REASONS, reason_text
 from module.accounts.runtime import running_clients
 from module.accounts.store import AccountStore, masked_uid
 from module.config import cfg
@@ -47,7 +47,7 @@ class AccountInfo:
     rotate: bool
     plan: str
     game_path: str
-    refresh_hour: object
+    region: object          # 国际服 region picked by hand, or None (from the HoYoLAB role, else the global setting)
     auto_login: bool
     credentials: str
     login: str
@@ -57,6 +57,7 @@ class AccountInfo:
     week: tuple = ()
     color: int = 0
     passport: str = ""      # The Miyoushe link setting: "" automatic, "none", or a passport id
+    reset_region: str = "cn"  # The region whose 4:00 starts this account's game day (module.game_day)
 
 
 @dataclass(frozen=True)
@@ -88,12 +89,12 @@ def _info(row):
         saved = None
     week = tuple(Day(date.fromisoformat(day["date"]), day["status"], day["run_id"] or "") for day in row["week"])
     return AccountInfo(row["uid"], row["masked_uid"], row["name"], row["server"], row["rotate"], row["plan"],
-                       row["game_path"], row["refresh_hour"], row["auto_login"],
+                       row["game_path"], row.get("region"), row["auto_login"],
                        {"saved": "saved", "resave": "unreadable"}.get(row["password_status"], "none"),
                        "missing" if not row["has_snapshot"] else "expired" if row["login_status"] == "expired" else "ok",
                        saved, row["is_logged_in"],
                        Status(kinds.get(row["status"], row["status"]), row["status_text"], row.get("reason") or ""),
-                       week, row["color"], row.get("passport", ""))
+                       week, row["color"], row.get("passport", ""), row.get("reset_region", "cn"))
 
 
 class AccountModel(QObject):
@@ -241,8 +242,15 @@ class AccountModel(QObject):
             return tr("多账号轮流仅支持 Windows 本地客户端，当前按单账号运行")
         return ""
 
-    def default_hour(self):
-        return self.config.shared_value("refresh_hour", 4)
+    def region_detected(self, uid):
+        """The 国际服 region read from this account's HoYoLAB role, or None."""
+        from module import game_day
+        return game_day.detected_region(uid)
+
+    def region_fallback(self):
+        """What an account's "自动" region falls back to without a HoYoLAB role: the global setting."""
+        from module import game_day
+        return game_day.setting(self.config)
 
     def inherit_name(self):
         a = next((a for a in self._infos if a.logged_in), None) or next(iter(self._infos), None)
@@ -293,7 +301,9 @@ class AccountModel(QObject):
         except (OSError, ValueError, RuntimeError) as error:
             if isinstance(error, OSError):
                 return Outcome(False, tr("无法读写账号文件或登录信息：{error}").format(error=str(error)))
-            return Outcome(False, reason_text(getattr(error, "reason", None), tr(str(error))))
+            reason = getattr(error, "reason", None)
+            # The library's own message is only a fallback: translate it only when there's no known reason.
+            return Outcome(False, reason_text(reason, None if reason in REASONS else tr(str(error))))
 
     def _change(self, operation):
         if self.readonly():
@@ -354,8 +364,8 @@ class AccountModel(QObject):
     def set_game_path(self, uid, path):
         return self._change(lambda: self.store.update(uid, game_path=path))
 
-    def set_refresh_hour(self, uid, hour):
-        return self._change(lambda: self.store.update(uid, refresh_hour=hour))
+    def set_region(self, uid, region):
+        return self._change(lambda: self.store.update(uid, region=region))
 
     def set_passport(self, uid, link):
         """"" links by UID, "none" unlinks, a passport id pins that sign-in."""
@@ -395,7 +405,7 @@ class AccountModel(QObject):
             uid = snapshots.save_current(self.store, path or None, expected_uid=expected_uid)
             if name:
                 self.store.update(uid, name=name)
-            return Outcome(True, tr("登录已保存"))
+            return Outcome(True, tr("登录信息已保存"))
         return self._background(save)
 
     def save_login(self, uid):
@@ -425,7 +435,7 @@ class AccountModel(QObject):
         except (OSError, RuntimeError) as error:
             return Outcome(False, reason_text(getattr(error, "reason", None), str(error)))
         if in_use:
-            return (Outcome(True, tr("已切换查看的账号，下次运行时切换登录")) if active else
+            return (Outcome(True, tr("已切换到此账号，将在下次运行时切换游戏登录")) if active else
                     Outcome(False, tr("游戏或任务仍在运行，请结束后再切换登录")))
         return self.prepare_login(uid)
 
@@ -442,7 +452,7 @@ class AccountModel(QObject):
 
     def run(self, uid):
         if not self.active() or self.busy() or self.store.account(uid) is None:
-            return Outcome(False, tr("此账号现在无法运行"))
+            return Outcome(False, tr("此账号当前无法运行"))
         self.parent()._onStartTask({"program": "self", "args": "main", "account": uid})
         return Outcome(True)
 

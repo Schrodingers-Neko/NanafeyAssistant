@@ -6,8 +6,8 @@ They take the sign-in's web cookies, so `check_in` first brings the sign-in up t
 module.hoyo.session (new cookies from the stoken when they lapsed; `SignedOut` when even that's refused).
 
 Several games at once, like Fufu: every character on the sign-in whose game has a check-in, or only the
-games the user picked (`Passport.checkin`). Nexus Anima joins when its check-in event exists (official
-release). One game's failure never stops the others: every character ends as a `Result`, and nothing here
+games and characters the user picked (`Passport.checkin`). Nexus Anima joins when its check-in event exists (official
+release); 星布谷地 (Petit Planet) joined when its event opened (2026-12-04). One game's failure never stops the others: every character ends as a `Result`, and nothing here
 raises past `check_in`. A captcha can't be solved without the user, so it's reported, not retried.
 
 Spike S9 (2026-12-02, read-only, the user's Miyoushe sign-in): `info` and `home` answered for 崩坏3 (three
@@ -66,6 +66,7 @@ GAME_NAMES = {
     "bh3": "崩坏3",
     "bh2": "崩坏学园2",
     "nxx": "未定事件簿",
+    "hyg": "星布谷地",
 }
 LUNA = "https://api-takumi.mihoyo.com/event/luna"
 WEBSTATIC = "https://webstatic.mihoyo.com/bbs/event/signin/{}/index.html?act_id={}"
@@ -76,6 +77,10 @@ GAMES = {game.key: game for game in (
     Game("bh3_cn", GAME_NAMES["bh3"], "cn", "e202306201626331", LUNA, referer=WEBSTATIC.format("bh3", "e202306201626331")),
     Game("bh2_cn", GAME_NAMES["bh2"], "cn", "e202203291431091", LUNA, referer=WEBSTATIC.format("bh2", "e202203291431091")),
     Game("nxx_cn", GAME_NAMES["nxx"], "cn", "e202202251749321", LUNA, referer=WEBSTATIC.format("nxx", "e202202251749321")),
+    # 星布谷地 (Petit Planet, Miyoushe board 10, server 露卡之心 prod_gf_cn): its 每日签到 opened 2026-12-04, a new
+    # page (act.mihoyo.com/planet/community/signin) whose config sends x-rpc-signgame: hyg to luna/<biz>.
+    # Plain luna answered the same; info and home checked read-only with the user's sign-in that day.
+    Game("hyg_cn", GAME_NAMES["hyg"], "cn", "e202611241658231", LUNA + "/hyg", "hyg"),
     Game("hk4e_global", GAME_NAMES["hk4e"], "global", "e202102251931481", "https://sg-hk4e-api.hoyoverse.com/event/sol",
          referer="https://act.hoyolab.com/"),
     Game("hkrpg_global", GAME_NAMES["hkrpg"], "global", "e202303301540311",
@@ -84,14 +89,19 @@ GAMES = {game.key: game for game in (
          "https://sg-public-api.hoyolab.com/event/luna/zzz/os", "zzz", referer="https://act.hoyolab.com/"),
     Game("bh3_global", GAME_NAMES["bh3"], "global", "e202110291205111", "https://sg-public-api.hoyolab.com/event/mani",
          referer="https://act.hoyolab.com/"),
+    # Petit Planet on HoYoLAB (game_id 10): its Check In tool opened 2026-12-04
+    # (act.hoyolab.com/planet/mx-community/signin), whose config sends x-rpc-signgame: hyg to this host.
+    # Only `home` was checked (no HoYoLAB sign-in to try `info` with); `info` answers -100 without one.
+    Game("hyg_global", GAME_NAMES["hyg"], "global", "e202611201450041",
+         "https://sg-act-public-api.hoyolab.com/event/luna/hyg/os", "hyg", referer="https://act.hoyolab.com/"),
 )}
 
 # What a Result's state means, as msgids (translate where shown).
 STATE_TEXT = {
     "signed": "签到成功",
     "already": "今天已签到",
-    "captcha": "需要人机验证，请在米游社 / HoYoLAB 里手动签到",
-    "first_bind": "需要先在米游社 / HoYoLAB 打开一次这个游戏的签到页面",
+    "captcha": "触发人机验证，请在米游社 / HoYoLAB 中手动签到",
+    "first_bind": "请先在米游社 / HoYoLAB 中打开一次该游戏的签到页",
     "expired": "登录已失效，请重新登录",
     "failed": "签到失败",
 }
@@ -141,11 +151,21 @@ def checkable_roles(passport):
     return roles
 
 
+def role_key(role):
+    """One character in `Passport.checkin`. A bare game_biz there means every character of that game,
+    including ones found later."""
+    return f"{role.game_biz}:{role.region}:{role.game_uid}"
+
+
 def chosen_roles(passport):
-    """The characters to check in: all of them unless the user picked games (`Passport.checkin`)."""
+    """The characters to check in: all of them unless the user picked games or characters
+    (`Passport.checkin`)."""
     picked = getattr(passport, "checkin", None)
     roles = checkable_roles(passport)
-    return roles if picked is None else [role for role in roles if role.game_biz in picked]
+    if picked is None:
+        return roles
+    picked = set(picked)
+    return [role for role in roles if role.game_biz in picked or role_key(role) in picked]
 
 
 # ── Requests ──────────────────────────────────────────────────────────────────────────────────────
@@ -384,4 +404,5 @@ def summary(results) -> tuple[int, int]:
 
 
 __all__ = ["GAMES", "Game", "Journal", "Result", "STATE_TEXT", "check_in", "check_in_role", "checkable_roles",
+           "role_key",
            "chosen_roles", "journal", "summary", "supported", "today"]

@@ -41,7 +41,7 @@ def handled(pid, status=None) -> bool:
 def should_auto_attach(config, scan: game_process.Scan, *, attempted=(), status=None) -> bool:
     if not ENABLED:
         return False
-    if not (config.get_value("hnaunlocker_enable", True) and config.get_value(AUTO_SETTING, True)):
+    if not (unlocker.active(config) and config.get_value(AUTO_SETTING, True)):
         return False
     if scan.game_pid is None or scan.unlocker or not scan.known or scan.game_pid in attempted:
         return False
@@ -51,7 +51,7 @@ def should_auto_attach(config, scan: game_process.Scan, *, attempted=(), status=
 def attach(config, pid=None, *, wait=WAIT, popen=None, version_of=unlocker.file_version,
            clock=time.monotonic, sleep=time.sleep) -> AttachResult:
     """Start HNAUnlocker attached to the running game and wait (up to `wait` s) for what it applied."""
-    if not ENABLED or not config.get_value("hnaunlocker_enable", True):
+    if not ENABLED or not unlocker.active(config):
         return AttachResult("disabled")
     path = unlocker.resolve_path(config)
     if path is None:

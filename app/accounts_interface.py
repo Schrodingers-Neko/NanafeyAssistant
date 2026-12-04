@@ -1,10 +1,11 @@
-"""账号：游戏账号（登录快照、任务方案、多账号轮流）和米游社登录（头像、昵称、找到的角色）。
+"""账号：上面是米游社 / HoYoLAB 登录（头像、昵称、今天的签到、找到的角色），下面是游戏账号（列表和
+选中账号的登录快照、任务方案，标题旁是多账号轮流开关）。整页一起滚动。
 
 数据和操作来自 app.content.account_model.AccountModel 和 app.content.passport_model.PassportModel。
 """
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QStackedWidget, QVBoxLayout, QWidget
-from qfluentwidgets import (Action, BodyLabel, DropDownPushButton, FluentIcon, InfoBar, PrimaryPushButton, RoundMenu,
+from qfluentwidgets import (Action, DropDownPushButton, FluentIcon, InfoBar, PrimaryPushButton, RoundMenu, ScrollArea,
                             TitleLabel, TransparentToolButton, qconfig)
 
 from app.content.account_model import AccountModel
@@ -16,9 +17,8 @@ from .accounts.dialogs import (AddAccountDialog, ClearLoginDialog, CredentialsDi
                                RenameDialog)
 from .accounts.empty import EmptyAccounts
 from .accounts.panel import AccountPanel
-from .pages.common import NoticeStrip, popup_menu, refresh_on_restore, secondary, shared, style_primary
-
-PANEL_WIDTH = 356
+from .accounts.passport_card import PassportSection
+from .pages.common import NoticeStrip, popup_menu, refresh_on_restore, shared, style_primary
 
 
 class AccountsInterface(QWidget):
@@ -30,7 +30,6 @@ class AccountsInterface(QWidget):
         self.passports = model_for(parent)
         self._selected = None
         self.titleLabel = TitleLabel(self)
-        self.subtitleLabel = secondary(BodyLabel(self))
         self.addButton = DropDownPushButton(FluentIcon.ADD, "", self)
         self.addMenu = RoundMenu(parent=self)
         # Miyoushe first (PLAN.md, M5 step 1): the sign-in finds the characters; importing the game's
@@ -54,8 +53,7 @@ class AccountsInterface(QWidget):
         head.setContentsMargins(0, 0, 12, 0)
         head.setSpacing(8)
         head.addWidget(self.titleLabel)
-        head.addSpacing(4)
-        head.addWidget(self.subtitleLabel, 1, Qt.AlignmentFlag.AlignBottom)
+        head.addStretch(1)
         head.addWidget(self.runAllButton)
         head.addWidget(self.addButton)
         head.addWidget(self.moreButton)
@@ -64,28 +62,36 @@ class AccountsInterface(QWidget):
         self.empty.signInClicked.connect(self.signInPassport)
         self.empty.hoyolabClicked.connect(lambda: self.signInPassport("global"))
         self.empty.roleAddClicked.connect(self.addRole)
-        self.panel = AccountPanel(self.passports, self)
-        self.panel.setFixedWidth(PANEL_WIDTH)
+        # The page scrolls as a whole: the sign-ins on top, the game accounts below.
+        self.body = ScrollArea(self)
+        self.body.setWidgetResizable(True)
+        self.body.enableTransparentBackground()
+        self.body.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.view = QWidget()
+        self.view.setObjectName("view")
+        self.view.setStyleSheet("#view{background: transparent}")
+        self.body.setWidget(self.view)
+        self.passportSection = PassportSection(self.passports, self.view)
+        self.passportSection.signInClicked.connect(lambda: self.signInPassport())
+        self.passportSection.refreshClicked.connect(self.passports.refresh)
+        self.passportSection.signOutClicked.connect(self.signOutPassport)
+        self.passportSection.signInAgainClicked.connect(lambda server: self.signInPassport(server))
+        self.passportSection.addClicked.connect(self.addRole)
+        self.panel = AccountPanel(self.view)
         self.panel.toggled.connect(self.setEnabledState)
+        self.panel.addClicked.connect(self.addAccount)
         self.panel.list.setStatusSource(self._rowStatus)
         self.panel.list.accountSelected.connect(self.showAccount)
         self.panel.list.orderChanged.connect(lambda order: self._run(tr("调整顺序"), self.model.reorder, order))
-        self.panel.found.addClicked.connect(self.addRole)
-        self.panel.passports.signInClicked.connect(lambda: self.signInPassport())
-        self.panel.passports.refreshClicked.connect(self.passports.refresh)
-        self.panel.passports.signOutClicked.connect(self.signOutPassport)
-        self.panel.passports.signInAgainClicked.connect(lambda server: self.signInPassport(server))
-        self.detail = AccountDetail(self)
+        self.detail = AccountDetail(self.view)
+        self.panel.setDetail(self.detail)
         self._connectDetail()
-        self.body = QWidget(self)
-        columns = QHBoxLayout(self.body)
-        columns.setContentsMargins(0, 0, 0, 0)
-        columns.setSpacing(16)
-        left = QVBoxLayout()
-        left.setContentsMargins(0, 0, 0, 24)
-        left.addWidget(self.panel)
-        columns.addLayout(left)
-        columns.addWidget(self.detail, 1)
+        sections = QVBoxLayout(self.view)
+        sections.setContentsMargins(0, 0, 12, 24)
+        sections.setSpacing(28)
+        sections.addWidget(self.passportSection)
+        sections.addWidget(self.panel)
+        sections.addStretch(1)
         self.stack = QStackedWidget(self)
         self.stack.addWidget(self.body)
         self.stack.addWidget(self.empty)
@@ -131,20 +137,20 @@ class AccountsInterface(QWidget):
                 lambda on: self._run(tr("自动填写"), self.model.set_auto_login, self._selected, on))
         more.pathClicked.connect(self.choosePath)
         more.pathCleared.connect(lambda: self._run(tr("游戏客户端"), self.model.set_game_path, self._selected, ""))
-        more.hourChanged.connect(lambda hour: self._run(tr("刷新时间"), self.model.set_refresh_hour, self._selected, hour))
+        more.regionChanged.connect(
+            lambda region: self._run(tr("国际服服务器"), self.model.set_region, self._selected, region))
         plan.planChanged.connect(lambda mode: self._run(tr("任务方案"), self.model.set_plan, self._selected, mode))
-        plan.restoreClicked.connect(lambda diff: self._run(tr("恢复共享"), self.model.restore_shared, self._selected, diff))
+        plan.restoreClicked.connect(lambda diff: self._run(tr("恢复为共享设置"), self.model.restore_shared, self._selected, diff))
         plan.editClicked.connect(self.editPlan)
         plan.strip.dayClicked.connect(lambda run_id: self.window_.navigate(f"run:{run_id}"))
 
     def _setTexts(self):
         self.titleLabel.setText(tr("账号"))
-        self.subtitleLabel.setText(tr("每个角色有自己的任务方案，多个账号可以轮流运行"))
         self.addButton.setText(tr("添加"))
         self.runAllButton.setText(tr("轮流运行全部"))
         self.moreButton.setToolTip(tr("更多"))
         for action, text in zip(self.addActions, (tr("登录米游社（国服）"), tr("登录 HoYoLAB（国际服）"),
-                                                  tr("从当前游戏登录导入"), tr("从另一个游戏客户端导入…"))):
+                                                  tr("从游戏当前登录导入"), tr("从其他游戏客户端导入…"))):
             action.setText(text)
 
     def _openMoreMenu(self):
@@ -160,6 +166,7 @@ class AccountsInterface(QWidget):
         self._setTexts()
         self.empty.retranslateUi()
         self.panel.retranslateUi()
+        self.passportSection.render()
         self.refresh()
 
     def _restyle(self, *_):
@@ -191,7 +198,7 @@ class AccountsInterface(QWidget):
         if self.switching() and info.login == "expired":
             return "expired", tr("登录已过期")
         if self.switching() and info.login == "missing":
-            return "no_login", tr("没有保存游戏登录")
+            return "no_login", tr("未保存登录信息")
         if info.logged_in:
             return "login", tr("游戏当前登录")
         return "idle", ""
@@ -208,7 +215,7 @@ class AccountsInterface(QWidget):
         self.empty.setReason(reason)
         found = self.passports.unclaimed([info.uid for info in infos])
         self.empty.setPassports(self.passports, found)
-        self.panel.found.setRoles(found)
+        self.passportSection.setFound(found)
         readonly = self.model.readonly()
         self.addButton.setDisabled(readonly)
         self.empty.addButton.setDisabled(readonly)
@@ -216,13 +223,17 @@ class AccountsInterface(QWidget):
             group.setDisabled(readonly)
         if readonly or self.model.busy():
             self.panel.switch.setEnabled(False)
-        for button in self.empty.found.rows + self.panel.found.rows:
+        for button in self.empty.found.rows + self.passportSection.foundRows():
             button.addButton.setDisabled(readonly)
         self.runAllButton.setVisible(active)
         self.runAllButton.setEnabled(not self.model.busy() and any(info.rotate for info in infos))
-        self.stack.setCurrentWidget(self.body if infos else self.empty)
+        # The welcome page only while there's nothing at all: no game account and no sign-in.
+        self.stack.setCurrentWidget(self.body if infos or self.passports.passports() else self.empty)
         if not infos:
             self._selected = None
+            self.panel.list.setAccounts([], None)
+            self.panel.fitList()
+            self.panel.setState(enabled=self.model.enabled(), reason=reason)
             return
         uids = [info.uid for info in infos]
         if self._selected not in uids:
@@ -243,7 +254,8 @@ class AccountsInterface(QWidget):
         self.panel.list.select(uid)
         active = self.model.active()
         self.detail.setAccount(info, active=active, current=uid == self.model.current(), busy=self.model.busy(),
-                               diffs=self.model.diffs(uid) if active else (), default_hour=self.model.default_hour(),
+                               diffs=self.model.diffs(uid) if active else (),
+                               detected_region=self.model.region_detected(uid) if info.server == "global" else None,
                                signed_in=bool(self.passports.passports()), switching=self.switching())
         return True
 
@@ -257,7 +269,7 @@ class AccountsInterface(QWidget):
             outcome = function(*args)
         except Exception as exc:
             log.error(f"账号操作失败：{getattr(function, '__name__', title)} {type(exc).__name__}: {exc}")
-            InfoBar.error(title, tr("操作没有完成，详情见日志"), duration=5000, parent=self.window_)
+            InfoBar.error(title, tr("操作失败，详情请查看日志"), duration=5000, parent=self.window_)
             QTimer.singleShot(0, self, self.refresh)
             return False
         if outcome is not None and not outcome.ok:
@@ -282,7 +294,7 @@ class AccountsInterface(QWidget):
     def setEnabledState(self, on):
         if on and not self.model.accounts():
             self.refresh()
-            InfoBar.warning(tr("还没有保存账号"), tr("先添加至少一个账号，再打开多账号轮流"), duration=4000, parent=self.window_)
+            InfoBar.warning(tr("尚未添加账号"), tr("请先添加至少一个账号，再开启多账号轮流"), duration=4000, parent=self.window_)
             return
         if on and not EnableDialog(self.model.inherit_name(), self.window_).exec():
             self.refresh()
@@ -292,7 +304,7 @@ class AccountsInterface(QWidget):
     def addAccount(self):
         dialog = AddAccountDialog(lambda: self.model.login(), self.window_)
         if dialog.exec() and dialog.login is not None and \
-                self._run(tr("添加账号"), self.model.add_current, dialog.name(), "", dialog.login.uid, success=tr("登录已保存")):
+                self._run(tr("添加账号"), self.model.add_current, dialog.name(), "", dialog.login.uid, success=tr("登录信息已保存")):
             self.showAccount(dialog.login.uid)
 
     def addFromClient(self):
@@ -301,7 +313,7 @@ class AccountsInterface(QWidget):
             return
         dialog = AddAccountDialog(lambda: self.model.login(path), self.window_)
         if dialog.exec() and dialog.login is not None and \
-                self._run(tr("添加账号"), self.model.add_current, dialog.name(), path, dialog.login.uid, success=tr("登录已保存")):
+                self._run(tr("添加账号"), self.model.add_current, dialog.name(), path, dialog.login.uid, success=tr("登录信息已保存")):
             self.showAccount(dialog.login.uid)
 
     def clearGameLogin(self):
@@ -332,7 +344,7 @@ class AccountsInterface(QWidget):
     def saveLogin(self):
         info = self.info()
         if info is not None:
-            self._run(tr("游戏登录快照"), self.model.save_login, info.uid, success=tr("登录已保存"))
+            self._run(tr("游戏登录信息"), self.model.save_login, info.uid, success=tr("登录信息已保存"))
 
     def editCredentials(self):
         info = self.info()
@@ -362,7 +374,7 @@ class AccountsInterface(QWidget):
         from .accounts.passport_dialog import PassportSignInDialog
         dialog = PassportSignInDialog(self.passports, self.window_, server=server, method=method)
         dialog.signedIn.connect(lambda _passport: InfoBar.success(
-            tr("米游社"), tr("已登录，正在读取头像、昵称和角色"), duration=3000, parent=self.window_))
+            tr("米游社"), tr("登录成功，正在加载头像、昵称和角色"), duration=3000, parent=self.window_))
         dialog.exec()
 
     def signOutPassport(self, pid):
@@ -384,10 +396,10 @@ class AccountsInterface(QWidget):
             self.showAccount(uid)
             if self.switching():
                 # Only now does its game login matter: to switch the client to it.
-                InfoBar.success(tr("已添加账号"), tr("要切换到这个账号，先在游戏里登录它，再在「切换账号」中保存游戏登录"),
+                InfoBar.success(tr("已添加账号"), tr("如需切换到此账号，请先在游戏中登录，再在「切换账号」中保存登录信息"),
                                 duration=6000, parent=self.window_)
             else:
-                InfoBar.success(tr("已添加账号"), tr("可以在「任务」页为它设置任务"), duration=4000, parent=self.window_)
+                InfoBar.success(tr("已添加账号"), tr("可在「任务」页为其设置任务"), duration=4000, parent=self.window_)
 
     def _openLinkMenu(self, position):
         """The profile card's Miyoushe chip: pick which sign-in this account shows, or none."""
@@ -416,7 +428,7 @@ class AccountsInterface(QWidget):
         off.setChecked(info.passport == "none")
         menu.addAction(off)
         menu.addSeparator()
-        menu.addAction(Action(FluentIcon.QRCODE, tr("扫码登录另一个米游社账号"), triggered=lambda: self.signInPassport()))
+        menu.addAction(Action(FluentIcon.PEOPLE, tr("登录其他米游社 / HoYoLAB 账号"), triggered=lambda: self.signInPassport()))
         popup_menu(self, menu, position)
 
     def _link(self, uid, link):
@@ -424,7 +436,7 @@ class AccountsInterface(QWidget):
 
     def _passportFailed(self, message):
         if message == "expired":
-            InfoBar.warning(tr("米游社 / HoYoLAB"), tr("有一个登录已失效，请在账号页点「重新登录」"), duration=6000,
+            InfoBar.warning(tr("米游社 / HoYoLAB"), tr("有米游社 / HoYoLAB 账号登录已失效，请在账号页点击「重新登录」"), duration=6000,
                             parent=self.window_)
         else:
             InfoBar.error(tr("米游社"), tr("刷新米游社资料失败：{error}").format(error=message), duration=5000,

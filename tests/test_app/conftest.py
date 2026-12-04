@@ -3,6 +3,31 @@ import pytest
 from module import localization
 
 
+@pytest.fixture(autouse=True)
+def _no_real_risk_dialog(monkeypatch):
+    """A real risk confirmation is modal and would hang the run: a test that reaches one fails at once,
+    unless it answers through `risk_answers`."""
+    from app.tools import risk_consent
+
+    def unexpected(risk, parent):
+        raise AssertionError(f"测试中弹出了未预期的风险确认：{risk.title}")
+    monkeypatch.setattr(risk_consent, "_ask", unexpected)
+
+
+@pytest.fixture
+def risk_answers(monkeypatch):
+    """Answer risk confirmations in order: append True (confirm) or False (decline) to `answers`."""
+    from types import SimpleNamespace
+    from app.tools import risk_consent
+    state = SimpleNamespace(answers=[], shown=[])
+
+    def ask(risk, parent):
+        state.shown.append(risk.title)
+        return state.answers.pop(0)
+    monkeypatch.setattr(risk_consent, "_ask", ask)
+    return state
+
+
 @pytest.fixture(scope="package", autouse=True)
 def _use_compiled_locales(compiled_locales):
     language = localization.get_current_language()

@@ -3,6 +3,7 @@ import logging
 from pathlib import Path
 
 from module.localization import tr
+from module.game_day import hour_of
 from . import cards, plan
 from .history import game_day, read_history
 from .shortcuts import display_shortcuts, load_shortcuts
@@ -126,7 +127,7 @@ def build_snapshot(config, *, now=None, live=None, history_reader=read_history, 
     rows = block("plan", lambda: cards.preview(config, now, backend=backend,
                                                current_step=(live.step or live.task) if live and live.phase == "execute" else None))
     daily = block("daily", lambda: daily_training(config, now))
-    hour = config.refresh_hour if isinstance(getattr(config, "bound_account", None), str) else 4
+    hour = hour_of(config)
     greeting = block("greeting", lambda: make_greeting(now, live, setup, history, rows, daily, hour))
     power = block("power", lambda: power_reading(config))
     weekly = block("weekly", lambda: cards.weekly_items(config, now))

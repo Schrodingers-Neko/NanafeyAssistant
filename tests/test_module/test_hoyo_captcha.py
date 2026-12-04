@@ -54,7 +54,7 @@ def test_a_round_trip_through_the_local_page():
     waiter.start()
     _post(page.url + "result", {"geetest_challenge": "ch1", "geetest_validate": "val", "geetest_seccode": "s"})
     waiter.join(5)
-    assert result["value"]["geetest_validate"] == "val"
+    assert result["value"]["geetest_validate"] == "val" and page.outcome == "solved"
     with pytest.raises(OSError):  # Closed after the answer.
         urllib.request.urlopen(page.url, timeout=2)
 
@@ -62,6 +62,11 @@ def test_a_round_trip_through_the_local_page():
 def test_a_failed_or_cancelled_captcha_gives_nothing():
     page = captcha.CaptchaPage(captcha.parse_aigis(V3))
     threading.Timer(0.2, lambda: _post(page.url + "result", {"error": 1})).start()
-    assert page.wait(timeout=5) is None
+    assert page.wait(timeout=5) is None and page.outcome == "error"
+    page = captcha.CaptchaPage(captcha.parse_aigis(V3))
+    threading.Timer(0.2, lambda: _post(page.url + "result", {"geetest_challenge": "ch1"})).start()
+    assert page.wait(timeout=5) is None and page.outcome == "unsolved"
     page = captcha.CaptchaPage(captcha.parse_aigis(V4))
-    assert page.wait(cancelled=lambda: True, timeout=5) is None
+    assert page.wait(cancelled=lambda: True, timeout=5) is None and page.outcome == "cancelled"
+    page = captcha.CaptchaPage(captcha.parse_aigis(V4))
+    assert page.wait(timeout=0, step=0.01) is None and page.outcome == "timeout"

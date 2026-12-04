@@ -93,7 +93,7 @@ class AddAccountDialog(AccountDialog):
         self.nameEdit.setPlaceholderText(tr("例如：小号"))
         self.nameEdit.setMaxLength(30)
         self.addField(tr("备注名"), self.nameEdit)
-        self.addNotice(tr("请先完全进入游戏（看到角色）再添加。否则读到的是上一个账号的 UID，保存的登录和账号会对不上。"))
+        self.addNotice(tr("请先进入游戏（能看到角色）再添加，否则可能读取到上一个账号的 UID，导致登录信息与账号不匹配。"))
         self.refresh()
 
     def refresh(self):
@@ -103,14 +103,14 @@ class AddAccountDialog(AccountDialog):
         self.yesButton.setEnabled(found)
         self.nameEdit.setEnabled(found)
         if not found:
-            self.uidLabel.setText(tr("没有检测到登录"))
+            self.uidLabel.setText(tr("未检测到已登录的账号"))
             self.stateLabel.setText(tr("请先启动游戏并登录要添加的账号，进入游戏后点「重新检测」。"))
             return
         self.avatar.setAccount(self.login.color, self.login.name or self.login.masked)
         server = server_text(self.login.server)
         self.uidLabel.setText(" · ".join(filter(None, (f"UID {self.login.masked}", server))))
-        self.stateLabel.setText(tr("已经保存过，会更新它的登录快照") if self.login.saved else tr("游戏当前登录的账号"))
-        self.yesButton.setText(tr("更新") if self.login.saved else tr("添加"))
+        self.stateLabel.setText(tr("该账号已保存，将更新其登录信息") if self.login.saved else tr("游戏当前登录的账号"))
+        self.yesButton.setText(tr("更新登录信息") if self.login.saved else tr("添加"))
         if self.login.saved and not self.nameEdit.text():
             self.nameEdit.setText(self.login.name)
 
@@ -136,13 +136,13 @@ class RenameDialog(AccountDialog):
 class CredentialsDialog(AccountDialog):
     def __init__(self, name, parent):
         super().__init__(tr("填写账号密码"), tr("保存"), parent, pose=Mascot.SERIOUS)
-        self.setText(tr("「{name}」的登录过期时，小助手会在登录界面自动输入下面的账号密码。").format(name=name))
+        self.setText(tr("「{name}」登录过期时，小助手会在登录界面自动填写以下账号密码。").format(name=name))
         self.accountEdit = LineEdit(self.widget)
         self.accountEdit.setPlaceholderText(tr("手机号、邮箱或用户名"))
         self.passwordEdit = PasswordLineEdit(self.widget)
         self.addField(tr("账号"), self.accountEdit)
         self.addField(tr("密码"), self.passwordEdit)
-        self.addNotice(tr("使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密。自动输入密码有一定风险，需要验证码时仍要你自己处理。"))
+        self.addNotice(tr("使用 Windows 加密保存在本机，仅当前 Windows 用户可以解密。自动填写密码存在一定风险，遇到验证码时仍需手动处理。"))
         for edit in (self.accountEdit, self.passwordEdit):
             edit.textChanged.connect(self._check)
         self._check()
@@ -157,18 +157,18 @@ class CredentialsDialog(AccountDialog):
 
 class EnableDialog(AccountDialog):
     def __init__(self, name, parent):
-        super().__init__(tr("打开多账号轮流？"), tr("启用"), parent, pose=Mascot.SERIOUS, width=500)
+        super().__init__(tr("开启多账号轮流？"), tr("开启"), parent, pose=Mascot.SERIOUS, width=500)
         self.setText("\n".join((
-            tr("· 「{name}」沿用现在的完成状态，其他账号从空的状态开始。").format(name=name),
-            tr("· 现在的任务设置成为共享方案，每个账号可以改用独立方案。"),
-            tr("· 轮流运行时按顺序切换：关闭游戏、写回登录、重新启动并核对 UID。"))))
+            tr("· 「{name}」保留当前的完成进度，其他账号从零开始。").format(name=name),
+            tr("· 当前的任务设置将作为共享方案，每个账号也可改用独立方案。"),
+            tr("· 轮流运行时依次：关闭游戏 → 写入登录信息 → 重启游戏并核对 UID。"))))
         self.textLabel.setMinimumWidth(320)
 
 
 class DeleteDialog(AccountDialog):
     def __init__(self, name, parent):
         super().__init__(tr("删除「{name}」？").format(name=name), tr("删除账号"), parent, pose=Mascot.BOX)
-        self.setText(tr("会删除它的登录快照、保存的密码、独立方案和完成状态。抽卡记录和运行记录不受影响，游戏账号本身也不受影响。"))
+        self.setText(tr("将删除该账号的登录信息、保存的密码、独立方案和完成进度。抽卡记录、运行记录以及游戏账号本身不受影响。"))
         self.cancelButton.setFocus()
 
 
@@ -185,8 +185,8 @@ class SignOutPassportDialog(AccountDialog):
     def __init__(self, name, parent, pixmap=None):
         avatar = Avatar(64)
         avatar.setAccount(0, name or tr("因缘师"), pixmap=pixmap)
-        super().__init__(tr("退出米游社「{name}」？").format(name=name or tr("米游社")), tr("退出登录"), parent,
+        super().__init__(tr("退出米游社账号「{name}」？").format(name=name or tr("米游社")), tr("退出登录"), parent,
                          picture=avatar)
         self.avatar = avatar
-        self.setText(tr("会删除保存在本机的米游社登录。游戏账号、登录快照和任务方案不受影响，之后可以重新扫码登录。"))
+        self.setText(tr("将删除本机保存的米游社登录信息。游戏账号、游戏登录信息和任务方案不受影响，之后可重新登录。"))
         self.cancelButton.setFocus()

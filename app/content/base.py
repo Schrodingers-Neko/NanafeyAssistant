@@ -88,6 +88,8 @@ class PageHost(QObject):
             self.refresh_visibility()
         if self.page_id == "game" and keys.intersection({"game_optimization_enable", "auto_detect_game_hotkeys_enable"}):
             self.refresh_options()
+        if self.page_id == "game" and "hnaunlocker_enable" in keys:
+            self.refresh_unlocker_options()  # Card refreshes block signals, so the switch's own handler doesn't run.
         if self.page_id == "run_mode" and "local_control_mode" in keys:
             self.refresh_mouse_option()
 

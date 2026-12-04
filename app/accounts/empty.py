@@ -1,6 +1,7 @@
-"""还没有保存账号时：先登录米游社，找到你的角色后一键添加（PLAN.md，M5 第 1 步「米游社优先」）。
+"""还没有保存账号时：先登录米游社或 HoYoLAB，找到你的角色后一键添加（PLAN.md，M5 第 1 步「米游社优先」）。
 
-导入游戏当前的登录退到下面的链接，给不用米游社的人。登录米游社以后，卡片换成这个登录和它找到的角色。
+卡片打开登录对话框（国服扫码 / 短信，国际服 HoYoLAB）；下面的链接直接去 HoYoLAB，或导入游戏当前的登录。
+登录以后，卡片换成这个登录和它找到的角色。
 """
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
@@ -39,7 +40,7 @@ class EmptyAccounts(QWidget):
         self.card.setFixedWidth(CARD_WIDTH)
         self.iconBox = QWidget(self.card)
         self.iconBox.setFixedSize(40, 40)
-        self.iconWidget = IconWidget(FluentIcon.QRCODE, self.iconBox)
+        self.iconWidget = IconWidget(FluentIcon.PEOPLE, self.iconBox)
         self.iconWidget.setGeometry(10, 10, 20, 20)
         self.cardTitle = StrongBodyLabel(self.card)
         self.cardTitle.setFont(style.strong(16))
@@ -57,7 +58,7 @@ class EmptyAccounts(QWidget):
         self.passportRow.hide()
         self.found = FoundRoles(self.card)
         self.found.addClicked.connect(self.roleAddClicked)
-        self.signInButton = PrimaryPushButton(FluentIcon.QRCODE, "", self.card)
+        self.signInButton = PrimaryPushButton(FluentIcon.PEOPLE, "", self.card)
         self.signInButton.clicked.connect(self.signInClicked)
         title = QHBoxLayout()
         title.setSpacing(8)
@@ -117,14 +118,14 @@ class EmptyAccounts(QWidget):
 
     @staticmethod
     def introduction():
-        return tr("登录后会显示你的头像和昵称，并找到你在《崩坏：因缘精灵》的角色，一键添加为账号")
+        return tr("登录后可显示头像和昵称，并自动查找你在《崩坏：因缘精灵》中的角色，一键添加为游戏账号")
 
     def retranslateUi(self):
-        self.titleLabel.setText(tr("先登录米游社"))
+        self.titleLabel.setText(tr("登录米游社或 HoYoLAB"))
         self.textLabel.setText(self.introduction())
-        self.otherLabel.setText(tr("不用米游社？"))
-        self.addButton.setText(tr("从游戏当前的登录导入"))
-        self.globalLabel.setText(tr("玩国际服？"))
+        self.otherLabel.setText(tr("不想登录？"))
+        self.addButton.setText(tr("从游戏当前登录导入"))
+        self.globalLabel.setText(tr("国际服玩家？"))
         self.hoyolabButton.setText(tr("登录 HoYoLAB"))
         self.pill.setPill(tr("推荐"), "accent")
         self._describe()
@@ -133,14 +134,14 @@ class EmptyAccounts(QWidget):
         passport, found = self._passport, self.found.rows
         self.pill.setVisible(passport is None)
         if passport is None:
-            self.cardTitle.setText(tr("扫码登录米游社"))
-            self.cardText.setText(tr("用米游社 App 扫描二维码，并在手机上确认登录。"))
-            self.signInButton.setText(tr("扫码登录"))
+            self.cardTitle.setText(tr("登录米游社 / HoYoLAB"))
+            self.cardText.setText(tr("国服：使用米游社 App 扫码，或通过手机短信验证码登录。国际服：使用 HoYoLAB 账号登录。"))
+            self.signInButton.setText(tr("登录"))
         else:
-            self.cardTitle.setText(tr("已登录米游社"))
-            self.cardText.setText(tr("点「添加」把角色保存为账号。") if found
-                                  else tr("没有找到《崩坏：因缘精灵》角色。可以换一个米游社账号，或者从游戏当前的登录导入。"))
-            self.signInButton.setText(tr("再登录一个"))
+            self.cardTitle.setText(tr("已登录米游社") if self._passport.server == "cn" else tr("已登录 HoYoLAB"))
+            self.cardText.setText(tr("点击「添加为游戏账号」即可保存。") if found
+                                  else tr("未找到《崩坏：因缘精灵》角色。可以换一个米游社账号登录，或从游戏当前登录导入。"))
+            self.signInButton.setText(tr("登录其他账号"))
 
     def setPassports(self, model, found):
         """model：PassportModel；found：它找到、还没添加的 (passport, role)。"""

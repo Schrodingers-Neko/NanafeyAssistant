@@ -541,13 +541,17 @@ class ScheduleStep(Step):
         self.afterCombo.setMinimumWidth(180)
         self.afterCombo.currentIndexChanged.connect(self._afterChanged)
         self.afterRow = self.group.addRow(FieldRow(tr("跑完之后"), "", self.afterCombo, self.group))
+        from module import game_day
         self.refreshCombo = ComboBox(self.group)
         self.refreshCombo.setMinimumWidth(120)
-        for hour in range(24):
-            self.refreshCombo.addItem(f"{hour:02d}:00", userData=hour)
+        names = game_day.region_names()
+        self.refreshCombo.addItem(tr("自动"), userData=game_day.AUTO)
+        for region in game_day.GLOBAL_REGIONS:
+            self.refreshCombo.addItem(names[region], userData=region)
         self.refreshCombo.currentIndexChanged.connect(self._refreshChanged)
         self.refreshRow = self.group.addRow(FieldRow(
-            tr("游戏每日刷新时间"), tr("国际服各服务器不同，请换算成电脑时间，用来判断今天做没做完"), self.refreshCombo, self.group))
+            tr("国际服服务器"), tr("各服务器在当地凌晨 4 点刷新，用来判断今天做没做完。自动时按 HoYoLAB 角色识别，识别不到时按电脑时区推测"),
+            self.refreshCombo, self.group))
         self.hint = NoticeStrip(self.view, kind="info")
         self.body.addLayout(row)
         self.body.addWidget(self.group)
@@ -579,7 +583,7 @@ class ScheduleStep(Step):
         for value, text in self.model.after_options(plan.mode):
             self.afterCombo.addItem(text, userData=value)
         self.afterCombo.setCurrentIndex(max(0, self.afterCombo.findData(plan.after)))
-        self.refreshCombo.setCurrentIndex(max(0, self.refreshCombo.findData(plan.refresh_hour)))
+        self.refreshCombo.setCurrentIndex(max(0, self.refreshCombo.findData(plan.region)))
         for widget in (self.timePicker, self.loginSwitch, self.afterCombo, self.refreshCombo):
             widget.blockSignals(False)
         for text, chip in self.timeChips.items():
@@ -619,7 +623,7 @@ class ScheduleStep(Step):
         self._change(after=self.afterCombo.itemData(index))
 
     def _refreshChanged(self, index):
-        self._change(refresh_hour=self.refreshCombo.itemData(index))
+        self._change(region=self.refreshCombo.itemData(index))
 
     def pose(self):
         return Mascot.FULL

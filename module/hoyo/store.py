@@ -33,7 +33,8 @@ class Passport:
     roles: tuple = field(default=())  # Role
     updated_at: str = ""
     status: str = "ok"              # "ok" or "expired" (sign in again)
-    checkin: tuple | None = None    # Games (game_biz) to check in daily; None = every game it has (checkin.py)
+    checkin: tuple | None = None    # What to check in daily: game_biz (all its characters) or one character
+                                    # (checkin.role_key); None = everything it has (checkin.py)
 
     def roles_for(self, game_biz):
         return tuple(role for role in self.roles if role.game_biz == game_biz)
@@ -119,7 +120,8 @@ class PassportStore:
         return passport
 
     def set_checkin(self, pid, games):
-        """Which games this sign-in checks in daily: a list of game_biz, or None for all of them."""
+        """What this sign-in checks in daily: game_biz (every character of the game) and single characters
+        (checkin.role_key), or None for everything."""
         games = None if games is None else tuple(dict.fromkeys(str(key) for key in games))
         self._write_index([replace(p, checkin=games) if p.id == pid else p for p in self.list()])
 

@@ -11,6 +11,7 @@ The QR code is made and checked off the GUI thread; an expired code is replaced 
 """
 import io
 import re
+import threading
 
 from PySide6.QtCore import QObject, QRegularExpression, Qt, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QPixmap, QRegularExpressionValidator
@@ -22,11 +23,13 @@ from app.common import background
 from app.overview.widgets import LinkButton
 from app.pages.common import secondary, style_primary
 from module.hoyo import captcha, client, hoyolab, oauth
+from module.logger import log
 from module.localization import get_current_language, tr
 
 QR_SIZE = 220
 POLL_MS = 2000
 MAX_REFRESH = 3
+MAX_CAPTCHAS = 3    # Captchas in a row for one step; after that the server is refusing, not asking
 ERROR_COLOR = "#c42b1c"
 
 
@@ -47,6 +50,10 @@ class _Calls:
         background.run(work, done)
 
 
+OUTCOMES = {"solved": "已完成", "error": "验证页面出错", "unsolved": "返回结果无效", "timeout": "超时",
+            "cancelled": "已取消"}
+
+
 class CaptchaFlow(QObject):
     """Solve an `x-rpc-aigis` captcha in the user's browser. done(header or None) on the GUI thread."""
     finished = Signal(object)
@@ -57,30 +64,52 @@ class CaptchaFlow(QObject):
         self._language = language
         self._calls = _Calls()
         self.page = None
-        self.cancelled = False
+        self._stop = threading.Event()   # Read by the worker: never a Qt object off the GUI thread
+        self.rounds = 0     # Captchas since the user last pressed a button; the page resets it
 
     def start(self, raw_aigis, *, oversea=False):
         """False when the header can't be read (then there's nothing to solve)."""
         challenge = captcha.parse_aigis(raw_aigis, oversea=oversea)
         if challenge is None:
+            log.warning("人机验证：没能读取服务器给的验证信息")
             return False
-        self.cancelled = False
+        self._stop = stop = threading.Event()
+        self.rounds += 1
         self.page = captcha.CaptchaPage(challenge, language=self._language)
         page = self.page
+        log.info(f"人机验证：已在浏览器中打开（极验 v{challenge.version}，第 {self.rounds} 次）")
         self._open(page.url)
 
         def work():
-            result = page.wait(cancelled=lambda: self.cancelled)
+            result = page.wait(cancelled=stop.is_set)
             return captcha.aigis_answer(challenge, result) if result else None
-        self._calls.run(work, lambda header, _error: self.finished.emit(header))
+
+        def done(header, error):
+            if stop.is_set():  # The dialog closed meanwhile: an answer that came in anyway goes nowhere
+                header, page.outcome = None, "cancelled"
+            log.info(f"人机验证：{OUTCOMES.get(page.outcome, page.outcome or '出错')}"
+                     + (f"（{type(error).__name__}）" if error is not None else ""))
+            self.finished.emit(header)
+        self._calls.run(work, done)
         return True
+
+    def failure_text(self):
+        """What to tell the user when the captcha gave no answer."""
+        outcome = self.page.outcome if self.page is not None else ""
+        if outcome == "timeout":
+            return tr("人机验证超时（5 分钟），请重试")
+        if outcome == "error":
+            return tr("验证页面出错（可能无法连接极验），请重试")
+        if outcome == "unsolved":
+            return tr("浏览器未返回验证结果，请重试")
+        return tr("人机验证未完成，请重试")
 
     def reopen(self):
         if self.page is not None:
             self._open(self.page.url)
 
     def cancel(self):
-        self.cancelled = True
+        self._stop.set()
 
 
 class OAuthFlow(QObject):
@@ -141,8 +170,9 @@ class QrPage(QWidget):
         self.polling = False
         self.creating = False
         self.done_ = False
+        self.active = False     # Shown and polling; a hidden page never makes or polls a new code
         self._calls = _Calls()
-        self.textLabel = secondary(BodyLabel(tr("用米游社 App 扫描二维码，并在手机上确认登录。"), self))
+        self.textLabel = secondary(BodyLabel(tr("使用米游社 App 扫描二维码，并在手机上确认登录。"), self))
         self.textLabel.setWordWrap(True)
         self.qrLabel = QLabel(self)
         self.qrLabel.setFixedSize(QR_SIZE, QR_SIZE)
@@ -170,12 +200,14 @@ class QrPage(QWidget):
         self.statusLabel.setStyleSheet(f"color: {ERROR_COLOR};" if error else "")
 
     def start(self):
+        self.active = True
         if self.qr is None and not self.done_ and not self.creating:
             self._create()
         elif self.qr is not None and not self.done_:
             self.timer.start()
 
     def stop(self):
+        self.active = False
         self.timer.stop()
 
     def restart(self):
@@ -203,7 +235,8 @@ class QrPage(QWidget):
         self.qr = qr
         self.qrLabel.setPixmap(qr_pixmap(qr.url))
         self._status(tr("请用米游社 App 扫码"))
-        self.timer.start()
+        if self.active:
+            self.timer.start()
 
     @Slot()
     def _poll(self):
@@ -224,6 +257,8 @@ class QrPage(QWidget):
             return
         if status.state == "scanned":
             self._status(tr("已扫码，请在手机上确认登录"))
+        elif status.state == "expired" and not self.active:
+            self.qr = None      # A check that was under way when the page was hidden: start() makes a new one
         elif status.state == "expired":
             self.refreshes += 1
             if self.refreshes <= MAX_REFRESH:
@@ -259,7 +294,7 @@ class SmsPage(QWidget):
         self.captcha = CaptchaFlow(self, open_url=open_url)
         self.captcha.finished.connect(self._captchaDone)
         self._afterCaptcha = None
-        self.textLabel = secondary(BodyLabel(tr("用绑定米游社的中国大陆手机号接收验证码登录。"), self))
+        self.textLabel = secondary(BodyLabel(tr("使用已绑定米游社的中国大陆手机号，通过短信验证码登录。"), self))
         self.textLabel.setWordWrap(True)
         self.areaLabel = StrongBodyLabel("+86", self)
         self.phoneEdit = LineEdit(self)
@@ -337,8 +372,12 @@ class SmsPage(QWidget):
 
     # Captchas: open the page in the browser, then do the step again with the answer.
     def _needsCaptcha(self, error, again):
+        if self.captcha.rounds >= MAX_CAPTCHAS:
+            self._status(tr("已完成人机验证，但米游社仍要求验证，可能触发了风控。请稍后再试，或改用扫码登录。"), error=True)
+            self._working(False)
+            return
         if not self.captcha.start(error.aigis):
-            self._status(tr("需要人机验证，但没能读取验证信息，请稍后重试"), error=True)
+            self._status(tr("需要人机验证，但获取验证信息失败，请稍后重试"), error=True)
             self._working(False)
             return
         self._afterCaptcha = again
@@ -349,12 +388,15 @@ class SmsPage(QWidget):
         self.reopenButton.hide()
         again, self._afterCaptcha = self._afterCaptcha, None
         if header and again is not None:
+            self._status(tr("人机验证已完成，正在继续…"))
             again(header)
         else:
-            self._status(tr("人机验证没有完成，可以重试"), error=True)
+            self._status(self.captcha.failure_text(), error=True)
             self._working(False)
 
     def sendCode(self, aigis=""):
+        if not aigis:
+            self.captcha.rounds = 0
         if not self.phone_ok():
             self._status(tr("请输入 11 位手机号"), error=True)
             return
@@ -379,6 +421,8 @@ class SmsPage(QWidget):
         self._refresh()
 
     def primary(self, aigis=""):
+        if not aigis:
+            self.captcha.rounds = 0
         if not self.canSubmit():
             if not self.action_type:
                 self._status(tr("请先获取验证码"), error=True)
@@ -398,7 +442,7 @@ class SmsPage(QWidget):
         if error is not None:
             self._status(str(error), error=True)
             return
-        self._status(tr("已登录，正在读取米游社资料…"))
+        self._status(tr("登录成功，正在加载米游社资料…"))
         self.confirmed.emit(tokens)
 
     def failed(self, text):
@@ -436,7 +480,7 @@ class HoyolabPage(QWidget):
         self.captcha = CaptchaFlow(self, open_url=open_url)
         self.captcha.finished.connect(self._captchaDone)
         self._afterCaptcha = None
-        self.textLabel = secondary(BodyLabel(tr("用 HoYoverse 账号（邮箱或用户名）和密码登录。密码只用于这一次登录，不会保存。"), self))
+        self.textLabel = secondary(BodyLabel(tr("使用 HoYoverse 账号（邮箱或用户名）和密码登录。密码仅用于本次登录，不会保存。"), self))
         self.textLabel.setWordWrap(True)
         self.accountEdit = LineEdit(self)
         self.accountEdit.setPlaceholderText(tr("邮箱或用户名"))
@@ -447,7 +491,7 @@ class HoyolabPage(QWidget):
         self.passwordEdit.returnPressed.connect(self.primary)
         # Google / Apple / Facebook / X, or why not and the way round it.
         missing = oauth.available() if oauth_missing is None else oauth_missing
-        self.providerLabel = secondary(CaptionLabel(tr("或使用以下账号登录："), self))
+        self.providerLabel = secondary(CaptionLabel(tr("其他登录方式："), self))
         self.providerButtons = {}
         providers = QHBoxLayout()
         providers.setSpacing(6)
@@ -459,9 +503,9 @@ class HoyolabPage(QWidget):
             providers.addWidget(button)
         providers.addStretch(1)
         self.thirdPartyLabel = secondary(CaptionLabel(
-            tr("这台电脑缺少 Microsoft Edge WebView2 运行时，暂时不能用 Google、Apple 等账号登录。可以先在 HoYoverse 账号中心设置密码，再用密码登录。")
+            tr("本机缺少 Microsoft Edge WebView2 运行时，暂不支持 Google、Apple 等第三方账号登录。可先在 HoYoverse 账号中心设置密码，再使用密码登录。")
             if missing == "runtime" else
-            tr("当前版本不能用 Google、Apple 等账号登录。可以先在 HoYoverse 账号中心设置密码，再用密码登录。"), self))
+            tr("当前版本暂不支持 Google、Apple 等第三方账号登录。可先在 HoYoverse 账号中心设置密码，再使用密码登录。"), self))
         self.thirdPartyLabel.setWordWrap(True)
         self.accountButton = LinkButton(tr("打开账号中心"), self, size=12)
         self.accountButton.clicked.connect(lambda: self._open(self.ACCOUNT_PAGE))
@@ -516,7 +560,7 @@ class HoyolabPage(QWidget):
         status.setSpacing(8)
         status.addWidget(self.statusLabel, 1)
         status.addWidget(self.reopenButton)
-        self.noteLabel = secondary(CaptionLabel(tr("国际服的角色要等《崩坏：因缘精灵》国际服上线后才会出现，在那之前只显示头像和昵称。"), self))
+        self.noteLabel = secondary(CaptionLabel(tr("《崩坏：因缘精灵》国际服上线前，HoYoLAB 账号仅显示头像和昵称，暂不显示角色。"), self))
         self.noteLabel.setWordWrap(True)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -548,8 +592,12 @@ class HoyolabPage(QWidget):
         self.changed.emit()
 
     def _needsCaptcha(self, error, again):
+        if self.captcha.rounds >= MAX_CAPTCHAS:
+            self._status(tr("已完成人机验证，但 HoYoLAB 仍要求验证，可能触发了风控。请稍后再试，或换一种登录方式。"), error=True)
+            self._working(False)
+            return
         if not self.captcha.start(error.aigis, oversea=True):
-            self._status(tr("需要人机验证，但没能读取验证信息，请稍后重试"), error=True)
+            self._status(tr("需要人机验证，但获取验证信息失败，请稍后重试"), error=True)
             self._working(False)
             return
         self._afterCaptcha = again
@@ -560,13 +608,16 @@ class HoyolabPage(QWidget):
         self.reopenButton.hide()
         again, self._afterCaptcha = self._afterCaptcha, None
         if header and again is not None:
+            self._status(tr("人机验证已完成，正在继续…"))
             again(header)
         else:
-            self._status(tr("人机验证没有完成，可以重试"), error=True)
+            self._status(self.captcha.failure_text(), error=True)
             self._working(False)
 
     # The password step.
     def primary(self, aigis=""):
+        if not aigis:
+            self.captcha.rounds = 0
         if self.check is not None:
             self.verifyCode()
             return
@@ -601,7 +652,7 @@ class HoyolabPage(QWidget):
             return
         self.thirdParty = None
         self.passwordEdit.clear()  # Not needed any more; nothing keeps it.
-        self._status(tr("已登录，正在读取 HoYoLAB 资料…"))
+        self._status(tr("登录成功，正在加载 HoYoLAB 资料…"))
         self.confirmed.emit(tokens)
 
     # Google / Apple / Facebook / X.
@@ -623,17 +674,17 @@ class HoyolabPage(QWidget):
             return
         self._working(False)
         if answer.error == "timeout":
-            self._status(tr("登录窗口长时间没有完成，已自动关闭，可以重试"), error=True)
+            self._status(tr("登录窗口长时间未完成，已自动关闭，请重试"), error=True)
         elif answer.error == "runtime":
             self._status(tr("无法打开登录窗口：Microsoft Edge WebView2 运行时缺失或无法启动。可以改用密码登录。"), error=True)
         elif answer.error:
-            self._status(tr("登录窗口没有返回登录结果，可以重试"), error=True)
+            self._status(tr("登录窗口未返回登录结果，请重试"), error=True)
         else:
             self._status(tr("已关闭 {name} 登录窗口").format(name=self._provider))
 
     # The email step.
     def _startEmail(self, risk):
-        self._status(tr("正在读取邮箱验证…"))
+        self._status(tr("正在获取邮箱验证…"))
         device, send = self.device, self._send
         self._calls.run(lambda: hoyolab.email_check(device, risk, send=send), self._emailShown)
 
@@ -645,7 +696,7 @@ class HoyolabPage(QWidget):
         self.check = check
         self.passwordStep.hide()
         self.emailStep.show()
-        self.emailLabel.setText(tr("HoYoverse 需要确认是你本人在新设备上登录。验证码会发到 {email}。").format(
+        self.emailLabel.setText(tr("检测到新设备登录，HoYoverse 需要验证你的身份。验证码将发送至 {email}。").format(
             email=check.email or tr("账号绑定的邮箱")))
         self.changed.emit()
         if check.sent:
@@ -654,6 +705,8 @@ class HoyolabPage(QWidget):
             self.sendCode()
 
     def sendCode(self, aigis=""):
+        if not aigis:
+            self.captcha.rounds = 0
         if self.check is None:
             return
         self._working(True)
@@ -713,7 +766,7 @@ class PassportSignInDialog(MessageBoxBase):
         self.model = model
         self.titleLabel = SubtitleLabel(tr("登录米游社 / HoYoLAB"), self.widget)
         self.introLabel = secondary(CaptionLabel(
-            tr("登录后会显示你的头像和昵称，并按 UID 找到你在《崩坏：因缘精灵》的角色。只保存登录凭据，不保存密码或手机号。"),
+            tr("登录后可显示头像和昵称，并按 UID 查找你在《崩坏：因缘精灵》中的角色。仅保存登录凭据，不保存密码和手机号。"),
             self.widget))
         self.introLabel.setWordWrap(True)
         self.serverTabs = SegmentedWidget(self.widget)
@@ -790,16 +843,24 @@ class PassportSignInDialog(MessageBoxBase):
         try:
             passport = self.model.finish_sign_in(server, tokens)
         except Exception as error:  # Saving failed (disk, DPAPI): say so, keep the dialog open.
-            page.failed(tr("无法保存登录：{error}").format(error=type(error).__name__))
+            page.failed(tr("登录信息保存失败：{error}").format(error=type(error).__name__))
             self.cancelButton.setText(tr("关闭"))
             return
         self.signedIn.emit(passport)
         self.accept()
 
-    def reject(self):
+    def _stopPages(self):
+        """Nothing keeps polling or waiting once the dialog closes, however it closes."""
         self.qrPage.stop()
         self.qrPage.done_ = True
         self.smsPage.stop()
         self.hoyolabPage.stop()
         self.hoyolabPage.passwordEdit.clear()
+
+    def accept(self):
+        self._stopPages()
+        super().accept()
+
+    def reject(self):
+        self._stopPages()
         super().reject()

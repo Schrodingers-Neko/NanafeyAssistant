@@ -97,6 +97,19 @@ def test_every_game_with_a_check_in_is_signed_and_the_rest_left_alone(passports)
     assert 2.0 in sleeps and all(s <= checkin.MAX_WAIT for s in sleeps)   # Paced between characters
 
 
+def test_petit_planet_is_signed_on_its_own_event(passports):
+    hyg = Role("hyg_cn", "prod_gf_cn", "100000005", "旅人", 12)
+    sign_in(passports, hyg)
+    site = Site([hyg])
+    (result,), _sleeps = run(passports, site)
+    assert result.game == "hyg_cn" and result.state == "signed" and result.reward == "奖励5 ×50"
+    calls = [c for c in site.calls if "/event/" in c[1]]
+    assert [c[1].rsplit("/", 1)[1] for c in calls] == ["info", "sign", "info", "home"]
+    assert all(c[1].startswith("https://api-takumi.mihoyo.com/event/luna/hyg/") for c in calls)
+    assert all(c[2]["x-rpc-signgame"] == "hyg" for c in calls)
+    assert json.loads(calls[1][4]) == {"act_id": "e202611241658231", "region": "prod_gf_cn", "uid": "100000005"}
+
+
 def test_the_users_choice_of_games_is_followed(passports):
     sign_in(passports, GI, SR, BH3)
     passports.set_checkin("cn_10001", ["bh3_cn"])
@@ -109,6 +122,9 @@ def test_the_users_choice_of_games_is_followed(passports):
     assert run(passports, Site([GI]))[0] == []
     passports.set_checkin("cn_10001", None)
     assert passports.get("cn_10001").checkin is None
+    passports.set_checkin("cn_10001", ["hk4e_cn", checkin.role_key(BH3)])   # A game and one character
+    results, _ = run(passports, Site([GI, SR, BH3]))
+    assert sorted(r.game for r in results) == ["bh3_cn", "hk4e_cn"]
 
 
 def test_one_games_problem_never_stops_the_others(passports):
@@ -163,13 +179,18 @@ def test_a_signed_out_sign_in_is_one_result_and_marked(passports):
 def test_hoyolab_games_go_to_hoyolab(passports):
     gi = Role("hk4e_global", "os_asia", "800000001", "Traveler", 60)
     zzz = Role("nap_global", "prod_gf_jp", "1300000002", "Proxy", 40)
-    sign_in(passports, gi, zzz, server="global")
-    site = Site([gi, zzz])
+    planet = Role("hyg_global", "os_usa", "1500000003", "Planet Tender", 8)
+    sign_in(passports, gi, zzz, planet, server="global")
+    site = Site([gi, zzz, planet])
     results, _ = run(passports, site, pid="global_10001")
-    assert {r.game: r.state for r in results} == {"hk4e_global": "signed", "nap_global": "signed"}
+    assert {r.game: r.state for r in results} == {"hk4e_global": "signed", "nap_global": "signed",
+                                                  "hyg_global": "signed"}
     urls = {c[1] for c in site.calls if c[1].endswith("/sign")}
     assert urls == {"https://sg-hk4e-api.hoyoverse.com/event/sol/sign",
-                    "https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign"}
+                    "https://sg-public-api.hoyolab.com/event/luna/zzz/os/sign",
+                    "https://sg-act-public-api.hoyolab.com/event/luna/hyg/os/sign"}
+    planet_calls = [c for c in site.calls if "/luna/hyg/os/" in c[1]]
+    assert planet_calls and all(c[2]["x-rpc-signgame"] == "hyg" for c in planet_calls)
     assert all("act.hoyolab.com" in c[2]["Origin"] for c in site.calls if "/event/" in c[1])
     assert not checkin.supported("global", "hk4e_cn") and checkin.supported("cn", "bh3_cn")
 

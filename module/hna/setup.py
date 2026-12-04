@@ -40,15 +40,17 @@ class Release:
 
 # Bump together with the command-line features Nanafey relies on. Values from the release's SHA256SUMS.txt.
 RELEASE = Release(
-    version=(0, 5, 0),
-    tag="v0.5.0",
-    name="HNAUnlocker-0.5.0-win-x64-Setup.exe",
-    size=36060292,
-    sha256="5666e0fb26c8ec0a778052b2a09589d6a6541a585043cd32aa50d03c8ee8942b",
+    version=(0, 5, 1),
+    tag="v0.5.1",
+    name="HNAUnlocker-0.5.1-win-x64-Setup.exe",
+    size=36053968,
+    sha256="806066266ae3a4da5c18dddd6d17590d9887c9a43c36ca3ec42e25115068efb3",
 )
 
 # The installer may also download and install the .NET 8 and Windows App runtimes on a fresh PC.
 INSTALL_TIMEOUT = 15 * 60
+UNINSTALL_TIMEOUT = 3 * 60      # The uninstaller itself, and then waiting for its files to go
+EXIT_WAIT = 30                  # How long a stopped HNAUnlocker gets to exit before uninstalling
 # Inno Setup exit codes worth explaining (https://jrsoftware.org/ishelp/topic_setupexitcodes.htm).
 _EXIT_MESSAGES = {
     1: "安装程序无法启动",
@@ -83,13 +85,12 @@ def status(config) -> Status:
     return Status(path, unlocker.file_version(path) if path else None)
 
 
-def auto_update_block(config, status=None, *, running=None, installed_path=None) -> str:
+def auto_update_block(config, status=None, *, running=None) -> str:
     """Why HNAUnlocker can't be updated automatically right now, or "" when it can.
 
-    Automatic updates only bring a copy the user installed through its installer up to the release
-    this Nanafey pins. They never install HNAUnlocker where there was none, never replace a copy the
-    user pointed Nanafey to themselves, and wait while HNAUnlocker runs (the installer can't replace it).
-    "running" is the only reason worth trying again later in the same session.
+    Automatic updates only bring the installed copy up to the release this Nanafey pins. They never
+    install HNAUnlocker where there was none, and wait while HNAUnlocker runs (the installer can't
+    replace it). "running" is the only reason worth trying again later in the same session.
     """
     if not config.get_value("hnaunlocker_enable", True):
         return "disabled"
@@ -98,9 +99,6 @@ def auto_update_block(config, status=None, *, running=None, installed_path=None)
         return "not_installed"
     if status.version is None or tuple(status.version) >= RELEASE.version:
         return "current"
-    installed = (installed_path or unlocker.installed_path)()
-    if installed is None or os.path.normcase(os.path.abspath(installed)) != os.path.normcase(os.path.abspath(status.path)):
-        return "custom"
     if (running or is_running)():
         return "running"
     return ""
@@ -154,6 +152,65 @@ def _download(release, target, log, progress, cancel_check):
         raise InstallError(tr("HNAUnlocker 安装程序校验失败，已删除，请重试"))
 
 
+def uninstall(*, log: Callable[[str, str], None] | None = None, run=subprocess.run, running=None,
+              stop=None, installed=None, clock=None, sleep=None) -> str:
+    """Uninstall HNAUnlocker with its own uninstaller. Raises InstallError on failure.
+
+    A running HNAUnlocker is first asked to restore the game and exit (`--stop`, as Home's stop button
+    does), never killed: that would leave the game patched. Nanafey's settings are left alone, so
+    reinstalling brings everything back as it was; HNAUnlocker's own settings are its uninstaller's
+    business. Returns a note for the user ("" when there's nothing to add).
+    """
+    import time
+    log = log or (lambda level, message: None)
+    running = running or is_running
+    stop = stop or unlocker.stop_session
+    installed = installed or unlocker.installed_path
+    clock, sleep = clock or time.monotonic, sleep or time.sleep
+    if sys.platform != "win32":
+        raise InstallError(tr("HNAUnlocker 仅支持 Windows"))
+    path = installed()
+    if path is None:
+        raise InstallError(tr("没有找到已安装的 HNAUnlocker"))
+    uninstaller = unlocker.uninstaller_path(path)
+    if uninstaller is None:
+        raise InstallError(tr("没有找到 HNAUnlocker 的卸载程序，请在 Windows 设置的「已安装的应用」中卸载"))
+
+    note = ""
+    if running():
+        log("info", "卸载前先让 HNAUnlocker 还原游戏并退出")
+        outcome, code = stop(path)
+        if outcome == "restore_failed":
+            note = tr("HNAUnlocker 没能完全还原游戏，重新启动游戏即可恢复原状")
+        elif outcome not in ("stopped", "not_running"):
+            log("warning", f"停止 HNAUnlocker 的结果：{outcome}（{code}）")
+        deadline = clock() + EXIT_WAIT
+        while running() and clock() < deadline:
+            sleep(1)
+        if running():
+            raise InstallError(tr("HNAUnlocker 仍在运行，没有卸载。请在 HNAUnlocker 窗口或托盘中退出它，再试一次"))
+
+    command = [uninstaller, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"]
+    log("info", f"正在卸载 HNAUnlocker：{path}")
+    try:
+        result = run(command, timeout=UNINSTALL_TIMEOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except subprocess.TimeoutExpired as error:
+        raise InstallError(tr("卸载 HNAUnlocker 超过 {minutes} 分钟仍未完成，已停止等待").format(
+            minutes=UNINSTALL_TIMEOUT // 60)) from error
+    except OSError as error:
+        raise InstallError(tr("无法运行 HNAUnlocker 卸载程序：{error}").format(error=error)) from error
+    if result.returncode != 0:
+        raise InstallError(tr("HNAUnlocker 卸载程序失败（退出码 {code}）").format(code=result.returncode))
+    # Inno Setup's uninstaller finishes from a copy of itself in %TEMP%: wait until the program is gone.
+    deadline = clock() + UNINSTALL_TIMEOUT
+    while installed() is not None and clock() < deadline:
+        sleep(1)
+    if installed() is not None:
+        raise InstallError(tr("卸载程序已结束，但 HNAUnlocker 仍在：{path}").format(path=path))
+    log("info", "HNAUnlocker 已卸载")
+    return note
+
+
 def install(config, *, release=RELEASE, folder=None,
             log: Callable[[str, str], None] | None = None,
             progress=None, cancel_check=None,
@@ -196,12 +253,5 @@ def install(config, *, release=RELEASE, folder=None,
     if not installed.usable:
         raise InstallError(tr("安装程序已结束，但没有找到可用的 HNAUnlocker。安装日志：{log}").format(log=setup_log))
     _remove(setup)
-    configured = config.get_value("hnaunlocker_path") or ""
-    if configured and os.path.normcase(os.path.abspath(configured)) != os.path.normcase(path):
-        found = os.path.isfile(configured)
-        if not Status(configured if found else None, unlocker.file_version(configured) if found else None).usable:
-            # A missing or outdated custom copy would keep shadowing the one just installed.
-            config.set_value("hnaunlocker_path", "")
-            log("info", f"已停用旧的自定义 HNAUnlocker 路径：{configured}")
     log("info", f"HNAUnlocker 已安装：{path}")
     return installed

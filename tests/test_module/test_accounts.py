@@ -609,3 +609,33 @@ def test_snapshot_is_kept_when_it_should_not_be_renewed(config, store, client, m
         assert not store.path(A, "login.reg").exists()
     else:
         assert store.path(A, "login.reg").read_bytes() == snapshot(A)
+
+
+def test_region_replaces_the_old_refresh_hour(store):
+    store.edit_index(lambda i: i["accounts"][0].update(refresh_hour=6))  # Saved by an older Nanafey.
+    row = store.account(store.index()["accounts"][0]["uid"])
+    assert "refresh_hour" not in row and row["region"] is None
+    store.update(A, region="europe")
+    assert store.account(A)["region"] == "europe"
+    store.update(A, region=None)
+    with pytest.raises(ValueError):
+        store.update(A, region="mars")
+    with pytest.raises(ValueError):
+        store.update(A, refresh_hour=6)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="需要 Windows 本地账号开关生效")
+def test_bound_account_day_starts_at_its_servers_4am(config, store, monkeypatch):
+    from module import game_day
+    monkeypatch.setattr(game_day, "_passports", lambda: ())
+    monkeypatch.setattr(game_day, "local_hour", lambda region, now=None: {"cn": 15, "europe": 22}[region])
+    layers.set_enabled(store, config, True, logged_uid=A)
+    config.bind_account(A, store=store)
+    assert config.bound_account == A
+    assert config.refresh_hour == 15 and config.get_value("refresh_hour") == 15
+    config.bind_account(None)
+    store.update(A, server="global", region="europe")
+    config._hour_cache = None
+    config.bind_account(A, store=store)
+    assert config.refresh_hour == 22
+    config.bind_account(None)

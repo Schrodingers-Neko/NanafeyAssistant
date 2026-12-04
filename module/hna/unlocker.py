@@ -72,6 +72,22 @@ EXIT_REASONS = {
 }
 
 
+def enabled(config) -> bool:
+    """Settings → 启用 HNAUnlocker, the master switch."""
+    return bool(config.get_value("hnaunlocker_enable", True))
+
+
+def active(config) -> bool:
+    """HNAUnlocker may touch the game: it's turned on and the user confirmed its risks (module.consent)."""
+    from module import consent
+    return enabled(config) and consent.accepted(config, "hnaunlocker")
+
+
+def unconfirmed(config) -> bool:
+    """Turned on and installed, but the risks aren't confirmed yet: Home asks before it touches the game."""
+    return enabled(config) and not active(config) and resolve_path(config) is not None
+
+
 def exit_reason(code):
     return EXIT_REASONS.get(code, f"HNAUnlocker 异常退出（退出码 {code}）")
 
@@ -120,16 +136,35 @@ def registered_path(read_location=None):
 
 
 def _read_install_location():
+    return _read_uninstall_entry("InstallLocation")
+
+
+def _read_uninstall_entry(name):
+    """A value of HNAUnlocker's entry in Windows' installed programs, or None."""
+    if sys.platform != "win32":
+        return None
     import winreg
     for view in (winreg.KEY_WOW64_64KEY, winreg.KEY_WOW64_32KEY):
         try:
             with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, UNINSTALL_KEY, 0, winreg.KEY_READ | view) as key:
-                value, _ = winreg.QueryValueEx(key, "InstallLocation")
+                value, _ = winreg.QueryValueEx(key, name)
                 if isinstance(value, str) and value.strip():
                     return value
         except OSError:
             continue
     return None
+
+
+def uninstaller_path(installed, read_entry=None):
+    """HNAUnlocker's own uninstaller (Inno Setup's unins000.exe) for the installed copy, or None."""
+    entry = (read_entry or _read_uninstall_entry)("UninstallString")
+    if entry:
+        entry = entry.strip()
+        exe = entry[1:entry.index('"', 1)] if entry.startswith('"') and '"' in entry[1:] else entry.split(" /")[0]
+        if os.path.isfile(exe):
+            return exe
+    beside = os.path.join(os.path.dirname(installed), "unins000.exe")
+    return beside if os.path.isfile(beside) else None
 
 
 def installed_path():
@@ -141,10 +176,11 @@ def installed_path():
 
 
 def resolve_path(config):
-    """The configured HNAUnlocker.exe, else the installed one. None if neither exists."""
-    configured = config.get_value("hnaunlocker_path") or ""
-    if configured and os.path.isfile(configured):
-        return os.path.abspath(configured)
+    """The HNAUnlocker.exe Nanafey uses: the installed one, or None.
+
+    Only a copy installed by HNAUnlocker's installer is used (in Program Files unless chosen otherwise
+    there): it always runs as administrator, so it belongs in a folder only administrators can change.
+    `config` is kept for the callers; nothing in it changes the answer any more."""
     return installed_path()
 
 
@@ -188,7 +224,7 @@ def launch(unlocker, game_path, options: UnlockerOptions, game_arguments=(), pop
 
 STATUS_FORMAT = 2
 STATUS_FORMATS = (1, 2)
-FEATURE_NAMES = {"frameCap": "帧率上限", "fov": "视场角", "antiFade": "防淡出"}
+FEATURE_NAMES = {"frameCap": "帧率上限", "fov": "视场角", "antiFade": "反虚化"}
 
 
 def status_file_path():
@@ -231,7 +267,7 @@ def read_status(path):
 
 
 def leftover_text(status):
-    """"防淡出、视场角" for the patches a session couldn't remove from the running game, or ""."""
+    """"反虚化、视场角" for the patches a session couldn't remove from the running game, or ""."""
     leftover = status.get("leftover") if isinstance(status, dict) else None
     if not isinstance(leftover, list):
         return ""
@@ -284,7 +320,7 @@ def summarize_status(status):
     if state == "applied":
         fps = status.get("fps") if isinstance(status.get("fps"), dict) else {}
         parts = [f"帧率上限 {fps.get('applied')}"]
-        parts += [p for p in (_feature(status, "fov", "视场角", "°"), _feature(status, "antiFade", "防淡出")) if p]
+        parts += [p for p in (_feature(status, "fov", "视场角", "°"), _feature(status, "antiFade", "反虚化")) if p]
         return "applied", "、".join(parts)
     return "pending", status.get("message") or state or ""
 
@@ -329,3 +365,35 @@ def apply_live(unlocker, options: UnlockerOptions, *, running, run=subprocess.ru
     if result.returncode == EXIT_DEGRADED:
         return "degraded", EXIT_DEGRADED
     return "failed", result.returncode
+
+
+STOP_TIMEOUT = 60      # Restoring every patch can take a moment; HNAUnlocker answers once it's done.
+EXIT_RESTORE_FAILED, EXIT_NOT_RUNNING = 5, 9
+
+
+def stop_session(unlocker, *, run=subprocess.run, version_of=file_version):
+    """Ask the running HNAUnlocker to restore the game and exit (`--stop`, 0.4.0+). The game keeps running.
+
+    Returns (status, exit code or None): "stopped" (restored and closed), "restore_failed" (it closed but
+    some patches may remain in the game), "not_running", "unsupported" (too old for --stop), "timeout",
+    "failed" (any other answer; see the exit code) or "unreachable" (couldn't run it). Never raises.
+    Never force-closes HNAUnlocker: that would skip the restore and leave the patches in the game.
+    """
+    if not supports_headless(unlocker, version_of):
+        return "unsupported", None
+    try:
+        result = run([unlocker, "--stop"], timeout=STOP_TIMEOUT,
+                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return "timeout", None
+    except OSError:
+        return "unreachable", None
+    code = result.returncode
+    if code == EXIT_OK:
+        return "stopped", code
+    if code == EXIT_RESTORE_FAILED:
+        return "restore_failed", code
+    if code == EXIT_NOT_RUNNING:
+        return "not_running", code
+    return "failed", code

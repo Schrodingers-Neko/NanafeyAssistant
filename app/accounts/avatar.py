@@ -1,7 +1,8 @@
-"""账号头像：关联了米游社就用米游社头像（右下角带「米」标记），否则是首字加渐变底色。颜色编号在添加账号时定下，不随顺序变化。"""
+"""账号头像：关联了米游社 / HoYoLAB 就用它的头像，否则是首字加渐变底色。颜色编号在添加账号时定下，不随顺序变化。
+右下角的提醒标记（alert）只在需要用户处理时出现，例如米游社登录失效、今天的签到没有完成。"""
 from dataclasses import dataclass
 
-from PySide6.QtCore import QRectF, Qt
+from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPainterPath
 from PySide6.QtWidgets import QWidget
 
@@ -9,7 +10,6 @@ from app.pages import style
 
 GRADIENTS = (("#6cc0eb", "#2f7cbc"), ("#7c6be0", "#4fb3c6"), ("#e08a3c", "#d9546b"),
              ("#4fae8a", "#4a86cf"), ("#a772dc", "#d974a3"), ("#c2912f", "#5fa25a"))
-MIYOUSHE_BLUE = "#3694d5"
 
 
 @dataclass(frozen=True)
@@ -54,23 +54,26 @@ def initial(name):
     return tail[:1].upper() or "?"
 
 
-def paint_badge(painter, rect):
-    """The small 米 mark at an avatar's bottom right: this account is linked to Miyoushe."""
+def paint_alert(painter, rect, kind):
+    """The small "!" at an avatar's bottom right: something needs the user ("warning" or "error")."""
     rect = QRectF(rect)
-    size = max(17.0, rect.width() * 0.36)
+    size = max(14.0, rect.width() * 0.36)
     outer = QRectF(rect.right() - size + 3, rect.bottom() - size + 3, size, size)
     painter.save()
     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
     painter.setOpacity(1.0)
     painter.setPen(Qt.PenStyle.NoPen)
-    painter.setBrush(style.card())  # A ring in the card colour separates the badge from the photo.
+    painter.setBrush(style.card())  # A ring in the card colour separates the mark from the photo.
     painter.drawEllipse(outer)
     inner = outer.adjusted(1.5, 1.5, -1.5, -1.5)
-    painter.setBrush(QColor(MIYOUSHE_BLUE))
+    painter.setBrush(style.status_line(kind))
     painter.drawEllipse(inner)
-    painter.setPen(QColor(255, 255, 255))
-    painter.setFont(style.strong(max(9, round(inner.height() * 0.68))))
-    painter.drawText(inner, Qt.AlignmentFlag.AlignCenter, "米")
+    c, s = inner.center(), inner.height()
+    painter.setPen(style.stroke(QColor(255, 255, 255), max(1.4, s * 0.13)))
+    painter.drawLine(QPointF(c.x(), c.y() - s * 0.24), QPointF(c.x(), c.y() + s * 0.04))
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(QColor(255, 255, 255))
+    painter.drawEllipse(QPointF(c.x(), c.y() + s * 0.22), s * 0.07, s * 0.07)
     painter.restore()
 
 
@@ -78,7 +81,7 @@ def paint_badge(painter, rect):
 PENDANT_PHOTO = 0.75
 
 
-def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, badge=False, pendant=None):
+def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, alert="", pendant=None):
     """The account's photo (a Miyoushe / HoYoLAB avatar) in a circle, else its initial on a gradient.
     With a pendant (avatar frame), the photo shrinks to the middle of rect and the frame fills rect."""
     rect = QRectF(rect)
@@ -91,8 +94,8 @@ def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, badge=
             painter.setOpacity(0.55)
         painter.drawPixmap(rect, pendant, QRectF(pendant.rect()))
         painter.restore()
-        if badge:
-            paint_badge(painter, rect.adjusted(margin / 2, margin / 2, -margin / 2, -margin / 2))
+        if alert:
+            paint_alert(painter, rect.adjusted(margin / 2, margin / 2, -margin / 2, -margin / 2), alert)
         return
     painter.save()
     painter.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
@@ -118,8 +121,8 @@ def paint_avatar(painter, rect, color, name, *, faded=False, pixmap=None, badge=
         painter.setFont(style.strong(max(10, round(rect.height() * 0.42))))
         painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, initial(name))
     painter.restore()
-    if badge:
-        paint_badge(painter, rect)
+    if alert:
+        paint_alert(painter, rect, alert)
 
 
 def paint_ghost(painter, rect):
@@ -144,15 +147,15 @@ class Avatar(QWidget):
     def __init__(self, size=32, parent=None):
         super().__init__(parent)
         self.setFixedSize(size, size)
-        self._color, self._name, self._faded, self._pixmap, self._badge = 0, "", False, None, False
+        self._color, self._name, self._faded, self._pixmap, self._alert = 0, "", False, None, ""
         self._pendant = None
 
-    def setAccount(self, color, name, *, faded=False, pixmap=None, badge=False, pendant=None):
-        self._color, self._name, self._faded, self._pixmap, self._badge = color, name, faded, pixmap, badge
+    def setAccount(self, color, name, *, faded=False, pixmap=None, alert="", pendant=None):
+        self._color, self._name, self._faded, self._pixmap, self._alert = color, name, faded, pixmap, alert
         self._pendant = pendant
         self.update()
 
     def paintEvent(self, event):
-        inset = 2 if self._badge else 0  # Room for the badge inside the widget.
+        inset = 2 if self._alert else 0  # Room for the mark inside the widget.
         paint_avatar(QPainter(self), QRectF(self.rect()).adjusted(0, 0, -inset, -inset), self._color, self._name,
-                     faded=self._faded, pixmap=self._pixmap, badge=self._badge, pendant=self._pendant)
+                     faded=self._faded, pixmap=self._pixmap, alert=self._alert, pendant=self._pendant)

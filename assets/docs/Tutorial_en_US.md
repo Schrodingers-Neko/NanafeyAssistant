@@ -8,7 +8,7 @@ Only the Windows PC client of Honkai: Nexus Anima (`NexusAnima.exe`) is supporte
 
 You can already use: starting the game; installing, updating and pre-downloading the game; Miyoushe / HoYoLAB sign-in and daily check-in; scheduled runs; workflows; notifications; the screenshot hotkey and screenshot gallery. In-game automation tasks will be added after the game's official release.
 
-Frame rate, field of view and anti-fade come from HNAUnlocker. Once you turn on "Settings → Game and launch → Launch the game through HNAUnlocker", they are applied automatically when the game starts.
+Frame rate, field of view and anti-fade come from HNAUnlocker. Once you turn on "Settings → Game and launch → Enable HNAUnlocker", they are applied automatically when the game starts.
 
 To keep using your computer while a task runs, turn on Windows background mode in "Settings → Run mode → Local control mode". If you don't want your current desktop used at all, you can use the desktop twin or a local multi-user remote desktop. See [Background Running](/assets/docs/Background.md).
 
@@ -198,5 +198,7 @@ Saved passwords are encrypted with Windows DPAPI, and only the current Windows u
 ## Update
 
 When the new-version prompt appears, click download. You can also click "Check for Updates" in "Settings → About", or double-click `Nanafey Updater.exe` manually.
+
+Only stable releases are offered by default. To try alpha / beta pre-releases early, choose "Pre-release" next to "Settings → Updates → Update Source"; pre-releases may be unstable.
 
 To update manually, download the full package named like `NanafeyAssistant_full.zip`, extract it and overwrite your existing folder.

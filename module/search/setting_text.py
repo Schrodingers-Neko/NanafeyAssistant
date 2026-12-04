@@ -55,7 +55,7 @@ DESCRIPTIONS = {
     'overview_show_mascot': '在总览问候区显示 Q 版小人',
     'pause_after_success': '如果勾选，除非循环模式，执行成功后暂停程序。',
     'play_audio': '任务完成后列车长唱歌提示帕！',
-    'refresh_hour': '用于判断游戏每日刷新及任务状态，默认凌晨四点',
+    'game_region': '国际服各服务器在当地凌晨四点刷新，用于判断今天的任务是否完成',
     'start_game_timeout': '启动游戏超时时间（分）',
     'telemetry_enable': '帮助开发者了解程序使用情况，改进功能',
     'uacFreeCard': '开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务',

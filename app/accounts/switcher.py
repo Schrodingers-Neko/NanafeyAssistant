@@ -42,7 +42,7 @@ class _Row(QAbstractButton):
         if self.info is not None:
             return account_line(self.info)
         if self.role is not None:
-            return tr("米游社找到的角色 · 点击添加")
+            return tr("来自米游社 · 点击添加")
         return self._hint
 
     def sizeHint(self):
@@ -83,7 +83,7 @@ class _Row(QAbstractButton):
         if self.info is not None:
             link = linked(self.info.uid, self.info.server)
             paint_avatar(painter, avatar, self.info.color, self.info.name,
-                         pixmap=link.photo if link else None, badge=link is not None)
+                         pixmap=link.photo if link else None)
         else:
             paint_ghost(painter, avatar)
         left, right = 56.0, rect.right() - 12
@@ -134,12 +134,12 @@ class Profile(QWidget):
         head.setSpacing(14)
         head.addWidget(self.avatar, 0, Qt.AlignmentFlag.AlignVCenter)
         head.addLayout(texts, 1)
-        self.signInButton = PrimaryPushButton(FluentIcon.QRCODE, tr("扫码登录米游社"), self)
+        self.signInButton = PrimaryPushButton(FluentIcon.PEOPLE, tr("登录米游社 / HoYoLAB"), self)
         self.signInButton.clicked.connect(self.signInClicked)
         style_primary(self.signInButton)
-        self.importButton = PushButton(FluentIcon.GAME, tr("不用米游社？从游戏导入"), self)
+        self.importButton = PushButton(FluentIcon.GAME, tr("不想登录？从游戏导入"), self)
         self.importButton.clicked.connect(self.importClicked)
-        self.noteLabel = secondary(CaptionLabel(tr("登录米游社后显示你的头像，并自动找到你在《崩坏：因缘精灵》的角色"), self))
+        self.noteLabel = secondary(CaptionLabel(tr("国服使用米游社扫码或短信验证码登录，国际服使用 HoYoLAB 账号登录。登录后可显示头像，并自动查找你在《崩坏：因缘精灵》中的角色"), self))
         self.noteLabel.setWordWrap(True)
         self.guest = QWidget(self)
         column = QVBoxLayout(self.guest)
@@ -163,12 +163,14 @@ class Profile(QWidget):
         """account：AccountInfo、游戏当前登录的 Login，或 None。switching：有其他账号可以切换，
         这时才提醒没保存的游戏登录。"""
         primary = passports.primary() if passports is not None else None
+        # What the sidebar avatar's mark is about: the daily check-in can't run or didn't finish.
+        attention = passports.attention() if passports is not None else None
         self.guest.hide()
         self._setState("")
         if account is not None:
             link = linked(account.uid, account.server)
             name = account.name or tr("因缘师")
-            self.avatar.setAccount(account.color, name, pixmap=link.photo if link else None, badge=link is not None,
+            self.avatar.setAccount(account.color, name, pixmap=link.photo if link else None,
                                    pendant=link.pendant if link else None)
             self.nameLabel.setText(name)
             line = [server_text(account.server), f"UID {account.masked}"]
@@ -180,24 +182,28 @@ class Profile(QWidget):
             else:
                 self.miyousheLabel.setText(tr("未关联米游社") if primary is not None else tr("未登录米游社"))
             if switching and getattr(account, "login", "") == "expired":
-                self._setState(tr("保存的游戏登录已过期，需要在游戏里重新登录后保存"))
+                self._setState(tr("保存的登录信息已过期，请在游戏中重新登录后保存"))
             elif switching and getattr(account, "login", "") == "missing":
-                self._setState(tr("还没有保存这个账号的游戏登录，切换前需要保存"), "warning")
+                self._setState(tr("尚未保存此账号的登录信息，切换前需先保存"), "warning")
             elif not getattr(account, "saved", True):
-                self._setState(tr("游戏当前登录的账号，还没有保存"), "warning")
+                self._setState(tr("游戏当前登录的账号（未保存）"), "warning")
             elif link is not None and link.expired:
-                self._setState(tr("米游社登录已失效，请在账号页重新扫码"), "warning")
+                self._setState(tr("米游社 / HoYoLAB 登录已失效，请在账号页重新登录"), "warning")
+            elif attention is not None:
+                self._setState(attention[1], attention[0])
             return
         if primary is not None:
-            self.avatar.setAccount(0, primary.nickname or tr("因缘师"), pixmap=passports.avatar(primary), badge=True,
+            self.avatar.setAccount(0, primary.nickname or tr("因缘师"), pixmap=passports.avatar(primary),
                                    pendant=passports.pendant(primary))
             self.nameLabel.setText(primary.nickname or tr("米游社用户"))
-            self.lineLabel.setText(tr("米游社 · 还没有保存游戏账号"))
+            self.lineLabel.setText(tr("米游社 · 尚未添加游戏账号"))
             self.miyousheLabel.hide()
+            if attention is not None:
+                self._setState(attention[1], attention[0])
             return
         self.avatar.setAccount(0, tr("因缘师"))
         self.nameLabel.setText(tr("因缘师"))
-        self.lineLabel.setText(tr("还没有保存账号"))
+        self.lineLabel.setText(tr("尚未添加账号"))
         self.miyousheLabel.hide()
         self.guest.show()
 
@@ -230,7 +236,7 @@ class AccountSwitcher(FlyoutViewBase):
             layout.addWidget(Divider(self))
             head = QHBoxLayout()
             head.setContentsMargins(10, 6, 10, 2)
-            head.addWidget(secondary(CaptionLabel(tr("切换账号") if others else tr("米游社找到的角色"), self)))
+            head.addWidget(secondary(CaptionLabel(tr("切换账号") if others else tr("米游社中找到的角色"), self)))
             head.addStretch(1)
             if infos and not model.unsupported_reason():
                 head.addWidget(secondary(CaptionLabel(tr("轮流运行：开") if active else tr("轮流运行：关"), self)))
@@ -245,7 +251,7 @@ class AccountSwitcher(FlyoutViewBase):
                 kind = info.status.kind if active else ("expired" if info.login == "expired" else
                                                          "no_login" if info.login == "missing" else "idle")
                 text = info.status.text if active else {"expired": tr("登录已过期"),
-                                                        "no_login": tr("没有保存游戏登录")}.get(kind, "")
+                                                        "no_login": tr("未保存登录信息")}.get(kind, "")
                 row = _Row(rows, info=info, status=(kind, text) if kind in PROBLEMS else None)
                 row.clicked.connect(lambda _=False, uid=info.uid: self._emit(self.accountClicked, uid))
                 column.addWidget(row)
@@ -270,10 +276,10 @@ class AccountSwitcher(FlyoutViewBase):
         if account is not None or (passports is not None and passports.primary() is not None):
             layout.addWidget(Divider(self))
             if passports is not None and passports.primary() is None:
-                sign_in = _Row(self, text=tr("扫码登录米游社"), hint=tr("显示头像，找到角色"), icon=FluentIcon.QRCODE)
+                sign_in = _Row(self, text=tr("登录米游社 / HoYoLAB"), hint=tr("显示头像并查找角色"), icon=FluentIcon.PEOPLE)
                 sign_in.clicked.connect(lambda: self._emit(self.signInClicked))
                 layout.addWidget(sign_in)
-            add = _Row(self, text=tr("从游戏导入账号"), hint=tr("导入游戏当前的登录"), icon=FluentIcon.GAME)
+            add = _Row(self, text=tr("从游戏导入账号"), hint=tr("从游戏当前登录导入"), icon=FluentIcon.GAME)
             add.clicked.connect(lambda: self._emit(self.addClicked))
             layout.addWidget(add)
             manage = _Row(self, text=tr("管理账号"), icon=FluentIcon.PEOPLE)

@@ -18,6 +18,7 @@ from module.hna import content as hoyoplay
 from module.localization import tr
 from module.logger import log
 
+from .common.icon import UiIcon
 from .home.background import home_background
 from .home.widgets import GlassPanel, HomeToolbar, NewsCard
 
@@ -92,9 +93,8 @@ class HomeContentLoader(QObject):
 
 def unlocker_setup_state(config=cfg):
     """("install" | "update" | "", version text) for HNAUnlocker itself: missing, older than the pinned
-    release Nanafey installs, or fine. Nothing to offer while HNAUnlocker is turned off."""
-    if not config.get_value("hnaunlocker_enable", True):
-        return "", ""
+    release Nanafey installs, or fine. A missing HNAUnlocker is offered even while it's switched off (its
+    settings are grey until it's installed); an update only while it's on."""
     from module.hna import setup
     try:
         status = setup.status(config)
@@ -103,15 +103,33 @@ def unlocker_setup_state(config=cfg):
         return "", ""
     if status.path is None:
         return "install", setup.RELEASE.label
+    if not config.get_value("hnaunlocker_enable", True):
+        return "", ""
     if status.update_available or not status.usable:
         return "update", setup.RELEASE.label
     return "", ""
 
 
+def unlocker_installing():
+    """HNAUnlocker is being installed or uninstalled (Settings card or the auto-updater)."""
+    from app.content.hna_setup import installing
+    return installing()
+
+
+def unlocker_unconfirmed(config=cfg):
+    """HNAUnlocker is on and installed, but the user hasn't confirmed its risks yet (module.consent)."""
+    from module.hna import unlocker
+    try:
+        return unlocker.unconfirmed(config)
+    except Exception as error:
+        log.warning(f"查找 HNAUnlocker 失败：{error}")
+        return False
+
+
 def unlocker_summary(config=cfg):
-    """One line describing what Start Game will apply, e.g. "HNAUnlocker · 120 FPS · 防淡出"."""
+    """One line describing what Start Game will apply, e.g. "HNAUnlocker · 120 FPS · 反虚化"."""
     if not config.get_value("hnaunlocker_enable", True):
-        return tr("HNAUnlocker 已关闭")
+        return tr("HNAUnlocker 未启用")
     from module.hna import unlocker
     if unlocker.resolve_path(config) is None:
         return tr("HNAUnlocker 未安装")
@@ -120,7 +138,7 @@ def unlocker_summary(config=cfg):
     if options.fov:
         parts.append(tr("视场角 {fov:+g}°").format(fov=options.fov))
     if options.anti_fade:
-        parts.append(tr("防淡出"))
+        parts.append(tr("反虚化"))
     return " · ".join(parts)
 
 
@@ -128,7 +146,8 @@ class LaunchPanel(GlassPanel):
     """Bottom-right: what HNAUnlocker will apply, and the big button, like Fufu's.
 
     The big button follows the game: Start Game; "Launching…" with a cancel button next to it; End Game
-    while the game runs (whoever started it). An update turns it into Update (Pause while it runs); a
+    while the game runs (whoever started it), with a stop button next to it while HNAUnlocker is attached
+    (it turns HNAUnlocker off, which restores the game; the game keeps running). An update turns it into Update (Pause while it runs); a
     pre-download gets its own small button. Progress of any game-files job shows above the buttons.
     The HNAUnlocker label turns into "apply to the game" when the game runs without HNAUnlocker.
     """
@@ -162,6 +181,11 @@ class LaunchPanel(GlassPanel):
         self.cancelButton.setFixedSize(QSize(40, 40))
         self.cancelButton.setToolTip(tr("取消启动"))
         self.cancelButton.hide()
+        self.stopUnlockerButton = TransparentToolButton(UiIcon.STOP, self)
+        self.stopUnlockerButton.setFixedSize(QSize(40, 40))
+        self.stopUnlockerButton.setIconSize(QSize(16, 16))
+        self.stopUnlockerButton.setToolTip(tr("停止 HNAUnlocker 并还原游戏（游戏继续运行）"))
+        self.stopUnlockerButton.hide()
         self.startButton = PrimaryPushButton(FIF.PLAY, tr("开始游戏"), self)
         self.startButton.setFixedSize(QSize(180, 44))
         self.startButton.setIconSize(QSize(18, 18))
@@ -175,12 +199,13 @@ class LaunchPanel(GlassPanel):
         layout.addWidget(self.unlockerButton)
         layout.addWidget(self.predownloadButton)
         layout.addWidget(self.cancelButton)
+        layout.addWidget(self.stopUnlockerButton)
         layout.addWidget(self.startButton)
         self.launchEnabled = True
         self.files = None
         self.monitor = None
         self.mode = "start"          # What the big button does: start, launching, ending, end, update, install, pause
-        self.chipMode = "options"    # The HNAUnlocker label: options (its settings), setup (install / update), attach, attaching
+        self.chipMode = "options"    # The HNAUnlocker label: options (its settings), setup (install / update), attach, attaching (busy)
         self.refresh()
 
     def showFiles(self, service, monitor=None):
@@ -213,6 +238,9 @@ class LaunchPanel(GlassPanel):
             updating = getattr(self, "updater", None) is not None and self.updater.busy
             self._big("start", tr("开始游戏"), FIF.PLAY, self.launchEnabled and not service.writing and not updating)
         self.cancelButton.setVisible(launching)
+        stopping = monitor is not None and monitor.stopping
+        self.stopUnlockerButton.setVisible(monitor is not None and (stopping or monitor.can_stop_unlocker()))
+        self.stopUnlockerButton.setEnabled(not stopping)
         predownloading = kind == "predownload"
         self.predownloadButton.setVisible(predownloading or service.predownload_available())
         self.predownloadButton.setIcon(FIF.PAUSE if predownloading else FIF.DOWNLOAD)
@@ -237,6 +265,24 @@ class LaunchPanel(GlassPanel):
         elif monitor is not None and monitor.attaching:
             self.chipMode, text = "attaching", tr("正在应用 HNAUnlocker…")
             self.unlockerButton.setToolTip(tr("HNAUnlocker 正在附加到游戏"))
+        elif monitor is not None and monitor.stopping:
+            self.chipMode, text = "attaching", tr("正在停止 HNAUnlocker…")
+            self.unlockerButton.setToolTip(tr("HNAUnlocker 正在还原游戏"))
+        elif unlocker_installing():
+            self.chipMode, text = "attaching", tr("正在安装或卸载 HNAUnlocker…")
+            self.unlockerButton.setToolTip(tr("完成后才能启动或附加 HNAUnlocker"))
+        elif (setup := unlocker_setup_state())[0] == "install":
+            # Not installed (never, or uninstalled): everything HNAUnlocker does waits for it, switch or not.
+            self.chipMode, text = "setup", tr("HNAUnlocker 未安装 · 点击安装")
+            self.unlockerButton.setToolTip(tr("在设置中安装 HNAUnlocker {version}").format(version=setup[1]))
+        elif not (monitor.unlocker_enabled() if monitor is not None else cfg.get_value("hnaunlocker_enable", True)):
+            # Turned off (also by Home's stop button): the label leads to the switch, it doesn't re-apply.
+            self.chipMode, text = "options", tr("HNAUnlocker 未启用 · 点击前往设置")
+            self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
+        elif monitor.unlocker_unconfirmed() if monitor is not None else unlocker_unconfirmed():
+            # Installed and turned on, but its risks aren't confirmed: nothing touches the game until then.
+            self.chipMode, text = "confirm", tr("HNAUnlocker 待确认 · 点击确认")
+            self.unlockerButton.setToolTip(tr("确认使用风险后，助手才会通过 HNAUnlocker 修改游戏"))
         elif monitor is not None and monitor.unlocker_missing():
             self.chipMode, text = "attach", tr("HNAUnlocker 未应用 · 点击应用")
             self.unlockerButton.setToolTip(tr("游戏正在运行，但 HNAUnlocker 没有附加到游戏"))
@@ -248,11 +294,8 @@ class LaunchPanel(GlassPanel):
             except Exception as error:
                 log.warning(f"读取 HNAUnlocker 设置失败：{error}")
                 text = "HNAUnlocker"
-            setup_state, version = unlocker_setup_state()
-            if setup_state == "install":
-                self.chipMode, text = "setup", tr("HNAUnlocker 未安装 · 点击安装")
-                self.unlockerButton.setToolTip(tr("在设置中安装 HNAUnlocker {version}").format(version=version))
-            elif setup_state == "update":
+            setup_state, version = setup
+            if setup_state == "update":
                 self.chipMode = "setup"
                 text += " · " + tr("可更新到 {version}").format(version=version)
                 self.unlockerButton.setToolTip(tr("HNAUnlocker {version} 可用，点击前往设置更新").format(version=version))
@@ -264,6 +307,7 @@ class LaunchPanel(GlassPanel):
         self.startButton.setText(tr("开始游戏"))
         self.unlockerButton.setToolTip(tr("HNAUnlocker 设置"))
         self.cancelButton.setToolTip(tr("取消启动"))
+        self.stopUnlockerButton.setToolTip(tr("停止 HNAUnlocker 并还原游戏（游戏继续运行）"))
         if self.files is not None:
             self.showFiles(self.files)
         self.refresh()
@@ -291,6 +335,7 @@ class HomeInterface(QWidget):
         self.launchPanel.startButton.clicked.connect(self._startClicked)
         self.launchPanel.predownloadButton.clicked.connect(self._predownloadClicked)
         self.launchPanel.cancelButton.clicked.connect(self._cancelClicked)
+        self.launchPanel.stopUnlockerButton.clicked.connect(lambda: self.monitor.stop_unlocker())
         self.launchPanel.unlockerButton.clicked.connect(self._unlockerClicked)
         from .content.game_files import service_for
         from .content.game_monitor import monitor_for
@@ -392,13 +437,18 @@ class HomeInterface(QWidget):
         elif mode == "install":
             self.files.startInstall()
         elif mode == "start":
+            if self.monitor.unlocker_unconfirmed():
+                self._confirmUnlocker()  # Either way the game starts: with HNAUnlocker, or directly.
             self._window.startGame()
 
     def _cancelClicked(self):
         self.monitor.cancel_launch()
 
     def _unlockerClicked(self):
-        if self.launchPanel.chipMode == "attach":
+        if self.launchPanel.chipMode == "confirm":
+            if self._confirmUnlocker() and self.monitor.unlocker_missing():
+                self.monitor.attach()  # The game is already open: apply HNAUnlocker to it now.
+        elif self.launchPanel.chipMode == "attach":
             self.monitor.attach()
         elif self.launchPanel.chipMode == "setup":
             from .navigation import navigate
@@ -411,6 +461,16 @@ class HomeInterface(QWidget):
             self.files.stop()
         else:
             self.files.predownload()
+
+    def _confirmUnlocker(self):
+        """Ask once about HNAUnlocker's risks. A "no" turns HNAUnlocker off, so the label says so."""
+        from .tools import risk_consent
+        if risk_consent.confirm("hnaunlocker", self):
+            self.refreshLaunchPanel()
+            return True
+        cfg.set_value("hnaunlocker_enable", False)
+        self.refreshLaunchPanel()
+        return False
 
     def _openUnlockerSettings(self):
         from .navigation import navigate

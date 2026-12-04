@@ -2,13 +2,14 @@
 
 `ScreenshotHotkey` belongs to the main window. With Settings → 快捷键 → 游戏截图 turned on, the key
 (`hotkey_screenshot`, F12 by default) captures the game window while the game runs, in the background,
-and the tray says where the picture went (the window stays out of the game's way). The gallery shows the
+and the tray says so with a small copy of the picture (the window stays out of the game's way); clicking
+that notice opens the gallery. The gallery shows the
 screenshot folder newest first; thumbnails load off the GUI thread.
 """
 import os
 import sys
 
-from PySide6.QtCore import QObject, QRunnable, QSize, Qt, QThreadPool, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, QRunnable, QSize, Qt, QThreadPool, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QIcon, QImage, QImageReader, QPixmap
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QListView, QListWidget, QListWidgetItem, QSystemTrayIcon
 from qfluentwidgets import (BodyLabel, CaptionLabel, FluentIcon, MessageBoxBase, PushButton, SubtitleLabel,
@@ -23,6 +24,23 @@ from module.logger import log
 ENABLE_KEY = "screenshot_hotkey_enable"
 HOTKEY_KEY = "hotkey_screenshot"
 THUMB = QSize(240, 135)
+NOTICE = QSize(96, 96)          # The picture in the tray notice (Windows shows it as the notice's icon)
+TRAY_OWNER = "trayMessageOwner"  # Which feature showed the tray's latest notice, so a click goes to it
+
+
+def show_tray_message(tray, title, text, icon, msecs, owner=""):
+    """Every tray notice goes through here: a click on the notice is handled by `owner` (if any)."""
+    tray.setProperty(TRAY_OWNER, owner)
+    tray.showMessage(title, text, icon, msecs)
+
+
+def _notice_image(path):
+    """A small copy of the saved picture for the tray notice (read off the GUI thread)."""
+    reader = QImageReader(path)
+    size = reader.size()
+    if size.isValid():
+        reader.setScaledSize(size.scaled(NOTICE, Qt.AspectRatioMode.KeepAspectRatio))
+    return reader.read()
 
 
 class _Signals(QObject):
@@ -37,13 +55,16 @@ class _Capture(QRunnable):
         self.signals = _Signals()
 
     def run(self):
+        image = QImage()
         try:
             result = screenshot.capture(self.target)
+            if result[0]:
+                image = _notice_image(result[0])
         except Exception as error:  # Must report back, or the hotkey stays busy.
             log.warning(f"截图失败：{type(error).__name__}: {error}")
             result = (None, "failed")
         try:
-            self.signals.done.emit(result)
+            self.signals.done.emit((*result, image))
         except RuntimeError:
             pass
 
@@ -93,10 +114,13 @@ class ScreenshotHotkey(QObject):
 
     def _done(self, result):
         self._job = None
-        path, reason = result
+        path, reason, image = result
         if path:
             log.info(f"已保存游戏截图：{path}")
-            self._tell(tr("已保存截图"), os.path.basename(path))
+            icon = (QIcon(QPixmap.fromImage(image)) if not image.isNull()
+                    else QSystemTrayIcon.MessageIcon.Information)
+            self._tell(tr("已保存截图"), tr("{name} · 点击打开截图库").format(name=os.path.basename(path)),
+                       icon, owner="screenshot")
             self.captured.emit(path)
         else:
             text = {"no_game": tr("没有找到游戏窗口"), "folder": tr("无法写入截图文件夹，请在设置中换一个文件夹")}.get(
@@ -104,10 +128,40 @@ class ScreenshotHotkey(QObject):
             log.warning(f"截图失败：{text}")
             self._tell(tr("截图失败"), text, QSystemTrayIcon.MessageIcon.Warning)
 
-    def _tell(self, title, text, icon=QSystemTrayIcon.MessageIcon.Information):
+    def _tell(self, title, text, icon=QSystemTrayIcon.MessageIcon.Information, owner=""):
         tray = getattr(self.window, "tray_icon", None)
         if isinstance(tray, QSystemTrayIcon) and tray.isVisible():
-            tray.showMessage(title, text, icon, 3000)
+            if tray is not getattr(self, "_tray", None):
+                self._tray = tray
+                tray.messageClicked.connect(self._noticeClicked)
+            show_tray_message(tray, title, text, icon, 4000, owner)
+
+    @Slot()
+    def _noticeClicked(self):
+        tray = self.sender() or getattr(self, "_tray", None)
+        if tray is None or tray.property(TRAY_OWNER) != "screenshot":
+            return  # Another feature's notice.
+        tray.setProperty(TRAY_OWNER, "")
+        QTimer.singleShot(0, self, self.openGallery)  # Not from inside the tray's own signal.
+
+    def openGallery(self):
+        """Bring the window up and show the gallery (or refresh the one that's open)."""
+        show = getattr(self.window, "_show_main_window", None)
+        if show is not None:
+            show()
+        gallery = getattr(self, "_gallery", None)
+        if gallery is not None:
+            try:
+                if gallery.isVisible():
+                    gallery.load()
+                    return
+            except RuntimeError:
+                pass
+        self._gallery = GalleryDialog(self.window)
+        try:
+            self._gallery.exec()
+        finally:
+            self._gallery = None
 
 
 def hotkey_for(window, monitor):

@@ -1,7 +1,7 @@
 from typing import Union
 
-from PySide6.QtCore import Qt, Signal, QSize
-from PySide6.QtGui import QIcon
+from PySide6.QtCore import QEvent, Qt, Signal, QSize
+from PySide6.QtGui import QColor, QIcon
 from PySide6.QtWidgets import QLabel, QToolButton
 from qfluentwidgets import (SettingCard, FluentIconBase, SwitchButton, IndicatorPosition,
                             Slider, FluentIcon, qconfig, isDarkTheme, Theme)
@@ -144,6 +144,17 @@ class RangeSettingCard1(SettingCard):
         self.minusButton.setStyleSheet(style % (border_color, hover_color, pressed_color))
         self.plusButton.setStyleSheet(style % (border_color, hover_color, pressed_color))
 
-        # 更新图标
-        self.minusButton.setIcon(FluentIcon.REMOVE.icon())
-        self.plusButton.setIcon(FluentIcon.ADD.icon())
+        # 更新图标。qfluentwidgets 的 Slider 和这里的图标在禁用时不会自己变灰，所以按启用状态换成灰色。
+        if self.isEnabled():
+            icon_color = None
+            self.slider.setThemeColor(QColor(), QColor())  # Empty colors fall back to the theme color.
+        else:
+            icon_color = QColor("#787878") if isDarkTheme() else QColor("#A0A0A0")
+            self.slider.setThemeColor(QColor("#8A8A8A"), QColor("#9A9A9A"))
+        self.minusButton.setIcon(FluentIcon.REMOVE.icon(color=icon_color))
+        self.plusButton.setIcon(FluentIcon.ADD.icon(color=icon_color))
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.EnabledChange:  # Also fires when a parent card is switched off.
+            self.updateButtonStyle()

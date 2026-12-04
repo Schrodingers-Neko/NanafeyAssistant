@@ -11,6 +11,7 @@ from module.config import cfg
 from app.common.mascot import Mascot
 from app.components.mascot_dialog import add_mascot
 from module.localization import tr
+from module.logger import log
 import os
 import sys
 from app.content.keys import build_keys
@@ -85,14 +86,6 @@ def build(host):
         "",
         parent=host.card_parent,
     )
-    host.refreshHourEnableCard = RangeSettingCard1(
-        "refresh_hour",
-        [0, 23],
-        FIF.DATE_TIME,
-        tr("游戏刷新时间"),
-        tr("用于判断游戏每日刷新及任务状态，默认凌晨四点"),
-        parent=host.card_parent,
-    )
     def server_note():
         from module.hna import servers
         detected = servers.detected_label(cfg)
@@ -118,11 +111,43 @@ def build(host):
             home.sourceChanged()
 
     host.gameServerCard.comboBox.currentIndexChanged.connect(server_changed)
+
+    def region_note():
+        # Every server resets at 4:00 of its own time (module.game_day); shown here in this PC's time.
+        from module import game_day
+        region = game_day.config_region(cfg)
+        text = tr("游戏每日刷新：{time}").format(time=game_day.describe(region))
+        if region == "cn":
+            return text + " · " + tr("国际服时可选择服务器")
+        if game_day.setting(cfg) == game_day.AUTO:
+            found = game_day.detected_region(None) is not None
+            text += " · " + (tr("已按 HoYoLAB 角色识别") if found else tr("按电脑时区推测"))
+        return text
+
+    host.gameRegionCard = ComboBoxSettingCard2(
+        "game_region",
+        FIF.DATE_TIME,
+        tr("国际服服务器"),
+        region_note(),
+        texts={tr("自动"): "auto", tr("美服"): "america", tr("欧服"): "europe", tr("亚服"): "asia",
+               tr("港澳台服"): "twhkmo"},
+        parent=host.card_parent,
+    )
+
+    def refresh_region(*_args):
+        from module import game_day
+        host.gameRegionCard.setContent(region_note())
+        host.gameRegionCard.comboBox.setEnabled(game_day.config_region(cfg) != "cn")
+    host.gameRegionCard.comboBox.currentIndexChanged.connect(refresh_region)
+    host.gameServerCard.comboBox.currentIndexChanged.connect(refresh_region)
+    refresh_region()
+    unlocker_note = tr("帧率、视场角、反虚化和下方「HNAUnlocker」分组的总开关，关闭时会先还原正在运行的游戏。"
+                       "HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议")
     host.hnaUnlockerCard = ExpandableSwitchSettingCard(
         "hnaunlocker_enable",
         FIF.SPEED_HIGH,
-        tr("通过 HNAUnlocker 启动游戏"),
-        tr("启动游戏时应用帧率上限、视场角和防角色淡出。HNAUnlocker 会修改游戏进程，可能违反游戏的用户协议"),
+        tr("启用 HNAUnlocker"),
+        unlocker_note,
         parent=host.card_parent,
     )
     host.hnaFpsCard = RangeSettingCard1(
@@ -143,7 +168,7 @@ def build(host):
     )
     host.hnaAntiFadeCard = SwitchSettingCard1(
         FIF.VIEW,
-        tr("防止角色淡出"),
+        tr("反虚化"),
         tr("低角度和近距离时保持角色不透明"),
         "hnaunlocker_anti_fade",
         parent=host.card_parent,
@@ -250,9 +275,32 @@ def build(host):
     host.launcherPathCard.clicked.connect(choose_launcher_path)
     build_keys(host, "game")
     def refresh_unlocker_options(*_args):
+        # 启用 HNAUnlocker is the master switch: everything below it only matters while it's on. The
+        # program card (install / update) stays usable, so HNAUnlocker can be installed before turning it on.
+        # While HNAUnlocker isn't installed (never, or uninstalled) all of it is grey; the switch keeps its
+        # value, so reinstalling brings back what was there.
+        from module.hna import unlocker
+        try:
+            installed = unlocker.resolve_path(cfg) is not None
+        except Exception as error:
+            log.warning(f"查找 HNAUnlocker 失败：{error}")
+            installed = True  # Don't lock the settings over a failed lookup.
+        host.hnaUnlockerCard.switchButton.setEnabled(installed)
+        host.hnaUnlockerCard.card.setContent(unlocker_note if installed else tr("未安装 HNAUnlocker，安装后可用"))
+        enabled = installed and host.hnaUnlockerCard.getSwitchState()
+        for card in (host.hnaFpsCard, host.hnaFovCard, host.hnaAntiFadeCard, host.hnaHeadlessCard,
+                     host.hnaAutoAttachCard):
+            card.setEnabled(enabled)
         # Headless HNAUnlocker always exits with the game, so the switch only matters in window mode.
-        host.hnaExitWithGameCard.setEnabled(not host.hnaHeadlessCard.switchButton.isChecked())
+        host.hnaExitWithGameCard.setEnabled(enabled and not host.hnaHeadlessCard.switchButton.isChecked())
     host.hnaHeadlessCard.switchButton.checkedChanged.connect(refresh_unlocker_options)
+    host.hnaUnlockerCard.switchChanged.connect(refresh_unlocker_options)
+
+    def confirm_unlocker_risk():
+        from app.tools import risk_consent
+        return risk_consent.confirm("hnaunlocker", host.hnaUnlockerCard)
+    host.hnaUnlockerCard.confirmEnable = confirm_unlocker_risk
+    host.refresh_unlocker_options = refresh_unlocker_options  # Also after a change made elsewhere (Home).
     refresh_unlocker_options()
 
     def refresh_options():
@@ -261,10 +309,10 @@ def build(host):
         host.hnaInstallCard.refresh_status()
         host.gameFiles.refresh()  # The game path may have changed.
         host.gameServerCard.setContent(server_note())  # The game path may have changed.
+        refresh_region()
         host.refresh_detected_keys(host.auto_detect_game_hotkeys_enableCard.switchButton.isChecked())
 
     host.refresh_options = refresh_options
     return host.finish("game", (
-        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard', 'hnaHeadlessCard', 'hnaAutoAttachCard',
-                             'hnaExitWithGameCard')),
+        ("hnaUnlockerCard", ('hnaFpsCard', 'hnaFovCard', 'hnaAntiFadeCard')),
     ))

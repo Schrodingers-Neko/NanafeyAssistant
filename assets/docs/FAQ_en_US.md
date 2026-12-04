@@ -1,6 +1,6 @@
 # FAQ
 
-> This document was translated from the Simplified Chinese version using AI. Last updated: 2026-12-02. If anything differs, the Simplified Chinese version takes precedence.
+> This document was translated from the Simplified Chinese version using AI. Last updated: 2026-12-03. If anything differs, the Simplified Chinese version takes precedence.
 
 ### Q: Nothing happens when I click "Start game", or the game can't be found?
 
@@ -10,11 +10,13 @@ A: Open "Settings → Run mode → Game Path" and check that you picked the game
 
 A: First look at HNAUnlocker's status above the Home button:
 
-- "HNAUnlocker not installed": click it to go to settings and install it.
+- "HNAUnlocker is off": HNAUnlocker is turned off (Home's stop button turns it off too). Click it to go to settings and turn on "Enable HNAUnlocker".
+- "HNAUnlocker needs confirming": before HNAUnlocker is first used, you confirm its risks once. Click it to read and confirm. Until then the assistant starts the game directly without changing the game process (scheduled runs too).
+- "HNAUnlocker not installed": click it to go to settings and install it. It also shows after uninstalling HNAUnlocker ("Settings → Game and launch → HNAUnlocker program"); its settings turn grey but are kept, and come back when you install it again.
 - "HNAUnlocker not applied": the game was opened outside the assistant; click it to attach to the game. You can also turn on "Attach to an already open game automatically" in "Settings → Game and launch".
 - "… available": click it to go to settings and update.
 
-All options are under "Settings → Game and launch → Launch the game through HNAUnlocker".
+Frame rate, field of view and anti-fade are under "Settings → Game and launch → Enable HNAUnlocker". HNAUnlocker's own options, such as installing, uninstalling and running in the background, are in the "HNAUnlocker" group below it.
 
 ### Q: Updating or downloading the game is slow or fails midway?
 
@@ -30,6 +32,10 @@ A:
 - When it says you've been signed out, sign in again on the Accounts page.
 
 The assistant saves only the sign-in credentials, never your password or phone number.
+
+### Q: "Done today" switches over at the wrong time?
+
+A: Every server starts a new day at 4:00 its own time: CN at 4:00 Beijing time, and the global America, Europe, Asia and TW/HK/MO servers each in their own time zone. The assistant converts this to your PC's time, so there's nothing to set. For a global account signed in to HoYoLAB, the server is read from your character; if it can't be, choose it in "Settings → Game and launch → Global server" or in the account's "More settings".
 
 ### Q: Check-in says there's no game to check in for?
 

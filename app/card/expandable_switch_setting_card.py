@@ -44,11 +44,19 @@ class ExpandableSwitchSettingCard(ExpandSettingCard):
         # Set initial value
         self.setValue(self.cfg.get_value(self.configname))
 
+        # Called before the switch turns on; returning False keeps it off (e.g. a risk confirmation).
+        self.confirmEnable = None
+
         # Connect signals
         self.switchButton.checkedChanged.connect(self.__onSwitchChanged)
 
     def __onSwitchChanged(self, isChecked: bool):
         """Switch button checked state changed slot"""
+        if isChecked and self.confirmEnable is not None and not self.confirmEnable():
+            self.switchButton.blockSignals(True)
+            self.setValue(False)
+            self.switchButton.blockSignals(False)
+            return
         self.setValue(isChecked)
         self.cfg.set_value(self.configname, isChecked)
         self.switchChanged.emit(isChecked)

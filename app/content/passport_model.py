@@ -15,6 +15,7 @@ from PySide6.QtGui import QPixmap
 from app.common import background
 from module.hoyo import checkin, client, session
 from module.hoyo.store import PassportStore
+from module.localization import tr
 from module.logger import log
 
 GAME_BIZ = {"cn": "abc_cn", "global": "abc_global"}
@@ -57,6 +58,7 @@ class PassportModel(QObject):
         self._pendants = {}  # Miyoushe avatar frames, by passport id
         self.busy = set()       # Passport ids with a refresh or sign-out running
         self.checking = set()   # Passport ids with a check-in running
+        self._lapseReported = {}  # Passport id → the day its lapsed sign-in was last reported by the automatic run
         self.journal = checkin.journal(self.store)
         self.reload()
         self.checkTimer = QTimer(self)
@@ -221,12 +223,28 @@ class PassportModel(QObject):
 
     # ── Daily check-in ──────────────────────────────────────────────────────
 
+    def attention(self):
+        """(kind, text) when a sign-in needs the user, for the sidebar avatar's mark; else None. A lapsed
+        sign-in ("warning": no check-in, avatar or characters until it's signed in again), or a check-in
+        that didn't finish today ("error")."""
+        lapsed = [p for p in self._passports if p.status != "ok"]
+        if any(checkin.chosen_roles(p) for p in lapsed):
+            return "warning", tr("米游社 / HoYoLAB 登录已失效，无法签到，请前往账号页重新登录")
+        if lapsed:
+            return "warning", tr("米游社 / HoYoLAB 登录已失效，请在账号页重新登录")
+        for passport in (p for p in self._passports if checkin.chosen_roles(p)):
+            results = self.journal.results(passport.id)
+            if results and not all(r.ok for r in results):
+                return "error", tr("今日米游社 / HoYoLAB 签到未全部完成，详情请查看账号页")
+        return None
+
     def checkin_results(self, pid):
         """Today's check-in results for a sign-in, or None if it hasn't run today."""
         return self.journal.results(pid)
 
     def set_checkin_games(self, pid, games):
-        """The games a sign-in checks in (game_biz list), or None for every game it has."""
+        """What a sign-in checks in (game_biz for a whole game, checkin.role_key for one character), or None
+        for everything it has."""
         self.store.set_checkin(pid, games)
         self.reload()
 
@@ -235,25 +253,33 @@ class PassportModel(QObject):
         stay quiet in the window and send the usual notification. False if nothing was started."""
         wanted = [p for p in self._passports if (pid is None or p.id == pid) and p.status == "ok"
                   and p.id not in self.checking and checkin.chosen_roles(p)]
+        lapsed = []
         if auto:
             wanted = [p for p in wanted if not self.journal.done_today(p.id)]
-        if not wanted:
+            # A lapsed sign-in can't check in, but the automatic run says so once a day (in its notification):
+            # unattended, nobody would notice the rewards stopped.
+            day = checkin.today()
+            lapsed = [p.id for p in self._passports if (pid is None or p.id == pid) and p.status != "ok"
+                      and checkin.chosen_roles(p) and self._lapseReported.get(p.id) != day]
+            self._lapseReported.update(dict.fromkeys(lapsed, day))
+        if not wanted and not lapsed:
             return False
         ids = [p.id for p in wanted]
         self.checking.update(ids)
         self.changed.emit()
-        store, send = self.store, self._send
+        store, send, only = self.store, self._send, ids + lapsed
 
         def work():
             from tasks.hoyo.checkin import run_checkins
-            return run_checkins(store=store, only=ids, skip_done=auto, send=send, notify=auto)
+            return run_checkins(store=store, only=only, skip_done=auto, send=send, notify=auto)
 
         def finished(results, error):
             self.checking.difference_update(ids)
             if error is not None:
                 log.warning(f"米游社 / HoYoLAB 签到没能完成：{error}")
             for found_pid, found in (results or {}).items():
-                if any(r.state == "expired" and not r.game for r in found):
+                # Only a sign-in found lapsed just now: one already marked was told about when it was found.
+                if found_pid in ids and any(r.state == "expired" and not r.game for r in found):
                     passport = self.store.get(found_pid)
                     if passport is not None:
                         self.signedOut.emit(passport)

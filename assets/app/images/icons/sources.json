@@ -517,6 +517,13 @@
     ],
     "source": "fluent/star-24-regular"
   },
+  "ui/stop": {
+    "grid": [
+      24,
+      24
+    ],
+    "source": "fluent/stop-24-filled"
+  },
   "ui/tap-single": {
     "grid": [
       24,

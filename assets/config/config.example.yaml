@@ -67,16 +67,17 @@ game_companions: [] # 随游戏启动的程序：每项 path（路径）、enabl
 daily_checkin_auto: true # 小助手开着时每天自动签到一次。
 daily_checkin_in_run: true # 完整运行开始时先签到。
 
-# HNAUnlocker：通过它启动游戏，应用帧率、视场角和防角色淡出（独立程序，GPL-3.0）
+# HNAUnlocker：帧率上限、视场角和反虚化（独立程序，GPL-3.0）
 game_server: auto # 游戏服务器，可选值："auto"（跟随所选客户端）, "cn"（国服）, "global"（国际服）。决定主页资讯、账号注册表和游戏下载的来源。
-hnaunlocker_enable: true # 是否通过 HNAUnlocker 启动游戏。false 时直接启动 NexusAnima.exe。
-hnaunlocker_path: "" # 自定义 HNAUnlocker.exe 路径；留空时使用已安装的 HNAUnlocker（可在设置中安装）。
+game_region: auto # 国际服服务器，决定游戏每日刷新时间（各服务器当地凌晨 4 点）。可选值："auto"（按 HoYoLAB 角色识别，识别不到时按电脑时区推测）, "america"（美服）, "europe"（欧服）, "asia"（亚服）, "twhkmo"（港澳台服）。国服固定为北京时间 4 点。
+hnaunlocker_enable: true # HNAUnlocker 总开关：启动游戏、附加到已打开的游戏和运行中修改设置都需要开启。false 时直接启动 NexusAnima.exe，并还原正在运行的游戏。
 hnaunlocker_fps: 60 # 帧率上限，10–240。
 hnaunlocker_fov: 0 # 视场角增量，-60 到 60（度）。
-hnaunlocker_anti_fade: true # 是否防止低角度和近距离时角色淡出。
+hnaunlocker_anti_fade: true # 是否开启反虚化，低角度和近距离时保持角色不透明。
 hnaunlocker_exit_with_game: true # 游戏退出后是否关闭 HNAUnlocker（仅窗口模式；后台运行时总是随游戏退出）。
 hnaunlocker_headless: true # HNAUnlocker 0.4.0 及以上是否在后台运行，不显示窗口和托盘图标。
 hnaunlocker_auto_attach: true # 游戏不是由助手启动时（例如通过官方启动器），是否自动让 HNAUnlocker 附加到游戏（需要 0.5.0 或以上）。
+hnaunlocker_risk_accepted: false # 是否已确认 HNAUnlocker 的使用风险。第一次使用前助手会弹窗说明；未确认时直接启动游戏，不修改游戏进程。
 
 # 平台设置（开发中，普通用户不要修改）
 ui_profile: pc_1080 # UI 形态，仅支持 pc_1080。
@@ -110,8 +111,6 @@ scheduled_time: 4:00
 # 启动运行设置
 no_run_immediately: false # 启动时先等待，等同于 --no-run-immediately。
 
-# 游戏刷新时间设置
-refresh_hour: 4 # 设置游戏每日刷新的时间（24小时制）。
 
 # 任务完成后执行脚本
 script_path: C:\Path\to\your\Script.bat
@@ -201,7 +200,7 @@ banner_path: "" # 问候区自选背景；留空时使用当前主题的星轨�
 overview_show_mascot: true # 在总览问候区显示 Q 版小人。
 
 # 更新配置
-update_prerelease_enable: false # 是否加入预览版更新渠道。true 加入，false 不加入。
+update_prerelease_enable: false # 是否接收预览版（alpha / beta 等预发布版）更新。true 接收，false 只接收正式版。
 update_full_enable: true # 更新时是否下载完整包。true 下载，false 不下载。
 disclaimer_accepted: false # 是否已在图形界面阅读并确认免责声明；确认前不能运行任务。
 

@@ -110,7 +110,7 @@ class EmptyState(QWidget):
             self._available = bool(available)
         self.titleLabel.setText(tr("还没有抽卡记录"))
         if self._available:
-            self.subtitleLabel.setText(tr("小助手读取的是游戏里的跃迁记录页，不会改动游戏数据。三步就好："))
+            self.subtitleLabel.setText(tr("小助手读取的是游戏里的抽卡记录页，不会改动游戏数据。三步就好："))
         else:
             self.subtitleLabel.setText(reason or tr("这台电脑上不能从游戏更新抽卡记录，可以导入其他工具导出的文件。"))
         texts = (tr("在游戏里打开「跃迁」→「查看详情」→「跃迁记录」，等记录页加载出来"),

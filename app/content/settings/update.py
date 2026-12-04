@@ -51,7 +51,7 @@ def build(host):
         "",
         texts=update_sources(),
         secondary_configname="update_prerelease_enable",
-        secondary_texts={tr('正式版'): False, tr('公测版'): True},
+        secondary_texts={tr('正式版'): False, tr('预览版'): True},
         parent=host.card_parent,
     )
     host.checkUpdateCard = SwitchSettingCard1(

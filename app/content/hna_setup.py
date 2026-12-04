@@ -1,7 +1,7 @@
-"""Settings card that installs or updates HNAUnlocker from its official release."""
+"""Settings card that installs, updates or uninstalls HNAUnlocker (the official release)."""
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal, Slot
 from qfluentwidgets import FluentIcon as FIF
-from qfluentwidgets import InfoBar, InfoBarPosition, MessageBox, PushSettingCard
+from qfluentwidgets import InfoBar, InfoBarPosition, MessageBox, PushButton, PushSettingCard
 
 from module.config import cfg
 from module.hna import setup
@@ -9,7 +9,9 @@ from module.localization import tr
 from module.logger import log
 
 
-_installing = [False]  # One HNAUnlocker install at a time, whether the card or the auto-updater runs it.
+# One HNAUnlocker install or uninstall at a time, whether the card or the auto-updater runs it. While it's set,
+# nothing starts HNAUnlocker (Start Game, attaching): the installer can't replace a running copy.
+_installing = [False]
 
 
 def installing():
@@ -42,6 +44,27 @@ class _Install(QRunnable):
             self.signals.done.emit(result, "")
 
 
+class _Uninstall(QRunnable):
+    def __init__(self):
+        super().__init__()
+        self.signals = _Signals()
+
+    def run(self):
+        def write_log(level, message):
+            getattr(log, level, log.info)(message)
+
+        try:
+            note = setup.uninstall(log=write_log)
+        except setup.InstallError as error:
+            log.error(f"卸载 HNAUnlocker 失败：{error}")
+            self.signals.done.emit(None, str(error))
+        except Exception as error:  # The worker must always report back, or the buttons stay disabled.
+            log.exception("卸载 HNAUnlocker 时发生意外错误")
+            self.signals.done.emit(None, tr("卸载 HNAUnlocker 时发生意外错误：{error}").format(error=error))
+        else:
+            self.signals.done.emit(note, "")
+
+
 def _version_text(version):
     return ".".join(map(str, version)) if version else tr("未知版本")
 
@@ -49,7 +72,7 @@ def _version_text(version):
 def describe(status):
     """(card text, button text) for the current install."""
     if status.path is None:
-        return tr("未安装。安装后才能应用帧率、视场角和防淡出"), tr("安装")
+        return tr("未安装。安装后才能应用帧率、视场角和反虚化"), tr("安装")
     text = tr("已安装 {version}：{path}").format(version=_version_text(status.version), path=status.path)
     if not status.usable:
         return text + " · " + tr("版本过旧，需要更新到 {version} 或以上").format(
@@ -68,6 +91,12 @@ class HnaSetupCard(QObject):
         self.task = None
         self.card = PushSettingCard(tr("安装"), FIF.DOWNLOAD, tr("HNAUnlocker 程序"), "", parent=host.card_parent)
         self.card.clicked.connect(self.start)
+        self.uninstallButton = PushButton(tr("卸载"), self.card)
+        layout = self.card.hBoxLayout
+        index = layout.indexOf(self.card.button)
+        layout.insertWidget(index, self.uninstallButton, 0, Qt.AlignmentFlag.AlignRight)
+        layout.insertSpacing(index + 1, 8)
+        self.uninstallButton.clicked.connect(self.uninstall)
         self.card.refresh_status = self.refresh
         # Shows an automatic update as it runs. Kept here: without a window the updater is only ours.
         self.updater = updater_for(host.window)
@@ -80,15 +109,19 @@ class HnaSetupCard(QObject):
         if installing():
             self.card.setContent(tr("正在自动更新 HNAUnlocker，请稍候"))
             self.card.button.setEnabled(False)
+            self.uninstallButton.setEnabled(False)
             return
         try:
-            text, button = describe(setup.status(cfg))
+            status = setup.status(cfg)
+            text, button = describe(status)
         except Exception as error:
             log.warning(f"读取 HNAUnlocker 状态失败：{error}")
-            text, button = tr("无法读取 HNAUnlocker 状态"), tr("安装")
+            status, text, button = None, tr("无法读取 HNAUnlocker 状态"), tr("安装")
         self.card.setContent(text)
         self.card.button.setText(button)
         self.card.button.setEnabled(True)
+        self.uninstallButton.setVisible(status is not None and status.path is not None)
+        self.uninstallButton.setEnabled(True)
 
     @Slot(object, object)
     def progress(self, done, total):
@@ -102,14 +135,22 @@ class HnaSetupCard(QObject):
         else:
             self.card.setContent(tr("正在下载 HNAUnlocker 安装程序：{done:.1f} MB").format(done=done / 1048576))
 
+    def _refresh_views(self):
+        """Everything that depends on whether HNAUnlocker is installed: this card, the settings it greys
+        out while it's missing, and Home's label."""
+        self.refresh()
+        refresh_options = getattr(self.host, "refresh_unlocker_options", None)
+        if refresh_options is not None:
+            refresh_options()
+        home = getattr(self.host.window, "launcherInterface", None)
+        if home is not None:
+            home.refreshLaunchPanel()  # Home's "update available" note goes away (or stays, on failure).
+
     @Slot(object, str)
     def finished(self, result, error):
         self.task = None
         _installing[0] = False
-        self.refresh()
-        home = getattr(self.host.window, "launcherInterface", None)
-        if home is not None:
-            home.refreshLaunchPanel()  # Home's "update available" note goes away (or stays, on failure).
+        self._refresh_views()
         if error:
             InfoBar.error(tr("HNAUnlocker 安装失败"), error, orient=Qt.Orientation.Vertical, isClosable=True,
                           position=InfoBarPosition.TOP, duration=-1, parent=self.host.window)
@@ -130,15 +171,56 @@ class HnaSetupCard(QObject):
         box.cancelButton.setText(tr("取消"))
         return bool(box.exec())
 
+    @Slot(object, str)
+    def uninstalled(self, note, error):
+        self.task = None
+        _installing[0] = False
+        self._refresh_views()
+        if error:
+            InfoBar.error(tr("HNAUnlocker 卸载失败"), error, orient=Qt.Orientation.Vertical, isClosable=True,
+                          position=InfoBarPosition.TOP, duration=-1, parent=self.host.window)
+        else:
+            InfoBar.success(tr("HNAUnlocker 已卸载"), note or tr("重新安装后，之前的设置会恢复"),
+                            orient=Qt.Orientation.Vertical, isClosable=True, position=InfoBarPosition.TOP,
+                            duration=-1 if note else 5000, parent=self.host.window)
+
+    def confirm_uninstall(self):
+        box = MessageBox(
+            tr("卸载 HNAUnlocker"),
+            tr("将用 HNAUnlocker 自带的卸载程序把它从这台电脑上移除。\n\n"
+               "如果 HNAUnlocker 正在运行，会先让它还原游戏并退出，游戏继续运行。卸载后不再应用帧率上限、视场角和反虚化，"
+               "相关设置会变灰。助手里的这些设置会保留，重新安装后恢复原样。"),
+            self.host.window,
+        )
+        box.yesButton.setText(tr("卸载"))
+        box.cancelButton.setText(tr("取消"))
+        return bool(box.exec())
+
+    @Slot()
+    def uninstall(self):
+        if self.task is not None or installing() or not self.confirm_uninstall():
+            return
+        _installing[0] = True
+        self.task = _Uninstall()
+        self.task.signals.done.connect(self.uninstalled)
+        self.card.button.setEnabled(False)
+        self.uninstallButton.setEnabled(False)
+        self.card.setContent(tr("正在卸载 HNAUnlocker，请稍候"))
+        QThreadPool.globalInstance().start(self.task)
+
     @Slot()
     def start(self):
-        if self.task is not None or installing() or not self.confirm():
+        if self.task is not None or installing():
+            return
+        from app.tools import risk_consent
+        if not risk_consent.confirm("hnaunlocker", self.host.window) or not self.confirm():
             return
         _installing[0] = True
         self.task = _Install()
         self.task.signals.progress.connect(self.progress)
         self.task.signals.done.connect(self.finished)
         self.card.button.setEnabled(False)
+        self.uninstallButton.setEnabled(False)
         self.card.setContent(tr("正在准备安装 HNAUnlocker"))
         QThreadPool.globalInstance().start(self.task)
 

@@ -135,6 +135,7 @@ class CaptchaPage:
         self.token = secrets.token_urlsafe(18)
         self.html = page_html(challenge, language=language).encode("utf-8")
         self.result = None
+        self.outcome = ""      # After wait(): solved / error / unsolved / timeout / cancelled
         self._answered = threading.Event()
         page = self
 
@@ -178,13 +179,22 @@ class CaptchaPage:
         return f"http://127.0.0.1:{self.server.server_address[1]}/{self.token}/"
 
     def wait(self, *, cancelled=lambda: False, timeout=TIMEOUT, step=0.2, clock=time.monotonic):
-        """The solved result (a dict), or None if it failed, was cancelled or timed out. Closes the page."""
+        """The solved result (a dict), or None if it failed, was cancelled or timed out (`outcome` says
+        which). Closes the page."""
         deadline = clock() + timeout
         try:
             while not self._answered.wait(step):
-                if cancelled() or clock() > deadline:
+                if cancelled():
+                    self.outcome = "cancelled"
                     return None
-            return self.result if solved(self.challenge, self.result) else None
+                if clock() > deadline:
+                    self.outcome = "timeout"
+                    return None
+            if solved(self.challenge, self.result):
+                self.outcome = "solved"
+                return self.result
+            self.outcome = "error" if isinstance(self.result, dict) and self.result.get("error") else "unsolved"
+            return None
         finally:
             self.close()
 

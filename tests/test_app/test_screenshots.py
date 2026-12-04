@@ -49,3 +49,45 @@ def test_the_hotkey_only_captures_while_the_game_runs(qtbot, monkeypatch, tmp_pa
     service.capture()
     qtbot.waitUntil(lambda: service._job is None, timeout=3000)
     assert captured == [str(tmp_path)]
+
+
+def test_the_saved_notice_shows_the_picture_and_a_click_opens_the_gallery(qtbot, monkeypatch, tmp_path):
+    from PySide6.QtGui import QIcon
+    from PySide6.QtWidgets import QSystemTrayIcon
+
+    class Tray(QSystemTrayIcon):  # Never shown: it only records the notices.
+        def __init__(self):
+            super().__init__()
+            self.notices = []
+
+        def isVisible(self):
+            return True
+
+        def showMessage(self, title, text, icon, msecs):
+            self.notices.append((title, text, icon))
+
+    picture = tmp_path / "shot.png"
+    Image.new("RGB", (1920, 1080), "blue").save(picture)
+    monkeypatch.setattr(screenshots, "cfg", Config(screenshot_folder=str(tmp_path)))
+    monkeypatch.setattr(screenshots.screenshot, "capture", lambda target: (str(picture), ""))
+    window = QWidget()
+    qtbot.addWidget(window)
+    window.tray_icon = Tray()
+    service = screenshots.ScreenshotHotkey(window, SimpleNamespace(running=True))
+    opened = []
+    monkeypatch.setattr(service, "openGallery", lambda: opened.append(1))
+
+    service.capture()
+    qtbot.waitUntil(lambda: bool(window.tray_icon.notices), timeout=3000)
+    title, text, icon = window.tray_icon.notices[-1]
+    assert title == screenshots.tr("已保存截图") and "shot.png" in text
+    assert isinstance(icon, QIcon) and not icon.isNull()  # The picture itself.
+
+    window.tray_icon.messageClicked.emit()
+    qtbot.waitUntil(lambda: opened == [1], timeout=1000)
+
+    screenshots.show_tray_message(window.tray_icon, "Nanafey Assistant", "其他提示",
+                                  QSystemTrayIcon.MessageIcon.Information, 2000)
+    window.tray_icon.messageClicked.emit()  # Another feature's notice: not the gallery.
+    qtbot.wait(50)
+    assert opened == [1]

@@ -7,7 +7,7 @@ from module.hna import attach, process, unlocker
 
 
 def config(**values):
-    values = {"hnaunlocker_enable": True, "hnaunlocker_auto_attach": True, "game_path": "C:/G/NexusAnima.exe",
+    values = {"hnaunlocker_enable": True, "hnaunlocker_risk_accepted": True, "hnaunlocker_auto_attach": True, "game_path": "C:/G/NexusAnima.exe",
               **values}
     return SimpleNamespace(get_value=lambda key, default=None: values.get(key, default))
 
@@ -43,6 +43,7 @@ def test_auto_attach_only_once_per_game_and_never_after_hnaunlocker_handled_it(l
     assert not attach.should_auto_attach(config(), process.Scan(None, False))   # No game
     assert not attach.should_auto_attach(config(hnaunlocker_auto_attach=False), running)
     assert not attach.should_auto_attach(config(hnaunlocker_enable=False), running)
+    assert not attach.should_auto_attach(config(hnaunlocker_risk_accepted=False), running)  # Not confirmed yet.
     live.write_text(json.dumps({"format": 2, "app": "HNAUnlocker", "gamePid": 42, "final": True, "exitCode": 5}))
     assert not attach.should_auto_attach(config(), running)  # A session already worked on this game.
     assert attach.should_auto_attach(config(), process.Scan(43, False))
@@ -72,6 +73,7 @@ def test_attach_starts_hnaunlocker_attached_and_reads_the_outcome(live, monkeypa
 
     assert attach.attach(config(), 42, popen=popen, version_of=lambda path: (0, 4, 0)).outcome == "unsupported"
     assert attach.attach(config(hnaunlocker_enable=False), 42).outcome == "disabled"
+    assert attach.attach(config(hnaunlocker_risk_accepted=False), 42).outcome == "disabled"
     monkeypatch.setattr(unlocker, "resolve_path", lambda config: None)
     assert attach.attach(config(), 42).outcome == "not_installed"
 

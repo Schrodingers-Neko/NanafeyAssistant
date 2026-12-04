@@ -103,7 +103,7 @@ class LocalGameController(GameControllerBase):
         elif result.outcome == "unsupported":
             self.log_info("当前 HNAUnlocker 版本不支持附加到已打开的游戏（需要 0.5.0 或以上），本次不应用帧率等设置")
         elif result.outcome == "not_installed":
-            self.log_info("未安装 HNAUnlocker，本次不应用帧率、视场角和防淡出")
+            self.log_info("未安装 HNAUnlocker，本次不应用帧率、视场角和反虚化")
         elif result.outcome == "failed":
             self.log_warning(f"HNAUnlocker 未能附加到游戏：{result.text}；任务继续进行")
 
@@ -130,12 +130,16 @@ class LocalGameController(GameControllerBase):
     def _launch_with_unlocker(self) -> bool:
         """Start the game through HNAUnlocker when enabled and available. False means: start it directly."""
         self.unlocker_session = None
-        if not self._config.get_value("hnaunlocker_enable", True):
-            return False
         from module.hna import unlocker
+        if not unlocker.enabled(self._config):
+            return False
+        if not unlocker.active(self._config):
+            self.log_warning("还没有确认 HNAUnlocker 的使用风险，本次直接启动游戏（不应用帧率、视场角和反虚化）。"
+                             "在助手主页点击 HNAUnlocker 标签确认后即可使用")
+            return False
         path = unlocker.resolve_path(self._config)
         if path is None:
-            self.log_warning("未找到 HNAUnlocker，本次直接启动游戏（不应用帧率、视场角和防淡出）。可在“设置 → 游戏 → HNAUnlocker 程序”中安装")
+            self.log_warning("未找到 HNAUnlocker，本次直接启动游戏（不应用帧率、视场角和反虚化）。可在“设置 → 游戏 → HNAUnlocker 程序”中安装")
             return False
         if not unlocker.supports_command_line(path):
             version = ".".join(map(str, unlocker.file_version(path) or ()))
@@ -195,7 +199,7 @@ class LocalGameController(GameControllerBase):
                 self.log_error(f"无法交给已打开的 HNAUnlocker：{error}")
         if self.is_game_running():
             return
-        self.log_warning("改为直接启动游戏（不应用帧率、视场角和防淡出）")
+        self.log_warning("改为直接启动游戏（不应用帧率、视场角和反虚化）")
         self._start_directly()
 
     def report_unlocker_status(self, timeout=60.0, *, sleep=time.sleep, clock=time.monotonic) -> str | None:
@@ -224,7 +228,7 @@ class LocalGameController(GameControllerBase):
         if outcome == "applied":
             self.log_info(f"HNAUnlocker 已应用：{text}")
         elif outcome == "failed":
-            self.log_warning(f"HNAUnlocker 未能应用设置：{text}。游戏会继续运行，但不应用帧率、视场角和防淡出")
+            self.log_warning(f"HNAUnlocker 未能应用设置：{text}。游戏会继续运行，但不应用帧率、视场角和反虚化")
         else:
             self.log_info(f"HNAUnlocker 仍在等待游戏加载{('：' + text) if text else ''}，任务继续进行")
         return outcome

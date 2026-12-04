@@ -16,7 +16,7 @@ class RunPlan:
     time: str
     after: str
     open_at_login: bool
-    refresh_hour: int
+    region: str  # 国际服 region for the daily reset (module.game_day): "auto" or a region
 
 
 @dataclass(frozen=True)
@@ -85,11 +85,10 @@ class RunPlanner:
                     for row in rows)
         return RunInfo(self.autostart.is_supported(), show_refresh, count)
 
-    def _refresh_hour(self):
-        # 账号自己的刷新时间在账号页维护；向导与这里的全局写入读取同一层。
-        if getattr(self.config, "bound_account", None):
-            return self.config.shared_value("refresh_hour")
-        return self.config.get_value("refresh_hour", 4)
+    def _region(self):
+        # 全局设置；账号自己的服务器在账号页维护。
+        from module import game_day
+        return game_day.setting(self.config)
 
     def current(self):
         get = self.config.get_value
@@ -105,7 +104,7 @@ class RunPlanner:
             if row.get("enabled", True):
                 mode, after = "daily", row.get("post_action") or "None"
         return RunPlan(mode, time, after, bool(auto and gui and not login_task and get("autostart_minimize")),
-                       self._refresh_hour())
+                       self._region())
 
     def read(self):
         current = self.current()
@@ -129,10 +128,11 @@ class RunPlanner:
         get = self.config.get_value
         values = {}
         target = None  # None 表示保留系统开关。
-        if show_refresh and plan.refresh_hour != before.refresh_hour:
-            if type(plan.refresh_hour) is not int or not 0 <= plan.refresh_hour < 24:
-                raise ValueError(tr("游戏刷新时间应在 0 至 23 点之间。"))
-            values["refresh_hour"] = plan.refresh_hour
+        if show_refresh and plan.region != before.region:
+            from module import game_day
+            if plan.region not in (game_day.AUTO, *game_day.GLOBAL_REGIONS):
+                raise ValueError(tr("未知的国际服服务器。"))
+            values[game_day.SETTING] = plan.region
         switched = plan.mode != before.mode
         if plan.mode != "daily" and (switched or plan.after != before.after):
             values["after_finish"] = plan.after
@@ -147,7 +147,7 @@ class RunPlanner:
             if target:
                 values.update(autostart_gui_task="", autostart_open_gui=True, autostart_minimize=True)
         changes = {key: value for key, value in values.items()
-                   if (self._refresh_hour() if key == "refresh_hour" else get(key)) != value}
+                   if (self._region() if key == "game_region" else get(key)) != value}
         return changes, target
 
     def _schedule(self, plan, before):

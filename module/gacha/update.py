@@ -67,6 +67,6 @@ def update_records(store, mode="normal", progress=None):
             publish(plan, backup=False)
         return UpdateResult(True, uid, added, link=client.warplink)
     except (KeyError, TypeError, IndexError):
-        return UpdateResult(False, uid, {}, tr("游戏返回的抽卡记录不完整，请重新打开跃迁记录后重试。"))
+        return UpdateResult(False, uid, {}, tr("游戏返回的抽卡记录不完整，请重新打开游戏抽卡记录后重试。"))
     except Exception as exc:
         return UpdateResult(False, uid, {}, str(exc) or tr("请求出错"))

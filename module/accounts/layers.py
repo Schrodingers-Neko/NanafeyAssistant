@@ -23,8 +23,8 @@ _EXTRA = {
         "scheduled_run_enable window_x "
         "window_height disclaimer_accepted log_retention_days "
         "window_width scheduled_on_conflict game_title_name game_process_name "
-        "hnaunlocker_path launcher_title_name update_game_timeout update_via_launcher game_install_folder "
-        "daily_checkin_auto daily_checkin_in_run"
+        "hnaunlocker_risk_accepted launcher_title_name update_game_timeout update_via_launcher game_install_folder "
+        "daily_checkin_auto daily_checkin_in_run game_region"
     ),
 }
 for scope, names in _EXTRA.items():
@@ -136,6 +136,7 @@ class AccountLayer:
         self.select_client_at_launch = False
         self.renewed = False
         self.values = {}
+        self.region = "cn"  # Whose 4:00 starts this account's game day (module.game_day)
 
     def rebuild(self, shared):
         values = {k: self.state.get(k, v) for k, v in self.defaults.items()}
@@ -146,8 +147,11 @@ class AccountLayer:
                     values[key] = (
                         {**base, **value} if isinstance(base, dict) and isinstance(value, dict) else value
                     )
-        if self.row["refresh_hour"] is not None:
-            values["refresh_hour"] = self.row["refresh_hour"]
+        from module import game_day
+        try:
+            self.region = game_day.account_region(self.row, shared)
+        except Exception:  # Never stop binding the account over this; 4:00 Beijing time is the usual day.
+            self.region = "cn"
         if self.runtime:
             own = own_game_path(self.row, self.state)
             if own:

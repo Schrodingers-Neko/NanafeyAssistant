@@ -276,7 +276,9 @@ def test_status_entry_concurrent_and_second_launch(install, monkeypatch):
     for worker in workers:
         stdout, stderr = worker.communicate(timeout=60)
         assert worker.returncode == 0, stderr
-        assert Path(json.loads(stdout)["config_file"]) == expected_root / paths.CONFIG
+        status = json.loads(stdout)
+        # Both workers end on the new layout, even when one reads the record while the other replaces it.
+        assert Path(status["config_file"]) == expected_root / paths.CONFIG, status.get("migration")
     record = install / paths.USERDATA / migration.RECORD
     before = record.read_bytes() if automatic else None
     again = subprocess.run(command, cwd=install, env=env, capture_output=True, check=True, timeout=60)
@@ -287,6 +289,22 @@ def test_status_entry_concurrent_and_second_launch(install, monkeypatch):
     else:
         assert not (install / paths.USERDATA).exists()
         assert all((install / name).is_file() for name in ALL)
+
+
+def test_record_write_waits_for_a_reader(tmp_path, monkeypatch):
+    # Windows refuses to replace a file another process is reading; the writer waits instead of failing.
+    real, calls = os.replace, []
+
+    def busy_once(source, target):
+        calls.append(target)
+        if len(calls) == 1:
+            raise PermissionError(errno.EACCES, "Access is denied")
+        real(source, target)
+
+    monkeypatch.setattr(data_files.os, "replace", busy_once)
+    data_files.atomic_json(tmp_path / "record.json", {"phase": "ready"})
+    assert json.loads((tmp_path / "record.json").read_text(encoding="utf-8")) == {"phase": "ready"}
+    assert len(calls) == 2 and not list(tmp_path.glob("tmp*"))
 
 
 @pytest.mark.parametrize("platform", ["linux", "darwin"])

@@ -100,6 +100,8 @@ UI_ICONS = {
     "arrow-import": "arrow-import-24-regular",
     "arrow-export": "arrow-export-24-regular",
     "select-all-on": "select-all-on-24-regular",
+    # Filled: the outlined square reads as a checkbox at button size.
+    "stop": "stop-24-filled",
 }
 
 # 品牌 logo：本地图标名 -> (Iconify 集合, 图标名)

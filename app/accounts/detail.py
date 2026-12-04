@@ -5,7 +5,7 @@ from PySide6.QtCore import QEvent, QPoint, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QHBoxLayout, QToolTip, QVBoxLayout, QWidget
 from qfluentwidgets import (Action, BodyLabel, CaptionLabel, ComboBox, FluentIcon, IconWidget, PushButton, RoundMenu,
-                            ScrollArea, SegmentedWidget, SimpleCardWidget, StrongBodyLabel, TransparentToolButton)
+                            SegmentedWidget, SimpleCardWidget, StrongBodyLabel, TransparentToolButton)
 
 from app.overview.style import format_when
 from app.overview.widgets import ElidedLabel, LinkButton, Pill
@@ -97,7 +97,7 @@ class MiyousheChip(QWidget):
 
     def setLink(self, link, *, signed_in):
         if link is not None:
-            self.avatar.setAccount(0, link.nickname or "米", pixmap=link.photo)
+            self.avatar.setAccount(0, link.nickname or tr("因缘师"), pixmap=link.photo)
             self.avatar.show()
             text = tr("米游社 · {name}").format(name=link.nickname or tr("米游社用户"))
             if link.expired:
@@ -107,7 +107,7 @@ class MiyousheChip(QWidget):
         else:
             self.avatar.hide()
             self.label.setText(tr("未关联米游社") if signed_in else tr("未登录米游社"))
-            self.button.setText(tr("关联") if signed_in else tr("扫码登录"))
+            self.button.setText(tr("关联") if signed_in else tr("登录"))
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -185,7 +185,7 @@ class HeaderCard(SimpleCardWidget):
         switching：有其他账号可以切换（只有一个账号时不显示切换按钮）。"""
         self._active, self._rotate = active, info.rotate
         link = linked(info.uid, info.server)
-        self.avatar.setAccount(info.color, info.name, pixmap=link.photo if link else None, badge=link is not None)
+        self.avatar.setAccount(info.color, info.name, pixmap=link.photo if link else None)
         self.nameLabel.setFullText(info.name)
         parts = [server_text(info.server)]
         if link is not None and link.region_name:
@@ -199,12 +199,12 @@ class HeaderCard(SimpleCardWidget):
             self.switchButton.setIcon(FluentIcon.ACCEPT if current else FluentIcon.PEOPLE)
             self.switchButton.setText(tr("正在使用") if current else tr("切换到此账号"))
             self.switchButton.setEnabled(not current)
-            self.switchButton.setToolTip(tr("任务页和总览改为查看、编辑这个账号；游戏没在运行时，同时切换登录"))
+            self.switchButton.setToolTip(tr("任务页和总览将切换到此账号；若游戏未运行，同时切换游戏登录"))
         else:
             self.switchButton.setIcon(FluentIcon.ACCEPT if info.logged_in else FluentIcon.PEOPLE)
             self.switchButton.setText(tr("当前登录") if info.logged_in else tr("切换登录"))
             self.switchButton.setEnabled(not info.logged_in and info.login != "missing")
-            self.switchButton.setToolTip(tr("把这个账号的登录信息写回游戏，需要先退出游戏"))
+            self.switchButton.setToolTip(tr("将此账号的登录信息写入游戏，需先退出游戏"))
         self.switchButton.setVisible(active or switching)
         self.runButton.setVisible(active)
         self.runButton.setText(tr("只运行此账号"))
@@ -262,15 +262,15 @@ class LoginRows(QWidget):
     def setAccount(self, info, *, active, now=None):
         now = now or datetime.now()
         if info.login == "missing":
-            text = tr("切换到这个账号时需要。在游戏里登录这个账号，完全进入游戏后点「保存」。")
+            text = tr("切换账号时需要用到。请在游戏中登录此账号，进入游戏后点击「保存」。")
         elif info.login == "expired":
-            text = tr("登录已过期。在游戏里重新登录这个账号，完全进入游戏后点「重新保存」。")
+            text = tr("登录信息已过期。请在游戏中重新登录此账号，进入游戏后点击「重新保存」。")
         else:
             saved = format_when(info.saved_at, now) if info.saved_at else tr("时间未知")
-            text = tr("切换账号时写回游戏的登录信息 · 上次保存于{time}").format(time=saved)
+            text = tr("切换账号时写入游戏的登录信息 · 上次保存于 {time}").format(time=saved)
             if active:
                 text += tr("，运行结束后自动更新")
-        self.snapshotRow.setTexts(tr("保存的游戏登录"), text)
+        self.snapshotRow.setTexts(tr("游戏登录信息"), text)
         self.saveButton.setText(tr("保存") if info.login == "missing" else tr("重新保存"))
         self._saved = info.credentials == "saved"
         self.credentialsRow.setTexts(tr("登录过期时自动填写账号密码"),
@@ -310,10 +310,10 @@ class _ClickArea(QWidget):
 
 
 class MoreGroup(SimpleCardWidget):
-    """「更多设置」：游戏客户端和每日刷新时间，默认收起。"""
+    """「更多设置」：游戏客户端和每日刷新（国际服可选服务器），默认收起。"""
     pathClicked = Signal()
     pathCleared = Signal()
-    hourChanged = Signal(object)
+    regionChanged = Signal(object)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -350,11 +350,11 @@ class MoreGroup(SimpleCardWidget):
         self.clearPathButton.clicked.connect(self.pathCleared)
         self.pathButton = self.clientRow.addTrailing(PushButton(self))
         self.pathButton.clicked.connect(self.pathClicked)
-        self.hourRow = Row(self.body)
-        self.hourCombo = self.hourRow.addTrailing(ComboBox(self))
-        self.hourCombo.setMinimumWidth(150)
-        self.hourCombo.currentIndexChanged.connect(self._hourChanged)
-        for widget in (Divider(self.body), self.clientRow, Divider(self.body), self.hourRow):
+        self.regionRow = Row(self.body)
+        self.regionCombo = self.regionRow.addTrailing(ComboBox(self))
+        self.regionCombo.setMinimumWidth(150)
+        self.regionCombo.currentIndexChanged.connect(self._regionChanged)
+        for widget in (Divider(self.body), self.clientRow, Divider(self.body), self.regionRow):
             rows.addWidget(widget)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -368,41 +368,50 @@ class MoreGroup(SimpleCardWidget):
         self.body.setVisible(self.expanded)
         self.arrow.setIcon(FluentIcon.UP if expanded else FluentIcon.ARROW_DOWN)
 
-    def _hourChanged(self, index):
+    def _regionChanged(self, index):
         if index >= 0:
-            self.hourChanged.emit(self.hourCombo.itemData(index))
+            self.regionChanged.emit(self.regionCombo.itemData(index))
 
-    def setAccount(self, info, *, default_hour, switching=False, active=False):
+    def setAccount(self, info, *, detected_region=None, switching=False, active=False):
         self.titleLabel.setText(tr("更多设置"))
         self.loginDivider.setVisible(not switching)
         self.loginRows.setVisible(not switching)
         if not switching:
             self.loginRows.setAccount(info, active=active)
-        hour = default_hour if info.refresh_hour is None else info.refresh_hour
-        client = tr("单独的游戏客户端") if info.game_path else tr("默认游戏客户端")
-        summary = tr("{client} · 每日刷新时间 {hour}:00").format(client=client, hour=hour)
+        from module import game_day
+        reset = game_day.local_reset(info.reset_region).strftime("%H:%M")
+        client = tr("自定义游戏客户端") if info.game_path else tr("默认游戏客户端")
+        summary = tr("{client} · 每日 {time} 刷新").format(client=client, time=reset)
         if not switching:
-            summary = tr("保存的游戏登录") + " · " + summary
+            summary = tr("游戏登录信息") + " · " + summary
         self.summaryLabel.setText(summary)
         if info.status.kind == "need_path":
             self.setExpanded(True)  # This account can't run until its client is chosen.
         own = bool(info.game_path)
-        text = info.game_path if own else tr("使用「运行方式」里设置的游戏路径")
+        text = info.game_path if own else tr("使用「运行方式」中设置的游戏路径")
         if info.status.kind == "need_path":
-            text = tr("这个账号是{server}，和「运行方式」里的游戏客户端不同，需要单独选择。").format(server=server_text(info.server))
+            text = tr("此账号属于{server}，与「运行方式」中的游戏客户端不同，需要单独指定。").format(server=server_text(info.server))
         self.clientRow.setTexts(tr("游戏客户端"), text)
         self.clientRow.descriptionLabel.setToolTip(info.game_path if own else "")
         self.clearPathButton.setText(tr("恢复默认"))
         self.clearPathButton.setVisible(own)
         self.pathButton.setText(tr("选择…"))
-        self.hourRow.setTexts(tr("游戏每日刷新时间"), tr("其他服务器的刷新时间换算成本机时间后可能不同"))
-        self.hourCombo.blockSignals(True)
-        self.hourCombo.clear()
-        self.hourCombo.addItem(tr("跟随设置（{hour}:00）").format(hour=default_hour), userData=None)
-        for hour in range(24):
-            self.hourCombo.addItem(f"{hour}:00", userData=hour)
-        self.hourCombo.setCurrentIndex(0 if info.refresh_hour is None else info.refresh_hour + 1)
-        self.hourCombo.blockSignals(False)
+        # Every server resets at 4:00 of its own time; 国际服 has regions, read from the HoYoLAB role when
+        # this account has one there, else picked here (or in Settings for every account).
+        names = game_day.region_names()
+        text = game_day.describe(info.reset_region)
+        if info.server == "global" and info.region is None:
+            text += " · " + (tr("已按 HoYoLAB 角色识别") if detected_region else tr("跟随设置中的国际服服务器"))
+        self.regionRow.setTexts(tr("游戏每日刷新"), text)
+        self.regionCombo.setVisible(info.server == "global")
+        self.regionCombo.blockSignals(True)
+        self.regionCombo.clear()
+        self.regionCombo.addItem(tr("自动（{server}）").format(
+            server=names[detected_region or info.reset_region]) if info.region is None else tr("自动"), userData=None)
+        for region in game_day.GLOBAL_REGIONS:
+            self.regionCombo.addItem(names[region], userData=region)
+        self.regionCombo.setCurrentIndex(0 if info.region is None else max(0, self.regionCombo.findData(info.region)))
+        self.regionCombo.blockSignals(False)
 
 
 class DiffRow(QWidget):
@@ -439,7 +448,7 @@ class DiffRow(QWidget):
         self.titleLabel.setText(f"{diff.page_title} · {diff.title}" if diff.page_title else diff.title)
         self.valueLabel.setFullText(diff.value_text)
         self.sharedLabel.setFullText(tr("共享方案：{value}").format(value=diff.shared_text))
-        self.restoreButton.setText(tr("恢复共享"))
+        self.restoreButton.setText(tr("恢复为共享设置"))
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -488,7 +497,7 @@ class WeekStrip(QWidget):
             day = self._at(event.pos())
             if day is not None:
                 texts = {"success": tr("成功"), "partial": tr("部分完成"), "failed": tr("失败"),
-                         "stopped": tr("已停止"), "none": tr("没有完整运行")}
+                         "stopped": tr("已停止"), "none": tr("未完整运行")}
                 QToolTip.showText(event.globalPos(), f"{day.date:%m-%d} {texts.get(day.kind, '')}", self)
             return True
         return super().event(event)
@@ -549,12 +558,12 @@ class PlanGroup(Group):
             self.planChanged.emit(key)
 
     def setAccount(self, info, diffs):
-        self.weekRow.setTexts(tr("最近 7 天"), tr("点击某天查看当次运行"))
+        self.weekRow.setTexts(tr("最近 7 天"), tr("点击日期查看当天的运行记录"))
         self.strip.setDays(info.week)
         independent = info.plan == "independent"
         self.titleLabel.setText(tr("任务方案"))
-        self.modeRow.setTexts(tr("使用哪套任务设置"),
-                              tr("独立方案从共享方案复制而来，只记录与共享方案不同的地方；共享方案更新时，未改动的项目会一起更新"))
+        self.modeRow.setTexts(tr("使用的任务设置"),
+                              tr("独立方案基于共享方案，只保存与共享方案不同的设置；共享方案更新时，未单独修改的项目会同步更新"))
         self._syncing = True
         self.segment.items["shared"].setText(tr("共享方案"))
         self.segment.items["independent"].setText(tr("独立方案"))
@@ -573,9 +582,9 @@ class PlanGroup(Group):
         for row, diff in zip(self.diffRows, shown):
             row.setDiff(diff)
         if not independent and diffs:
-            text = tr("这个账号有 {count} 项独立设置，切回独立方案后会恢复。").format(count=len(diffs))
+            text = tr("此账号有 {count} 项独立设置，切回独立方案后将恢复。").format(count=len(diffs))
         elif independent and not shown:
-            text = tr("还没有和共享方案不同的设置。在任务页修改的内容只对这个账号生效。")
+            text = tr("暂无与共享方案不同的设置。在任务页修改的内容仅对此账号生效。")
         else:
             text = ""
         self.emptyLabel.setText(text)
@@ -583,16 +592,12 @@ class PlanGroup(Group):
         self.editButton.setText(tr("编辑此账号的任务") + " ›")
 
 
-class AccountDetail(ScrollArea):
+class AccountDetail(QWidget):
+    """The selected game account. It doesn't scroll by itself: the Accounts page scrolls as a whole."""
+
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWidgetResizable(True)
-        self.enableTransparentBackground()
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.view = QWidget()
-        self.view.setObjectName("view")
-        self.setWidget(self.view)
-        self.view.setStyleSheet("#view{background: transparent}")
+        self.view = self
         self.header = HeaderCard(self.view)
         self.problem = NoticeStrip(self.view, kind="error")
         self.problem.hide()
@@ -600,13 +605,14 @@ class AccountDetail(ScrollArea):
         self.plan = PlanGroup(self.view)
         self.more = MoreGroup(self.view)
         layout = QVBoxLayout(self.view)
-        layout.setContentsMargins(0, 0, 12, 24)
+        layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(14)
         for widget in (self.header, self.problem, self.login, self.plan, self.more):
             layout.addWidget(widget)
         layout.addStretch(1)
 
-    def setAccount(self, info, *, active, current, busy, diffs, default_hour, signed_in=False, switching=None):
+    def setAccount(self, info, *, active, current, busy, diffs, detected_region=None, signed_in=False,
+                   switching=None):
         """switching: there's more than one account to switch between (or rotation is on), so the saved
         game login gets its own 切换账号 card; otherwise it waits in 更多设置."""
         switching = active if switching is None else switching
@@ -619,7 +625,7 @@ class AccountDetail(ScrollArea):
         self.login.setVisible(switching)
         if switching:
             self.login.setAccount(info, active=active)
-        self.more.setAccount(info, default_hour=default_hour, switching=switching, active=active)
+        self.more.setAccount(info, detected_region=detected_region, switching=switching, active=active)
         self.plan.setVisible(active)
         if active:
             self.plan.setAccount(info, diffs)

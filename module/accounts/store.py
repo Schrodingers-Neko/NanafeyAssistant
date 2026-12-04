@@ -60,7 +60,11 @@ def xor_decrypt_from_base64(text):
     return _legacy_xor(base64.b64decode(text, validate=True)).decode("utf-8")
 
 
+REGIONS = ("america", "europe", "asia", "twhkmo")  # 国际服 regions (module.game_day); None follows the role
+
+
 def _account(uid, **values):
+    values.pop("refresh_hour", None)  # Replaced by the server's own 4:00 (module.game_day).
     return dict(
         {
             "uid": uid,
@@ -69,7 +73,7 @@ def _account(uid, **values):
             "rotate": True,
             "plan": "shared",
             "game_path": "",
-            "refresh_hour": None,
+            "region": None,
             "auto_login": False,
         },
         **values,
@@ -96,7 +100,7 @@ def _valid_index(data):
 
 
 def _valid_fields(item):
-    hour = item.get("refresh_hour")
+    hour = item.get("refresh_hour")  # Old rows still have it: tolerated, dropped on load.
     return (
         isinstance(item.get("name", ""), str)
         and isinstance(item.get("game_path", ""), str)
@@ -105,6 +109,7 @@ def _valid_fields(item):
         and type(item.get("rotate", True)) is bool
         and type(item.get("auto_login", False)) is bool
         and (hour is None or type(hour) is int and 0 <= hour <= 23)
+        and item.get("region") in (None, *REGIONS)
         and isinstance(item.get("passport", ""), str) and _PASSPORT_LINK.fullmatch(item.get("passport", "")) is not None
     )
 
@@ -316,10 +321,12 @@ class AccountStore:
 
     def update(self, uid, **fields):
         uid = uid_string(uid)
-        if fields.keys() - {"name", "rotate", "plan", "game_path", "refresh_hour", "auto_login", "server", "passport"}:
+        if fields.keys() - {"name", "rotate", "plan", "game_path", "region", "auto_login", "server", "passport"}:
             raise ValueError("未知的账号设置")
         if "name" in fields and not fields["name"].strip():
             raise ValueError("账户名不能为空")
+        if "region" in fields and fields["region"] not in (None, *REGIONS):
+            raise ValueError("未知的国际服服务器")
 
         def change(data):
             row = next((a for a in data["accounts"] if a["uid"] == uid), None)

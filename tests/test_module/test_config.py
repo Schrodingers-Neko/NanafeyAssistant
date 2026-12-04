@@ -624,7 +624,7 @@ class TestPowerLoopMigration:
         monkeypatch.delenv("NANAFEY_CONFIG_READONLY", raising=False)
         root = Path(__file__).resolve().parents[2]
         path = tmp_path / "config.yaml"
-        text = f"loop_mode: {mode}\npower_limit: 160\nrefresh_hour: 5\nafter_finish: Loop\n"
+        text = f"loop_mode: {mode}\npower_limit: 160\nrefresh_hour: 5\ngame_region: europe\nafter_finish: Loop\n"
         text += "scheduled_tasks: []\n"
         if scheduled_time is not None:
             text += f"scheduled_time: '{scheduled_time}'\n"
@@ -637,10 +637,11 @@ class TestPowerLoopMigration:
         assert config.scheduled_time == (scheduled_time or "4:00")
         assert config.after_finish == "Loop"
         assert config.scheduled_tasks == []
-        assert config.refresh_hour == 5
+        assert config.game_region == "europe"
         saved = config.yaml.load(path.read_text(encoding="utf-8"))
         assert saved == config.config
         assert "power_limit" not in saved
+        assert "refresh_hour" not in saved  # Worked out from the server now (module.game_day).
         original = path.read_bytes()
         with patch("module.config.config._diag") as diag:
             config._load_config()

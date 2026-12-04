@@ -23,6 +23,7 @@ from utils.singleton import SingletonMeta
 _DIAG_FILE = paths.config_diag_path()
 _DIAG_FILE_MAX_BYTES = 5 * 1024 * 1024
 _DIAG_FILE_LOCK = threading.Lock()
+REFRESH_HOUR = "refresh_hour"  # Worked out from the game server (module.game_day), not stored.
 
 
 def _diag_rotated_path():
@@ -576,6 +577,8 @@ class Config(metaclass=SingletonMeta):
         has_override, override_value = _get_env_override(key)
         if has_override:
             return override_value
+        if key == REFRESH_HOUR:
+            return self._refresh_hour()
         layer = self._account_layer
         value = layer.values[key] if layer and key in layer.values else self.config.get(key, default)
         # 如果是可变对象（如列表、字典等），返回拷贝
@@ -780,8 +783,32 @@ class Config(metaclass=SingletonMeta):
         """保存当前时间戳到指定的配置项"""
         self.set_value(key, time.time())
 
+    def _refresh_hour(self):
+        """The local hour the game day starts at: 4:00 on the bound account's server, else on the game
+        server setting's (module.game_day). Not a setting any more; worked out again every few seconds,
+        since this PC's clock may change (daylight saving) and the server setting may too."""
+        from module import game_day
+        layer = self._account_layer
+        key = (layer.uid if layer else None, getattr(layer, "region", None),
+               self.config.get("game_server"), self.config.get(game_day.SETTING), self.config.get("game_path"))
+        cached = getattr(self, "_hour_cache", None)
+        now = time.monotonic()
+        if cached and cached[0] == key and now < cached[1]:
+            return cached[2]
+        try:
+            region = layer.region if layer and getattr(layer, "region", None) else game_day.config_region(self)
+            hour = game_day.local_hour(region)
+        except Exception as error:
+            from module.logger import log
+            log.warning(f"计算游戏每日刷新时间失败：{error}")
+            hour = game_day.RESET_HOUR
+        self._hour_cache = (key, now + 10, hour)
+        return hour
+
     def __getattr__(self, attr):
         """允许通过属性访问配置项的值，环境变量优先"""
+        if attr == REFRESH_HOUR:
+            return self._refresh_hour()
         if attr in self.config:
             return self.get_value(attr)
         raise AttributeError(f"'{type(self).__name__}' 对象没有属性 '{attr}'")

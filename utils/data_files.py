@@ -20,6 +20,19 @@ def stamp():
     return datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 
 
+def replace(source, target, timeout=2.0):
+    """os.replace that waits out a reader: Windows refuses to replace a file another process has open."""
+    end = time.monotonic() + timeout
+    while True:
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            if os.name != "nt" or time.monotonic() >= end:
+                raise
+            time.sleep(0.05)
+
+
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
@@ -29,7 +42,7 @@ def atomic_json(path, value):
             json.dump(value, stream, indent=2, ensure_ascii=False)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(tmp, path)
+        replace(tmp, path)
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -138,7 +151,7 @@ def write_zip(destination, items, *, kind=BACKUP_FORMAT):
             for name, file in members_of(items):
                 archive.write(file, name)
         verify_zip(tmp, items)
-        os.replace(tmp, destination)
+        replace(tmp, destination)
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -168,7 +181,7 @@ def install_stream(target, stream):
             tmp.unlink(missing_ok=True)
             raise
     try:
-        os.replace(tmp, target)
+        replace(tmp, target)
     finally:
         tmp.unlink(missing_ok=True)
 

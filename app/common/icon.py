@@ -84,6 +84,7 @@ class UiIcon(FluentIconBase, Enum):
     IMPORT = "arrow-import"
     EXPORT = "arrow-export"
     SELECT_ALL = "select-all-on"
+    STOP = "stop"
 
     def path(self, theme=Theme.AUTO):
         return f"./assets/app/images/icons/ui/{self.value}_{getIconColor(theme)}.svg"

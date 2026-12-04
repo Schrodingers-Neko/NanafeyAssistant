@@ -73,7 +73,7 @@ class UnlockerLiveApplier(QObject):
 
     @Slot(object)
     def changed(self, keys):
-        if keys & unlocker.LIVE_KEYS and cfg.get_value("hnaunlocker_enable", True):
+        if keys & unlocker.LIVE_KEYS and unlocker.active(cfg):
             self.timer.start()  # Restarted by every edit: only the last value is sent.
 
     def apply(self):
@@ -181,7 +181,7 @@ class UnlockerWatcher(QObject):
         else:
             log.warning(f"HNAUnlocker 已停止，游戏仍在运行：{reason}（退出码 {status.get('exitCode')}）")
             title = tr("HNAUnlocker 已停止，游戏仍在运行")
-            note = tr("帧率上限、视场角和防淡出在重新通过助手启动游戏之前不再生效")
+            note = tr("帧率上限、视场角和反虚化在重新通过助手启动游戏之前不再生效")
         InfoBar.warning(title, tr("原因：{reason}").format(reason=reason) + "\n" + note,
                         orient=Qt.Orientation.Vertical, isClosable=True, duration=-1,
                         position=InfoBarPosition.TOP, parent=self.window)

@@ -98,6 +98,30 @@ def test_an_expired_code_is_replaced_then_the_user_is_asked(qtbot, passports, pa
     dialog.reject()
 
 
+def test_a_hidden_qr_page_makes_no_new_code(qtbot, passports, parent, monkeypatch):
+    """A status check under way when the user switches to SMS answers 'expired': no new code, no polling."""
+    monkeypatch.setattr(passport_dialog, "POLL_MS", 20)
+    server = Server({client.APP_QR_CREATE: ok({"url": "https://user.mihoyo.com/qr?ticket=t1", "ticket": "t1"}),
+                     client.APP_QR_QUERY: {"retcode": -3501, "message": "expired"}})
+    page = passport_dialog.QrPage(PassportModel(store=passports, send=server), parent, send=server)
+    page.start()
+    qtbot.waitUntil(lambda: page.qr is not None and not page.polling, timeout=3000)
+    page.timer.stop()
+    created = server.asked.count(client.APP_QR_CREATE)
+    refreshes = page.refreshes
+    page._poll()  # A check under way…
+    page.stop()   # …when the user switches tabs (its answer arrives only after this).
+    qtbot.waitUntil(lambda: not page.polling, timeout=3000)
+    qtbot.wait(100)
+    assert server.asked.count(client.APP_QR_CREATE) == created and page.qr is None
+    assert not page.timer.isActive() and page.refreshes == refreshes
+    page.start()  # Back on the tab: a fresh code.
+    qtbot.waitUntil(lambda: server.asked.count(client.APP_QR_CREATE) == created + 1, timeout=3000)
+    qtbot.waitUntil(lambda: page.qr is not None and not page.creating, timeout=3000)  # Its answer is in: none
+    page.stop()                                                                    # arrives after the test
+    qtbot.waitUntil(lambda: not page.polling, timeout=3000)
+
+
 def test_a_failed_qr_request_says_so_and_offers_a_retry(qtbot, passports, parent):
     server = Server({client.APP_QR_CREATE: {"retcode": -1, "message": "系统繁忙"}})
     dialog = PassportSignInDialog(PassportModel(store=passports, send=server), parent, send=server)
@@ -146,7 +170,7 @@ def test_a_sign_in_miyoushe_no_longer_accepts_is_marked_expired(qtbot, passports
     asked = []
     card.signInAgainClicked.connect(asked.append)
     row.signInButton.click()
-    assert asked == ["cn"]
+    qtbot.waitUntil(lambda: asked == ["cn"], timeout=2000)  # Delivered after the click returns
     model._refreshStale()  # An expired sign-in isn't tried again (and not announced again).
     assert not model.busy and len(signed_out) == 1
 
@@ -202,7 +226,7 @@ def test_the_miyoushe_avatar_frame_is_loaded_and_drawn_around_the_photo(qtbot, p
     passport = model.passports()[0]
     assert model.pendant(passport) is not None and model.avatar(passport) is None  # The photo isn't cached.
     card = PassportCard(model, parent)
-    assert card.rows[0].avatar.width() == 40  # Room for the frame around the 30 px photo.
+    assert card.rows[0].avatar.width() == 52  # Room for the frame around the 40 px photo.
 
     photo = QPixmap(8, 8)
     photo.fill(QColor("red"))
@@ -249,7 +273,7 @@ def test_a_network_failure_is_retried_once_before_the_user_is_told(qtbot, passpo
     told = []
     model.failed.connect(told.append)
     model.refresh("cn_10001")
-    assert "正在读取米游社资料" in card.rows[0].lineLabel.text()
+    assert "正在加载米游社资料" in card.rows[0].lineLabel.text()
     qtbot.waitUntil(lambda: bool(model.passports()[0].nickname), timeout=5000)
     assert calls.count(client.USER_FULL_INFO) == 2 and told == [] and not model.busy
 
@@ -269,7 +293,7 @@ def test_a_network_failure_twice_is_reported_and_left_to_retry(qtbot, passports,
         model.refresh("cn_10001")
     assert "网络错误" in failed.args[0] and not model.busy
     assert card.rows[0].nameLabel.text() == "米游社用户"
-    assert "资料没有读取成功" in card.rows[0].lineLabel.text() and card.rows[0].refreshButton.isEnabled()
+    assert "资料加载失败" in card.rows[0].lineLabel.text() and card.rows[0].refreshButton.isEnabled()
     assert model.passports()[0].status == "ok"  # A network problem isn't a sign-out.
 
 
@@ -336,6 +360,7 @@ def test_signing_in_with_a_texted_code(qtbot, passports, parent):
     qtbot.waitUntil(lambda: not model.busy, timeout=5000)  # The profile load rewrites the saved tokens.
     saved = passports.tokens("cn_10001")
     assert (saved.stuid, saved.mid, saved.stoken) == ("10001", "mid1", "v2_stoken")
+    assert dialog.qrPage.done_ and not dialog.qrPage.timer.isActive()  # Closing on success stops the QR too.
 
 
 def test_a_captcha_before_the_text_goes_through_the_browser_page(qtbot, passports, parent):
@@ -364,6 +389,55 @@ def test_a_captcha_before_the_text_goes_through_the_browser_page(qtbot, passport
     qtbot.waitUntil(lambda: page.action_type == "login", timeout=6000)
     assert sent_headers[0] == "" and sent_headers[1].startswith("s1;")  # Sent again with the solved captcha.
     dialog.reject()
+
+
+def test_a_server_that_keeps_asking_for_captchas_is_stopped(qtbot, passports, parent):
+    """Solved captchas the server answers with another captcha: give up after MAX_CAPTCHAS, say why."""
+    import json
+    import threading
+    import urllib.request
+    aigis = json.dumps({"session_id": "s1", "data": json.dumps({"gt": "g", "challenge": "c", "success": 1})})
+    calls = []
+
+    def send(method, url, headers, params=None, body=None):
+        calls.append(headers.get("x-rpc-aigis"))
+        return 200, {"retcode": -3101, "message": "需要验证"}, {}, {"x-rpc-aigis": aigis}
+
+    opened = []
+
+    def solve(url):
+        opened.append(url)
+        body = json.dumps({"geetest_challenge": "c", "geetest_validate": "v", "geetest_seccode": "v|jordan"}).encode()
+        threading.Timer(0.1, lambda: urllib.request.urlopen(
+            urllib.request.Request(url + "result", body, {"Content-Type": "application/json"}), timeout=5)).start()
+
+    dialog = PassportSignInDialog(PassportModel(store=passports, send=send), parent, send=send, method="sms",
+                                  open_url=solve)
+    page = dialog.smsPage
+    page.phoneEdit.setText("13800000000")
+    page.sendCode()
+    qtbot.waitUntil(lambda: not page.busy, timeout=15000)
+    assert len(opened) == passport_dialog.MAX_CAPTCHAS and len(calls) == passport_dialog.MAX_CAPTCHAS + 1
+    assert "仍要求验证" in page.statusLabel.text()
+    page.sendCode()  # A new press starts the count again.
+    qtbot.waitUntil(lambda: len(opened) == passport_dialog.MAX_CAPTCHAS + 1, timeout=5000)
+    dialog.reject()
+    from app.common import background
+    qtbot.waitUntil(lambda: background.pending() == 0, timeout=5000)  # Nothing answers after the test
+
+
+def test_a_captcha_that_fails_in_the_browser_says_what_happened(qtbot):
+    import json
+    import urllib.request
+    opened = []
+    flow = passport_dialog.CaptchaFlow(open_url=opened.append)
+    answers = []
+    flow.finished.connect(answers.append)
+    flow.start(json.dumps({"session_id": "s1", "data": {"gt": "g", "challenge": "c", "success": 1}}))
+    urllib.request.urlopen(urllib.request.Request(opened[0] + "result", b'{"error": 1}',
+                                                  {"Content-Type": "application/json"}), timeout=5)
+    qtbot.waitUntil(lambda: bool(answers), timeout=5000)
+    assert answers[0] is None and "极验" in flow.failure_text()
 
 
 def test_signing_in_to_hoyolab_with_an_email_check(qtbot, passports, parent):

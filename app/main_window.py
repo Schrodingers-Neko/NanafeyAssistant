@@ -774,8 +774,9 @@ class MainWindow(FluentWindow):
         tray = getattr(self, "tray_icon", None)
         if isinstance(tray, QSystemTrayIcon) and tray.isVisible():
             name = getattr(passport, "nickname", "") or ("HoYoLAB" if getattr(passport, "server", "") == "global" else tr("米游社"))
-            tray.showMessage(tr("登录已失效"), tr("「{name}」的登录已失效，请打开账号页重新登录").format(name=name),
-                             QSystemTrayIcon.MessageIcon.Warning, 8000)
+            from .content.screenshots import show_tray_message
+            show_tray_message(tray, tr("登录已失效"), tr("「{name}」的登录已失效，请打开账号页重新登录").format(name=name),
+                              QSystemTrayIcon.MessageIcon.Warning, 8000)
 
     def _accountLink(self, uid, server):
         """What a game account's Miyoushe link adds (avatar, nickname, level), honouring its link setting."""
@@ -795,18 +796,18 @@ class MainWindow(FluentWindow):
     def _refreshAccountNavigation(self):
         color, name, line, kind = self.accountModel.card()
         account = self.accountModel.shown()
-        badge = False
         if account is not None:
             link = self._accountLink(account.uid, account.server)
-            pixmap, badge = (link.photo, True) if link is not None else (None, False)
+            pixmap = link.photo if link is not None else None
         else:
             # No game account saved yet: show who's signed in to Miyoushe instead of the placeholder.
             passport = self.passportModel.primary()
             pixmap = self.passportModel.avatar(passport)
-            badge = passport is not None
             if passport is not None and passport.nickname:
                 name = passport.nickname
-        self.accountNavCard.setAccount(color, name, line, kind, pixmap, badge)
+        # The daily check-in can't run or didn't finish: a mark on the avatar, explained in the switcher.
+        alert, alert_text = self.passportModel.attention() or ("", "")
+        self.accountNavCard.setAccount(color, name, line, kind, pixmap, alert, alert_text)
 
     def _accountBindingChanged(self):
         self.taskInterface.rebuild(account_changed=True)
@@ -1290,12 +1291,9 @@ class MainWindow(FluentWindow):
                 # 最小化到托盘
                 e.ignore()
                 self.hide()
-                self.tray_icon.showMessage(
-                    'Nanafey Assistant',
-                    tr('程序已最小化到托盘'),
-                    QSystemTrayIcon.Information,
-                    2000
-                )
+                from .content.screenshots import show_tray_message
+                show_tray_message(self.tray_icon, 'Nanafey Assistant', tr('程序已最小化到托盘'),
+                                  QSystemTrayIcon.Information, 2000)
                 # 若用户选择记住，则刷新设置界面以同步显示
                 try:
                     if dialog.rememberCheckBox.isChecked():
@@ -1319,12 +1317,9 @@ class MainWindow(FluentWindow):
             # 默认行为：最小化到托盘
             e.ignore()
             self.hide()
-            self.tray_icon.showMessage(
-                'Nanafey Assistant',
-                tr('程序已最小化到托盘'),
-                QSystemTrayIcon.Information,
-                2000
-            )
+            from .content.screenshots import show_tray_message
+            show_tray_message(self.tray_icon, 'Nanafey Assistant', tr('程序已最小化到托盘'),
+                              QSystemTrayIcon.Information, 2000)
 
     def updateHomeVideo(self):
         """Play the optional video background only while it can be seen."""
@@ -1384,6 +1379,11 @@ class MainWindow(FluentWindow):
         updater = getattr(self, 'unlockerUpdater', None)
         if updater is not None and updater.busy and cfg.get_value("hnaunlocker_enable", True):
             InfoBar.warning(title=tr('启动失败'), content=tr('正在更新 HNAUnlocker，完成后再启动游戏'),
+                            orient=Qt.Horizontal, position=InfoBarPosition.TOP, duration=5000, parent=self)
+            return
+        from .content.hna_setup import installing
+        if installing() and cfg.get_value("hnaunlocker_enable", True):
+            InfoBar.warning(title=tr('启动失败'), content=tr('正在安装或卸载 HNAUnlocker，完成后再启动游戏'),
                             orient=Qt.Horizontal, position=InfoBarPosition.TOP, duration=5000, parent=self)
             return
         files = getattr(self, 'gameFiles', None)

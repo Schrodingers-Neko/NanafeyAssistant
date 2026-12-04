@@ -515,7 +515,7 @@ def check_for_update(
     Args:
         source: "GitHub" 或 "MirrorChyan"
         cdk: Mirror酱 CDK 密钥
-        prerelease: 是否检测公测版
+        prerelease: 是否检测预览版（GitHub 预发布版，包括 alpha / beta）
         full: 是否优先下载完整包
         mirrorchyan_fallback: Mirror酱 失败时是否回退到 GitHub（默认 True）
 

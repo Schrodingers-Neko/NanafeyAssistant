@@ -4,7 +4,9 @@
 the tray know about a game that was opened before Nanafey or by the official launcher. It also tracks a
 launch from the window (with cancel), ends the game on request, and applies HNAUnlocker to a game that
 runs without it: automatically once per game process (setting `hnaunlocker_auto_attach`), or from
-Home's button. Slow work (attaching, ending, cancelling) runs on the thread pool.
+Home's button. `hnaunlocker_enable` is HNAUnlocker's master switch: turning it off (in Settings or with
+Home's stop button) asks a running HNAUnlocker to restore the game and exit. Slow work (attaching,
+ending, cancelling, stopping) runs on the thread pool.
 """
 import time
 
@@ -15,10 +17,12 @@ from app.common import background
 from module.config import cfg
 from module.hna import attach as hna_attach
 from module.hna import process as game_process
+from module.hna import unlocker
 from module.localization import tr
 from module.logger import log
 
 POLL_MS = 3000
+ENABLE_KEY = "hnaunlocker_enable"
 
 
 def _logged(work):
@@ -43,6 +47,7 @@ class GameMonitor(QObject):
         self.controller = None        # The controller of the launch in progress (for cancel)
         self.attaching = False
         self.ending = False
+        self.stopping = False         # Asking HNAUnlocker to restore the game and exit
         self.attempted = set()        # Game PIDs automatic attaching already tried
         self.companions = []          # Programs started with the game (module.hna.companions.Started)
         self.timer = QTimer(self)
@@ -50,6 +55,8 @@ class GameMonitor(QObject):
         self.timer.timeout.connect(self.poll)
         self.timer.start()
         QTimer.singleShot(0, self.poll)
+        from .settings_state import config_events
+        config_events().changed.connect(self._config_changed)
 
     # State -----------------------------------------------------------------------------------------
 
@@ -61,10 +68,34 @@ class GameMonitor(QObject):
     def unlocker_running(self):
         return self.scan.unlocker
 
+    def unlocker_enabled(self):
+        """HNAUnlocker's master switch (Settings → 启用 HNAUnlocker)."""
+        return bool(cfg.get_value(ENABLE_KEY, True))
+
     def unlocker_missing(self):
         """The game runs without HNAUnlocker although HNAUnlocker is turned on."""
-        return (self.running and not self.scan.unlocker and not self.launching
-                and bool(cfg.get_value("hnaunlocker_enable", True)))
+        return self.running and not self.scan.unlocker and not self.launching and self.unlocker_enabled()
+
+    def unlocker_unconfirmed(self):
+        """HNAUnlocker is on and installed, but its risks aren't confirmed: Home asks before using it."""
+        try:
+            return unlocker.unconfirmed(cfg)
+        except Exception as error:
+            log.warning(f"查找 HNAUnlocker 失败：{error}")
+            return False
+
+    def can_stop_unlocker(self):
+        """Home offers the stop button: the game runs with HNAUnlocker and nothing else is in progress."""
+        return (self.running and self.scan.unlocker and not self.launching and not self.attaching
+                and not self.ending and not self.stopping)
+
+    @Slot(object)
+    def _config_changed(self, keys):
+        if ENABLE_KEY not in keys:
+            return
+        if not self.unlocker_enabled():
+            self.stop_unlocker()  # Off means off: restore a game HNAUnlocker is attached to.
+        self.changed.emit()
 
     @Slot()
     def poll(self):
@@ -87,7 +118,7 @@ class GameMonitor(QObject):
                 log.warning("游戏没有在启动超时时间内出现")
                 InfoBar.warning(tr("游戏没有出现"), tr("在启动超时时间内没有发现游戏进程，可以再试一次"),
                                 duration=6000, position=InfoBarPosition.TOP, parent=self.window)
-        if not self.launching and not self.attaching and hna_attach.should_auto_attach(
+        if not self.launching and not self.attaching and not _unlocker_busy() and hna_attach.should_auto_attach(
                 cfg, scan, attempted=self.attempted):
             self.attach(automatic=True)
         if changed:
@@ -176,10 +207,79 @@ class GameMonitor(QObject):
             self.changed.emit()
         self._run(game_process.close_game, done)
 
+    # Stop HNAUnlocker -------------------------------------------------------------------------------
+
+    def stop_unlocker(self):
+        """Turn HNAUnlocker off and ask the running one to restore the game and exit (`--stop`).
+
+        The game keeps running. Home's stop button and switching 启用 HNAUnlocker off both end here. The
+        game process is left alone afterwards: turning HNAUnlocker back on offers to apply it, but doesn't
+        attach automatically.
+        """
+        if not self.can_stop_unlocker():
+            return
+        self.attempted.add(self.scan.game_pid)
+        self.stopping = True  # Before the switch changes: its change event comes straight back here.
+        if self.unlocker_enabled():
+            cfg.set_value(ENABLE_KEY, False)
+        self.changed.emit()
+
+        def work():
+            from module.hna import unlocker
+            if not hna_attach.ENABLED:  # Tests: never reach a real HNAUnlocker or game.
+                return "disabled", None
+            path = unlocker.resolve_path(cfg)
+            if path is None:
+                return "not_installed", None
+            return unlocker.stop_session(path)
+
+        def done(result):
+            self.stopping = False
+            watcher = getattr(self.window, "unlockerWatcher", None)
+            if watcher is not None:
+                watcher.skip_current()  # The user asked for this stop; it isn't an unexpected one.
+            self._report_stop(result)
+            self.poll()
+            self.changed.emit()
+        self._run(work, done)
+
+    def _report_stop(self, result):
+        status, code = result if isinstance(result, tuple) else ("failed", None)
+        if status == "stopped":
+            log.info("已停止 HNAUnlocker 并还原游戏，游戏继续运行")
+            InfoBar.success(tr("已停止 HNAUnlocker"), tr("帧率上限、视场角和反虚化已还原，游戏继续运行"),
+                            duration=4000, position=InfoBarPosition.TOP, parent=self.window)
+        elif status in ("not_running", "disabled"):
+            log.info(f"停止 HNAUnlocker：没有可停止的会话（{status}）")
+        elif status == "restore_failed":
+            log.warning("HNAUnlocker 已停止，但没能完全还原游戏（退出码 5）")
+            InfoBar.warning(tr("HNAUnlocker 已停止，但没能完全还原游戏"),
+                            tr("游戏中可能还留有部分修改，重新启动游戏即可恢复原状"),
+                            orient=Qt.Orientation.Vertical, isClosable=True, duration=-1,
+                            position=InfoBarPosition.TOP, parent=self.window)
+        else:
+            if status == "unsupported":
+                reason = tr("当前 HNAUnlocker 版本不支持停止，请在「设置 → 游戏与启动」中更新")
+            elif status == "not_installed":
+                reason = tr("找不到 HNAUnlocker 程序")
+            elif status == "timeout":
+                reason = tr("HNAUnlocker 没有回应")
+            elif status == "unreachable":
+                reason = tr("无法联系 HNAUnlocker")
+            elif code is not None:
+                from module.hna import unlocker
+                reason = tr("{reason}（退出码 {code}）").format(reason=tr(unlocker.exit_reason(code)), code=code)
+            else:
+                reason = tr("未知")
+            log.warning(f"停止 HNAUnlocker 失败：{status} {code}")
+            InfoBar.warning(tr("没能停止 HNAUnlocker"), tr("原因：{reason}").format(reason=reason),
+                            orient=Qt.Orientation.Vertical, isClosable=True, duration=8000,
+                            position=InfoBarPosition.TOP, parent=self.window)
+
     # Attach ----------------------------------------------------------------------------------------
 
     def attach(self, automatic=False):
-        if self.attaching or not self.running:
+        if self.attaching or not self.running or _unlocker_busy():
             return
         pid = self.scan.game_pid
         self.attempted.add(pid)
@@ -227,6 +327,12 @@ class GameMonitor(QObject):
                             + tr("可以稍后在主页再试，或重新通过助手启动游戏"),
                             orient=Qt.Orientation.Vertical, isClosable=True, duration=-1,
                             position=InfoBarPosition.TOP, parent=self.window)
+
+
+def _unlocker_busy():
+    """HNAUnlocker is being installed or uninstalled: don't start it meanwhile."""
+    from app.content.hna_setup import installing
+    return installing()
 
 
 def monitor_for(window):

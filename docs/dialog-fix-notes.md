@@ -2,7 +2,8 @@
 
 > 记录 2026-09「按键设置弹窗」与「发现新版本 更新弹窗」一组修复中踩掉的坑、根因与验证方法。
 > 适用于本仓库所有基于 qfluentwidgets `MaskDialogBase` 的自定义弹窗（`app/card/messagebox_custom.py` 家族、
-> `app/sub_interfaces/hotkey_interface.py` 等）。
+> `app/challenge_config_dialog.py`、`app/components/mascot_dialog.py` 等，共用 `app/common/scroll_dialog.py`）。
+> 当时的按键设置弹窗（`app/sub_interfaces/hotkey_interface.py`）已在 `99961c55` 移除，下文以它为例的结论仍然适用。
 >
 > 相关提交：`a06b8fce` `1eb0eec3` `09da6ef7` `b0282c6d` `0bf5e23f` `f6d0f546` `9569ba20` `20302847`
 
@@ -80,7 +81,7 @@ class MyDialog(SplitFadeDialogMixin, MessageBox):
   2. `scroll.viewport().setStyleSheet("#<objectName> { background: transparent; }")`——
      **必须用 objectName 限定选择器**，无选择器规则会级联到所有后代，把卡片自身配色改掉。
 - 验证方式：逐像素取色，与"真正原始结构"（卡片直接贴面板、无滚动区）对照，
-  浅/深两套主题下应**完全一致**（见 `tests/test_app/test_hotkey_interface.py::TestHotkeyScrollBackground`）。
+  浅/深两套主题下应**完全一致**（当时的用例 `TestHotkeyScrollBackground` 随按键弹窗一起移除）。
 
 ## 五、配置写盘放大（顺带修掉的取消卡顿）
 

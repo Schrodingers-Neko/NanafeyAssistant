@@ -97,7 +97,7 @@ class _Badge(QObject):
     def restyle(self):
         own = self._override is not None
         self.pill.setPill(tr("本账号独有") if own else tr("已修改"), "info" if own else "accent")
-        self.resetButton.setText(tr("恢复共享") if own else tr("恢复默认"))
+        self.resetButton.setText(tr("恢复为共享设置") if own else tr("恢复默认"))
 
     def _openDoc(self):
         window = self.owner.window
