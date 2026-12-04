@@ -582,13 +582,31 @@ ZH_TW_DOC_NOTE = "> 本文件由簡體中文版經 OpenCC 簡繁轉換產生，�
 # 纯表格文档不带声明（与其它语言保持一致）
 ZH_TW_DOC_NO_NOTE: set[str] = set()
 
+# OpenCC s2twp 转错的词，改成界面 zh_TW 译文和繁体 Windows 里的说法（专有名词不转，「截图库」不是「相簿」）。
+ZH_TW_FIXES = {
+    "星布穀地": "星布谷地",
+    "截相簿": "截圖庫",
+    "併為": "並為",
+    "每日重新整理": "每日刷新",
+    "更新源」": "更新來源」",
+    "Windows 已保護你的電腦": "Windows 已保護您的電腦",
+    "「更多資訊」→「仍要執行」": "「其他資訊」→「仍要執行」",
+}
+
+
+def to_zh_tw(text: str) -> str:
+    from opencc import OpenCC
+
+    text = OpenCC("s2twp").convert(text)
+    for wrong, right in ZH_TW_FIXES.items():
+        text = text.replace(wrong, right)
+    return text
+
 
 def render_zh_tw_doc(base: str, docs_dir: Path | None = None) -> str:
     """把简体基准文档渲染成 zh_TW 版本（OpenCC s2twp + 第 3 行声明）。"""
-    from opencc import OpenCC
-
     docs_dir = Path(docs_dir) if docs_dir else ROOT / "assets" / "docs"
-    lines = OpenCC("s2twp").convert((docs_dir / f"{base}.md").read_text(encoding="utf-8")).split("\n")
+    lines = to_zh_tw((docs_dir / f"{base}.md").read_text(encoding="utf-8")).split("\n")
     if base not in ZH_TW_DOC_NO_NOTE:
         lines[2:2] = [ZH_TW_DOC_NOTE, ""]
     return "\n".join(lines)
@@ -608,4 +626,42 @@ def generate_zh_tw_docs(docs_dir: Path | None = None, write: bool = True) -> dic
         stale[base] = old != rendered
         if write and stale[base]:
             dst.write_text(rendered, encoding="utf-8", newline="\n")
+    return stale
+
+
+# 仓库首页的 README：简体中文为基准，其余语言用 M7A 沿用的文件名。每份第 3 行是语言栏，当前语言加粗。
+README_LANGS = (
+    ("README.md", "简体中文"),
+    ("README_TW.md", "繁體中文"),
+    ("README_EN.md", "English"),
+    ("README_JA.md", "日本語"),
+    ("README_KR.md", "한국어"),
+)
+ZH_TW_README_NOTE = "> 本文件由簡體中文版經 OpenCC 簡繁轉換產生；內容如有差異，請以簡體中文版為準。"
+_LANGUAGE_BAR_SLOT = "@@README_LANGUAGE_BAR@@"
+
+
+def readme_language_bar(current: str) -> str:
+    return " | ".join(f"**{name}**" if file == current else f"[{name}](./{file})" for file, name in README_LANGS)
+
+
+def render_zh_tw_readme(root: Path | None = None) -> str:
+    """README_TW.md：README.md 经 OpenCC s2twp 转换，语言栏换成繁体版并在其后加转换声明。"""
+    root = Path(root) if root else ROOT
+    source = (root / "README.md").read_text(encoding="utf-8")
+    bar = readme_language_bar("README.md")
+    if bar not in source:
+        raise ValueError(f"README.md 缺少语言栏，应为：{bar}")
+    converted = to_zh_tw(source.replace(bar, _LANGUAGE_BAR_SLOT, 1))
+    return converted.replace(_LANGUAGE_BAR_SLOT, f"{readme_language_bar('README_TW.md')}\n\n{ZH_TW_README_NOTE}")
+
+
+def generate_zh_tw_readme(root: Path | None = None, write: bool = True) -> bool:
+    """生成 README_TW.md，返回是否需要更新。改了 README.md 后与文档一起由 docs-tw 重新生成。"""
+    root = Path(root) if root else ROOT
+    rendered = render_zh_tw_readme(root)
+    dst = root / "README_TW.md"
+    stale = not dst.is_file() or dst.read_text(encoding="utf-8") != rendered
+    if write and stale:
+        dst.write_text(rendered, encoding="utf-8", newline="\n")
     return stale

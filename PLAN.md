@@ -897,7 +897,7 @@ the official release.
       as a new page, `act.mihoyo.com/planet/community/signin` (act id `e202611241658231`). The page's config
       sends `x-rpc-signgame: hyg` to `api-takumi.mihoyo.com/event/luna/<biz>`; plain `event/luna` answered
       the same. `info` and `home` were checked read-only with the user's sign-in (not signed yet, 0 days this
-      month); `sign` hasn't run against it yet. HoYoLAB (`hyg_global`, HoYoLAB game_id 10) opened the same day:
+      month). **[x] Verified 2026-12-04:** the user tested a real Petit Planet check-in and it works. HoYoLAB (`hyg_global`, HoYoLAB game_id 10) opened the same day:
       its Check In tool (from `community/painter/wapi/circle/info?game_id=10`) opens
       `act.hoyolab.com/planet/mx-community/signin`, act id `e202611201450041`, API
       `sg-act-public-api.hoyolab.com/event/luna/hyg/os` with `x-rpc-signgame: hyg`. Only `home` was checked

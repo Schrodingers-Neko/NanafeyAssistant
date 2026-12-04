@@ -100,7 +100,8 @@ jobs:
           Copy-Item -Path ".\dist\Nanafey Assistant\*" -Destination ".\dist\$env:PACKAGE\" -Recurse -Force
           Copy-Item -Path ".\dist\Nanafey Launcher\*" -Destination ".\dist\$env:PACKAGE\" -Recurse -Force
           Copy-Item -Path ".\assets\" -Destination ".\dist\$env:PACKAGE\assets\" -Recurse -Force
-          foreach ($file in "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md") {
+          # Every README language: each one links to the others.
+          foreach ($file in @(Get-ChildItem -Name "README*.md") + "LICENSE", "THIRD_PARTY_NOTICES.md") {
             Copy-Item -Path ".\$file" -Destination ".\dist\$env:PACKAGE\" -Force
           }
           # An AI agent opened in the install folder reads this and finds the bundled usage notes.

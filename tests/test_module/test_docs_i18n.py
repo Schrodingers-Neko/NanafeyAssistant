@@ -98,3 +98,29 @@ class TestCheckDocs:
             assert lines[1].strip() == "", f"{base}_zh_TW 第 2 行应为空行"
             assert lines[2].startswith("> "), f"{base}_zh_TW 第 3 行应为声明"
             assert lines[3].strip() == "", f"{base}_zh_TW 声明后应为空行"
+
+
+class TestReadme:
+    def test_every_language_has_a_readme_with_its_own_language_bar(self):
+        """每份 README 都存在，第 3 行是语言栏，加粗的是它自己。"""
+        from tools.i18n import README_LANGS, readme_language_bar
+        for file, _ in README_LANGS:
+            lines = open(file, encoding="utf-8").read().split("\n")
+            assert lines[0] == "# Nanafey Assistant", file
+            assert lines[2] == readme_language_bar(file), f"{file} 第 3 行应为语言栏"
+
+    def test_readme_tw_is_up_to_date(self):
+        from tools.i18n import generate_zh_tw_readme
+        assert not generate_zh_tw_readme(write=False), "README_TW.md 落后于 README.md，运行 python -m tools.i18n docs-tw"
+
+    def test_readme_tw_marks_itself_and_says_it_was_converted(self, tmp_path):
+        from tools.i18n import ZH_TW_README_NOTE, generate_zh_tw_readme, readme_language_bar
+        (tmp_path / "README.md").write_text(f"# Nanafey Assistant\n\n{readme_language_bar('README.md')}\n\n"
+                                            "简体说明，设置里的预览版和截图库，并为星布谷地签到。\n", encoding="utf-8")
+        assert generate_zh_tw_readme(tmp_path)
+        lines = (tmp_path / "README_TW.md").read_text(encoding="utf-8").split("\n")
+        assert lines[2] == readme_language_bar("README_TW.md")
+        assert lines[4] == ZH_TW_README_NOTE
+        # OpenCC alone gives 截相簿, 併為 and 星布穀地; ZH_TW_FIXES puts the app's own words back.
+        assert lines[6] == "簡體說明，設定裡的預覽版和截圖庫，並為星布谷地簽到。"
+        assert not generate_zh_tw_readme(tmp_path)

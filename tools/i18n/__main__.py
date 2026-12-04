@@ -17,7 +17,7 @@ def main(argv=None) -> int:
     compile_cmd.add_argument("--output-dir", type=Path, help="gettext 输出根目录（默认 assets/locales）")
     prune = sub.add_parser("prune", help="删除未登记进 .pot 的死条目（模板外历史遗留）")
     prune.add_argument("--dry-run", action="store_true", help="只统计不写入")
-    docs = sub.add_parser("docs-tw", help="由简体基准经 OpenCC 重新生成 zh_TW 多语言文档")
+    docs = sub.add_parser("docs-tw", help="由简体基准经 OpenCC 重新生成 zh_TW 多语言文档和 README_TW.md")
     docs.add_argument("--check", action="store_true", help="只检查是否最新，不写入")
     args = parser.parse_args(argv)
 
@@ -31,8 +31,9 @@ def main(argv=None) -> int:
         return 0
 
     if args.command == "docs-tw":
-        from . import generate_zh_tw_docs
+        from . import generate_zh_tw_docs, generate_zh_tw_readme
         stale = generate_zh_tw_docs(write=not args.check)
+        stale["README"] = generate_zh_tw_readme(write=not args.check)
         need = [b for b, changed in stale.items() if changed]
         if args.check:
             if need:
