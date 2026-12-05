@@ -2,6 +2,8 @@
 
 **简体中文** | [繁體中文](./README_TW.md) | [English](./README_EN.md) | [日本語](./README_JA.md) | [한국어](./README_KR.md)
 
+<p align="center"><img src="tools/logo/Nanafey.svg" width="128" height="128" alt="Nanafey Assistant"></p>
+
 《崩坏：因缘精灵》的 Windows 启动器与自动化助手。
 
 > 早期开发中。Nanafey Assistant 分叉自 [March7thAssistant](https://github.com/moesnow/March7thAssistant)，正在为《崩坏：因缘精灵》重新打造。游戏内的自动化任务会在游戏正式上线后加入。

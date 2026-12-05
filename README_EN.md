@@ -2,6 +2,8 @@
 
 [简体中文](./README.md) | [繁體中文](./README_TW.md) | **English** | [日本語](./README_JA.md) | [한국어](./README_KR.md)
 
+<p align="center"><img src="tools/logo/Nanafey.svg" width="128" height="128" alt="Nanafey Assistant"></p>
+
 A launcher and automation assistant for **Honkai: Nexus Anima** on Windows.
 
 > Early development. Nanafey Assistant is a fork of

@@ -2,6 +2,8 @@
 
 [简体中文](./README.md) | [繁體中文](./README_TW.md) | [English](./README_EN.md) | [日本語](./README_JA.md) | **한국어**
 
+<p align="center"><img src="tools/logo/Nanafey.svg" width="128" height="128" alt="Nanafey Assistant"></p>
+
 Windows용 「붕괴: 인연정령」 런처 겸 자동화 도우미입니다.
 
 > 초기 개발 단계입니다. Nanafey Assistant는 [March7thAssistant](https://github.com/moesnow/March7thAssistant)에서 포크해 「붕괴: 인연정령」에 맞게 다시 만들고 있습니다. 게임 안의 자동화 작업은 게임 정식 출시 후에 추가됩니다.

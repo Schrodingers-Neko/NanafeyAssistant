@@ -4,6 +4,8 @@
 
 > 本文件由簡體中文版經 OpenCC 簡繁轉換產生；內容如有差異，請以簡體中文版為準。
 
+<p align="center"><img src="tools/logo/Nanafey.svg" width="128" height="128" alt="Nanafey Assistant"></p>
+
 《崩壞：因緣精靈》的 Windows 啟動器與自動化助手。
 
 > 早期開發中。Nanafey Assistant 分叉自 [March7thAssistant](https://github.com/moesnow/March7thAssistant)，正在為《崩壞：因緣精靈》重新打造。遊戲內的自動化任務會在遊戲正式上線後加入。

@@ -2,6 +2,8 @@
 
 [简体中文](./README.md) | [繁體中文](./README_TW.md) | [English](./README_EN.md) | **日本語** | [한국어](./README_KR.md)
 
+<p align="center"><img src="tools/logo/Nanafey.svg" width="128" height="128" alt="Nanafey Assistant"></p>
+
 Windows 版『崩壊：因縁精霊』のランチャー兼自動化アシスタントです。
 
 > 開発初期の段階です。Nanafey Assistant は [March7thAssistant](https://github.com/moesnow/March7thAssistant) からフォークし、『崩壊：因縁精霊』向けに作り直しています。ゲーム内の自動化タスクは、ゲームの正式リリース後に追加されます。
