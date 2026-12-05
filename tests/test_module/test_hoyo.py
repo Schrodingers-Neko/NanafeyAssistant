@@ -168,7 +168,9 @@ def test_sms_sign_in_sends_the_number_encrypted_and_returns_tokens():
     tokens = client.sign_in_with_sms(DEVICE, "13800000000", "123456", sent.action_type, send=server)
     assert tokens == Tokens("10001", "mid1", "v2_stoken")
     for _method, url, headers, _params, body in server.sent:
-        assert "13800000000" not in body and "+86" not in body  # Encrypted, never in plain text.
+        # Encrypted, never in plain text. Compare whole values: random base64 can contain "+86" by chance.
+        values = [str(value) for value in json.loads(body).values()] if body else []
+        assert "13800000000" not in body and not any(value in ("+86", "86") for value in values)
         assert headers["x-rpc-app_id"] == client.APP_ID_PASSPORT and "Cookie" not in headers
     assert json.loads(server.sent[1][4])["captcha"] == "123456"
     assert "13800000000" not in repr(tokens)
