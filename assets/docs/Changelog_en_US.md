@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.1.2-alpha
+
+### New icon
+
+- The app has its real icon: a white trefoil knot with a sparkle in each lobe, on a gradient tile in the colours of Nanafey's hair and jacket
+- The launcher, assistant and updater programs, and the window, taskbar and tray icons all use it
+
+### Docs
+
+- The README is available in Simplified Chinese, Traditional Chinese, English, Japanese and Korean
+- Some wording in the Traditional Chinese docs is corrected, for example 「星布谷地」
+
 ## v0.1.1-alpha
 
 The first public test build, for the PC client of the Honkai: Nexus Anima CN "Happiness Test" (幸福测试).
