@@ -61,13 +61,13 @@ def build(host):
         host.uacFreeCard = UacFreeSettingCard(
             FIF.COMMAND_PROMPT,
             tr('免 UAC 运行'),
-            tr("开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"),
+            tr("开启后，AI 助手或脚本通过 nanafey.exe 运行任务、以及打开小助手的快捷方式时，都不再弹出 UAC 确认"),
             parent=host.card_parent,
         )
         host.desktopShortcutCard = DesktopShortcutSettingCard(
             FIF.LINK,
-            tr('桌面快捷方式'),
-            tr("在桌面创建打开小助手、启动游戏或运行任务的快捷方式"),
+            tr('快捷方式'),
+            tr("在桌面或开始菜单创建快捷方式：打开小助手、启动游戏、运行任务或流程"),
             parent=host.card_parent,
         )
         host.desktopShortcutCard.setDisabled(in_desktop_twin())

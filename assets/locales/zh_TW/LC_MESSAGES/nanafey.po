@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:520
+#: app/main_window.py:543
 msgid "设置"
 msgstr "設定"
 
@@ -42,11 +42,11 @@ msgstr "更新日誌"
 msgid "抽卡记录"
 msgstr "抽卡紀錄"
 
-#: app/main_window.py:498
+#: app/main_window.py:521
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/card/desktop_shortcut_setting_card.py:48
+#: app/card/desktop_shortcut_setting_card.py:75
 msgid "启动游戏"
 msgstr "啟動遊戲"
 
@@ -267,7 +267,7 @@ msgstr "郵件"
 msgid "支援"
 msgstr "支援"
 
-#: app/overview_interface.py:106
+#: app/overview_interface.py:107
 msgid "每日实训"
 msgstr "每日實訓"
 
@@ -874,11 +874,11 @@ msgstr ""
 "如果喜歡本專案，可以贊助送作者一杯咖啡☕\n"
 "您的支持就是作者開發和維護專案的動力🚀"
 
-#: app/main_window.py:563
+#: app/main_window.py:586
 msgid "显示主界面"
 msgstr "顯示主介面"
 
-#: app/main_window.py:568
+#: app/main_window.py:591
 msgid "完整运行"
 msgstr "完整運行"
 
@@ -890,31 +890,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任務正在運行"
 
-#: app/main_window.py:755
+#: app/main_window.py:779
 msgid "请先停止当前任务后再启动新任务"
 msgstr "請先停止目前任務後再啟動新任務"
 
-#: app/main_window.py:1208
+#: app/main_window.py:1232
 msgid "配置已更新"
 msgstr "設定已更新"
 
-#: app/main_window.py:1209
+#: app/main_window.py:1233
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "偵測到設定檔變化，已自動重新載入"
 
-#: app/main_window.py:1220
+#: app/main_window.py:1244
 msgid "配置加载失败"
 msgstr "設定載入失敗"
 
-#: app/main_window.py:1496
+#: app/main_window.py:1520
 msgid "启动成功(＾∀＾●)"
 msgstr "啟動成功(＾∀＾●)"
 
-#: app/main_window.py:1415
+#: app/main_window.py:1439
 msgid "启动失败"
 msgstr "啟動失敗"
 
-#: app/main_window.py:1506
+#: app/main_window.py:1530
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "遊戲路徑設定錯誤(╥╯﹏╰╥)"
 
@@ -939,7 +939,7 @@ msgstr "下載成功後，將自動啟動雲·星穹鐵道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在啟動遊戲(❁´◡`❁)"
 
-#: app/main_window.py:1300
+#: app/main_window.py:1324
 msgid "程序已最小化到托盘"
 msgstr "程式已縮小至系統匣"
 
@@ -2703,7 +2703,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1064
+#: app/main_window.py:1088
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -2805,7 +2805,7 @@ msgstr "腳本或可執行文件 (*.exe *.bat *.cmd *.ps1)"
 msgid "截图失败(╥╯﹏╰╥)"
 msgstr "截圖失敗(╥╯﹏╰╥)"
 
-#: app/workflow_interface.py:1262
+#: app/workflow_interface.py:1276
 msgid "无法获取游戏窗口截图，请确认游戏窗口已打开"
 msgstr "無法獲取遊戲窗口截圖，請確認遊戲窗口已打開"
 
@@ -3694,7 +3694,7 @@ msgstr "添加菜單項"
 msgid "菜单项名称"
 msgstr "菜單項名稱"
 
-#: app/card/desktop_shortcut_setting_card.py:59
+#: app/card/desktop_shortcut_setting_card.py:92
 msgid "名称："
 msgstr "名稱："
 
@@ -3875,7 +3875,7 @@ msgstr "旅程焦點通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次執行時發送帶有旅程焦點截圖的通知"
 
-#: app/main_window.py:499
+#: app/main_window.py:522
 msgid "流程编排"
 msgstr "流程編排"
 
@@ -3907,7 +3907,7 @@ msgstr "流程信息"
 msgid "当前流程"
 msgstr "當前流程"
 
-#: app/workflow_interface.py:614
+#: app/card/desktop_shortcut_setting_card.py:77
 msgid "运行流程"
 msgstr "運行流程"
 
@@ -3927,19 +3927,19 @@ msgstr "導入流程"
 msgid "导出流程"
 msgstr "導出流程"
 
-#: app/workflow_interface.py:637
+#: app/workflow_interface.py:640
 msgid "步骤树"
 msgstr "步驟樹"
 
-#: app/workflow_interface.py:638
+#: app/workflow_interface.py:641
 msgid "控制节点支持添加子步骤"
 msgstr "控制節點支持添加子步驟"
 
-#: app/workflow_interface.py:646
+#: app/workflow_interface.py:649
 msgid "添加步骤"
 msgstr "添加步驟"
 
-#: app/workflow_interface.py:647
+#: app/workflow_interface.py:650
 msgid "添加子步骤"
 msgstr "添加子步驟"
 
@@ -3947,7 +3947,7 @@ msgstr "添加子步驟"
 msgid "编辑步骤"
 msgstr "編輯步驟"
 
-#: app/workflow_interface.py:649
+#: app/workflow_interface.py:652
 msgid "删除步骤"
 msgstr "刪除步驟"
 
@@ -3955,7 +3955,7 @@ msgstr "刪除步驟"
 msgid "下移"
 msgstr "下移"
 
-#: app/workflow_interface.py:662
+#: app/workflow_interface.py:665
 msgid "步骤"
 msgstr "步驟"
 
@@ -3995,7 +3995,7 @@ msgstr "使用說明"
 msgid "保存"
 msgstr "保存"
 
-#: app/workflow_interface.py:995
+#: app/workflow_interface.py:1009
 msgid "确认删除当前流程吗？此操作会同时删除已保存的模板图片。"
 msgstr "確認刪除當前流程嗎？此操作會同時刪除已保存的模板圖片。"
 
@@ -4079,7 +4079,7 @@ msgstr "秒"
 msgid "用于给界面或动画留出时间"
 msgstr "用於給界面或動畫留出時間"
 
-#: app/workflow_interface.py:953
+#: app/workflow_interface.py:967
 msgid "请输入流程名称"
 msgstr "請輸入流程名稱"
 
@@ -4231,7 +4231,7 @@ msgstr "請輸入消息內容"
 msgid "请输入按键名"
 msgstr "請輸入按鍵名"
 
-#: app/workflow_interface.py:1033
+#: app/workflow_interface.py:1047
 msgid "ZIP 文件 (*.zip)"
 msgstr "ZIP 文件 (*.zip)"
 
@@ -4247,31 +4247,31 @@ msgstr "難度"
 msgid "（星阶模式）"
 msgstr "（星階模式）"
 
-#: tasks/tool/screenshot.py:161
+#: tasks/tool/screenshot.py:159
 msgid "显示坐标"
 msgstr "顯示座標"
 
-#: tasks/tool/screenshot.py:162
+#: tasks/tool/screenshot.py:160
 msgid "复制坐标"
 msgstr "複製座標"
 
-#: tasks/tool/screenshot.py:163
+#: tasks/tool/screenshot.py:161
 msgid "输入坐标"
 msgstr "輸入座標"
 
-#: tasks/tool/screenshot.py:164
+#: tasks/tool/screenshot.py:162
 msgid "模板匹配"
 msgstr "模板匹配"
 
-#: tasks/tool/screenshot.py:165
+#: tasks/tool/screenshot.py:163
 msgid "OCR识别"
 msgstr "OCR識別"
 
-#: tasks/tool/screenshot.py:168
+#: tasks/tool/screenshot.py:164
 msgid "保存完整截图"
 msgstr "保存完整截圖"
 
-#: tasks/tool/screenshot.py:169
+#: tasks/tool/screenshot.py:165
 msgid "保存选取截图"
 msgstr "保存選取截圖"
 
@@ -4283,7 +4283,7 @@ msgstr "全屏"
 msgid "点击坐标"
 msgstr "點選座標"
 
-#: app/workflow_interface.py:1142
+#: app/workflow_interface.py:1156
 msgid "执行选中步骤"
 msgstr "執行選中步驟"
 
@@ -4299,7 +4299,7 @@ msgstr "文字不存在"
 msgid "上一步失败"
 msgstr "上一步失敗"
 
-#: app/workflow_interface.py:1199
+#: app/workflow_interface.py:1213
 msgid "确认删除当前步骤吗？"
 msgstr "確認刪除當前步驟嗎？"
 
@@ -4343,35 +4343,35 @@ msgstr "未選擇目標介面"
 msgid "目标界面不可切换"
 msgstr "目標介面不可切換"
 
-#: app/workflow_interface.py:1315
+#: app/workflow_interface.py:1329
 msgid "截图窗口已打开，请框选后保存为流程素材"
 msgstr "截圖窗口已打開，請框選後保存爲流程素材"
 
-#: app/workflow_interface.py:1318
+#: app/workflow_interface.py:1332
 msgid "已打开截图工具"
 msgstr "已打開截圖工具"
 
-#: tasks/tool/screenshot.py:239
+#: tasks/tool/screenshot.py:235
 msgid "⭐保存为流程图像模板⭐"
 msgstr "⭐保存爲流程圖像模板⭐"
 
-#: app/workflow_interface.py:968
+#: app/workflow_interface.py:982
 msgid "重命名流程"
 msgstr "重命名流程"
 
-#: app/workflow_interface.py:968
+#: app/workflow_interface.py:982
 msgid "请输入新的流程名称"
 msgstr "請輸入新的流程名稱"
 
-#: tasks/tool/screenshot.py:544
+#: tasks/tool/screenshot.py:523
 msgid "流程图像模板"
 msgstr "流程圖像模板"
 
-#: tasks/tool/screenshot.py:553
+#: tasks/tool/screenshot.py:532
 msgid "已保存到"
 msgstr "已保存到"
 
-#: tasks/tool/screenshot.py:553
+#: tasks/tool/screenshot.py:532
 msgid "已复制到剪贴板"
 msgstr "已複製到剪貼板"
 
@@ -4382,11 +4382,11 @@ msgstr "選擇模板圖片"
 msgid "自动短信 (自动点击关闭手机短信页面)"
 msgstr "自動短信 (自動點選關閉手機短信頁面)"
 
-#: app/workflow_interface.py:1083
+#: app/workflow_interface.py:1097
 msgid "流程说明"
 msgstr "流程說明"
 
-#: tasks/tool/screenshot.py:385
+#: tasks/tool/screenshot.py:364
 msgid "结果"
 msgstr "結果"
 
@@ -4448,7 +4448,7 @@ msgstr "繼續後續任務"
 msgid "停止后续任务"
 msgstr "停止後續任務"
 
-#: module/update/update_engine.py:391
+#: module/update/update_engine.py:392
 msgid "正在覆盖安装新版本..."
 msgstr "正在覆蓋安裝新版本..."
 
@@ -4456,11 +4456,11 @@ msgstr "正在覆蓋安裝新版本..."
 msgid "正在更新 Nanafey Assistant"
 msgstr "正在更新 Nanafey Assistant"
 
-#: module/update/update_engine.py:426
+#: module/update/update_engine.py:427
 msgid "正在清理临时文件..."
 msgstr "正在清理臨時文件..."
 
-#: module/update/update_engine.py:444
+#: module/update/update_engine.py:445
 msgid "正在启动新版本..."
 msgstr "正在啓動新版本..."
 
@@ -4500,7 +4500,7 @@ msgstr "更新日誌會顯示在這裏"
 msgid "请勿关闭此窗口，更新完成后会自动启动新版本"
 msgstr "請勿關閉此窗口，更新完成後會自動啓動新版本"
 
-#: module/update/update_engine.py:265
+#: module/update/update_engine.py:266
 msgid "正在下载更新包..."
 msgstr "正在下載更新包..."
 
@@ -4528,7 +4528,7 @@ msgstr "後台更新中"
 msgid "点击此处可重新打开更新窗口"
 msgstr "點選此處可重新打開更新窗口"
 
-#: module/update/update_engine.py:215
+#: module/update/update_engine.py:216
 msgid "检测更新失败"
 msgstr "檢測更新失敗"
 
@@ -4544,11 +4544,11 @@ msgstr "預期 SHA-256"
 msgid "实际 SHA-256"
 msgstr "實際 SHA-256"
 
-#: module/update/update_engine.py:370
+#: module/update/update_engine.py:371
 msgid "正在检测文件占用..."
 msgstr "正在檢測文件佔用..."
 
-#: module/update/update_engine.py:701
+#: module/update/update_engine.py:702
 msgid "临时文件被占用，无法清理"
 msgstr "臨時文件被佔用，無法清理"
 
@@ -4580,7 +4580,7 @@ msgstr "更新已準備完成，等待開始安裝"
 msgid "新版本已启动，此窗口将自动关闭"
 msgstr "新版本已啓動，此窗口將自動關閉"
 
-#: module/update/update_engine.py:383
+#: module/update/update_engine.py:384
 msgid "以下目标文件正在被占用，暂时无法覆盖。请打开任务管理器尝试关闭相关进程后重试，或直接重启电脑后再试。"
 msgstr "以下目標文件正在被佔用，暫時無法覆蓋。請打開工作管理員嘗試關閉相關行程後重試，或直接重新啓動電腦後再試。"
 
@@ -4592,11 +4592,11 @@ msgstr "正在等待主程序退出..."
 msgid "请检查日志后重试"
 msgstr "請檢查日誌後重試"
 
-#: module/update/update_engine.py:303
+#: module/update/update_engine.py:304
 msgid "正在解压更新包..."
 msgstr "正在解壓更新包..."
 
-#: app/main_window.py:381
+#: app/main_window.py:404
 msgid "检测到新版本：{version}"
 msgstr "檢測到新版本：{version}"
 
@@ -4619,7 +4619,7 @@ msgstr "更新被阻擋"
 msgid "未找到更新程序"
 msgstr "未找到更新程式"
 
-#: module/update/update_engine.py:319
+#: module/update/update_engine.py:320
 msgid "正在关闭相关进程..."
 msgstr "正在關閉相關處理程式..."
 
@@ -4820,7 +4820,7 @@ msgstr "發送模式"
 msgid "可选参数，例如 send（默认）或 group"
 msgstr "可選參數，例如 send（預設）或 group"
 
-#: tasks/tool/screenshot.py:547
+#: tasks/tool/screenshot.py:526
 msgid "Crop 表达式"
 msgstr "Crop 表達式"
 
@@ -4836,7 +4836,7 @@ msgstr "ZIP 文件包含不安全路徑，已拒絕導入"
 msgid "workflow.yaml 格式无效"
 msgstr "workflow.yaml 格式無效"
 
-#: tasks/tool/screenshot.py:241
+#: tasks/tool/screenshot.py:237
 msgid "⭐保存为流程 OCR 区域⭐"
 msgstr "⭐保存爲流程 OCR 區域⭐"
 
@@ -4856,11 +4856,11 @@ msgstr "不含截圖"
 msgid "不是有效的 ZIP 文件"
 msgstr "不是有效的 ZIP 文件"
 
-#: tasks/tool/screenshot.py:529
+#: tasks/tool/screenshot.py:508
 msgid "保存流程素材"
 msgstr "保存流程素材"
 
-#: app/workflow_interface.py:793
+#: app/workflow_interface.py:806
 msgid "只有 if / for / while 才能包含子步骤"
 msgstr "只有 if / for / while 才能包含子步驟"
 
@@ -4888,15 +4888,15 @@ msgstr "工作流目錄不存在"
 msgid "文字条件需要填写目标文字"
 msgstr "文字條件需要填寫目標文字"
 
-#: module/update/update_engine.py:412
+#: module/update/update_engine.py:413
 msgid "无法为当前更新程序创建备份，请关闭占用后重试"
 msgstr "無法爲當前更新程序創建備份，請關閉佔用後重試"
 
-#: app/workflow_interface.py:984
+#: app/workflow_interface.py:998
 msgid "无法删除"
 msgstr "無法刪除"
 
-#: app/workflow_interface.py:779
+#: app/workflow_interface.py:792
 msgid "无法添加子步骤"
 msgstr "無法添加子步驟"
 
@@ -4904,7 +4904,7 @@ msgstr "無法添加子步驟"
 msgid "无限次"
 msgstr "無限次"
 
-#: module/update/update_engine.py:514
+#: module/update/update_engine.py:515
 msgid "更新包信息不完整"
 msgstr "更新包信息不完整"
 
@@ -4932,7 +4932,7 @@ msgstr "未選擇模板"
 msgid "没有找到合适的下载URL"
 msgstr "沒有找到合適的下載URL"
 
-#: tasks/tool/screenshot.py:548
+#: tasks/tool/screenshot.py:527
 msgid "流程 OCR 区域"
 msgstr "流程 OCR 區域"
 
@@ -4940,15 +4940,15 @@ msgstr "流程 OCR 區域"
 msgid "点击坐标需要填写检测区域"
 msgstr "點選座標需要填寫檢測區域"
 
-#: app/workflow_interface.py:985
+#: app/workflow_interface.py:999
 msgid "至少需要保留一个流程"
 msgstr "至少需要保留一個流程"
 
-#: tasks/tool/screenshot.py:529
+#: tasks/tool/screenshot.py:508
 msgid "请先框选一个区域"
 msgstr "請先框選一個區域"
 
-#: app/workflow_interface.py:780
+#: app/workflow_interface.py:793
 msgid "请先选中一个 if / for / while 节点"
 msgstr "請先選中一個 if / for / while 節點"
 
@@ -5063,107 +5063,107 @@ msgstr "執行完成（＾∀＾●）"
 msgid "执行出错"
 msgstr "執行發生錯誤"
 
-#: app/main_window.py:1087
+#: app/main_window.py:1111
 msgid "语言切换失败"
 msgstr "語言切換失敗"
 
-#: tasks/tool/screenshot.py:387
+#: tasks/tool/screenshot.py:366
 msgid "还没有选择区域呢"
 msgstr "尚未選取區域"
 
-#: tasks/tool/screenshot.py:398
+#: tasks/tool/screenshot.py:377
 msgid "复制到剪贴板成功"
 msgstr "已複製到剪貼簿"
 
-#: tasks/tool/screenshot.py:411
+#: tasks/tool/screenshot.py:390
 msgid "请输入 crop 值"
 msgstr "請輸入 crop 值"
 
-#: tasks/tool/screenshot.py:419
+#: tasks/tool/screenshot.py:398
 msgid "crop 值必须包含 4 个部分"
 msgstr "crop 值必須包含 4 個部分"
 
-#: tasks/tool/screenshot.py:427
+#: tasks/tool/screenshot.py:406
 msgid "比例格式不正确"
 msgstr "比例格式不正確"
 
-#: tasks/tool/screenshot.py:431
+#: tasks/tool/screenshot.py:410
 msgid "比例分母必须大于 0"
 msgstr "比例的分母必須大於 0"
 
-#: tasks/tool/screenshot.py:435
+#: tasks/tool/screenshot.py:414
 msgid "第 {index} 项分母应为 {expected}"
 msgstr "第 {index} 項的分母應為 {expected}"
 
-#: tasks/tool/screenshot.py:442
+#: tasks/tool/screenshot.py:421
 msgid "像素坐标格式不正确"
 msgstr "像素座標格式不正確"
 
-#: tasks/tool/screenshot.py:446
+#: tasks/tool/screenshot.py:425
 msgid "宽度和高度必须大于 0"
 msgstr "寬度和高度必須大於 0"
 
-#: tasks/tool/screenshot.py:448
+#: tasks/tool/screenshot.py:427
 msgid "X 和 Y 不能小于 0"
 msgstr "X 和 Y 不得小於 0"
 
-#: tasks/tool/screenshot.py:450
+#: tasks/tool/screenshot.py:429
 msgid "crop 区域超出截图范围"
 msgstr "crop 區域超出螢幕擷取範圍"
 
-#: tasks/tool/screenshot.py:459
+#: tasks/tool/screenshot.py:438
 msgid "输入 Crop 值"
 msgstr "輸入 Crop 值"
 
-#: tasks/tool/screenshot.py:460
+#: tasks/tool/screenshot.py:439
 msgid "支持 (x / 宽, y / 高, width / 宽, height / 高) 或 x, y, width, height"
 msgstr "支援 (x / 寬, y / 高, width / 寬, height / 高) 或 x, y, width, height"
 
-#: tasks/tool/screenshot.py:483
+#: tasks/tool/screenshot.py:462
 msgid "已绘制区域: X={x}, Y={y}, Width={width}, Height={height}"
 msgstr "已繪製區域：X={x}、Y={y}、Width={width}、Height={height}"
 
-#: tasks/tool/screenshot.py:485
+#: tasks/tool/screenshot.py:464
 msgid "（已使用蓝色矩形标记）"
 msgstr "（已使用藍色矩形標示）"
 
-#: tasks/tool/screenshot.py:518
+#: tasks/tool/screenshot.py:497
 msgid "保存选区截图"
 msgstr "儲存選取區域的螢幕擷取畫面"
 
-#: tasks/tool/screenshot.py:592
+#: tasks/tool/screenshot.py:571
 msgid "OCR识别结果"
 msgstr "OCR 辨識結果"
 
-#: tasks/tool/screenshot.py:594
+#: tasks/tool/screenshot.py:573
 msgid "识别耗时: {seconds} 秒"
 msgstr "辨識耗時：{seconds} 秒"
 
-#: tasks/tool/screenshot.py:596
+#: tasks/tool/screenshot.py:575
 msgid "没有识别出任何内容"
 msgstr "未辨識出任何內容"
 
-#: tasks/tool/screenshot.py:619
+#: tasks/tool/screenshot.py:598
 msgid "模板图片加载失败"
 msgstr "範本圖片載入失敗"
 
-#: tasks/tool/screenshot.py:627
+#: tasks/tool/screenshot.py:606
 msgid "模板尺寸大于截图尺寸，无法匹配"
 msgstr "範本尺寸大於螢幕擷取畫面，無法比對"
 
-#: tasks/tool/screenshot.py:643
+#: tasks/tool/screenshot.py:622
 msgid "模板匹配结果"
 msgstr "範本比對結果"
 
-#: tasks/tool/screenshot.py:644
+#: tasks/tool/screenshot.py:623
 msgid "最高置信度: {value}"
 msgstr "最高信賴度：{value}"
 
-#: tasks/tool/screenshot.py:645
+#: tasks/tool/screenshot.py:624
 msgid "匹配区域: X={x}, Y={y}, Width={width}, Height={height}"
 msgstr "比對區域：X={x}、Y={y}、Width={width}、Height={height}"
 
-#: tasks/tool/screenshot.py:647
+#: tasks/tool/screenshot.py:626
 msgid "（已使用绿色矩形标记）"
 msgstr "（已使用綠色矩形標示）"
 
@@ -5735,7 +5735,6 @@ msgstr "一般模式"
 msgid "开启免 UAC 运行前请确认"
 msgstr "啟用免 UAC 執行前請確認"
 
-#: app/card/uac_free_setting_card.py:52
 msgid ""
 "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时，不会再弹出“你要允许此应用对你的设备进行更改吗？”的确认窗口。你不在电脑前时，也能让 AI 助手帮你远程运行任务。\n"
 "\n"
@@ -5779,7 +5778,6 @@ msgstr "已停用免 UAC 執行"
 msgid "免 UAC 运行"
 msgstr "免 UAC 執行"
 
-#: app/content/settings/advanced.py:64
 msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"
 msgstr "啟用後，AI 助手或指令碼透過 nanafey.exe 執行任務時，不再顯示 UAC 確認，適合讓 AI 助手遠端執行任務"
 
@@ -5915,7 +5913,7 @@ msgstr "未連線"
 msgid "请以管理员身份运行小助手"
 msgstr "請以系統管理員身分執行小助手"
 
-#: app/main_window.py:331
+#: app/main_window.py:354
 msgid "桌面分身"
 msgstr "桌面分身"
 
@@ -5951,7 +5949,7 @@ msgstr "重新連線"
 msgid "隐藏"
 msgstr "隱藏"
 
-#: app/main_window.py:876
+#: app/main_window.py:900
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "請先結束主桌面的任務再連線至分身"
 
@@ -6007,7 +6005,7 @@ msgstr "啟動分身"
 msgid "创建或连接本机的分身桌面"
 msgstr "建立或連線至本機的分身桌面"
 
-#: app/card/desktop_shortcut_setting_card.py:47
+#: app/card/desktop_shortcut_setting_card.py:74
 msgid "打开小助手"
 msgstr "開啟小助手"
 
@@ -6051,27 +6049,27 @@ msgstr "登出分身"
 msgid "隐藏窗口"
 msgstr "隱藏視窗"
 
-#: app/main_window.py:333
+#: app/main_window.py:356
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "這是執行在桌面分身中的小助手。分身內固定使用前景模式，不調整畫質和解析度，也不執行任務完成後的關機等操作"
 
-#: app/main_window.py:929
+#: app/main_window.py:953
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（執行中）"
 
-#: app/main_window.py:742
+#: app/main_window.py:766
 msgid "桌面分身运行中"
 msgstr "桌面分身執行中"
 
-#: app/main_window.py:937
+#: app/main_window.py:961
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任務、排程和設定已交給分身內的小助手。為避免衝突，主介面暫停操作，登出分身後自動恢復。"
 
-#: app/main_window.py:743
+#: app/main_window.py:767
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主介面暫停期間無法啟動任務，請在分身內的小助手中執行"
 
-#: app/main_window.py:938
+#: app/main_window.py:962
 msgid "打开分身窗口"
 msgstr "開啟分身視窗"
 
@@ -7903,11 +7901,11 @@ msgstr "稍後會自動重試。"
 msgid "相机"
 msgstr "相機"
 
-#: app/main_window.py:495
+#: app/main_window.py:518
 msgid "运行"
 msgstr "執行"
 
-#: app/overview_interface.py:105
+#: app/overview_interface.py:106
 msgid "开拓力"
 msgstr "開拓力"
 
@@ -7978,43 +7976,43 @@ msgstr "{minutes} 分鐘"
 msgid "{hours} 小时"
 msgstr "{hours} 小時"
 
-#: app/overview_interface.py:107
+#: app/overview_interface.py:108
 msgid "本周周常"
 msgstr "本週週常"
 
-#: app/overview_interface.py:108
+#: app/overview_interface.py:109
 msgid "下次定时运行"
 msgstr "下次排程執行"
 
-#: app/overview_interface.py:188
+#: app/overview_interface.py:189
 msgid "管理定时"
 msgstr "管理排程"
 
-#: app/overview_interface.py:142
+#: app/overview_interface.py:143
 msgid "暂时读不到每日实训"
 msgstr "目前無法讀取每日實訓"
 
-#: app/overview_interface.py:161
+#: app/overview_interface.py:162
 msgid "暂时读不到周常进度"
 msgstr "目前無法讀取週常進度"
 
-#: app/overview_interface.py:178
+#: app/overview_interface.py:179
 msgid "暂时读不到定时计划"
 msgstr "目前無法讀取排程"
 
-#: app/overview_interface.py:181
+#: app/overview_interface.py:182
 msgid "未安排"
 msgstr "未排程"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:183
 msgid "还没有定时运行"
 msgstr "還沒有排程執行"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:183
 msgid "添加定时"
 msgstr "新增排程"
 
-#: app/overview_interface.py:279
+#: app/overview_interface.py:288
 msgid "更换问候区背景"
 msgstr "更換問候區背景"
 
@@ -8026,35 +8024,35 @@ msgstr "目前無法讀取開拓力"
 msgid "运行一次清体力后显示"
 msgstr "執行一次清體力後顯示"
 
-#: app/overview_interface.py:154
+#: app/overview_interface.py:155
 msgid "今天还没有完成"
 msgstr "今天還沒有完成"
 
-#: app/overview_interface.py:165
+#: app/overview_interface.py:166
 msgid "/ {count} 项"
 msgstr "／{count} 項"
 
-#: app/overview_interface.py:171
+#: app/overview_interface.py:172
 msgid "本周的都完成了"
 msgstr "本週的都完成了"
 
-#: app/overview_interface.py:171
+#: app/overview_interface.py:172
 msgid "没有开启每周任务"
 msgstr "沒有啟用每週任務"
 
-#: app/overview_interface.py:281
+#: app/overview_interface.py:290
 msgid "恢复默认背景"
 msgstr "還原預設背景"
 
-#: app/overview_interface.py:284
+#: app/overview_interface.py:293
 msgid "隐藏 Q 版小人"
 msgstr "隱藏 Q 版小人"
 
-#: app/overview_interface.py:150
+#: app/overview_interface.py:151
 msgid "{time} 完成"
 msgstr "{time} 完成"
 
-#: app/overview_interface.py:169
+#: app/overview_interface.py:170
 msgid "剩余：{names}"
 msgstr "剩餘：{names}"
 
@@ -8062,7 +8060,7 @@ msgstr "剩餘：{names}"
 msgid "约{time} 回满"
 msgstr "約 {time} 回滿"
 
-#: app/overview_interface.py:152
+#: app/overview_interface.py:153
 msgid "今天还差 {points} 活跃度"
 msgstr "今天還差 {points} 活躍度"
 
@@ -8074,7 +8072,7 @@ msgstr "設定寫入已暫停，請在恢復後再儲存。"
 msgid "操作类型"
 msgstr "操作類型"
 
-#: app/main_window.py:494
+#: app/main_window.py:517
 msgid "任务"
 msgstr "任務"
 
@@ -8868,7 +8866,7 @@ msgstr "{name} 測試失敗"
 msgid "{name} 测试消息已发出"
 msgstr "{name} 測試訊息已發出"
 
-#: app/content/setup_model.py:341
+#: app/card/desktop_shortcut_setting_card.py:230
 msgid "、"
 msgstr "、"
 
@@ -9047,7 +9045,7 @@ msgstr "換個說法試試：{words}"
 msgid "搜索「{query}」"
 msgstr "搜尋「{query}」"
 
-#: app/main_window.py:1009
+#: app/main_window.py:1033
 msgid "搜索功能、设置、帮助"
 msgstr "搜尋功能、設定、幫助"
 
@@ -9059,7 +9057,7 @@ msgstr "搜尋設定"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜尋設定、任務、幫助和工具"
 
-#: app/main_window.py:1010
+#: app/main_window.py:1034
 msgid "搜索（Ctrl+K）"
 msgstr "搜尋（Ctrl+K）"
 
@@ -9228,7 +9226,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "隨時停止、暫停任務或切換自動對話的全域性快捷鍵，小助手在後臺時也能用。"
 
-#: app/main_window.py:1507
+#: app/main_window.py:1531
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "請在「設定 → 執行方式 → 遊戲路徑」中選擇正確的遊戲檔案"
 
@@ -10775,7 +10773,7 @@ msgstr "警告和錯誤"
 msgid "计划未能启动，请查看运行日志"
 msgstr "計畫未能啟動，請檢視執行日誌"
 
-#: app/main_window.py:1454
+#: app/main_window.py:1478
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "請為這個帳號設定同一伺服器的遊戲路徑"
 
@@ -11150,7 +11148,7 @@ msgstr "僅支援清體力、每日實訓、領取獎勵和歷戰餘響"
 msgid "只有 Windows 通知"
 msgstr "僅 Windows 通知"
 
-#: app/main_window.py:653
+#: app/main_window.py:676
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「設定 › 高階」重新開啟精靈"
 
@@ -11237,7 +11235,7 @@ msgstr "已選 {count} 項"
 msgid "开始时间"
 msgstr "開始時間"
 
-#: app/content/setup_model.py:46
+#: app/card/desktop_shortcut_setting_card.py:98
 msgid "开始菜单"
 msgstr "開始功能表"
 
@@ -11311,7 +11309,7 @@ msgstr "支援全部任務。可在前景執行，也能設為背景執行，同
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:651
+#: app/main_window.py:674
 msgid "无法保存设置"
 msgstr "無法儲存設定"
 
@@ -11319,7 +11317,7 @@ msgstr "無法儲存設定"
 msgid "无法保存设置：{error}"
 msgstr "無法儲存設定：{error}"
 
-#: app/main_window.py:632
+#: app/main_window.py:655
 msgid "无法打开首次配置向导"
 msgstr "無法開啟首次設定精靈"
 
@@ -12483,7 +12481,7 @@ msgstr "暫停預先下載"
 msgid "预下载 {version}"
 msgstr "預先下載 {version}"
 
-#: app/main_window.py:1425
+#: app/main_window.py:1449
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修復遊戲檔案，完成後再啟動遊戲"
 
@@ -12627,11 +12625,11 @@ msgstr "HNAUnlocker 未套用 · 點選套用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "遊戲正在執行，但 HNAUnlocker 沒有附加到遊戲"
 
-#: app/main_window.py:1473
+#: app/main_window.py:1497
 msgid "结束游戏？"
 msgstr "結束遊戲？"
 
-#: app/main_window.py:1473
+#: app/main_window.py:1497
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "將關閉正在執行的遊戲，未儲存的進度可能會遺失。"
 
@@ -12675,7 +12673,7 @@ msgstr "正在更新 HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "正在把 HNAUnlocker 更新到 Nanafey 附帶的版本"
 
-#: app/main_window.py:1415
+#: app/main_window.py:1439
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "正在更新 HNAUnlocker，完成後再啟動遊戲"
 
@@ -13002,7 +13000,7 @@ msgstr "掃碼登入另一個米遊社帳號"
 msgid "米游社关联"
 msgstr "米遊社關聯"
 
-#: app/main_window.py:835
+#: app/main_window.py:859
 msgid "正在使用「{name}」"
 msgstr "正在使用「{name}」"
 
@@ -13504,7 +13502,7 @@ msgstr "米遊社 / HoYoLAB"
 msgid "有米游社 / HoYoLAB 账号登录已失效，请在账号页点击「重新登录」"
 msgstr "有米遊社 / HoYoLAB 帳號登入已失效，請在帳號頁點選「重新登入」"
 
-#: app/main_window.py:783
+#: app/main_window.py:807
 msgid "「{name}」的登录已失效，请打开账号页重新登录"
 msgstr "「{name}」的登入已失效，請開啟帳號頁重新登入"
 
@@ -14073,7 +14071,7 @@ msgstr "正在安裝或解除安裝 HNAUnlocker…"
 msgid "完成后才能启动或附加 HNAUnlocker"
 msgstr "完成後才能啟動或附加 HNAUnlocker"
 
-#: app/main_window.py:1420
+#: app/main_window.py:1444
 msgid "正在安装或卸载 HNAUnlocker，完成后再启动游戏"
 msgstr "正在安裝或解除安裝 HNAUnlocker，完成後再啟動遊戲"
 
@@ -14145,67 +14143,59 @@ msgstr "星布谷地"
 msgid "预览版"
 msgstr "預覽版"
 
-#: app/card/desktop_shortcut_setting_card.py:43
 msgid "创建桌面快捷方式"
 msgstr "建立桌面捷徑"
 
-#: app/card/desktop_shortcut_setting_card.py:45
+#: app/card/desktop_shortcut_setting_card.py:72
 msgid "打开快捷方式时："
 msgstr "開啟捷徑時："
 
-#: app/card/desktop_shortcut_setting_card.py:49
+#: app/card/desktop_shortcut_setting_card.py:76
 msgid "运行任务"
 msgstr "執行任務"
 
-#: app/card/desktop_shortcut_setting_card.py:51
+#: app/card/desktop_shortcut_setting_card.py:79
 msgid "要运行的任务："
 msgstr "要執行的任務："
 
-#: app/card/desktop_shortcut_setting_card.py:55
 msgid "任务完成后关闭小助手"
 msgstr "任務完成後關閉小助手"
 
-#: app/card/desktop_shortcut_setting_card.py:63
 msgid "快捷方式会放在桌面上。小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。"
 msgstr "捷徑會放在桌面上。小助手需要系統管理員權限，每次開啟捷徑時 Windows 都會詢問一次。"
 
-#: app/card/desktop_shortcut_setting_card.py:76
+#: app/card/desktop_shortcut_setting_card.py:113
 msgid "创建"
 msgstr "建立"
 
-#: app/card/desktop_shortcut_setting_card.py:109
+#: app/card/desktop_shortcut_setting_card.py:181
 msgid "任务结束后还会按「设置 → 任务结束后」执行：{action}"
 msgstr "任務結束後還會依「設定 → 任務結束後」執行：{action}"
 
-#: app/card/desktop_shortcut_setting_card.py:119
+#: app/card/desktop_shortcut_setting_card.py:191
 msgid "替换已有的快捷方式？"
 msgstr "取代現有的捷徑？"
 
-#: app/card/desktop_shortcut_setting_card.py:120
 msgid "桌面上已经有「{name}」，替换后它会改为打开这里选择的内容。"
 msgstr "桌面上已經有「{name}」，取代後它會改為開啟這裡選擇的內容。"
 
-#: app/card/desktop_shortcut_setting_card.py:121
+#: app/card/desktop_shortcut_setting_card.py:194
 msgid "替换"
 msgstr "取代"
 
-#: app/card/desktop_shortcut_setting_card.py:135
+#: app/card/desktop_shortcut_setting_card.py:200
 msgid "没有创建快捷方式：{reason}"
 msgstr "沒有建立捷徑：{reason}"
 
-#: app/card/desktop_shortcut_setting_card.py:153
 msgid "已创建桌面快捷方式"
 msgstr "已建立桌面捷徑"
 
-#: app/card/desktop_shortcut_setting_card.py:154
 msgid "桌面上的「{name}」"
 msgstr "桌面上的「{name}」"
 
-#: app/content/settings/advanced.py:69
 msgid "桌面快捷方式"
 msgstr "桌面捷徑"
 
-#: app/content/settings/advanced.py:70
 msgid "在桌面创建打开小助手、启动游戏或运行任务的快捷方式"
 msgstr "在桌面建立開啟小助手、啟動遊戲或執行任務的捷徑"
 
@@ -14225,22 +14215,124 @@ msgstr "正在下載遊戲檔案，完成後再啟動遊戲"
 msgid "没有启动游戏"
 msgstr "沒有啟動遊戲"
 
-#: app/main_window.py:1392
+#: app/main_window.py:1416
 msgid "主界面暂停期间无法启动游戏，请在分身内的小助手中启动"
 msgstr "主介面暫停期間無法啟動遊戲，請在分身內的小助手中啟動"
 
-#: utils/shortcuts.py:66
+#: utils/shortcuts.py:75
 msgid "打开 Nanafey 小助手"
 msgstr "開啟 Nanafey 小助手"
 
-#: utils/shortcuts.py:68
+#: utils/shortcuts.py:77
 msgid "用 Nanafey 小助手启动游戏"
 msgstr "用 Nanafey 小助手啟動遊戲"
 
-#: utils/shortcuts.py:69
+#: utils/shortcuts.py:80
 msgid "用 Nanafey 小助手运行「{task}」"
 msgstr "用 Nanafey 小助手執行「{task}」"
 
-#: module/search/setting_text.py:3
 msgid "在桌面创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务（可选完成后关闭小助手）"
 msgstr "在桌面建立捷徑：開啟小助手、像首頁按鈕一樣啟動遊戲，或直接執行某個任務（可選完成後關閉小助手）"
+
+#: app/card/desktop_shortcut_setting_card.py:70
+msgid "创建快捷方式"
+msgstr "建立捷徑"
+
+#: app/card/desktop_shortcut_setting_card.py:83
+msgid "要运行的流程："
+msgstr "要執行的流程："
+
+#: app/card/desktop_shortcut_setting_card.py:87
+msgid "还没有流程，请先在「流程编排」中新建"
+msgstr "還沒有流程，請先在「流程編排」中新建"
+
+#: app/card/desktop_shortcut_setting_card.py:88
+msgid "完成后关闭小助手"
+msgstr "完成後關閉小助手"
+
+#: app/card/desktop_shortcut_setting_card.py:95
+msgid "放在："
+msgstr "放在："
+
+#: app/card/desktop_shortcut_setting_card.py:96
+msgid "桌面"
+msgstr "桌面"
+
+msgid "小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。"
+msgstr "小助手需要系統管理員權限，每次開啟捷徑時 Windows 都會詢問一次。"
+
+#: app/card/desktop_shortcut_setting_card.py:192
+msgid "已经有名为「{name}」的快捷方式，替换后它会改为打开这里选择的内容。"
+msgstr "已經有名為「{name}」的捷徑，取代後它會改為開啟這裡選擇的內容。"
+
+#: app/card/desktop_shortcut_setting_card.py:229
+msgid "已创建快捷方式"
+msgstr "已建立捷徑"
+
+#: app/card/desktop_shortcut_setting_card.py:230
+msgid "「{name}」已放在：{places}"
+msgstr "「{name}」已放在：{places}"
+
+#: app/content/settings/advanced.py:69
+msgid "快捷方式"
+msgstr "捷徑"
+
+#: app/content/settings/advanced.py:70
+msgid "在桌面或开始菜单创建快捷方式：打开小助手、启动游戏、运行任务或流程"
+msgstr "在桌面或開始功能表建立捷徑：開啟小助手、啟動遊戲、執行任務或流程"
+
+#: app/main_window.py:244
+msgid "没有运行流程"
+msgstr "沒有執行流程"
+
+#: app/main_window.py:244
+msgid "找不到流程「{name}」，它可能已被改名或删除"
+msgstr "找不到流程「{name}」，它可能已被改名或刪除"
+
+#: app/overview_interface.py:257
+msgid "创建快捷方式…"
+msgstr "建立捷徑…"
+
+#: utils/shortcuts.py:79
+msgid "用 Nanafey 小助手运行流程「{workflow}」"
+msgstr "用 Nanafey 小助手執行流程「{workflow}」"
+
+#: module/search/setting_text.py:3
+msgid "在桌面或开始菜单创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务或流程（可选完成后关闭小助手）"
+msgstr "在桌面或開始功能表建立捷徑：開啟小助手、像首頁按鈕一樣啟動遊戲，或直接執行某個任務或流程（可選完成後關閉小助手）"
+
+#: app/card/desktop_shortcut_setting_card.py:47
+msgid "已开启「免 UAC 运行」，打开快捷方式时不会再询问管理员权限。"
+msgstr "已啟用「免 UAC 執行」，開啟捷徑時不會再詢問系統管理員權限。"
+
+#: app/card/desktop_shortcut_setting_card.py:48
+msgid "小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。开启「设置 → 高级 → 免 UAC 运行」后不再询问，已经创建的快捷方式也一样。"
+msgstr "小助手需要系統管理員權限，每次開啟捷徑時 Windows 都會詢問一次。啟用「設定 → 進階 → 免 UAC 執行」後不再詢問，已經建立的捷徑也一樣。"
+
+#: app/card/uac_free_setting_card.py:52
+msgid ""
+"开启后，AI 助手或脚本通过 nanafey.exe 运行任务、以及打开小助手的快捷方式时，不会再弹出“你要允许此应用对你的设备进行更改吗？”的确认窗口。你不在电脑前时，也能让 AI 助手帮你远程运行任务。\n"
+"\n"
+"这个确认窗口原本是 Windows 的一道安全防线，开启前请了解：\n"
+"\n"
+"• 这台电脑上以你的账户运行的其他程序（包括 AI 助手执行的命令），也能借助小助手获得管理员权限，不再需要你点“是”。\n"
+"• 如果电脑中了病毒，或者有人冒用你的 AI 助手，造成的损害可能会更大。\n"
+"• 只对当前 Windows 账户和当前安装目录生效；更新小助手后不用重新开启，移动安装目录后需要重新开启。\n"
+"• 远程运行时，电脑需要保持开机、已登录并且没有锁屏。\n"
+"\n"
+"建议只在自己的电脑上、并且信任所用的 AI 助手时开启。不需要时，随时可以回到这里关闭。"
+msgstr ""
+"啟用後，AI 助手或指令碼透過 nanafey.exe 執行任務、以及開啟小助手的捷徑時，不會再顯示「您要允許此應用程式變更您的裝置嗎？」確認視窗。即使你不在電腦前，也能讓 AI 助手幫你遠端執行任務。\n"
+"\n"
+"這個確認視窗原本是 Windows 的一道安全防線，啟用前請先了解：\n"
+"\n"
+"• 這台電腦上以你的帳戶執行的其他程式（包括 AI 助手執行的命令），也能透過小助手取得系統管理員權限，不再需要你按下「是」。\n"
+"• 如果電腦感染惡意程式，或有人冒用你的 AI 助手，可能造成更嚴重的損害。\n"
+"• 僅對目前的 Windows 帳戶和安裝目錄生效；更新小助手後不必重新啟用，但移動安裝目錄後需要重新啟用。\n"
+"• 遠端執行時，電腦必須保持開機、已登入且未鎖定。\n"
+"\n"
+"建議只在自己的電腦上，且信任所使用的 AI 助手時啟用。不需要時，隨時可以回到這裡停用。"
+
+#: app/content/settings/advanced.py:64
+msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务、以及打开小助手的快捷方式时，都不再弹出 UAC 确认"
+msgstr "啟用後，AI 助手或指令碼透過 nanafey.exe 執行任務、以及開啟小助手的捷徑時，都不再顯示 UAC 確認"

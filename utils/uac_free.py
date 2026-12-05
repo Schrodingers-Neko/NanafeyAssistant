@@ -10,6 +10,11 @@
   再按运行记录（logs/runs/）跟随输出、取得退出码；否则照旧通过 UAC 提权（见 utils/cli_entry.py）。
 - 任务只记录程序路径：小助手更新是原地覆盖，更新后无需重新开启；移动安装目录后需要重新开启。
 - 是否开启只以计划任务为准，不另存配置，避免两处状态不一致。
+
+快捷方式（utils/shortcuts.py）同样免 UAC：开启时还注册第二个计划任务，操作为 ``Nanafey Launcher.exe $(Arg0)``
+（源码运行时为 ``pythonw app.py $(Arg0)``），权限设置相同。快捷方式指向不需要管理员权限、没有窗口的
+``Nanafey Shortcut.exe``（utils/shortcut_start.py），它在这个任务可用时启动它，否则照旧启动启动器（弹出 UAC）。
+两个任务一起开启、一起关闭；在加入快捷方式之前就已开启的，图形界面启动时补上第二个（sync_launcher_task）。
 """
 import ntpath
 import os
@@ -23,6 +28,8 @@ from utils.runs import EXIT_FAILED, STATUS_RUNNING, effective_status, load_run
 IS_WINDOWS = sys.platform == "win32"
 
 TASK_NAME = "NanafeyAssistantNoUAC"
+# 打开图形界面（快捷方式用）的计划任务
+LAUNCHER_TASK_NAME = "NanafeyAssistantLauncherNoUAC"
 # 任务操作参数中的占位符：启动任务时替换为本次运行的参数
 ARGS_PLACEHOLDER = "$(Arg0)"
 # 启动任务后等待运行记录出现的最长时间（程序冷启动、杀毒软件扫描都可能较慢）
@@ -48,23 +55,34 @@ def task_action() -> tuple:
     return sys.executable, f"{list2cmdline([os.path.abspath('main.py')])} {ARGS_PLACEHOLDER}"
 
 
+def launcher_task_action() -> tuple:
+    """本安装打开图形界面的任务操作（程序路径, 参数模板）。
+
+    打包后是 ``Nanafey Launcher.exe``；源码运行时是 ``pythonw app.py``（没有 pythonw 时用当前 Python）。
+    """
+    if getattr(sys, "frozen", False):
+        return os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "Nanafey Launcher.exe"), ARGS_PLACEHOLDER
+    windowed = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "pythonw.exe")
+    program = windowed if os.path.isfile(windowed) else sys.executable
+    return program, f"{list2cmdline([os.path.abspath('app.py')])} {ARGS_PLACEHOLDER}"
+
+
 def _same_text(a, b) -> bool:
     """按 Windows 路径规则比较（不区分大小写、统一分隔符；任务计划里的路径总是 Windows 路径）。"""
     return ntpath.normcase((a or "").strip()) == ntpath.normcase((b or "").strip())
 
 
-def state():
-    """免 UAC 运行的状态：(STATE_*, 计划任务信息或 None)。读取失败按未开启处理。"""
+def _task_state(task_name, expected):
     if not IS_WINDOWS:
         return STATE_OFF, None
     try:
         from utils.schedule import get_task_info
-        info = get_task_info(TASK_NAME)
+        info = get_task_info(task_name)
     except Exception:
         return STATE_OFF, None
     if info is None:
         return STATE_OFF, None
-    program, arguments = task_action()
+    program, arguments = expected
     if not (_same_text(info.get("path"), program) and _same_text(info.get("arguments"), arguments)):
         return STATE_OTHER, info
     if not info.get("enabled"):
@@ -72,9 +90,24 @@ def state():
     return STATE_ON, info
 
 
+def state():
+    """免 UAC 运行的状态：(STATE_*, 计划任务信息或 None)。读取失败按未开启处理。"""
+    return _task_state(TASK_NAME, task_action())
+
+
+def launcher_state():
+    """快捷方式打开图形界面用的计划任务的状态（同 state()）。"""
+    return _task_state(LAUNCHER_TASK_NAME, launcher_task_action())
+
+
 def is_enabled() -> bool:
     """免 UAC 运行是否对本安装生效。"""
     return state()[0] == STATE_ON
+
+
+def shortcuts_skip_uac() -> bool:
+    """打开快捷方式时是否不再弹出 UAC（两个任务都对本安装生效）。"""
+    return is_enabled() and launcher_state()[0] == STATE_ON
 
 
 def task_sddl(user_sid: str) -> str:
@@ -82,44 +115,102 @@ def task_sddl(user_sid: str) -> str:
     return f"D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;FRFX;;;{user_sid})"
 
 
+def _register(task_name, action, description, user_sid):
+    from utils.schedule import create_on_demand_task
+    program, arguments = action
+    if not os.path.exists(program):
+        raise FileNotFoundError(f"找不到任务程序 {program}")
+    create_on_demand_task(
+        task_name=task_name,
+        program_path=program,
+        program_args=arguments,
+        working_dir=os.getcwd(),
+        description=description,
+        sddl=task_sddl(user_sid),
+        user_sid=user_sid,
+    )
+
+
+def _register_launcher_task(user_sid):
+    _register(LAUNCHER_TASK_NAME, launcher_task_action(),
+              "Nanafey 小助手：供快捷方式免 UAC 打开小助手（随「免 UAC 运行」在图形界面「设置 → 高级」中开启或关闭）",
+              user_sid)
+
+
 def enable() -> bool:
-    """开启免 UAC 运行：注册（或覆盖）计划任务。需要管理员权限，由已提权的图形界面调用。"""
+    """开启免 UAC 运行：注册（或覆盖）两个计划任务。需要管理员权限，由已提权的图形界面调用。"""
     if not IS_WINDOWS:
         return False
+    task_name = TASK_NAME
     try:
-        from utils.schedule import create_on_demand_task
-        program, arguments = task_action()
-        if not os.path.exists(program):
-            raise FileNotFoundError(f"找不到任务程序 {program}")
         user_sid = current_user_sid()
-        create_on_demand_task(
-            task_name=TASK_NAME,
-            program_path=program,
-            program_args=arguments,
-            working_dir=os.getcwd(),
-            description="Nanafey 小助手：供 nanafey.exe 免 UAC 以管理员权限运行任务（在图形界面「设置 → 高级」中开启或关闭）",
-            sddl=task_sddl(user_sid),
-            user_sid=user_sid,
-        )
-        if not is_enabled():
+        _register(TASK_NAME, task_action(),
+                  "Nanafey 小助手：供 nanafey.exe 免 UAC 以管理员权限运行任务（在图形界面「设置 → 高级」中开启或关闭）",
+                  user_sid)
+        task_name = LAUNCHER_TASK_NAME
+        _register_launcher_task(user_sid)
+        if not shortcuts_skip_uac():
             raise RuntimeError("注册后未能确认计划任务已启用")
         return True
     except Exception as error:
         from module.logger import log
-        log.error(f"开启计划任务 {TASK_NAME} 失败：{describe_com_error(error)}")
+        log.error(f"开启计划任务 {task_name} 失败：{describe_com_error(error)}")
+        disable()  # 不留下只开启了一半的状态
         return False
 
 
 def disable() -> bool:
-    """关闭免 UAC 运行：删除计划任务。"""
+    """关闭免 UAC 运行：删除两个计划任务（不存在的跳过）。"""
     if not IS_WINDOWS:
         return False
     try:
-        from utils.schedule import delete_task
-        delete_task(TASK_NAME)
-        return state()[0] == STATE_OFF
+        from utils.schedule import delete_task, get_task_info
+        for task_name in (LAUNCHER_TASK_NAME, TASK_NAME):
+            if get_task_info(task_name) is not None:
+                delete_task(task_name)
+        return state()[0] == STATE_OFF and launcher_state()[0] == STATE_OFF
     except Exception:
         return False
+
+
+def sync_launcher_task() -> bool:
+    """免 UAC 运行已对本安装开启、打开图形界面的任务却不存在或指向别处时补上它（由已提权的图形界面在启动时调用）。
+
+    在加入快捷方式免 UAC 之前就开启了免 UAC 运行的用户，更新后不用再关闭重开。
+    用户在任务计划程序里手动禁用的任务保持不动。返回是否注册了任务。
+    """
+    if not IS_WINDOWS or not is_enabled():
+        return False
+    if launcher_state()[0] not in (STATE_OFF, STATE_OTHER):
+        return False
+    from module.logger import log
+    try:
+        _register_launcher_task(current_user_sid())
+    except Exception as error:
+        log.warning(f"补充注册计划任务 {LAUNCHER_TASK_NAME} 失败（快捷方式仍会弹出 UAC）：{describe_com_error(error)}")
+        return False
+    log.info(f"已补充注册计划任务 {LAUNCHER_TASK_NAME}：快捷方式不再弹出 UAC")
+    return True
+
+
+def sync_launcher_task_in_background():
+    """在后台线程里执行 sync_launcher_task（读写计划任务要用 COM，不拖慢图形界面启动）。"""
+    import threading
+
+    def _sync():
+        try:
+            import pythoncom
+            pythoncom.CoInitialize()
+            try:
+                sync_launcher_task()
+            finally:
+                pythoncom.CoUninitialize()
+        except Exception:
+            pass
+
+    thread = threading.Thread(target=_sync, name="uac-free-sync", daemon=True)
+    thread.start()
+    return thread
 
 
 class TaskRun:

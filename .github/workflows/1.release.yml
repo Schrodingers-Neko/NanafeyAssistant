@@ -86,7 +86,8 @@ jobs:
               Sort-Object FullName -Descending | Select-Object -First 1
             if (-not $signtool) { Write-Host "::error::signtool.exe not found"; exit 1 }
             $files = ".\dist\Nanafey Assistant\Nanafey Assistant.exe", ".\dist\Nanafey Assistant\nanafey.exe",
-                     ".\dist\Nanafey Launcher\Nanafey Launcher.exe", ".\dist\$env:PACKAGE\Nanafey Updater.exe"
+                     ".\dist\Nanafey Launcher\Nanafey Launcher.exe", ".\dist\Nanafey Launcher\Nanafey Shortcut.exe",
+                     ".\dist\$env:PACKAGE\Nanafey Updater.exe"
             & $signtool.FullName sign /f $pfx /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $files
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             & $signtool.FullName verify /pa $files
@@ -106,7 +107,7 @@ jobs:
           }
           # An AI agent opened in the install folder reads this and finds the bundled usage notes.
           Copy-Item -Path ".\assets\agent\AGENTS.md" -Destination ".\dist\$env:PACKAGE\" -Force
-          foreach ($exe in "Nanafey Launcher.exe", "Nanafey Assistant.exe", "Nanafey Updater.exe") {
+          foreach ($exe in "Nanafey Launcher.exe", "Nanafey Shortcut.exe", "Nanafey Assistant.exe", "Nanafey Updater.exe") {
             if (-not (Test-Path ".\dist\$env:PACKAGE\$exe")) { Write-Host "::error::Missing $exe"; exit 1 }
           }
 

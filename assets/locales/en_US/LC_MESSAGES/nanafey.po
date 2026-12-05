@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:520
+#: app/main_window.py:543
 msgid "设置"
 msgstr "Settings"
 
@@ -42,11 +42,11 @@ msgstr "Changelog"
 msgid "抽卡记录"
 msgstr "Gacha history"
 
-#: app/main_window.py:498
+#: app/main_window.py:521
 msgid "工具箱"
 msgstr "Toolbox"
 
-#: app/card/desktop_shortcut_setting_card.py:48
+#: app/card/desktop_shortcut_setting_card.py:75
 msgid "启动游戏"
 msgstr "Launch"
 
@@ -267,7 +267,7 @@ msgstr "Mail"
 msgid "支援"
 msgstr "Support"
 
-#: app/overview_interface.py:106
+#: app/overview_interface.py:107
 msgid "每日实训"
 msgstr "Daily Training"
 
@@ -874,11 +874,11 @@ msgstr ""
 "If you like it, consider buying the author a coffee ☕\n"
 "Your support powers development! 🚀"
 
-#: app/main_window.py:563
+#: app/main_window.py:586
 msgid "显示主界面"
 msgstr "Show Main Interface"
 
-#: app/main_window.py:568
+#: app/main_window.py:591
 msgid "完整运行"
 msgstr "Full Run"
 
@@ -890,31 +890,31 @@ msgstr "Exit"
 msgid "任务正在运行"
 msgstr "Task Running"
 
-#: app/main_window.py:755
+#: app/main_window.py:779
 msgid "请先停止当前任务后再启动新任务"
 msgstr "Please stop current task before starting new one"
 
-#: app/main_window.py:1208
+#: app/main_window.py:1232
 msgid "配置已更新"
 msgstr "Config Updated"
 
-#: app/main_window.py:1209
+#: app/main_window.py:1233
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "Config file change detected, reloaded automatically"
 
-#: app/main_window.py:1220
+#: app/main_window.py:1244
 msgid "配置加载失败"
 msgstr "Config Load Failed"
 
-#: app/main_window.py:1496
+#: app/main_window.py:1520
 msgid "启动成功(＾∀＾●)"
 msgstr "Process started (＾∀＾●)"
 
-#: app/main_window.py:1415
+#: app/main_window.py:1439
 msgid "启动失败"
 msgstr "Start Failed"
 
-#: app/main_window.py:1506
+#: app/main_window.py:1530
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "Game path config error (╥╯﹏╰╥)"
 
@@ -939,7 +939,7 @@ msgstr "Will auto start Cloud StarRail after download"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "Launching Game (❁´◡`❁)"
 
-#: app/main_window.py:1300
+#: app/main_window.py:1324
 msgid "程序已最小化到托盘"
 msgstr "Program minimized to tray"
 
@@ -2704,7 +2704,7 @@ msgstr "Wuthering Waves ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1064
+#: app/main_window.py:1088
 msgid "更新成功"
 msgstr "Update Successful"
 
@@ -2807,7 +2807,7 @@ msgstr "Script or executable files (*.exe *.bat *.cmd *.ps1)"
 msgid "截图失败(╥╯﹏╰╥)"
 msgstr "Screenshot Failed (╥╯﹏╰╥)"
 
-#: app/workflow_interface.py:1262
+#: app/workflow_interface.py:1276
 msgid "无法获取游戏窗口截图，请确认游戏窗口已打开"
 msgstr "Unable to capture the game window screenshot. Please make sure the game window is open."
 
@@ -3697,7 +3697,7 @@ msgstr "Add Menu Item"
 msgid "菜单项名称"
 msgstr "Menu Item Name"
 
-#: app/card/desktop_shortcut_setting_card.py:59
+#: app/card/desktop_shortcut_setting_card.py:92
 msgid "名称："
 msgstr "Name:"
 
@@ -3879,7 +3879,7 @@ msgstr "Journey Highlights Notification"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "Send notification with Journey Highlights screenshot every run"
 
-#: app/main_window.py:499
+#: app/main_window.py:522
 msgid "流程编排"
 msgstr "Workflow"
 
@@ -3911,7 +3911,7 @@ msgstr "Workflow Info"
 msgid "当前流程"
 msgstr "Current Workflow"
 
-#: app/workflow_interface.py:614
+#: app/card/desktop_shortcut_setting_card.py:77
 msgid "运行流程"
 msgstr "Run Workflow"
 
@@ -3931,19 +3931,19 @@ msgstr "Import Workflow"
 msgid "导出流程"
 msgstr "Export Workflow"
 
-#: app/workflow_interface.py:637
+#: app/workflow_interface.py:640
 msgid "步骤树"
 msgstr "Step Tree"
 
-#: app/workflow_interface.py:638
+#: app/workflow_interface.py:641
 msgid "控制节点支持添加子步骤"
 msgstr "Control nodes support child steps"
 
-#: app/workflow_interface.py:646
+#: app/workflow_interface.py:649
 msgid "添加步骤"
 msgstr "Add Step"
 
-#: app/workflow_interface.py:647
+#: app/workflow_interface.py:650
 msgid "添加子步骤"
 msgstr "Add Child Step"
 
@@ -3951,7 +3951,7 @@ msgstr "Add Child Step"
 msgid "编辑步骤"
 msgstr "Edit Step"
 
-#: app/workflow_interface.py:649
+#: app/workflow_interface.py:652
 msgid "删除步骤"
 msgstr "Delete Step"
 
@@ -3959,7 +3959,7 @@ msgstr "Delete Step"
 msgid "下移"
 msgstr "Move Down"
 
-#: app/workflow_interface.py:662
+#: app/workflow_interface.py:665
 msgid "步骤"
 msgstr "Step"
 
@@ -3999,7 +3999,7 @@ msgstr "Usage"
 msgid "保存"
 msgstr "Save"
 
-#: app/workflow_interface.py:995
+#: app/workflow_interface.py:1009
 msgid "确认删除当前流程吗？此操作会同时删除已保存的模板图片。"
 msgstr "Delete the current workflow? Saved template images will also be deleted."
 
@@ -4083,7 +4083,7 @@ msgstr "sec"
 msgid "用于给界面或动画留出时间"
 msgstr "Used to give UI or animations time"
 
-#: app/workflow_interface.py:953
+#: app/workflow_interface.py:967
 msgid "请输入流程名称"
 msgstr "Please enter a workflow name"
 
@@ -4235,7 +4235,7 @@ msgstr "Please enter message content"
 msgid "请输入按键名"
 msgstr "Please enter key name"
 
-#: app/workflow_interface.py:1033
+#: app/workflow_interface.py:1047
 msgid "ZIP 文件 (*.zip)"
 msgstr "ZIP Files (*.zip)"
 
@@ -4251,31 +4251,31 @@ msgstr "Difficulty"
 msgid "（星阶模式）"
 msgstr " (Star-Rank Mode)"
 
-#: tasks/tool/screenshot.py:161
+#: tasks/tool/screenshot.py:159
 msgid "显示坐标"
 msgstr "Show Coordinates"
 
-#: tasks/tool/screenshot.py:162
+#: tasks/tool/screenshot.py:160
 msgid "复制坐标"
 msgstr "Copy Coordinates"
 
-#: tasks/tool/screenshot.py:163
+#: tasks/tool/screenshot.py:161
 msgid "输入坐标"
 msgstr "Enter Coordinates"
 
-#: tasks/tool/screenshot.py:164
+#: tasks/tool/screenshot.py:162
 msgid "模板匹配"
 msgstr "Template Matching"
 
-#: tasks/tool/screenshot.py:165
+#: tasks/tool/screenshot.py:163
 msgid "OCR识别"
 msgstr "OCR Recognition"
 
-#: tasks/tool/screenshot.py:168
+#: tasks/tool/screenshot.py:164
 msgid "保存完整截图"
 msgstr "Save Full Screenshot"
 
-#: tasks/tool/screenshot.py:169
+#: tasks/tool/screenshot.py:165
 msgid "保存选取截图"
 msgstr "Save Selected Screenshot"
 
@@ -4287,7 +4287,7 @@ msgstr "Full Screen"
 msgid "点击坐标"
 msgstr "Click Coordinates"
 
-#: app/workflow_interface.py:1142
+#: app/workflow_interface.py:1156
 msgid "执行选中步骤"
 msgstr "Run Selected Step"
 
@@ -4303,7 +4303,7 @@ msgstr "Text Missing"
 msgid "上一步失败"
 msgstr "Previous Step Failed"
 
-#: app/workflow_interface.py:1199
+#: app/workflow_interface.py:1213
 msgid "确认删除当前步骤吗？"
 msgstr "Delete the current step?"
 
@@ -4347,35 +4347,35 @@ msgstr "No Target Screen Selected"
 msgid "目标界面不可切换"
 msgstr "The target screen cannot be navigated to"
 
-#: app/workflow_interface.py:1315
+#: app/workflow_interface.py:1329
 msgid "截图窗口已打开，请框选后保存为流程素材"
 msgstr "Capture window opened. Select an area and save it as a workflow asset"
 
-#: app/workflow_interface.py:1318
+#: app/workflow_interface.py:1332
 msgid "已打开截图工具"
 msgstr "Capture tool opened"
 
-#: tasks/tool/screenshot.py:239
+#: tasks/tool/screenshot.py:235
 msgid "⭐保存为流程图像模板⭐"
 msgstr "⭐Save as Workflow Image Template⭐"
 
-#: app/workflow_interface.py:968
+#: app/workflow_interface.py:982
 msgid "重命名流程"
 msgstr "Rename Workflow"
 
-#: app/workflow_interface.py:968
+#: app/workflow_interface.py:982
 msgid "请输入新的流程名称"
 msgstr "Please enter a new workflow name"
 
-#: tasks/tool/screenshot.py:544
+#: tasks/tool/screenshot.py:523
 msgid "流程图像模板"
 msgstr "Workflow Image Template"
 
-#: tasks/tool/screenshot.py:553
+#: tasks/tool/screenshot.py:532
 msgid "已保存到"
 msgstr "Saved to "
 
-#: tasks/tool/screenshot.py:553
+#: tasks/tool/screenshot.py:532
 msgid "已复制到剪贴板"
 msgstr "Copied to clipboard"
 
@@ -4386,11 +4386,11 @@ msgstr "Select Template Image"
 msgid "自动短信 (自动点击关闭手机短信页面)"
 msgstr "Auto Message (Automatically click to close the phone message page)"
 
-#: app/workflow_interface.py:1083
+#: app/workflow_interface.py:1097
 msgid "流程说明"
 msgstr "Workflow Description"
 
-#: tasks/tool/screenshot.py:385
+#: tasks/tool/screenshot.py:364
 msgid "结果"
 msgstr "Result"
 
@@ -4454,7 +4454,7 @@ msgstr "Continue Remaining Tasks"
 msgid "停止后续任务"
 msgstr "Stop Remaining Tasks"
 
-#: module/update/update_engine.py:391
+#: module/update/update_engine.py:392
 msgid "正在覆盖安装新版本..."
 msgstr "Overwriting with new version..."
 
@@ -4462,11 +4462,11 @@ msgstr "Overwriting with new version..."
 msgid "正在更新 Nanafey Assistant"
 msgstr "Updating Nanafey Assistant"
 
-#: module/update/update_engine.py:426
+#: module/update/update_engine.py:427
 msgid "正在清理临时文件..."
 msgstr "Cleaning up temporary files..."
 
-#: module/update/update_engine.py:444
+#: module/update/update_engine.py:445
 msgid "正在启动新版本..."
 msgstr "Launching new version..."
 
@@ -4506,7 +4506,7 @@ msgstr "Update log will be displayed here"
 msgid "请勿关闭此窗口，更新完成后会自动启动新版本"
 msgstr "Do not close this window. The new version will launch automatically after the update"
 
-#: module/update/update_engine.py:265
+#: module/update/update_engine.py:266
 msgid "正在下载更新包..."
 msgstr "Downloading update package..."
 
@@ -4534,7 +4534,7 @@ msgstr "Background Update in Progress"
 msgid "点击此处可重新打开更新窗口"
 msgstr "Click here to reopen the update window"
 
-#: module/update/update_engine.py:215
+#: module/update/update_engine.py:216
 msgid "检测更新失败"
 msgstr "Update check failed"
 
@@ -4550,11 +4550,11 @@ msgstr "Expected SHA-256"
 msgid "实际 SHA-256"
 msgstr "Actual SHA-256"
 
-#: module/update/update_engine.py:370
+#: module/update/update_engine.py:371
 msgid "正在检测文件占用..."
 msgstr "Checking for file locks..."
 
-#: module/update/update_engine.py:701
+#: module/update/update_engine.py:702
 msgid "临时文件被占用，无法清理"
 msgstr "Temporary files are in use, cannot clean up"
 
@@ -4586,7 +4586,7 @@ msgstr "Update is ready and waiting to start installation"
 msgid "新版本已启动，此窗口将自动关闭"
 msgstr "New version launched, this window will close automatically"
 
-#: module/update/update_engine.py:383
+#: module/update/update_engine.py:384
 msgid "以下目标文件正在被占用，暂时无法覆盖。请打开任务管理器尝试关闭相关进程后重试，或直接重启电脑后再试。"
 msgstr "The following target files are currently in use and can't be replaced yet. Please open Task Manager and try closing related processes, or restart your computer and try again."
 
@@ -4598,11 +4598,11 @@ msgstr "Waiting for main program to exit..."
 msgid "请检查日志后重试"
 msgstr "Please check the log and retry"
 
-#: module/update/update_engine.py:303
+#: module/update/update_engine.py:304
 msgid "正在解压更新包..."
 msgstr "Extracting update package..."
 
-#: app/main_window.py:381
+#: app/main_window.py:404
 msgid "检测到新版本：{version}"
 msgstr "Update available: {version}"
 
@@ -4625,7 +4625,7 @@ msgstr "Update blocked"
 msgid "未找到更新程序"
 msgstr "Updater not found"
 
-#: module/update/update_engine.py:319
+#: module/update/update_engine.py:320
 msgid "正在关闭相关进程..."
 msgstr "Closing related processes..."
 
@@ -4826,7 +4826,7 @@ msgstr "Send mode"
 msgid "可选参数，例如 send（默认）或 group"
 msgstr "Optional: e.g. send (default) or group"
 
-#: tasks/tool/screenshot.py:547
+#: tasks/tool/screenshot.py:526
 msgid "Crop 表达式"
 msgstr "Crop Expression"
 
@@ -4842,7 +4842,7 @@ msgstr "ZIP file contains unsafe paths; import rejected"
 msgid "workflow.yaml 格式无效"
 msgstr "Invalid workflow.yaml format"
 
-#: tasks/tool/screenshot.py:241
+#: tasks/tool/screenshot.py:237
 msgid "⭐保存为流程 OCR 区域⭐"
 msgstr "⭐Save as Workflow OCR Area⭐"
 
@@ -4862,11 +4862,11 @@ msgstr "Without Screenshot"
 msgid "不是有效的 ZIP 文件"
 msgstr "Not a valid ZIP file"
 
-#: tasks/tool/screenshot.py:529
+#: tasks/tool/screenshot.py:508
 msgid "保存流程素材"
 msgstr "Save Workflow Assets"
 
-#: app/workflow_interface.py:793
+#: app/workflow_interface.py:806
 msgid "只有 if / for / while 才能包含子步骤"
 msgstr "Only if / for / while can contain child steps"
 
@@ -4894,15 +4894,15 @@ msgstr "Workflow directory does not exist"
 msgid "文字条件需要填写目标文字"
 msgstr "Text condition requires target text"
 
-#: module/update/update_engine.py:412
+#: module/update/update_engine.py:413
 msgid "无法为当前更新程序创建备份，请关闭占用后重试"
 msgstr "Cannot back up the current updater; close the program using it and retry"
 
-#: app/workflow_interface.py:984
+#: app/workflow_interface.py:998
 msgid "无法删除"
 msgstr "Cannot Delete"
 
-#: app/workflow_interface.py:779
+#: app/workflow_interface.py:792
 msgid "无法添加子步骤"
 msgstr "Cannot Add Child Step"
 
@@ -4910,7 +4910,7 @@ msgstr "Cannot Add Child Step"
 msgid "无限次"
 msgstr "Unlimited"
 
-#: module/update/update_engine.py:514
+#: module/update/update_engine.py:515
 msgid "更新包信息不完整"
 msgstr "Incomplete update package information"
 
@@ -4938,7 +4938,7 @@ msgstr "No Template Selected"
 msgid "没有找到合适的下载URL"
 msgstr "No suitable download URL found"
 
-#: tasks/tool/screenshot.py:548
+#: tasks/tool/screenshot.py:527
 msgid "流程 OCR 区域"
 msgstr "Workflow OCR Area"
 
@@ -4946,15 +4946,15 @@ msgstr "Workflow OCR Area"
 msgid "点击坐标需要填写检测区域"
 msgstr "Click Coordinates requires a detection area"
 
-#: app/workflow_interface.py:985
+#: app/workflow_interface.py:999
 msgid "至少需要保留一个流程"
 msgstr "At least one workflow must be kept"
 
-#: tasks/tool/screenshot.py:529
+#: tasks/tool/screenshot.py:508
 msgid "请先框选一个区域"
 msgstr "Please select an area first"
 
-#: app/workflow_interface.py:780
+#: app/workflow_interface.py:793
 msgid "请先选中一个 if / for / while 节点"
 msgstr "Please select an if / for / while node first"
 
@@ -5071,107 +5071,107 @@ msgstr "Completed(＾∀＾●)"
 msgid "执行出错"
 msgstr "Execution Failed"
 
-#: app/main_window.py:1087
+#: app/main_window.py:1111
 msgid "语言切换失败"
 msgstr "Failed to switch language"
 
-#: tasks/tool/screenshot.py:387
+#: tasks/tool/screenshot.py:366
 msgid "还没有选择区域呢"
 msgstr "No area selected yet"
 
-#: tasks/tool/screenshot.py:398
+#: tasks/tool/screenshot.py:377
 msgid "复制到剪贴板成功"
 msgstr "Copied to clipboard"
 
-#: tasks/tool/screenshot.py:411
+#: tasks/tool/screenshot.py:390
 msgid "请输入 crop 值"
 msgstr "Please enter a crop value"
 
-#: tasks/tool/screenshot.py:419
+#: tasks/tool/screenshot.py:398
 msgid "crop 值必须包含 4 个部分"
 msgstr "Crop value must contain 4 parts"
 
-#: tasks/tool/screenshot.py:427
+#: tasks/tool/screenshot.py:406
 msgid "比例格式不正确"
 msgstr "Invalid ratio format"
 
-#: tasks/tool/screenshot.py:431
+#: tasks/tool/screenshot.py:410
 msgid "比例分母必须大于 0"
 msgstr "Ratio denominator must be greater than 0"
 
-#: tasks/tool/screenshot.py:435
+#: tasks/tool/screenshot.py:414
 msgid "第 {index} 项分母应为 {expected}"
 msgstr "Item {index} denominator should be {expected}"
 
-#: tasks/tool/screenshot.py:442
+#: tasks/tool/screenshot.py:421
 msgid "像素坐标格式不正确"
 msgstr "Invalid pixel coordinate format"
 
-#: tasks/tool/screenshot.py:446
+#: tasks/tool/screenshot.py:425
 msgid "宽度和高度必须大于 0"
 msgstr "Width and height must be greater than 0"
 
-#: tasks/tool/screenshot.py:448
+#: tasks/tool/screenshot.py:427
 msgid "X 和 Y 不能小于 0"
 msgstr "X and Y cannot be less than 0"
 
-#: tasks/tool/screenshot.py:450
+#: tasks/tool/screenshot.py:429
 msgid "crop 区域超出截图范围"
 msgstr "Crop area exceeds the screenshot bounds"
 
-#: tasks/tool/screenshot.py:459
+#: tasks/tool/screenshot.py:438
 msgid "输入 Crop 值"
 msgstr "Enter Crop Value"
 
-#: tasks/tool/screenshot.py:460
+#: tasks/tool/screenshot.py:439
 msgid "支持 (x / 宽, y / 高, width / 宽, height / 高) 或 x, y, width, height"
 msgstr "Supported: (x / width, y / height, width / width, height / height) or x, y, width, height"
 
-#: tasks/tool/screenshot.py:483
+#: tasks/tool/screenshot.py:462
 msgid "已绘制区域: X={x}, Y={y}, Width={width}, Height={height}"
 msgstr "Drawn area: X={x}, Y={y}, Width={width}, Height={height}"
 
-#: tasks/tool/screenshot.py:485
+#: tasks/tool/screenshot.py:464
 msgid "（已使用蓝色矩形标记）"
 msgstr "(marked with a blue rectangle)"
 
-#: tasks/tool/screenshot.py:518
+#: tasks/tool/screenshot.py:497
 msgid "保存选区截图"
 msgstr "Save Selection"
 
-#: tasks/tool/screenshot.py:592
+#: tasks/tool/screenshot.py:571
 msgid "OCR识别结果"
 msgstr "OCR Result"
 
-#: tasks/tool/screenshot.py:594
+#: tasks/tool/screenshot.py:573
 msgid "识别耗时: {seconds} 秒"
 msgstr "Recognition time: {seconds} s"
 
-#: tasks/tool/screenshot.py:596
+#: tasks/tool/screenshot.py:575
 msgid "没有识别出任何内容"
 msgstr "Nothing was recognized"
 
-#: tasks/tool/screenshot.py:619
+#: tasks/tool/screenshot.py:598
 msgid "模板图片加载失败"
 msgstr "Failed to load the template image"
 
-#: tasks/tool/screenshot.py:627
+#: tasks/tool/screenshot.py:606
 msgid "模板尺寸大于截图尺寸，无法匹配"
 msgstr "Template is larger than the screenshot; cannot match"
 
-#: tasks/tool/screenshot.py:643
+#: tasks/tool/screenshot.py:622
 msgid "模板匹配结果"
 msgstr "Template Match Result"
 
-#: tasks/tool/screenshot.py:644
+#: tasks/tool/screenshot.py:623
 msgid "最高置信度: {value}"
 msgstr "Best confidence: {value}"
 
-#: tasks/tool/screenshot.py:645
+#: tasks/tool/screenshot.py:624
 msgid "匹配区域: X={x}, Y={y}, Width={width}, Height={height}"
 msgstr "Matched area: X={x}, Y={y}, Width={width}, Height={height}"
 
-#: tasks/tool/screenshot.py:647
+#: tasks/tool/screenshot.py:626
 msgid "（已使用绿色矩形标记）"
 msgstr "(marked with a green rectangle)"
 
@@ -5746,7 +5746,6 @@ msgstr "Regular Mode"
 msgid "开启免 UAC 运行前请确认"
 msgstr "Confirm before enabling execution without UAC prompts"
 
-#: app/card/uac_free_setting_card.py:52
 msgid ""
 "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时，不会再弹出“你要允许此应用对你的设备进行更改吗？”的确认窗口。你不在电脑前时，也能让 AI 助手帮你远程运行任务。\n"
 "\n"
@@ -5790,7 +5789,6 @@ msgstr "Execution without UAC prompts disabled"
 msgid "免 UAC 运行"
 msgstr "Run Without UAC Prompts"
 
-#: app/content/settings/advanced.py:64
 msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"
 msgstr "When enabled, AI assistants and scripts can run tasks through nanafey.exe without UAC confirmation, allowing an AI assistant to run tasks remotely"
 
@@ -5926,7 +5924,7 @@ msgstr "Disconnected"
 msgid "请以管理员身份运行小助手"
 msgstr "Run the assistant as an administrator"
 
-#: app/main_window.py:331
+#: app/main_window.py:354
 msgid "桌面分身"
 msgstr "Desktop Twin"
 
@@ -5962,7 +5960,7 @@ msgstr "Reconnect"
 msgid "隐藏"
 msgstr "Hide"
 
-#: app/main_window.py:876
+#: app/main_window.py:900
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "Finish the task on the main desktop before connecting to Desktop Twin."
 
@@ -6018,7 +6016,7 @@ msgstr "Start Desktop Twin"
 msgid "创建或连接本机的分身桌面"
 msgstr "Create or connect to the twin desktop on this PC"
 
-#: app/card/desktop_shortcut_setting_card.py:47
+#: app/card/desktop_shortcut_setting_card.py:74
 msgid "打开小助手"
 msgstr "Open Nanafey Assistant"
 
@@ -6062,27 +6060,27 @@ msgstr "Sign Out"
 msgid "隐藏窗口"
 msgstr "Hide Window"
 
-#: app/main_window.py:333
+#: app/main_window.py:356
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "This assistant is running inside Desktop Twin. It always uses foreground mode here, doesn't change graphics or resolution, and skips after-task actions such as shutdown."
 
-#: app/main_window.py:929
+#: app/main_window.py:953
 msgid "桌面分身（运行中）"
 msgstr "Desktop Twin (running)"
 
-#: app/main_window.py:742
+#: app/main_window.py:766
 msgid "桌面分身运行中"
 msgstr "Desktop Twin is running"
 
-#: app/main_window.py:937
+#: app/main_window.py:961
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "Tasks, scheduled tasks and settings are now handled by the assistant inside Desktop Twin. To avoid conflicts, this window is paused until you sign out of Desktop Twin."
 
-#: app/main_window.py:743
+#: app/main_window.py:767
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "Tasks can't start here while the main window is paused. Run them from the assistant inside Desktop Twin."
 
-#: app/main_window.py:938
+#: app/main_window.py:962
 msgid "打开分身窗口"
 msgstr "Open Desktop Twin"
 
@@ -7914,11 +7912,11 @@ msgstr "Trying again shortly."
 msgid "相机"
 msgstr "Camera"
 
-#: app/main_window.py:495
+#: app/main_window.py:518
 msgid "运行"
 msgstr "Run"
 
-#: app/overview_interface.py:105
+#: app/overview_interface.py:106
 msgid "开拓力"
 msgstr "Trailblaze Power"
 
@@ -7989,43 +7987,43 @@ msgstr "{minutes} min"
 msgid "{hours} 小时"
 msgstr "{hours} hr"
 
-#: app/overview_interface.py:107
+#: app/overview_interface.py:108
 msgid "本周周常"
 msgstr "Weekly tasks"
 
-#: app/overview_interface.py:108
+#: app/overview_interface.py:109
 msgid "下次定时运行"
 msgstr "Next scheduled run"
 
-#: app/overview_interface.py:188
+#: app/overview_interface.py:189
 msgid "管理定时"
 msgstr "Manage schedule"
 
-#: app/overview_interface.py:142
+#: app/overview_interface.py:143
 msgid "暂时读不到每日实训"
 msgstr "Daily Training is temporarily unavailable"
 
-#: app/overview_interface.py:161
+#: app/overview_interface.py:162
 msgid "暂时读不到周常进度"
 msgstr "Weekly progress is temporarily unavailable"
 
-#: app/overview_interface.py:178
+#: app/overview_interface.py:179
 msgid "暂时读不到定时计划"
 msgstr "The schedule is temporarily unavailable"
 
-#: app/overview_interface.py:181
+#: app/overview_interface.py:182
 msgid "未安排"
 msgstr "Unscheduled"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:183
 msgid "还没有定时运行"
 msgstr "No runs scheduled"
 
-#: app/overview_interface.py:182
+#: app/overview_interface.py:183
 msgid "添加定时"
 msgstr "Add schedule"
 
-#: app/overview_interface.py:279
+#: app/overview_interface.py:288
 msgid "更换问候区背景"
 msgstr "Change greeting background"
 
@@ -8037,35 +8035,35 @@ msgstr "Trailblaze Power is temporarily unavailable"
 msgid "运行一次清体力后显示"
 msgstr "Run Spend Power once to see your balance"
 
-#: app/overview_interface.py:154
+#: app/overview_interface.py:155
 msgid "今天还没有完成"
 msgstr "Not completed today"
 
-#: app/overview_interface.py:165
+#: app/overview_interface.py:166
 msgid "/ {count} 项"
 msgstr "/ {count}"
 
-#: app/overview_interface.py:171
+#: app/overview_interface.py:172
 msgid "本周的都完成了"
 msgstr "All done this week"
 
-#: app/overview_interface.py:171
+#: app/overview_interface.py:172
 msgid "没有开启每周任务"
 msgstr "No weekly tasks enabled"
 
-#: app/overview_interface.py:281
+#: app/overview_interface.py:290
 msgid "恢复默认背景"
 msgstr "Restore default background"
 
-#: app/overview_interface.py:284
+#: app/overview_interface.py:293
 msgid "隐藏 Q 版小人"
 msgstr "Hide chibi mascot"
 
-#: app/overview_interface.py:150
+#: app/overview_interface.py:151
 msgid "{time} 完成"
 msgstr "Completed at {time}"
 
-#: app/overview_interface.py:169
+#: app/overview_interface.py:170
 msgid "剩余：{names}"
 msgstr "Remaining: {names}"
 
@@ -8073,7 +8071,7 @@ msgstr "Remaining: {names}"
 msgid "约{time} 回满"
 msgstr "Full around {time}"
 
-#: app/overview_interface.py:152
+#: app/overview_interface.py:153
 msgid "今天还差 {points} 活跃度"
 msgstr "{points} Activity points to go today"
 
@@ -8085,7 +8083,7 @@ msgstr "Saving settings is paused. Try again after it resumes."
 msgid "操作类型"
 msgstr "Action Type"
 
-#: app/main_window.py:494
+#: app/main_window.py:517
 msgid "任务"
 msgstr "Task"
 
@@ -8879,7 +8877,7 @@ msgstr "{name} test failed"
 msgid "{name} 测试消息已发出"
 msgstr "Test message sent to {name}"
 
-#: app/content/setup_model.py:341
+#: app/card/desktop_shortcut_setting_card.py:230
 msgid "、"
 msgstr ", "
 
@@ -9058,7 +9056,7 @@ msgstr "Try another term: {words}"
 msgid "搜索「{query}」"
 msgstr "Search for “{query}”"
 
-#: app/main_window.py:1009
+#: app/main_window.py:1033
 msgid "搜索功能、设置、帮助"
 msgstr "Search features, settings, and help"
 
@@ -9070,7 +9068,7 @@ msgstr "Search settings"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "Search settings, tasks, help, and tools"
 
-#: app/main_window.py:1010
+#: app/main_window.py:1034
 msgid "搜索（Ctrl+K）"
 msgstr "Search (Ctrl+K)"
 
@@ -9239,7 +9237,7 @@ msgstr "Reset"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "Global hotkeys let you stop or pause tasks and toggle auto-dialogue, even while the assistant is in the background."
 
-#: app/main_window.py:1507
+#: app/main_window.py:1531
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "Select the correct game executable under Settings → Run Mode → Game Path."
 
@@ -10786,7 +10784,7 @@ msgstr "Warnings and errors"
 msgid "计划未能启动，请查看运行日志"
 msgstr "Schedule could not start. See the run log."
 
-#: app/main_window.py:1454
+#: app/main_window.py:1478
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "Choose a game path for this account’s server"
 
@@ -11161,7 +11159,7 @@ msgstr "Supports Spend Power, Daily Training, reward collection and Echo of War 
 msgid "只有 Windows 通知"
 msgstr "Windows only"
 
-#: app/main_window.py:653
+#: app/main_window.py:676
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "Reopen the wizard in Settings › Advanced."
 
@@ -11248,7 +11246,7 @@ msgstr "{count} selected"
 msgid "开始时间"
 msgstr "Start time"
 
-#: app/content/setup_model.py:46
+#: app/card/desktop_shortcut_setting_card.py:98
 msgid "开始菜单"
 msgstr "Start menu"
 
@@ -11322,7 +11320,7 @@ msgstr "All tasks are supported. Use background mode to keep working on your PC.
 msgid "新手"
 msgstr "Beginner"
 
-#: app/main_window.py:651
+#: app/main_window.py:674
 msgid "无法保存设置"
 msgstr "Couldn’t save settings"
 
@@ -11330,7 +11328,7 @@ msgstr "Couldn’t save settings"
 msgid "无法保存设置：{error}"
 msgstr "Couldn’t save settings: {error}"
 
-#: app/main_window.py:632
+#: app/main_window.py:655
 msgid "无法打开首次配置向导"
 msgstr "Couldn’t open setup"
 
@@ -12494,7 +12492,7 @@ msgstr "Pause the pre-download"
 msgid "预下载 {version}"
 msgstr "Pre-download {version}"
 
-#: app/main_window.py:1425
+#: app/main_window.py:1449
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "Game files are being updated or repaired. Start the game when that's done"
 
@@ -12638,11 +12636,11 @@ msgstr "HNAUnlocker not applied · Click to apply"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "The game is running, but HNAUnlocker isn't attached to it"
 
-#: app/main_window.py:1473
+#: app/main_window.py:1497
 msgid "结束游戏？"
 msgstr "End the game?"
 
-#: app/main_window.py:1473
+#: app/main_window.py:1497
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "The running game will be closed. Unsaved progress may be lost."
 
@@ -12686,7 +12684,7 @@ msgstr "Updating HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "Updating HNAUnlocker to the version that comes with Nanafey"
 
-#: app/main_window.py:1415
+#: app/main_window.py:1439
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker is being updated. Start the game when that's done"
 
@@ -13013,7 +13011,7 @@ msgstr "Sign in to another Miyoushe account"
 msgid "米游社关联"
 msgstr "Miyoushe link"
 
-#: app/main_window.py:835
+#: app/main_window.py:859
 msgid "正在使用「{name}」"
 msgstr "Now using “{name}”"
 
@@ -13515,7 +13513,7 @@ msgstr "Miyoushe / HoYoLAB"
 msgid "有米游社 / HoYoLAB 账号登录已失效，请在账号页点击「重新登录」"
 msgstr "A Miyoushe / HoYoLAB sign-in has expired. Select Sign in again on the Accounts page"
 
-#: app/main_window.py:783
+#: app/main_window.py:807
 msgid "「{name}」的登录已失效，请打开账号页重新登录"
 msgstr "The sign-in for “{name}” has expired. Open the Accounts page to sign in again"
 
@@ -14084,7 +14082,7 @@ msgstr "Installing or uninstalling HNAUnlocker…"
 msgid "完成后才能启动或附加 HNAUnlocker"
 msgstr "HNAUnlocker can be started or attached once this finishes"
 
-#: app/main_window.py:1420
+#: app/main_window.py:1444
 msgid "正在安装或卸载 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker is being installed or uninstalled; start the game once it finishes"
 
@@ -14156,67 +14154,59 @@ msgstr "Petit Planet"
 msgid "预览版"
 msgstr "Pre-release"
 
-#: app/card/desktop_shortcut_setting_card.py:43
 msgid "创建桌面快捷方式"
 msgstr "Create Desktop Shortcut"
 
-#: app/card/desktop_shortcut_setting_card.py:45
+#: app/card/desktop_shortcut_setting_card.py:72
 msgid "打开快捷方式时："
 msgstr "When the shortcut is opened:"
 
-#: app/card/desktop_shortcut_setting_card.py:49
+#: app/card/desktop_shortcut_setting_card.py:76
 msgid "运行任务"
 msgstr "Run a task"
 
-#: app/card/desktop_shortcut_setting_card.py:51
+#: app/card/desktop_shortcut_setting_card.py:79
 msgid "要运行的任务："
 msgstr "Task to run:"
 
-#: app/card/desktop_shortcut_setting_card.py:55
 msgid "任务完成后关闭小助手"
 msgstr "Close the assistant when the task finishes"
 
-#: app/card/desktop_shortcut_setting_card.py:63
 msgid "快捷方式会放在桌面上。小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。"
 msgstr "The shortcut is placed on your desktop. The assistant needs administrator rights, so Windows will ask for permission each time you open it."
 
-#: app/card/desktop_shortcut_setting_card.py:76
+#: app/card/desktop_shortcut_setting_card.py:113
 msgid "创建"
 msgstr "Create"
 
-#: app/card/desktop_shortcut_setting_card.py:109
+#: app/card/desktop_shortcut_setting_card.py:181
 msgid "任务结束后还会按「设置 → 任务结束后」执行：{action}"
 msgstr "After the task, the \"Settings → After tasks finish\" action still applies: {action}"
 
-#: app/card/desktop_shortcut_setting_card.py:119
+#: app/card/desktop_shortcut_setting_card.py:191
 msgid "替换已有的快捷方式？"
 msgstr "Replace the existing shortcut?"
 
-#: app/card/desktop_shortcut_setting_card.py:120
 msgid "桌面上已经有「{name}」，替换后它会改为打开这里选择的内容。"
 msgstr "\"{name}\" is already on your desktop. If you replace it, it will open what you chose here instead."
 
-#: app/card/desktop_shortcut_setting_card.py:121
+#: app/card/desktop_shortcut_setting_card.py:194
 msgid "替换"
 msgstr "Replace"
 
-#: app/card/desktop_shortcut_setting_card.py:135
+#: app/card/desktop_shortcut_setting_card.py:200
 msgid "没有创建快捷方式：{reason}"
 msgstr "The shortcut was not created: {reason}"
 
-#: app/card/desktop_shortcut_setting_card.py:153
 msgid "已创建桌面快捷方式"
 msgstr "Desktop shortcut created"
 
-#: app/card/desktop_shortcut_setting_card.py:154
 msgid "桌面上的「{name}」"
 msgstr "\"{name}\" on your desktop"
 
-#: app/content/settings/advanced.py:69
 msgid "桌面快捷方式"
 msgstr "Desktop shortcuts"
 
-#: app/content/settings/advanced.py:70
 msgid "在桌面创建打开小助手、启动游戏或运行任务的快捷方式"
 msgstr "Create desktop shortcuts that open the assistant, launch the game or run a task"
 
@@ -14236,22 +14226,124 @@ msgstr "Game files are downloading. Launch the game when it finishes"
 msgid "没有启动游戏"
 msgstr "Game not launched"
 
-#: app/main_window.py:1392
+#: app/main_window.py:1416
 msgid "主界面暂停期间无法启动游戏，请在分身内的小助手中启动"
 msgstr "The game can't be launched while the main window is paused. Launch it from the assistant inside the Desktop Twin"
 
-#: utils/shortcuts.py:66
+#: utils/shortcuts.py:75
 msgid "打开 Nanafey 小助手"
 msgstr "Open Nanafey Assistant"
 
-#: utils/shortcuts.py:68
+#: utils/shortcuts.py:77
 msgid "用 Nanafey 小助手启动游戏"
 msgstr "Launch the game with Nanafey Assistant"
 
-#: utils/shortcuts.py:69
+#: utils/shortcuts.py:80
 msgid "用 Nanafey 小助手运行「{task}」"
 msgstr "Run \"{task}\" with Nanafey Assistant"
 
-#: module/search/setting_text.py:3
 msgid "在桌面创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务（可选完成后关闭小助手）"
 msgstr "Create desktop shortcuts: open the assistant, launch the game like the Home button, or run a task directly (optionally closing the assistant afterwards)"
+
+#: app/card/desktop_shortcut_setting_card.py:70
+msgid "创建快捷方式"
+msgstr "Create Shortcut"
+
+#: app/card/desktop_shortcut_setting_card.py:83
+msgid "要运行的流程："
+msgstr "Workflow to run:"
+
+#: app/card/desktop_shortcut_setting_card.py:87
+msgid "还没有流程，请先在「流程编排」中新建"
+msgstr "There are no workflows yet. Create one under \"Workflow\" first"
+
+#: app/card/desktop_shortcut_setting_card.py:88
+msgid "完成后关闭小助手"
+msgstr "Close the assistant when it finishes"
+
+#: app/card/desktop_shortcut_setting_card.py:95
+msgid "放在："
+msgstr "Place it on:"
+
+#: app/card/desktop_shortcut_setting_card.py:96
+msgid "桌面"
+msgstr "Desktop"
+
+msgid "小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。"
+msgstr "The assistant needs administrator rights, so Windows will ask for permission each time you open the shortcut."
+
+#: app/card/desktop_shortcut_setting_card.py:192
+msgid "已经有名为「{name}」的快捷方式，替换后它会改为打开这里选择的内容。"
+msgstr "A shortcut named \"{name}\" already exists. If you replace it, it will open what you chose here instead."
+
+#: app/card/desktop_shortcut_setting_card.py:229
+msgid "已创建快捷方式"
+msgstr "Shortcut created"
+
+#: app/card/desktop_shortcut_setting_card.py:230
+msgid "「{name}」已放在：{places}"
+msgstr "\"{name}\" was placed on: {places}"
+
+#: app/content/settings/advanced.py:69
+msgid "快捷方式"
+msgstr "Shortcuts"
+
+#: app/content/settings/advanced.py:70
+msgid "在桌面或开始菜单创建快捷方式：打开小助手、启动游戏、运行任务或流程"
+msgstr "Create shortcuts on the desktop or Start menu: open the assistant, launch the game, or run a task or workflow"
+
+#: app/main_window.py:244
+msgid "没有运行流程"
+msgstr "Workflow not run"
+
+#: app/main_window.py:244
+msgid "找不到流程「{name}」，它可能已被改名或删除"
+msgstr "Workflow \"{name}\" was not found. It may have been renamed or deleted"
+
+#: app/overview_interface.py:257
+msgid "创建快捷方式…"
+msgstr "Create Shortcut…"
+
+#: utils/shortcuts.py:79
+msgid "用 Nanafey 小助手运行流程「{workflow}」"
+msgstr "Run the workflow \"{workflow}\" with Nanafey Assistant"
+
+#: module/search/setting_text.py:3
+msgid "在桌面或开始菜单创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务或流程（可选完成后关闭小助手）"
+msgstr "Create shortcuts on the desktop or Start menu: open the assistant, launch the game like the Home button, or run a task or workflow directly (optionally closing the assistant afterwards)"
+
+#: app/card/desktop_shortcut_setting_card.py:47
+msgid "已开启「免 UAC 运行」，打开快捷方式时不会再询问管理员权限。"
+msgstr "Run Without UAC Prompts is on, so opening a shortcut no longer asks for administrator rights."
+
+#: app/card/desktop_shortcut_setting_card.py:48
+msgid "小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。开启「设置 → 高级 → 免 UAC 运行」后不再询问，已经创建的快捷方式也一样。"
+msgstr "The assistant needs administrator rights, so Windows asks each time you open a shortcut. Turn on \"Settings → Advanced → Run Without UAC Prompts\" and it no longer asks, for shortcuts you already made too."
+
+#: app/card/uac_free_setting_card.py:52
+msgid ""
+"开启后，AI 助手或脚本通过 nanafey.exe 运行任务、以及打开小助手的快捷方式时，不会再弹出“你要允许此应用对你的设备进行更改吗？”的确认窗口。你不在电脑前时，也能让 AI 助手帮你远程运行任务。\n"
+"\n"
+"这个确认窗口原本是 Windows 的一道安全防线，开启前请了解：\n"
+"\n"
+"• 这台电脑上以你的账户运行的其他程序（包括 AI 助手执行的命令），也能借助小助手获得管理员权限，不再需要你点“是”。\n"
+"• 如果电脑中了病毒，或者有人冒用你的 AI 助手，造成的损害可能会更大。\n"
+"• 只对当前 Windows 账户和当前安装目录生效；更新小助手后不用重新开启，移动安装目录后需要重新开启。\n"
+"• 远程运行时，电脑需要保持开机、已登录并且没有锁屏。\n"
+"\n"
+"建议只在自己的电脑上、并且信任所用的 AI 助手时开启。不需要时，随时可以回到这里关闭。"
+msgstr ""
+"When enabled, AI assistants and scripts running tasks through nanafey.exe, and the assistant's shortcuts, will no longer trigger the \"Do you want to allow this app to make changes to your device?\" confirmation prompt. This lets an AI assistant run tasks remotely even when you are away from your computer.\n"
+"\n"
+"This prompt is a Windows security safeguard. Before enabling this feature, please understand:\n"
+"\n"
+"• Other programs running under your account on this computer (including commands executed by AI assistants) can also use the assistant to gain administrator privileges without you clicking \"Yes\".\n"
+"• If your computer is infected with malware or someone misuses your AI assistant, the potential damage may be greater.\n"
+"• This applies only to the current Windows account and installation directory. You do not need to enable it again after updating the assistant, but you must do so after moving the installation directory.\n"
+"• For remote execution, the computer must remain powered on, signed in, and unlocked.\n"
+"\n"
+"Only enable this on your own computer and with an AI assistant you trust. You can return here and disable it at any time when you no longer need it."
+
+#: app/content/settings/advanced.py:64
+msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务、以及打开小助手的快捷方式时，都不再弹出 UAC 确认"
+msgstr "When enabled, AI assistants and scripts running tasks through nanafey.exe, and the assistant's shortcuts, no longer get a UAC confirmation"

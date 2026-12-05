@@ -75,10 +75,48 @@ exe = EXE(
     icon=['assets\\logo\\Nanafey.ico'],
     contents_directory='libraries',
 )
+# 快捷方式的启动程序：没有窗口、不需要管理员权限。开启免 UAC 运行时通过计划任务打开启动器，
+# 否则直接打开启动器（弹出 UAC），见 utils/shortcut_start.py。只用到标准库和 pywin32，单独分析以保持精简。
+starter = Analysis(
+    ['shortcut.py'],
+    pathex=[],
+    binaries=[],
+    datas=[],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=['PySide6', 'qfluentwidgets', 'cv2', 'numpy', 'PIL', 'rapidocr', 'openvino', 'module', 'app'],
+    noarchive=False,
+    optimize=0,
+)
+starter_exe = EXE(
+    PYZ(starter.pure),
+    starter.scripts,
+    [],
+    exclude_binaries=True,
+    name='Nanafey Shortcut',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    console=False,
+    disable_windowed_traceback=True,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    uac_admin=False,
+    icon=['assets\\logo\\Nanafey.ico'],
+    contents_directory='libraries',
+)
 coll = COLLECT(
     exe,
+    starter_exe,
     a.binaries,
     a.datas,
+    starter.binaries,
+    starter.datas,
     strip=False,
     upx=False,
     upx_exclude=[],

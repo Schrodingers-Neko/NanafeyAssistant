@@ -616,12 +616,15 @@ class WorkflowInterface(ScrollArea):
         self.openTemplateDirButton = PushButton(FIF.FOLDER, tr("打开模板目录"), self.summaryCard)
         self.importWorkflowButton = PushButton(FIF.DOWNLOAD, tr("导入流程"), self.summaryCard)
         self.exportWorkflowButton = PushButton(FIF.SAVE_AS, tr("导出流程"), self.summaryCard)
+        self.shortcutButton = PushButton(FIF.LINK, tr("创建快捷方式"), self.summaryCard)
+        self.shortcutButton.setVisible(sys.platform == "win32")
         action_row.addWidget(self.runButton)
         action_row.addStretch(1)
         action_row.addWidget(self.captureTemplateButton)
         action_row.addWidget(self.openTemplateDirButton)
         action_row.addWidget(self.importWorkflowButton)
         action_row.addWidget(self.exportWorkflowButton)
+        action_row.addWidget(self.shortcutButton)
 
         self.summaryLayout.addWidget(self.summaryTitle)
         # self.summaryLayout.addWidget(self.summaryText)
@@ -691,6 +694,7 @@ class WorkflowInterface(ScrollArea):
         self.openTemplateDirButton.setText(tr('打开模板目录'))
         self.importWorkflowButton.setText(tr('导入流程'))
         self.exportWorkflowButton.setText(tr('导出流程'))
+        self.shortcutButton.setText(tr('创建快捷方式'))
         self.editorTitle.setText(tr('步骤树'))
         self.editorHint.setText(tr('控制节点支持添加子步骤'))
         self.addStepButton.setText(tr('添加步骤'))
@@ -722,6 +726,7 @@ class WorkflowInterface(ScrollArea):
         self.workflowInfoButton.clicked.connect(self._edit_workflow_info)
         self.importWorkflowButton.clicked.connect(self._import_workflow)
         self.exportWorkflowButton.clicked.connect(self._export_workflow)
+        self.shortcutButton.clicked.connect(self._create_shortcut)
         self.runButton.clicked.connect(self._run_current_workflow)
         self.captureTemplateButton.clicked.connect(lambda: self._start_capture("template"))
         self.openTemplateDirButton.clicked.connect(lambda: self._open_directory(get_asset_directory("template", self._current_workflow())))
@@ -758,6 +763,14 @@ class WorkflowInterface(ScrollArea):
         frame_height = self.stepTree.frameWidth() * 2
         content_height = header_height + frame_height + max(1, visible_rows) * row_height + 4
         self.stepTree.setFixedHeight(content_height)
+
+    def _create_shortcut(self):
+        """为当前流程创建桌面 / 开始菜单快捷方式（打开后由小助手运行这个流程）。"""
+        if not self.workflows:
+            return
+        from app.card.desktop_shortcut_setting_card import create_shortcut
+        from utils import shortcuts
+        create_shortcut(self.window(), kind=shortcuts.WORKFLOW, workflow=self._current_workflow()["name"])
 
     def _current_workflow(self) -> dict:
         index = max(0, self.workflowCombo.currentIndex())
@@ -812,6 +825,7 @@ class WorkflowInterface(ScrollArea):
         self.workflowInfoButton.setEnabled(editable)
         self.importWorkflowButton.setEnabled(True)
         self.exportWorkflowButton.setEnabled(True)
+        self.shortcutButton.setEnabled(True)
         self.captureTemplateButton.setEnabled(editable)
         self.addStepButton.setEnabled(editable)
         self.addChildButton.setEnabled(editable and self._can_add_child_to_selected_step())

@@ -128,6 +128,7 @@ class UpdateEngine:
         self.process_names = [
             "Nanafey Assistant.exe",
             "Nanafey Launcher.exe",
+            "Nanafey Shortcut.exe",
             "nanafey.exe",
             "flet.exe",
             "gui.exe",

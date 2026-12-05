@@ -14,7 +14,7 @@ def packaged(kind, **kwargs):
     return shortcuts.build(kind, frozen=True, executable=LAUNCHER, **kwargs)
 
 
-def test_launcher_shortcut_opens_the_launcher_without_arguments():
+def test_without_the_starter_the_shortcut_opens_the_launcher_itself():
     shortcut = packaged(shortcuts.LAUNCHER)
     assert shortcut.target == str(LAUNCHER)
     assert shortcut.arguments == ()
@@ -56,7 +56,7 @@ def test_tasks_that_cannot_be_shortcuts_are_refused(task):
 
 def test_unknown_kind_is_refused():
     with pytest.raises(ValueError):
-        packaged("workflow")
+        packaged("no_such_kind")
 
 
 def test_shortcut_tasks_leave_out_game_and_notify():
@@ -66,13 +66,25 @@ def test_shortcut_tasks_leave_out_game_and_notify():
     assert shortcuts.shortcut_tasks({"routine": "日常", "notify": "测试消息推送"}) == {"routine": "日常"}
 
 
-def test_source_checkout_uses_python_and_app_py(tmp_path):
+def test_packaged_shortcuts_go_through_the_starter(tmp_path):
+    # Nanafey Shortcut.exe 在免 UAC 运行开启时不弹出 UAC；图标仍用启动器的
+    launcher = tmp_path / "Nanafey Launcher.exe"
+    starter = tmp_path / shortcuts.STARTER_EXE
+    starter.write_bytes(b"")
+    shortcut = shortcuts.build(shortcuts.GAME, frozen=True, executable=launcher)
+    assert shortcut.target == str(starter)
+    assert shortcut.arguments == ("--start-game",)
+    assert shortcut.working_dir == str(tmp_path)
+    assert shortcut.icon == str(launcher)
+
+
+def test_source_checkout_uses_pythonw_and_shortcut_py(tmp_path):
     python = tmp_path / "python.exe"
     python.write_bytes(b"")
     (tmp_path / "pythonw.exe").write_bytes(b"")
     shortcut = shortcuts.build(shortcuts.GAME, frozen=False, executable=python, source_root=tmp_path)
     assert shortcut.target == str(tmp_path / "pythonw.exe")
-    assert shortcut.arguments == (str(tmp_path / "app.py"), "--start-game")
+    assert shortcut.arguments == (str(tmp_path / "shortcut.py"), "--start-game")
     assert shortcut.working_dir == str(tmp_path)
     assert shortcut.icon == str(tmp_path / "assets" / "logo" / "Nanafey.ico")
 
@@ -134,3 +146,36 @@ def test_for_current_app_uses_the_working_folder_and_custom_data(monkeypatch, tm
 
 def test_desktop_dir_is_a_folder():
     assert shortcuts.desktop_dir().name
+
+
+def test_workflow_shortcut_names_the_workflow_safely():
+    shortcut = packaged(shortcuts.WORKFLOW, workflow="-早上 的流程", exit_after=True)
+    # 写成 --workflow=名称：名称以「-」开头或带空格时，启动器也能原样收到
+    assert shortcut.arguments == ("--workflow=-早上 的流程", "-e")
+    assert shortcut.command_line == '"--workflow=-早上 的流程" -e'
+    assert shortcut.name == "Nanafey · -早上 的流程"
+    assert "流程「-早上 的流程」" in shortcut.description
+
+
+@pytest.mark.parametrize("workflow", [None, "", "   "])
+def test_workflow_shortcut_needs_a_workflow(workflow):
+    with pytest.raises(ValueError):
+        packaged(shortcuts.WORKFLOW, workflow=workflow)
+
+
+def test_workflow_with_slashes_still_gives_a_valid_file_name():
+    shortcut = packaged(shortcuts.WORKFLOW, workflow="A/B: C?")
+    assert shortcut.arguments == ("--workflow=A/B: C?",)
+    assert not set('/:?') & set(shortcut.name)
+
+
+def test_start_menu_dir_is_the_programs_subfolder():
+    folder = shortcuts.start_menu_dir()
+    assert folder.name == "Nanafey Assistant" and folder.parent.name == "Programs"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows shortcuts")
+def test_write_creates_a_missing_folder(tmp_path):
+    folder = tmp_path / "Programs" / "Nanafey Assistant"
+    path = shortcuts.write(packaged(shortcuts.LAUNCHER), folder)
+    assert path.exists() and path.parent == folder

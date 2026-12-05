@@ -84,15 +84,24 @@ def parse_args():
         action="store_true",
         help="打开图形界面后启动游戏，与主页「开始游戏」相同（「启动游戏」桌面快捷方式使用）"
     )
+    optional.add_argument(
+        "--workflow",
+        metavar="NAME",
+        help="打开图形界面后运行指定名称的流程，可与 -e 一起使用（「运行流程」快捷方式使用）"
+    )
     optional.add_argument("--desktop-twin-session", nargs=4, help=argparse.SUPPRESS)
 
     optional.add_argument("--data-dir", help="指定数据文件夹（直接使用，不迁移）")
     optional.add_argument("--data-session", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if args.desktop_twin_session and (sys.platform != "win32" or args.task or args.autostart or args.start_game):
+    args.workflow = (args.workflow or "").strip() or None
+    if args.desktop_twin_session and (sys.platform != "win32" or args.task or args.autostart or args.start_game
+                                      or args.workflow):
         parser.error("桌面分身入口只用于打开分身内的小助手界面")
     if args.start_game and (args.task or args.autostart):
         parser.error("--start-game 不能和任务或开机自启一起使用")
+    if args.workflow and (args.task or args.autostart or args.start_game):
+        parser.error("--workflow 不能和任务、--start-game 或开机自启一起使用")
 
     # 旧更新器可能传入只读角色；操作入口在加载配置前清除，查询入口保留。
     if not args.list:
@@ -225,7 +234,8 @@ def _handle_local_message(window, message):
             QTimer.singleShot(0, window.quitApp)
         return
     window.handle_external_activate(task=message.get("task"), exit_on_complete=message.get("exit", False),
-                                    start_game=bool(message.get("start_game", False)))
+                                    start_game=bool(message.get("start_game", False)),
+                                    workflow=message.get("workflow") or None)
 
 
 def start_local_server(key):
@@ -308,7 +318,7 @@ if __name__ == "__main__":
     _startup_task = args.task or _autostart_gui_task
     try:
         payload = json.dumps({'action': 'activate', 'task': _startup_task, 'exit': args.exit,
-                              'start_game': args.start_game}).encode('utf-8')
+                              'start_game': args.start_game, 'workflow': args.workflow}).encode('utf-8')
     except Exception:
         payload = b'ACTIVATE'
 
@@ -364,6 +374,14 @@ if __name__ == "__main__":
         except Exception:
             pass
 
+        # 在快捷方式免 UAC 之前就开启了免 UAC 运行的，补上快捷方式用的计划任务（后台进行）。
+        if sys.platform == "win32":
+            try:
+                from utils.uac_free import sync_launcher_task_in_background
+                sync_launcher_task_in_background()
+            except Exception:
+                pass
+
     # 即使用户已关闭画质选项，也恢复上次崩溃留下的持久配置。
     from module.logger import log
     from utils.temporary_graphics import recover_temporary_graphics
@@ -389,6 +407,7 @@ if __name__ == "__main__":
         exit_on_complete=args.exit,
         start_minimized_to_tray=args.start_minimized_to_tray or _autostart_minimized,
         start_game=args.start_game,
+        workflow=args.workflow,
     )
 
     from app.data_settings import show_migration

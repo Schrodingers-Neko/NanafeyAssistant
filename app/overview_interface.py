@@ -2,6 +2,7 @@
 数据和操作来自 app/overview_model.py，界面只负责显示。"""
 import importlib.util
 import os
+import sys
 
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import QBoxLayout, QFileDialog, QGridLayout, QVBoxLayout, QWidget
@@ -251,7 +252,15 @@ class OverviewInterface(ScrollArea):
         menu = RoundMenu(parent=self)
         for task_id, name in supported_tasks(cfg).items():
             menu.addAction(Action(tr(name), triggered=lambda _=False, task=task_id: self._startTask(task)))
+        if sys.platform == "win32":
+            menu.addSeparator()
+            menu.addAction(Action(FIF.LINK, tr("创建快捷方式…"), triggered=self._createShortcut))
         menu.exec(widget.mapToGlobal(QPoint(0, widget.height() + 4)), aniType=MenuAnimationType.DROP_DOWN)
+
+    def _createShortcut(self):
+        from app.card.desktop_shortcut_setting_card import create_shortcut
+        from utils import shortcuts
+        create_shortcut(self.window(), kind=shortcuts.TASK)
 
     def _startTask(self, task_id):
         if self.model is not None:

@@ -137,7 +137,8 @@ DEFAULT_WINDOW_HEIGHT = 758
 class MainWindow(FluentWindow):
     TASK_EXIT_DELAY_MS = 5000
 
-    def __init__(self, task=None, exit_on_complete=False, start_minimized_to_tray=False, start_game=False):
+    def __init__(self, task=None, exit_on_complete=False, start_minimized_to_tray=False, start_game=False,
+                 workflow=None):
         super().__init__()
         self._desktop_twin_hosting = False
         self._desktop_twin_tray_action = None
@@ -156,6 +157,7 @@ class MainWindow(FluentWindow):
         self._config_reload_timer.timeout.connect(self._on_config_file_changed)
         self.startup_task = task  # 保存启动时要执行的任务
         self.startup_start_game = start_game  # --start-game：启动后像主页「开始游戏」一样启动游戏
+        self.startup_workflow = workflow  # --workflow：启动后运行这个流程（「运行流程」快捷方式）
         self.exit_on_complete = exit_on_complete  # 命令行指定的单次退出请求
         self._task_exit_pending = False
         self._task_exit_requested_by_cli = False
@@ -187,7 +189,7 @@ class MainWindow(FluentWindow):
 
     def _finishStartup(self):
         # 如果有启动任务，延迟执行
-        if self.startup_task:
+        if self.startup_task or self.startup_workflow:
             QTimer.singleShot(1000, self._executeStartupTask)
         elif self.startup_start_game:
             QTimer.singleShot(1000, self.startGameFromShortcut)
@@ -208,7 +210,8 @@ class MainWindow(FluentWindow):
         return self._setup_model
 
     def _shouldOpenSetup(self):
-        return (not self.startup_task and not self.startup_start_game and not self.start_minimized_to_tray
+        return (not self.startup_task and not self.startup_workflow and not self.startup_start_game
+                and not self.start_minimized_to_tray
                 and SetupModel.pending(cfg) and not self.setupModel.blocked_reason()
                 and not self.runController.isTaskRunning())
 
@@ -223,9 +226,29 @@ class MainWindow(FluentWindow):
             checkAnnouncement(self)
 
     def _executeStartupTask(self):
-        """执行启动时指定的任务"""
-        if self.startup_task:
-            from tasks.base.tasks import start_task
+        """执行启动时指定的任务或流程"""
+        from tasks.base.tasks import start_task
+        if self.startup_workflow:
+            from module.workflow import build_workflow_task, get_workflow_by_name
+            name = self.startup_workflow
+            try:
+                found = get_workflow_by_name(name) is not None
+            except Exception as error:  # 流程文件损坏时说明原因，不让启动流程中断
+                log.warning(f"读取流程「{name}」失败：{error}")
+                found = False
+            if not found:
+                # 流程被改名或删除后，快捷方式还指向旧名称：说清楚，不运行别的东西
+                self.startup_workflow = None
+                self.exit_on_complete = False
+                self._show_main_window()
+                InfoBar.warning(tr('没有运行流程'), tr('找不到流程「{name}」，它可能已被改名或删除').format(name=name),
+                                orient=Qt.Horizontal, isClosable=True, position=InfoBarPosition.TOP,
+                                duration=-1, parent=self)
+                return
+            command = build_workflow_task(name)
+            command.update({"trigger": "startup", "account": "all"})
+            start_task(command)
+        elif self.startup_task:
             start_task({"program": "self", "args": self.startup_task, "trigger": "startup", "account": "all"})
 
     def initWindow(self):
@@ -708,7 +731,7 @@ class MainWindow(FluentWindow):
                 self.showNormal()
                 self.activateWindow()
 
-    def handle_external_activate(self, task=None, exit_on_complete=False, start_game=False):
+    def handle_external_activate(self, task=None, exit_on_complete=False, start_game=False, workflow=None):
         """响应来自其他实例的激活请求：置顶窗口并根据需要启动任务、启动游戏或设置退出行为"""
         try:
             # 显示并置顶窗口
@@ -719,8 +742,9 @@ class MainWindow(FluentWindow):
             pass
 
         # 如果指定了任务，延迟执行以保证界面初始化完成
-        if task:
-            self.startup_task = task
+        if task or workflow:
+            self.startup_task = task if not workflow else None
+            self.startup_workflow = workflow
             QTimer.singleShot(200, self._executeStartupTask)
         elif start_game:
             QTimer.singleShot(200, self.startGameFromShortcut)
@@ -1101,7 +1125,7 @@ class MainWindow(FluentWindow):
     def _onTaskFinished(self, exit_code):
         """仅在整次运行全部成功、没有需要保留的后台工作时关闭助手。"""
         self._cancelTaskExit()
-        requested_by_cli = bool(self.exit_on_complete and self.startup_task)
+        requested_by_cli = bool(self.exit_on_complete and (self.startup_task or self.startup_workflow))
         self.exit_on_complete = False
         if exit_code != 0 or self.runController._finish_skipped:
             return

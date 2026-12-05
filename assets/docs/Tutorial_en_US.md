@@ -53,6 +53,7 @@ Common examples:
 - `Nanafey Launcher.exe -h`: show help
 - `Nanafey Launcher.exe game`: open the graphical interface and start the game
 - `Nanafey Launcher.exe --start-game`: open the graphical interface and launch the game the same way as the Home button (if the game needs an update or install, it only tells you and downloads nothing)
+- `Nanafey Launcher.exe --workflow="Workflow name" -e`: open the graphical interface, run the named workflow, and exit after it finishes successfully
 - `Nanafey Launcher.exe main -e`: full run, then exit the program after it finishes normally
 
 Common task names: `main` (full run), `game` (start the game), `game_update` (update the game), `game_pre_download` (pre-download the game), `daily_checkin` (Miyoushe / HoYoLAB check-in), `notify` (test notifications). Run `Nanafey Launcher.exe -l` to see the current list.
@@ -151,8 +152,8 @@ Click "More → Duplicate" on the right of a schedule to open a window with the 
 In "Settings → Advanced → Startup and permissions":
 
 - `Launch on User Login`: opens the assistant automatically after you sign in to Windows, without a UAC prompt. Click "Config" to choose whether to open the graphical interface, whether to minimize to the tray, and which task to run. For fully unattended runs, you also need to set up Windows automatic sign-in yourself.
-- `Run Without UAC Prompts`: when on, AI assistants or scripts that run tasks through `nanafey.exe` no longer get a UAC prompt. Before you turn it on, the risk is explained: other programs running under your account on this computer could also get administrator rights through the assistant. Turn it on only on your own computer and only if you trust the AI assistant you use. See [AI Assistant](/assets/docs/Agent.md).
-- `Desktop shortcuts`: click "Create" to put a shortcut on your desktop that opens the assistant, launches the game like the Home button, or runs a task directly (you can choose to close the assistant when the task finishes). The assistant needs administrator rights, so Windows asks for permission each time you open the shortcut. When a shortcut runs a task, the "After tasks finish" action (for example, shutting down) still applies.
+- `Run Without UAC Prompts`: when on, AI assistants or scripts that run tasks through `nanafey.exe`, and the assistant's shortcuts, no longer get a UAC prompt. Before you turn it on, the risk is explained: other programs running under your account on this computer could also get administrator rights through the assistant. Turn it on only on your own computer and only if you trust the AI assistant you use. See [AI Assistant](/assets/docs/Agent.md).
+- `Shortcuts`: click "Create" to put a shortcut on the desktop or in the Start menu (the "Nanafey Assistant" folder) that opens the assistant, launches the game like the Home button, or runs a task or workflow directly (you can choose to close the assistant when it finishes). The "Create Shortcut" button on the Workflow page and "Create Shortcut…" in the Overview's task menu open the same window. If a workflow is renamed or deleted, its old shortcut says the workflow can't be found and runs nothing else. The assistant needs administrator rights, so Windows asks for permission each time you open a shortcut; with "Run Without UAC Prompts" above turned on it no longer asks, for shortcuts you already made too (shortcuts made by earlier versions need to be made again). When a shortcut runs a task or workflow, the "After tasks finish" action (for example, shutting down) still applies.
 
 Keep `OCR Acceleration Mode` on `Auto`. If you see recognition problems, crashes or high memory use, switch to `CPU (ONNXRuntime)`.
 
