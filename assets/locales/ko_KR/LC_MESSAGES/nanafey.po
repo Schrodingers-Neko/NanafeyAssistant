@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:517
+#: app/main_window.py:520
 msgid "设置"
 msgstr "설정"
 
@@ -42,11 +42,11 @@ msgstr "업데이트 로그"
 msgid "抽卡记录"
 msgstr "가챠 기록"
 
-#: app/main_window.py:495
+#: app/main_window.py:498
 msgid "工具箱"
 msgstr "도구 상자"
 
-#: app/main_window.py:570
+#: app/card/desktop_shortcut_setting_card.py:48
 msgid "启动游戏"
 msgstr "게임 실행"
 
@@ -729,31 +729,31 @@ msgstr "자동 전투 및 2배속 감지 활성화"
 msgid "游戏启动前通过修改注册表或本地存储开启自动战斗和二倍速，并在清体力、货币战争和逐光捡金场景中检测并保持自动战斗状态"
 msgstr "게임 시작 전 레지스트리/로컬 저장소를 수정하여 자동 전투/2배속을 켜고, 파밍 중 상태를 감지하여 유지합니다."
 
-#: app/content/settings/advanced.py:41
+#: app/content/settings/advanced.py:42
 msgid "OCR 加速模式"
 msgstr "OCR 가속 모드"
 
-#: app/content/settings/advanced.py:42
+#: app/content/settings/advanced.py:43
 msgid "设置 OCR 引擎与加速后端。自动模式会优先尝试 DirectML，若不可用则回退到 CPU 引擎。"
 msgstr "OCR 엔진/가속 백엔드를 설정합니다. 자동 모드는 DirectML을 우선 시도하고, 불가 시 CPU 엔진으로 전환합니다."
 
-#: app/content/settings/advanced.py:45
+#: app/content/settings/advanced.py:46
 msgid "GPU"
 msgstr "GPU"
 
-#: app/content/settings/advanced.py:46
+#: app/content/settings/advanced.py:47
 msgid "ONNXRuntime（DirectML）"
 msgstr "ONNXRuntime (DirectML)"
 
-#: app/content/settings/advanced.py:47
+#: app/content/settings/advanced.py:48
 msgid "CPU"
 msgstr "CPU"
 
-#: app/content/settings/advanced.py:48
+#: app/content/settings/advanced.py:49
 msgid "OpenVINO（CPU）"
 msgstr "OpenVINO (CPU)"
 
-#: app/content/settings/advanced.py:49
+#: app/content/settings/advanced.py:50
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime (CPU)"
 
@@ -773,7 +773,7 @@ msgstr "게임 경로 자동 설정 활성화"
 msgid "通过快捷方式、官方启动器、运行中的游戏进程等方式尝试自动配置游戏路径（支持国服和国际服）"
 msgstr "바로가기, 공식 런처, 실행 중인 프로세스 등으로 게임 경로 자동 설정 시도 (중국/글로벌 서버 지원)"
 
-#: app/content/settings/advanced.py:56
+#: app/content/settings/advanced.py:57
 msgid "在用户登录时启动"
 msgstr "사용자 로그인 시 시작"
 
@@ -875,11 +875,11 @@ msgstr ""
 "이 프로젝트가 마음에 든다면 WeChat으로 커피 한 잔을 후원해주세요☕\n"
 "당신의 후원은 개발 및 유지보수의 원동력이 됩니다🚀"
 
-#: app/main_window.py:560
+#: app/main_window.py:563
 msgid "显示主界面"
 msgstr "메인 화면 표시"
 
-#: app/main_window.py:565
+#: app/main_window.py:568
 msgid "完整运行"
 msgstr "전체 실행"
 
@@ -891,31 +891,31 @@ msgstr "종료"
 msgid "任务正在运行"
 msgstr "임무 실행 중"
 
-#: app/main_window.py:750
+#: app/main_window.py:755
 msgid "请先停止当前任务后再启动新任务"
 msgstr "새 임무를 시작하려면 먼저 현재 임무를 중지하세요"
 
-#: app/main_window.py:1203
+#: app/main_window.py:1208
 msgid "配置已更新"
 msgstr "설정 업데이트됨"
 
-#: app/main_window.py:1204
+#: app/main_window.py:1209
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "설정 파일 변경 감지, 자동 재로드됨"
 
-#: app/main_window.py:1215
+#: app/main_window.py:1220
 msgid "配置加载失败"
 msgstr "설정 로드 실패"
 
-#: app/main_window.py:1462
+#: app/main_window.py:1496
 msgid "启动成功(＾∀＾●)"
 msgstr "시작 성공 (＾∀＾●)"
 
-#: app/main_window.py:1381
+#: app/main_window.py:1415
 msgid "启动失败"
 msgstr "시작 실패"
 
-#: app/main_window.py:1472
+#: app/main_window.py:1506
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "게임 경로 설정 오류 (╥╯﹏╰╥)"
 
@@ -940,7 +940,7 @@ msgstr "다운로드 완료 후 클라우드·붕괴: 스타레일을 자동 시
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "게임 시작 중 (❁´◡`❁)"
 
-#: app/main_window.py:1295
+#: app/main_window.py:1300
 msgid "程序已最小化到托盘"
 msgstr "프로그램이 트레이로 최소화되었습니다"
 
@@ -988,15 +988,15 @@ msgstr "프로그램 폴더 열기"
 msgid "打开项目主页"
 msgstr "프로젝트 홈페이지 열기"
 
-#: app/content/settings/advanced.py:33
+#: app/content/settings/advanced.py:34
 msgid "日志等级"
 msgstr "로그 레벨"
 
-#: app/content/settings/advanced.py:35
+#: app/content/settings/advanced.py:36
 msgid "简洁"
 msgstr "간결"
 
-#: app/content/settings/advanced.py:35
+#: app/content/settings/advanced.py:36
 msgid "详细"
 msgstr "상세"
 
@@ -1272,7 +1272,7 @@ msgstr "가챠 기록 비우기"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "가챠 기록을 비우시겠습니까? 이 작업은 취소할 수 없습니다."
 
-#: module/settings_registry.py:165
+#: module/settings_registry.py:166
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "비술 (개척력 소모 및 버전 행사 일정에만 유효)"
 
@@ -1280,15 +1280,15 @@ msgstr "비술 (개척력 소모 및 버전 행사 일정에만 유효)"
 msgid "地图"
 msgstr "지도"
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:168
 msgid "跃迁"
 msgstr "워프"
 
-#: module/settings_registry.py:169
+#: module/settings_registry.py:170
 msgid "自动战斗"
 msgstr "자동 전투"
 
-#: module/settings_registry.py:170
+#: module/settings_registry.py:171
 msgid "停止任务（全局热键，支持后台）"
 msgstr "임무 중지 (전역 단축키, 백그라운드 지원)"
 
@@ -1583,15 +1583,15 @@ msgstr "전쟁의 여운"
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "설명: { } 안의 내용은 실제 전송 시 교체되며, \\n 은 줄바꿈을 의미합니다."
 
-#: module/search/setting_text.py:113
+#: module/search/setting_text.py:114
 msgid "秘技 / 开怪"
 msgstr "비술 / 전투 시작"
 
-#: module/search/setting_text.py:113
+#: module/search/setting_text.py:114
 msgid "秘技 1 次"
 msgstr "비술 1회"
 
-#: module/search/setting_text.py:113
+#: module/search/setting_text.py:114
 msgid "秘技 2 次"
 msgstr "비술 2회"
 
@@ -2704,7 +2704,7 @@ msgstr "명조 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1059
+#: app/main_window.py:1064
 msgid "更新成功"
 msgstr "업데이트 성공"
 
@@ -2838,11 +2838,11 @@ msgstr "백그라운드 스크린샷 우선 사용"
 msgid "默认开启，可以避免悬浮窗等干扰"
 msgstr "기본적으로 활성화되어 있으며, 플로팅 창 등의 간섭을 피할 수 있습니다"
 
-#: app/content/settings/advanced.py:68
+#: app/content/settings/advanced.py:76
 msgid "启用调试模式"
 msgstr "디버그 모드 활성화"
 
-#: app/content/settings/advanced.py:69
+#: app/content/settings/advanced.py:77
 msgid "开启后会在屏幕上实时绘制检测范围框（透明悬浮窗），用于调试自动化识别效果。仅 Windows 生效。"
 msgstr "활성화하면 자동화 인식 디버깅을 위해 화면에 감지 범위 상자가 실시간으로 그려집니다(투명 오버레이). Windows에서만 작동합니다."
 
@@ -3695,7 +3695,7 @@ msgstr "메뉴 항목 추가"
 msgid "菜单项名称"
 msgstr "메뉴 항목 이름"
 
-#: app/card/messagebox_custom.py:1263
+#: app/card/desktop_shortcut_setting_card.py:59
 msgid "名称："
 msgstr "이름:"
 
@@ -3714,7 +3714,7 @@ msgstr "확인"
 msgid "重返未来 M9A"
 msgstr "리버스: 1999 M9A"
 
-#: module/settings_registry.py:168
+#: module/settings_registry.py:169
 msgid "短信"
 msgstr "문자 메시지"
 
@@ -3876,7 +3876,7 @@ msgstr "여정 하이라이트 알림"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "실행 시 여정 하이라이트 스크린샷 알림 전송"
 
-#: app/main_window.py:496
+#: app/main_window.py:499
 msgid "流程编排"
 msgstr "워크플로우 편집"
 
@@ -4605,7 +4605,7 @@ msgstr "로그를 확인한 후 재시도하세요"
 msgid "正在解压更新包..."
 msgstr "업데이트 패키지 압축 해제 중..."
 
-#: app/main_window.py:378
+#: app/main_window.py:381
 msgid "检测到新版本：{version}"
 msgstr "새 버전 감지: {version}"
 
@@ -4653,23 +4653,23 @@ msgstr "오늘 만료"
 msgid "CDK 验证失败 (╥╯﹏╰╥)"
 msgstr "CDK 인증 실패 (╥╯﹏╰╥)"
 
-#: app/content/settings/advanced.py:76
+#: app/content/settings/advanced.py:84
 msgid "匿名使用数据收集"
 msgstr "익명 사용 데이터 수집"
 
-#: app/content/settings/advanced.py:77
+#: app/content/settings/advanced.py:85
 msgid "帮助开发者了解程序使用情况，改进功能"
 msgstr "개발자가 사용 패턴을 이해하고 프로그램을 개선하는 데 도움이 됩니다"
 
-#: app/content/settings/advanced.py:74
+#: app/content/settings/advanced.py:82
 msgid "查看说明"
 msgstr "설명 보기"
 
-#: app/content/settings/advanced.py:16
+#: app/content/settings/advanced.py:17
 msgid "匿名使用数据收集说明"
 msgstr "익명 사용 데이터 수집 안내"
 
-#: app/content/settings/advanced.py:17
+#: app/content/settings/advanced.py:18
 msgid ""
 "我们只收集用于改进稳定性、兼容性和功能体验的匿名统计信息，不用于识别你的真实身份，也不会用于广告、画像或与第三方共享。\n"
 "\n"
@@ -4737,11 +4737,11 @@ msgstr "Fate[UBW] 캐릭터 컬래버 워프"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW] 광추 컬래버레이션 워프"
 
-#: app/main_window.py:1403
+#: app/home_interface.py:464
 msgid "游戏已在运行"
 msgstr "게임이 이미 실행 중입니다"
 
-#: app/main_window.py:1404
+#: app/home_interface.py:464
 msgid "无需重复启动游戏"
 msgstr "게임을 다시 실행할 필요가 없습니다"
 
@@ -5072,7 +5072,7 @@ msgstr "실행 완료(＾∀＾●)"
 msgid "执行出错"
 msgstr "실행 오류"
 
-#: app/main_window.py:1082
+#: app/main_window.py:1087
 msgid "语言切换失败"
 msgstr "언어 전환 실패"
 
@@ -5229,7 +5229,7 @@ msgstr "{stop} 중지 · {pause} 일시 중지"
 msgid "继续任务"
 msgstr "임무 재개"
 
-#: module/settings_registry.py:171
+#: module/settings_registry.py:172
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "임무 일시 중지/재개 (전역 단축키, 백그라운드 지원)"
 
@@ -5527,7 +5527,7 @@ msgstr "Windows 로그인 후 UAC 알림 없이 자동으로 실행됩니다. '�
 msgid "不打开图形界面时必须选择一项任务，将以命令行窗口执行，与手动运行命令行版一致"
 msgstr "그래픽 인터페이스 없이 실행하려면 작업을 선택해야 합니다. 명령줄 버전을 직접 실행할 때와 동일하게 명령줄 창에서 실행됩니다"
 
-#: app/content/settings/advanced.py:57
+#: app/content/settings/advanced.py:58
 msgid "登录后自动启动，点击「配置」进行详细设置；无人值守可能需要自行配置 Windows 自动登录"
 msgstr "로그인 후 자동으로 실행됩니다. '설정'에서 세부 항목을 설정하세요. 무인 실행을 위해 Windows 자동 로그인을 직접 설정해야 할 수 있습니다"
 
@@ -5813,11 +5813,11 @@ msgstr "UAC 확인 없는 실행이 활성화되었습니다"
 msgid "免 UAC 运行已关闭"
 msgstr "UAC 확인 없는 실행이 비활성화되었습니다"
 
-#: app/content/settings/advanced.py:62
+#: app/content/settings/advanced.py:63
 msgid "免 UAC 运行"
 msgstr "UAC 확인 없이 실행"
 
-#: app/content/settings/advanced.py:63
+#: app/content/settings/advanced.py:64
 msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"
 msgstr "활성화하면 AI 도우미나 스크립트가 nanafey.exe로 작업을 실행할 때 UAC 확인 창이 표시되지 않아 AI 도우미를 통한 원격 실행에 적합합니다"
 
@@ -5953,7 +5953,7 @@ msgstr "연결 안 됨"
 msgid "请以管理员身份运行小助手"
 msgstr "도우미를 관리자 권한으로 실행해 주세요"
 
-#: app/main_window.py:328
+#: app/main_window.py:331
 msgid "桌面分身"
 msgstr "데스크톱 분신"
 
@@ -5989,7 +5989,7 @@ msgstr "다시 연결"
 msgid "隐藏"
 msgstr "숨기기"
 
-#: app/main_window.py:871
+#: app/main_window.py:876
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "주 데스크톱의 작업을 종료한 뒤 분신에 연결해 주세요."
 
@@ -6045,7 +6045,7 @@ msgstr "분신 시작"
 msgid "创建或连接本机的分身桌面"
 msgstr "이 PC의 분신 데스크톱을 만들거나 연결합니다"
 
-#: app/tools/desktop_twin.py:799
+#: app/card/desktop_shortcut_setting_card.py:47
 msgid "打开小助手"
 msgstr "도우미 열기"
 
@@ -6089,27 +6089,27 @@ msgstr "로그아웃"
 msgid "隐藏窗口"
 msgstr "창 숨기기"
 
-#: app/main_window.py:330
+#: app/main_window.py:333
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "데스크톱 분신에서 실행 중인 도우미입니다. 분신 안에서는 항상 포그라운드 모드를 사용하며, 화질과 해상도를 바꾸지 않고 작업 완료 후 시스템 종료 등의 동작도 실행하지 않습니다"
 
-#: app/main_window.py:924
+#: app/main_window.py:929
 msgid "桌面分身（运行中）"
 msgstr "데스크톱 분신(실행 중)"
 
-#: app/main_window.py:737
+#: app/main_window.py:742
 msgid "桌面分身运行中"
 msgstr "데스크톱 분신 실행 중"
 
-#: app/main_window.py:932
+#: app/main_window.py:937
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "작업, 예약 실행, 설정은 분신 안의 도우미가 맡고 있습니다. 충돌을 막기 위해 메인 화면은 일시 중지되며, 분신에서 로그아웃하면 자동으로 복구됩니다."
 
-#: app/main_window.py:738
+#: app/main_window.py:743
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "메인 화면이 일시 중지된 동안에는 작업을 시작할 수 없습니다. 분신 안의 도우미에서 실행해 주세요"
 
-#: app/main_window.py:933
+#: app/main_window.py:938
 msgid "打开分身窗口"
 msgstr "분신 창 열기"
 
@@ -7126,15 +7126,15 @@ msgstr "긴 밤"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "열차 보급 팝업에서 제한 시간 안에 메인 화면으로 돌아가지 못했습니다. 게임에서 보상을 받았는지 확인하세요."
 
-#: module/settings_registry.py:162
+#: module/settings_registry.py:163
 msgid "自动识别游戏按键"
 msgstr "게임 키 설정 자동 감지"
 
-#: module/settings_registry.py:163
+#: module/settings_registry.py:164
 msgid "交互"
 msgstr "상호작용"
 
-#: module/settings_registry.py:164
+#: module/settings_registry.py:165
 msgid "战斗内角色详情"
 msgstr "전투 중 캐릭터 상세 정보"
 
@@ -7941,7 +7941,7 @@ msgstr "잠시 후 자동으로 다시 시도합니다."
 msgid "相机"
 msgstr "카메라"
 
-#: app/main_window.py:492
+#: app/main_window.py:495
 msgid "运行"
 msgstr "실행"
 
@@ -8112,7 +8112,7 @@ msgstr "설정 저장이 일시 중지되었습니다. 다시 활성화한 후 �
 msgid "操作类型"
 msgstr "동작 유형"
 
-#: app/main_window.py:491
+#: app/main_window.py:494
 msgid "任务"
 msgstr "작업"
 
@@ -8599,7 +8599,7 @@ msgstr "특수 아이템 수령"
 msgid "用于“回忆一”的队伍配置"
 msgstr "기억 1단계에 사용할 파티"
 
-#: module/settings_registry.py:200
+#: module/settings_registry.py:201
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -8774,11 +8774,11 @@ msgstr "스크린샷, 리딤 코드, 캐릭터 정보 내보내기 도구를 사
 msgid "切换后即时生效"
 msgstr "변경 즉시 적용됩니다"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "创建、编辑和运行自定义流程。"
 msgstr "사용자 지정 워크플로를 만들고 편집하고 실행합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "创建第一个流程"
 msgstr "첫 워크플로 만들기"
 
@@ -8804,7 +8804,7 @@ msgstr "데이터 저장 위치"
 msgid "查看、导入和导出跃迁记录。"
 msgstr "워프 기록을 보고 가져오거나 내보냅니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看各版本的改动。"
 msgstr "버전별 변경 사항을 확인합니다."
 
@@ -8814,15 +8814,15 @@ msgstr "개척력, 전체 실행 목록, 최근 결과를 확인합니다."
 msgid "查看本地后台模式与云游戏的使用条件。"
 msgstr "로컬 백그라운드 모드와 클라우드 게임의 사용 조건을 확인합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看运行日志、控制任务或管理定时计划。"
 msgstr "실행 로그를 확인하고 작업을 제어하거나 일정을 관리합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查阅使用教程和常见问题。"
 msgstr "사용 안내와 자주 묻는 질문을 확인합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "检查版本，访问项目主页和社区。"
 msgstr "버전을 확인하고 프로젝트 홈페이지와 커뮤니티를 방문합니다."
 
@@ -8830,22 +8830,22 @@ msgstr "버전을 확인하고 프로젝트 홈페이지와 커뮤니티를 방�
 msgid "管理已添加的推送渠道。"
 msgstr "추가한 알림 채널을 관리합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "管理更新源、下载代理和版本检测。"
 msgstr "업데이트 소스, 다운로드 프록시, 버전 확인을 관리합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "管理本地游戏账号。"
 msgstr "로컬 게임 계정을 관리합니다."
 
 msgid "设备运行状态"
 msgstr "기기 실행 상태"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "设置停止、暂停和自动对话的全局热键。"
 msgstr "중지, 일시정지, 자동 대화의 전역 단축키를 설정합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "设置日志、启动权限和隐私选项。"
 msgstr "로그, 시작 권한, 개인정보 옵션을 설정합니다."
 
@@ -8853,18 +8853,18 @@ msgstr "로그, 시작 권한, 개인정보 옵션을 설정합니다."
 msgid "设置通知的标题和正文。"
 msgstr "알림 제목과 본문을 설정합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "调整助手的程序与环境设置。"
 msgstr "도우미와 실행 환경을 설정합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "运行前准备"
 msgstr "실행 전 준비"
 
 msgid "远程一号位锄地 / 黄泉一号位锄地 / 仅获取特殊物品"
 msgstr "원거리 캐릭터 1번 / 아케론 1번 / 특수 아이템만 수집"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "选择任务并调整完整运行的内容。"
 msgstr "작업을 선택하고 전체 실행에 포함할 내용을 설정합니다."
 
@@ -9085,7 +9085,7 @@ msgstr "다른 단어로 검색해 보세요: {words}"
 msgid "搜索「{query}」"
 msgstr "‘{query}’ 검색"
 
-#: app/main_window.py:1004
+#: app/main_window.py:1009
 msgid "搜索功能、设置、帮助"
 msgstr "기능, 설정, 도움말 검색"
 
@@ -9097,7 +9097,7 @@ msgstr "설정 검색"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "설정, 작업, 도움말, 도구 검색"
 
-#: app/main_window.py:1005
+#: app/main_window.py:1010
 msgid "搜索（Ctrl+K）"
 msgstr "검색 (Ctrl+K)"
 
@@ -9266,7 +9266,7 @@ msgstr "초기화"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "도우미가 백그라운드에 있어도 전역 단축키로 작업을 중지하거나 일시 정지하고 자동 대화를 전환할 수 있습니다."
 
-#: app/main_window.py:1473
+#: app/main_window.py:1507
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "설정 → 실행 방식 → 게임 경로에서 올바른 게임 실행 파일을 선택하세요."
 
@@ -10813,7 +10813,7 @@ msgstr "경고 및 오류"
 msgid "计划未能启动，请查看运行日志"
 msgstr "일정을 시작하지 못했습니다. 실행 로그를 확인하세요."
 
-#: app/main_window.py:1420
+#: app/main_window.py:1454
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "이 계정과 같은 서버의 게임 경로를 지정하세요"
 
@@ -11188,7 +11188,7 @@ msgstr "개척력 소모, 일일 훈련, 보상 수령, 전쟁의 여운만 지�
 msgid "只有 Windows 通知"
 msgstr "Windows 알림만"
 
-#: app/main_window.py:650
+#: app/main_window.py:653
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "설정 › 고급에서 마법사를 다시 열 수 있습니다."
 
@@ -11310,7 +11310,7 @@ msgstr "직접 선택"
 msgid "手机：在开发者选项打开 USB 调试，用数据线连接后允许调试"
 msgstr "휴대폰의 개발자 옵션에서 USB 디버깅을 켜고 케이블을 연결한 뒤 디버깅을 허용하세요."
 
-#: app/content/settings/advanced.py:25
+#: app/content/settings/advanced.py:26
 msgid "打开向导"
 msgstr "마법사 열기"
 
@@ -11349,7 +11349,7 @@ msgstr "모든 작업을 지원합니다. 백그라운드 실행으로 전환하
 msgid "新手"
 msgstr "초보자"
 
-#: app/main_window.py:648
+#: app/main_window.py:651
 msgid "无法保存设置"
 msgstr "설정을 저장할 수 없음"
 
@@ -11357,7 +11357,7 @@ msgstr "설정을 저장할 수 없음"
 msgid "无法保存设置：{error}"
 msgstr "설정을 저장할 수 없습니다: {error}"
 
-#: app/main_window.py:629
+#: app/main_window.py:632
 msgid "无法打开首次配置向导"
 msgstr "초기 설정을 열 수 없음"
 
@@ -11609,7 +11609,7 @@ msgstr "알림"
 msgid "重新查找"
 msgstr "다시 찾기"
 
-#: app/content/settings/advanced.py:26
+#: app/content/settings/advanced.py:27
 msgid "重新设置游戏位置、每天要做的任务、运行时间和通知"
 msgstr "게임 위치, 일일 작업, 실행 시간 및 알림을 다시 설정합니다."
 
@@ -11639,7 +11639,7 @@ msgstr "클라우드 플레이 시간이 필요합니다. 혼잡한 시간에는
 msgid "首次设置"
 msgstr "첫 설정"
 
-#: app/content/settings/advanced.py:25
+#: app/content/settings/advanced.py:26
 msgid "首次配置向导"
 msgstr "초기 설정 마법사"
 
@@ -12121,11 +12121,11 @@ msgstr "게임 소식을 불러올 수 없습니다. 네트워크를 확인한 �
 msgid "暂无活动横幅"
 msgstr "현재 배너가 없습니다"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "启动游戏，查看官方活动、公告与资讯。"
 msgstr "게임을 시작하고 공식 이벤트, 공지, 소식을 확인합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看完整运行清单、定时计划与最近结果。"
 msgstr "전체 실행 목록, 예약 계획, 최근 결과를 확인합니다."
 
@@ -12521,7 +12521,7 @@ msgstr "사전 다운로드 일시 중지"
 msgid "预下载 {version}"
 msgstr "{version} 사전 다운로드"
 
-#: app/main_window.py:1391
+#: app/main_window.py:1425
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "게임 파일을 업데이트하거나 복구하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -12665,11 +12665,11 @@ msgstr "HNAUnlocker 미적용 · 클릭하여 적용"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "게임은 실행 중이지만 HNAUnlocker가 연결되어 있지 않습니다"
 
-#: app/main_window.py:1439
+#: app/main_window.py:1473
 msgid "结束游戏？"
 msgstr "게임을 종료할까요?"
 
-#: app/main_window.py:1439
+#: app/main_window.py:1473
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "실행 중인 게임을 닫습니다. 저장하지 않은 진행 상황은 사라질 수 있습니다."
 
@@ -12713,7 +12713,7 @@ msgstr "HNAUnlocker 업데이트 중…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "HNAUnlocker를 Nanafey에 포함된 버전으로 업데이트하는 중입니다"
 
-#: app/main_window.py:1381
+#: app/main_window.py:1415
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker를 업데이트하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -13040,7 +13040,7 @@ msgstr "다른 Miyoushe 계정으로 로그인"
 msgid "米游社关联"
 msgstr "Miyoushe 연결"
 
-#: app/main_window.py:830
+#: app/main_window.py:835
 msgid "正在使用「{name}」"
 msgstr "「{name}」 사용 중"
 
@@ -13542,7 +13542,7 @@ msgstr "Miyoushe / HoYoLAB"
 msgid "有米游社 / HoYoLAB 账号登录已失效，请在账号页点击「重新登录」"
 msgstr "Miyoushe / HoYoLAB 계정의 로그인이 만료되었습니다. 계정 페이지에서 '다시 로그인'을 누르세요"
 
-#: app/main_window.py:778
+#: app/main_window.py:783
 msgid "「{name}」的登录已失效，请打开账号页重新登录"
 msgstr "「{name}」의 로그인이 만료되었습니다. 계정 페이지에서 다시 로그인하세요"
 
@@ -13747,7 +13747,7 @@ msgstr "행성"
 msgid "游戏的自动化任务会在《崩坏：因缘精灵》正式上线后加入。现在完整运行会按设置先签到、更新游戏，再启动游戏。"
 msgstr "게임 자동화 작업은 「붕괴: 인연정령」 정식 출시 후에 추가됩니다. 지금 전체 실행은 설정에 따라 출석과 게임 업데이트를 먼저 한 뒤 게임을 실행합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看本地后台模式与桌面分身的使用条件。"
 msgstr "로컬 백그라운드 모드와 데스크톱 분신의 사용 조건을 확인합니다."
 
@@ -13787,15 +13787,15 @@ msgstr "캐릭터 육성에 재료가 얼마나 더 필요한지 계산합니다
 msgid "即将推出"
 msgstr "출시 예정"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "使用截图库、游戏截图和桌面分身等工具。"
 msgstr "스크린샷 라이브러리, 게임 스크린샷, 데스크톱 분신 등의 도구를 사용합니다."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "实时便笺、数据中心和养成计算器（游戏正式上线后提供）。"
 msgstr "실시간 메모, 데이터 센터, 육성 계산기(게임 정식 출시 후 제공)."
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看抽卡记录（游戏正式上线后提供）。"
 msgstr "뽑기 기록을 확인합니다(게임 정식 출시 후 제공)."
 
@@ -14111,7 +14111,7 @@ msgstr "HNAUnlocker 설치 또는 제거 중…"
 msgid "完成后才能启动或附加 HNAUnlocker"
 msgstr "완료된 후에 HNAUnlocker를 시작하거나 연결할 수 있습니다"
 
-#: app/main_window.py:1386
+#: app/main_window.py:1420
 msgid "正在安装或卸载 HNAUnlocker，完成后再启动游戏"
 msgstr "HNAUnlocker를 설치 또는 제거하는 중입니다. 완료된 후 게임을 시작하세요"
 
@@ -14182,3 +14182,103 @@ msgstr "쁘띠플래닛"
 #: app/content/settings/update.py:54
 msgid "预览版"
 msgstr "프리릴리스"
+
+#: app/card/desktop_shortcut_setting_card.py:43
+msgid "创建桌面快捷方式"
+msgstr "바탕 화면 바로 가기 만들기"
+
+#: app/card/desktop_shortcut_setting_card.py:45
+msgid "打开快捷方式时："
+msgstr "바로 가기를 열면:"
+
+#: app/card/desktop_shortcut_setting_card.py:49
+msgid "运行任务"
+msgstr "작업 실행"
+
+#: app/card/desktop_shortcut_setting_card.py:51
+msgid "要运行的任务："
+msgstr "실행할 작업:"
+
+#: app/card/desktop_shortcut_setting_card.py:55
+msgid "任务完成后关闭小助手"
+msgstr "작업이 끝나면 도우미 닫기"
+
+#: app/card/desktop_shortcut_setting_card.py:63
+msgid "快捷方式会放在桌面上。小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。"
+msgstr "바로 가기는 바탕 화면에 만들어집니다. 도우미는 관리자 권한이 필요하므로 바로 가기를 열 때마다 Windows가 한 번씩 확인을 요청합니다."
+
+#: app/card/desktop_shortcut_setting_card.py:76
+msgid "创建"
+msgstr "만들기"
+
+#: app/card/desktop_shortcut_setting_card.py:109
+msgid "任务结束后还会按「设置 → 任务结束后」执行：{action}"
+msgstr "작업이 끝나면 「설정 → 작업 종료 후」 동작도 실행됩니다: {action}"
+
+#: app/card/desktop_shortcut_setting_card.py:119
+msgid "替换已有的快捷方式？"
+msgstr "기존 바로 가기를 바꿀까요?"
+
+#: app/card/desktop_shortcut_setting_card.py:120
+msgid "桌面上已经有「{name}」，替换后它会改为打开这里选择的内容。"
+msgstr "바탕 화면에 이미 「{name}」이(가) 있습니다. 바꾸면 여기서 선택한 항목을 열게 됩니다."
+
+#: app/card/desktop_shortcut_setting_card.py:121
+msgid "替换"
+msgstr "바꾸기"
+
+#: app/card/desktop_shortcut_setting_card.py:135
+msgid "没有创建快捷方式：{reason}"
+msgstr "바로 가기를 만들지 못했습니다: {reason}"
+
+#: app/card/desktop_shortcut_setting_card.py:153
+msgid "已创建桌面快捷方式"
+msgstr "바탕 화면 바로 가기를 만들었습니다"
+
+#: app/card/desktop_shortcut_setting_card.py:154
+msgid "桌面上的「{name}」"
+msgstr "바탕 화면의 「{name}」"
+
+#: app/content/settings/advanced.py:69
+msgid "桌面快捷方式"
+msgstr "바탕 화면 바로 가기"
+
+#: app/content/settings/advanced.py:70
+msgid "在桌面创建打开小助手、启动游戏或运行任务的快捷方式"
+msgstr "도우미 열기, 게임 실행, 작업 실행용 바로 가기를 바탕 화면에 만듭니다"
+
+#: app/home_interface.py:455
+msgid "游戏需要更新，请先在主页更新游戏"
+msgstr "게임 업데이트가 필요합니다. 먼저 홈에서 게임을 업데이트하세요"
+
+#: app/home_interface.py:456
+msgid "还没有安装游戏，请先在主页安装游戏"
+msgstr "게임이 아직 설치되지 않았습니다. 먼저 홈에서 게임을 설치하세요"
+
+#: app/home_interface.py:457
+msgid "正在下载游戏文件，完成后再启动游戏"
+msgstr "게임 파일을 다운로드하는 중입니다. 완료된 후 게임을 실행하세요"
+
+#: app/home_interface.py:461
+msgid "没有启动游戏"
+msgstr "게임을 실행하지 않았습니다"
+
+#: app/main_window.py:1392
+msgid "主界面暂停期间无法启动游戏，请在分身内的小助手中启动"
+msgstr "메인 화면이 일시 중지된 동안에는 게임을 실행할 수 없습니다. 분신 안의 도우미에서 실행하세요"
+
+#: utils/shortcuts.py:66
+msgid "打开 Nanafey 小助手"
+msgstr "Nanafey 도우미 열기"
+
+#: utils/shortcuts.py:68
+msgid "用 Nanafey 小助手启动游戏"
+msgstr "Nanafey 도우미로 게임 실행"
+
+#: utils/shortcuts.py:69
+msgid "用 Nanafey 小助手运行「{task}」"
+msgstr "Nanafey 도우미로 「{task}」 실행"
+
+#: module/search/setting_text.py:3
+msgid "在桌面创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务（可选完成后关闭小助手）"
+msgstr "바탕 화면 바로 가기 만들기: 도우미 열기, 홈 버튼처럼 게임 실행, 또는 작업 바로 실행(완료 후 도우미 닫기 선택 가능)"

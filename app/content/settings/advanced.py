@@ -6,6 +6,7 @@ from app.card.comboboxsettingcard2 import ComboBoxSettingCard2, ComboBoxSettingC
 from app.card.switchsettingcard1 import SwitchSettingCard1, SwitchSettingCardWithAction
 from app.card.autostart_setting_card import AutostartSettingCard
 from app.card.uac_free_setting_card import UacFreeSettingCard
+from app.card.desktop_shortcut_setting_card import DesktopShortcutSettingCard
 from module.localization import tr
 import sys
 
@@ -63,6 +64,13 @@ def build(host):
             tr("开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"),
             parent=host.card_parent,
         )
+        host.desktopShortcutCard = DesktopShortcutSettingCard(
+            FIF.LINK,
+            tr('桌面快捷方式'),
+            tr("在桌面创建打开小助手、启动游戏或运行任务的快捷方式"),
+            parent=host.card_parent,
+        )
+        host.desktopShortcutCard.setDisabled(in_desktop_twin())
         host.debugModeEnableCard = SwitchSettingCard1(
             FIF.DEVELOPER_TOOLS,
             tr('启用调试模式'),

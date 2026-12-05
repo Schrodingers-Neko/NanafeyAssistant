@@ -58,6 +58,7 @@ DESCRIPTIONS = {
     'game_region': '国际服各服务器在当地凌晨四点刷新，用于判断今天的任务是否完成',
     'start_game_timeout': '启动游戏超时时间（分）',
     'telemetry_enable': '帮助开发者了解程序使用情况，改进功能',
+    'desktopShortcutCard': '在桌面创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务（可选完成后关闭小助手）',
     'uacFreeCard': '开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务',
     'update_download_proxy': '更新下载代理，留空则使用系统代理',
     'update_full_enable': '更新将包含依赖组件，建议保持开启。若关闭此选项，需自行手动更新依赖组件，可能会导致出现不可预期的错误。',

@@ -79,13 +79,20 @@ def parse_args():
         action="store_true",
         help="开机自启入口（由启动项自动传入，按配置决定是否打开图形界面及自动执行的任务）"
     )
+    optional.add_argument(
+        "--start-game",
+        action="store_true",
+        help="打开图形界面后启动游戏，与主页「开始游戏」相同（「启动游戏」桌面快捷方式使用）"
+    )
     optional.add_argument("--desktop-twin-session", nargs=4, help=argparse.SUPPRESS)
 
     optional.add_argument("--data-dir", help="指定数据文件夹（直接使用，不迁移）")
     optional.add_argument("--data-session", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if args.desktop_twin_session and (sys.platform != "win32" or args.task or args.autostart):
+    if args.desktop_twin_session and (sys.platform != "win32" or args.task or args.autostart or args.start_game):
         parser.error("桌面分身入口只用于打开分身内的小助手界面")
+    if args.start_game and (args.task or args.autostart):
+        parser.error("--start-game 不能和任务或开机自启一起使用")
 
     # 旧更新器可能传入只读角色；操作入口在加载配置前清除，查询入口保留。
     if not args.list:
@@ -217,7 +224,8 @@ def _handle_local_message(window, message):
         if _desktop_twin_context:
             QTimer.singleShot(0, window.quitApp)
         return
-    window.handle_external_activate(task=message.get("task"), exit_on_complete=message.get("exit", False))
+    window.handle_external_activate(task=message.get("task"), exit_on_complete=message.get("exit", False),
+                                    start_game=bool(message.get("start_game", False)))
 
 
 def start_local_server(key):
@@ -299,7 +307,8 @@ if __name__ == "__main__":
     # 开机自启时把配置的任务一并转发给已有实例，保证任务照常执行
     _startup_task = args.task or _autostart_gui_task
     try:
-        payload = json.dumps({'action': 'activate', 'task': _startup_task, 'exit': args.exit}).encode('utf-8')
+        payload = json.dumps({'action': 'activate', 'task': _startup_task, 'exit': args.exit,
+                              'start_game': args.start_game}).encode('utf-8')
     except Exception:
         payload = b'ACTIVATE'
 
@@ -379,6 +388,7 @@ if __name__ == "__main__":
         task=_startup_task,
         exit_on_complete=args.exit,
         start_minimized_to_tray=args.start_minimized_to_tray or _autostart_minimized,
+        start_game=args.start_game,
     )
 
     from app.data_settings import show_migration

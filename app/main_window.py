@@ -137,7 +137,7 @@ DEFAULT_WINDOW_HEIGHT = 758
 class MainWindow(FluentWindow):
     TASK_EXIT_DELAY_MS = 5000
 
-    def __init__(self, task=None, exit_on_complete=False, start_minimized_to_tray=False):
+    def __init__(self, task=None, exit_on_complete=False, start_minimized_to_tray=False, start_game=False):
         super().__init__()
         self._desktop_twin_hosting = False
         self._desktop_twin_tray_action = None
@@ -155,6 +155,7 @@ class MainWindow(FluentWindow):
         self._config_reload_timer.setSingleShot(True)
         self._config_reload_timer.timeout.connect(self._on_config_file_changed)
         self.startup_task = task  # 保存启动时要执行的任务
+        self.startup_start_game = start_game  # --start-game：启动后像主页「开始游戏」一样启动游戏
         self.exit_on_complete = exit_on_complete  # 命令行指定的单次退出请求
         self._task_exit_pending = False
         self._task_exit_requested_by_cli = False
@@ -188,6 +189,8 @@ class MainWindow(FluentWindow):
         # 如果有启动任务，延迟执行
         if self.startup_task:
             QTimer.singleShot(1000, self._executeStartupTask)
+        elif self.startup_start_game:
+            QTimer.singleShot(1000, self.startGameFromShortcut)
         elif self.start_minimized_to_tray:
             # 最小化到托盘启动：不弹出任何窗口，检查更新与公告推迟到主窗口首次显示
             self._defer_startup_checks = True
@@ -205,7 +208,7 @@ class MainWindow(FluentWindow):
         return self._setup_model
 
     def _shouldOpenSetup(self):
-        return (not self.startup_task and not self.start_minimized_to_tray
+        return (not self.startup_task and not self.startup_start_game and not self.start_minimized_to_tray
                 and SetupModel.pending(cfg) and not self.setupModel.blocked_reason()
                 and not self.runController.isTaskRunning())
 
@@ -705,8 +708,8 @@ class MainWindow(FluentWindow):
                 self.showNormal()
                 self.activateWindow()
 
-    def handle_external_activate(self, task=None, exit_on_complete=False):
-        """响应来自其他实例的激活请求：置顶窗口并根据需要启动任务或设置退出行为"""
+    def handle_external_activate(self, task=None, exit_on_complete=False, start_game=False):
+        """响应来自其他实例的激活请求：置顶窗口并根据需要启动任务、启动游戏或设置退出行为"""
         try:
             # 显示并置顶窗口
             self.showNormal()
@@ -719,6 +722,8 @@ class MainWindow(FluentWindow):
         if task:
             self.startup_task = task
             QTimer.singleShot(200, self._executeStartupTask)
+        elif start_game:
+            QTimer.singleShot(200, self.startGameFromShortcut)
 
         # 设置任务完成后是否退出的标志
         if exit_on_complete:
@@ -1372,6 +1377,35 @@ class MainWindow(FluentWindow):
         home = getattr(self, 'launcherInterface', None)
         if home is not None:
             home.setStartEnabled(enabled)
+
+    # 「启动游戏」快捷方式最多等这么久，让主页先知道游戏是否需要安装或更新。
+    SHORTCUT_FILES_WAIT_MS = 15000
+    SHORTCUT_FIRST_CHECK_MS = 6000  # 启动 3 秒后才检查游戏文件；离线时一直没有结果，不必等满
+
+    def startGameFromShortcut(self, waited=0):
+        """「启动游戏」快捷方式（--start-game）：打开主页，等游戏文件的检查结束，再像点主页的「开始游戏」一样启动。
+
+        游戏需要安装或更新、正在下载或已经在运行时不启动，只说明原因，按钮仍在主页上。
+        """
+        self._show_main_window()
+        if self._desktop_twin_hosting:
+            InfoBar.warning(tr('桌面分身运行中'), tr('主界面暂停期间无法启动游戏，请在分身内的小助手中启动'),
+                            orient=Qt.Horizontal, isClosable=True, position=InfoBarPosition.TOP, duration=5000,
+                            parent=self)
+            return
+        home = getattr(self, 'launcherInterface', None)
+        if home is None:
+            return
+        self.switchTo(home)
+        files = getattr(self, 'gameFiles', None)
+        checking = files is not None and (
+            files.kind == "check"
+            or (files.status is None and not files.kind and files.folder() is not None
+                and waited < self.SHORTCUT_FIRST_CHECK_MS))
+        if checking and waited < self.SHORTCUT_FILES_WAIT_MS:
+            QTimer.singleShot(500, lambda: self.startGameFromShortcut(waited + 500))
+            return
+        home.startFromShortcut()
 
     def startGame(self):
         if self._desktop_twin_hosting:

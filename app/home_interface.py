@@ -441,6 +441,29 @@ class HomeInterface(QWidget):
                 self._confirmUnlocker()  # Either way the game starts: with HNAUnlocker, or directly.
             self._window.startGame()
 
+    def startFromShortcut(self):
+        """「启动游戏」快捷方式：大按钮显示「开始游戏」时和点它一样；否则不启动，只说明原因。"""
+        self.launchPanel.showFiles(self.files, self.monitor)
+        mode = self.launchPanel.mode
+        if mode == "start":
+            if self.launchPanel.startButton.isEnabled():
+                self._startClicked()
+            else:
+                self._window.startGame()  # 按钮不可用时由它说明原因（HNAUnlocker 或游戏文件正忙等）
+            return
+        reasons = {
+            "update": tr("游戏需要更新，请先在主页更新游戏"),
+            "install": tr("还没有安装游戏，请先在主页安装游戏"),
+            "pause": tr("正在下载游戏文件，完成后再启动游戏"),
+        }
+        from qfluentwidgets import InfoBar, InfoBarPosition
+        if mode in reasons:
+            InfoBar.warning(tr("没有启动游戏"), reasons[mode], isClosable=True, position=InfoBarPosition.TOP,
+                            duration=6000, parent=self._window)
+        else:  # launching, end, ending: the game is starting, running or closing
+            InfoBar.info(tr("游戏已在运行"), tr("无需重复启动游戏"), isClosable=True, position=InfoBarPosition.TOP,
+                         duration=4000, parent=self._window)
+
     def _cancelClicked(self):
         self.monitor.cancel_launch()
 

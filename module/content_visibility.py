@@ -51,7 +51,7 @@ class Visibility:
                        "screenshot_hotkey_enable", "hotkey_screenshot", "screenshot_folder",
                        "auto_lower_graphics_enable", "auto_set_resolution_enable"}:
             return self.backend == "local" and self.windows
-        if item.id in {"autostart_open_gui", "uacFreeCard", "debug_mode_enable", "notify_winotify_enable"}:
+        if item.id in {"autostart_open_gui", "uacFreeCard", "desktopShortcutCard", "debug_mode_enable", "notify_winotify_enable"}:
             return self.windows
         return True
 

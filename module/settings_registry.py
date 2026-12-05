@@ -157,6 +157,7 @@ SETTINGS = (
     _global('autostartCard', '在用户登录时启动', 'advanced', 'permissions',
         ('autostart_open_gui', 'autostart_minimize', 'autostart_gui_task', 'autostart_headless_task')),
     _global('uacFreeCard', '免 UAC 运行', 'advanced', 'permissions'),
+    _global('desktopShortcutCard', '桌面快捷方式', 'advanced', 'permissions'),
     _global('debugModeEnableCard', '启用调试模式', 'advanced', 'general', ('debug_mode_enable',)),
 
     _global('auto_detect_game_hotkeys_enableCard', '自动识别游戏按键', 'game', 'keys', ('auto_detect_game_hotkeys_enable',)),

@@ -14,7 +14,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: tools.i18n\n"
 
-#: app/main_window.py:517
+#: app/main_window.py:520
 msgid "设置"
 msgstr "設定"
 
@@ -42,11 +42,11 @@ msgstr "更新日誌"
 msgid "抽卡记录"
 msgstr "抽卡紀錄"
 
-#: app/main_window.py:495
+#: app/main_window.py:498
 msgid "工具箱"
 msgstr "工具箱"
 
-#: app/main_window.py:570
+#: app/card/desktop_shortcut_setting_card.py:48
 msgid "启动游戏"
 msgstr "啟動遊戲"
 
@@ -728,31 +728,31 @@ msgstr "啟用自動戰鬥和兩倍速偵測"
 msgid "游戏启动前通过修改注册表或本地存储开启自动战斗和二倍速，并在清体力、货币战争和逐光捡金场景中检测并保持自动战斗状态"
 msgstr "遊戲啟動前透過修改登錄檔或本機儲存空間開啟自動戰鬥和兩倍速，並在清體力、貨幣戰爭和逐光撿金場景中偵測並保持自動戰鬥狀態"
 
-#: app/content/settings/advanced.py:41
+#: app/content/settings/advanced.py:42
 msgid "OCR 加速模式"
 msgstr "OCR 加速模式"
 
-#: app/content/settings/advanced.py:42
+#: app/content/settings/advanced.py:43
 msgid "设置 OCR 引擎与加速后端。自动模式会优先尝试 DirectML，若不可用则回退到 CPU 引擎。"
 msgstr "設定 OCR 引擎與加速後端。自動模式會優先嘗試 DirectML，若不可用則回退到 CPU 引擎。"
 
-#: app/content/settings/advanced.py:45
+#: app/content/settings/advanced.py:46
 msgid "GPU"
 msgstr "GPU"
 
-#: app/content/settings/advanced.py:46
+#: app/content/settings/advanced.py:47
 msgid "ONNXRuntime（DirectML）"
 msgstr "ONNXRuntime（DirectML）"
 
-#: app/content/settings/advanced.py:47
+#: app/content/settings/advanced.py:48
 msgid "CPU"
 msgstr "CPU"
 
-#: app/content/settings/advanced.py:48
+#: app/content/settings/advanced.py:49
 msgid "OpenVINO（CPU）"
 msgstr "OpenVINO（CPU）"
 
-#: app/content/settings/advanced.py:49
+#: app/content/settings/advanced.py:50
 msgid "ONNXRuntime（CPU）"
 msgstr "ONNXRuntime（CPU）"
 
@@ -772,7 +772,7 @@ msgstr "啟用自動設定遊戲路徑"
 msgid "通过快捷方式、官方启动器、运行中的游戏进程等方式尝试自动配置游戏路径（支持国服和国际服）"
 msgstr "透過捷徑、官方啟動器、運行中的遊戲處理程序等方式嘗試自動設定遊戲路徑（支援陸服和國際服）"
 
-#: app/content/settings/advanced.py:56
+#: app/content/settings/advanced.py:57
 msgid "在用户登录时启动"
 msgstr "在使用者登入時啟動"
 
@@ -874,11 +874,11 @@ msgstr ""
 "如果喜歡本專案，可以贊助送作者一杯咖啡☕\n"
 "您的支持就是作者開發和維護專案的動力🚀"
 
-#: app/main_window.py:560
+#: app/main_window.py:563
 msgid "显示主界面"
 msgstr "顯示主介面"
 
-#: app/main_window.py:565
+#: app/main_window.py:568
 msgid "完整运行"
 msgstr "完整運行"
 
@@ -890,31 +890,31 @@ msgstr "退出"
 msgid "任务正在运行"
 msgstr "任務正在運行"
 
-#: app/main_window.py:750
+#: app/main_window.py:755
 msgid "请先停止当前任务后再启动新任务"
 msgstr "請先停止目前任務後再啟動新任務"
 
-#: app/main_window.py:1203
+#: app/main_window.py:1208
 msgid "配置已更新"
 msgstr "設定已更新"
 
-#: app/main_window.py:1204
+#: app/main_window.py:1209
 msgid "检测到配置文件变化，已自动重新加载"
 msgstr "偵測到設定檔變化，已自動重新載入"
 
-#: app/main_window.py:1215
+#: app/main_window.py:1220
 msgid "配置加载失败"
 msgstr "設定載入失敗"
 
-#: app/main_window.py:1462
+#: app/main_window.py:1496
 msgid "启动成功(＾∀＾●)"
 msgstr "啟動成功(＾∀＾●)"
 
-#: app/main_window.py:1381
+#: app/main_window.py:1415
 msgid "启动失败"
 msgstr "啟動失敗"
 
-#: app/main_window.py:1472
+#: app/main_window.py:1506
 msgid "游戏路径配置错误(╥╯﹏╰╥)"
 msgstr "遊戲路徑設定錯誤(╥╯﹏╰╥)"
 
@@ -939,7 +939,7 @@ msgstr "下載成功後，將自動啟動雲·星穹鐵道"
 msgid "正在启动游戏(❁´◡`❁)"
 msgstr "正在啟動遊戲(❁´◡`❁)"
 
-#: app/main_window.py:1295
+#: app/main_window.py:1300
 msgid "程序已最小化到托盘"
 msgstr "程式已縮小至系統匣"
 
@@ -987,15 +987,15 @@ msgstr "打開程式目錄"
 msgid "打开项目主页"
 msgstr "打開專案首頁"
 
-#: app/content/settings/advanced.py:33
+#: app/content/settings/advanced.py:34
 msgid "日志等级"
 msgstr "日誌等級"
 
-#: app/content/settings/advanced.py:35
+#: app/content/settings/advanced.py:36
 msgid "简洁"
 msgstr "簡潔"
 
-#: app/content/settings/advanced.py:35
+#: app/content/settings/advanced.py:36
 msgid "详细"
 msgstr "詳細"
 
@@ -1271,7 +1271,7 @@ msgstr "清空抽卡紀錄"
 msgid "确定要清空抽卡记录吗？此操作不可撤销。"
 msgstr "確定要清空抽卡紀錄嗎？此操作不可還原。"
 
-#: module/settings_registry.py:165
+#: module/settings_registry.py:166
 msgid "秘技（只对清体力和逐光捡金场景生效）"
 msgstr "秘技（只對清體力和逐光撿金場景生效）"
 
@@ -1279,15 +1279,15 @@ msgstr "秘技（只對清體力和逐光撿金場景生效）"
 msgid "地图"
 msgstr "地圖"
 
-#: module/settings_registry.py:167
+#: module/settings_registry.py:168
 msgid "跃迁"
 msgstr "躍遷"
 
-#: module/settings_registry.py:169
+#: module/settings_registry.py:170
 msgid "自动战斗"
 msgstr "自動戰鬥"
 
-#: module/settings_registry.py:170
+#: module/settings_registry.py:171
 msgid "停止任务（全局热键，支持后台）"
 msgstr "停止任務（全域熱鍵，支援背景）"
 
@@ -1582,15 +1582,15 @@ msgstr "歷戰餘響"
 msgid "说明：{ } 中的内容会在实际发送时被替换，\\n 代表换行"
 msgstr "說明：{ } 中的內容會在實際發送時被替換，\\n 代表換行"
 
-#: module/search/setting_text.py:113
+#: module/search/setting_text.py:114
 msgid "秘技 / 开怪"
 msgstr "秘技 / 開怪"
 
-#: module/search/setting_text.py:113
+#: module/search/setting_text.py:114
 msgid "秘技 1 次"
 msgstr "秘技 1 次"
 
-#: module/search/setting_text.py:113
+#: module/search/setting_text.py:114
 msgid "秘技 2 次"
 msgstr "秘技 2 次"
 
@@ -2703,7 +2703,7 @@ msgstr "鳴潮 ok-ww"
 msgid "MFAAvalonia"
 msgstr "MFAAvalonia"
 
-#: app/main_window.py:1059
+#: app/main_window.py:1064
 msgid "更新成功"
 msgstr "更新成功"
 
@@ -2837,11 +2837,11 @@ msgstr "優先使用後臺截圖"
 msgid "默认开启，可以避免悬浮窗等干扰"
 msgstr "預設開啓，可以避免懸浮窗等干擾"
 
-#: app/content/settings/advanced.py:68
+#: app/content/settings/advanced.py:76
 msgid "启用调试模式"
 msgstr "啟用除錯模式"
 
-#: app/content/settings/advanced.py:69
+#: app/content/settings/advanced.py:77
 msgid "开启后会在屏幕上实时绘制检测范围框（透明悬浮窗），用于调试自动化识别效果。仅 Windows 生效。"
 msgstr "開啟後會在螢幕上即時繪製檢測範圍框（透明懸浮窗），用於除錯自動化識別效果。僅 Windows 生效。"
 
@@ -3694,7 +3694,7 @@ msgstr "添加菜單項"
 msgid "菜单项名称"
 msgstr "菜單項名稱"
 
-#: app/card/messagebox_custom.py:1263
+#: app/card/desktop_shortcut_setting_card.py:59
 msgid "名称："
 msgstr "名稱："
 
@@ -3713,7 +3713,7 @@ msgstr "確定"
 msgid "重返未来 M9A"
 msgstr "重返未來 M9A"
 
-#: module/settings_registry.py:168
+#: module/settings_registry.py:169
 msgid "短信"
 msgstr "訊息"
 
@@ -3875,7 +3875,7 @@ msgstr "旅程焦點通知"
 msgid "每次运行时发送带有活动热点截图的通知"
 msgstr "每次執行時發送帶有旅程焦點截圖的通知"
 
-#: app/main_window.py:496
+#: app/main_window.py:499
 msgid "流程编排"
 msgstr "流程編排"
 
@@ -4604,7 +4604,7 @@ msgstr "請檢查日誌後重試"
 msgid "正在解压更新包..."
 msgstr "正在解壓更新包..."
 
-#: app/main_window.py:378
+#: app/main_window.py:381
 msgid "检测到新版本：{version}"
 msgstr "檢測到新版本：{version}"
 
@@ -4652,23 +4652,23 @@ msgstr "今天到期"
 msgid "CDK 验证失败 (╥╯﹏╰╥)"
 msgstr "CDK 驗證失敗 (╥╯﹏╰╥)"
 
-#: app/content/settings/advanced.py:76
+#: app/content/settings/advanced.py:84
 msgid "匿名使用数据收集"
 msgstr "匿名使用資料收集"
 
-#: app/content/settings/advanced.py:77
+#: app/content/settings/advanced.py:85
 msgid "帮助开发者了解程序使用情况，改进功能"
 msgstr "幫助開發者了解程式使用情況，改進功能"
 
-#: app/content/settings/advanced.py:74
+#: app/content/settings/advanced.py:82
 msgid "查看说明"
 msgstr "查看說明"
 
-#: app/content/settings/advanced.py:16
+#: app/content/settings/advanced.py:17
 msgid "匿名使用数据收集说明"
 msgstr "匿名使用資料收集說明"
 
-#: app/content/settings/advanced.py:17
+#: app/content/settings/advanced.py:18
 msgid ""
 "我们只收集用于改进稳定性、兼容性和功能体验的匿名统计信息，不用于识别你的真实身份，也不会用于广告、画像或与第三方共享。\n"
 "\n"
@@ -4736,11 +4736,11 @@ msgstr "Fate[UBW]角色聯動躍遷"
 msgid "Fate[UBW]光锥联动跃迁"
 msgstr "Fate[UBW]光錐聯動躍遷"
 
-#: app/main_window.py:1403
+#: app/home_interface.py:464
 msgid "游戏已在运行"
 msgstr "遊戲已在運行"
 
-#: app/main_window.py:1404
+#: app/home_interface.py:464
 msgid "无需重复启动游戏"
 msgstr "無需重複啟動遊戲"
 
@@ -5071,7 +5071,7 @@ msgstr "執行完成（＾∀＾●）"
 msgid "执行出错"
 msgstr "執行發生錯誤"
 
-#: app/main_window.py:1082
+#: app/main_window.py:1087
 msgid "语言切换失败"
 msgstr "語言切換失敗"
 
@@ -5228,7 +5228,7 @@ msgstr "按下 {stop} 停止 · {pause} 暫停"
 msgid "继续任务"
 msgstr "繼續任務"
 
-#: module/settings_registry.py:171
+#: module/settings_registry.py:172
 msgid "暂停/继续任务（全局热键，支持后台）"
 msgstr "暫停/繼續任務（全域熱鍵，支援背景）"
 
@@ -5522,7 +5522,7 @@ msgstr "登入 Windows 後自動啟動，不會顯示 UAC 提示；按一下「�
 msgid "不打开图形界面时必须选择一项任务，将以命令行窗口执行，与手动运行命令行版一致"
 msgstr "不開啟圖形介面時必須選擇一項任務，將在命令列視窗中執行，與手動執行命令列版相同"
 
-#: app/content/settings/advanced.py:57
+#: app/content/settings/advanced.py:58
 msgid "登录后自动启动，点击「配置」进行详细设置；无人值守可能需要自行配置 Windows 自动登录"
 msgstr "登入後自動啟動，按一下「設定」進行詳細設定；無人值守時可能需要自行設定 Windows 自動登入"
 
@@ -5808,11 +5808,11 @@ msgstr "已啟用免 UAC 執行"
 msgid "免 UAC 运行已关闭"
 msgstr "已停用免 UAC 執行"
 
-#: app/content/settings/advanced.py:62
+#: app/content/settings/advanced.py:63
 msgid "免 UAC 运行"
 msgstr "免 UAC 執行"
 
-#: app/content/settings/advanced.py:63
+#: app/content/settings/advanced.py:64
 msgid "开启后，AI 助手或脚本通过 nanafey.exe 运行任务时不再弹出 UAC 确认，适合让 AI 助手远程运行任务"
 msgstr "啟用後，AI 助手或指令碼透過 nanafey.exe 執行任務時，不再顯示 UAC 確認，適合讓 AI 助手遠端執行任務"
 
@@ -5948,7 +5948,7 @@ msgstr "未連線"
 msgid "请以管理员身份运行小助手"
 msgstr "請以系統管理員身分執行小助手"
 
-#: app/main_window.py:328
+#: app/main_window.py:331
 msgid "桌面分身"
 msgstr "桌面分身"
 
@@ -5984,7 +5984,7 @@ msgstr "重新連線"
 msgid "隐藏"
 msgstr "隱藏"
 
-#: app/main_window.py:871
+#: app/main_window.py:876
 msgid "请先结束主桌面的任务再连接分身"
 msgstr "請先結束主桌面的任務再連線至分身"
 
@@ -6040,7 +6040,7 @@ msgstr "啟動分身"
 msgid "创建或连接本机的分身桌面"
 msgstr "建立或連線至本機的分身桌面"
 
-#: app/tools/desktop_twin.py:799
+#: app/card/desktop_shortcut_setting_card.py:47
 msgid "打开小助手"
 msgstr "開啟小助手"
 
@@ -6084,27 +6084,27 @@ msgstr "登出分身"
 msgid "隐藏窗口"
 msgstr "隱藏視窗"
 
-#: app/main_window.py:330
+#: app/main_window.py:333
 msgid "这是运行在桌面分身中的小助手。分身内固定使用前台模式，不调整画质和分辨率，也不执行任务完成后的关机等操作"
 msgstr "這是執行在桌面分身中的小助手。分身內固定使用前景模式，不調整畫質和解析度，也不執行任務完成後的關機等操作"
 
-#: app/main_window.py:924
+#: app/main_window.py:929
 msgid "桌面分身（运行中）"
 msgstr "桌面分身（執行中）"
 
-#: app/main_window.py:737
+#: app/main_window.py:742
 msgid "桌面分身运行中"
 msgstr "桌面分身執行中"
 
-#: app/main_window.py:932
+#: app/main_window.py:937
 msgid "任务、定时和设置已交给分身内的小助手。为避免冲突，主界面暂停操作，注销分身后自动恢复。"
 msgstr "任務、排程和設定已交給分身內的小助手。為避免衝突，主介面暫停操作，登出分身後自動恢復。"
 
-#: app/main_window.py:738
+#: app/main_window.py:743
 msgid "主界面暂停期间无法启动任务，请在分身内的小助手中运行"
 msgstr "主介面暫停期間無法啟動任務，請在分身內的小助手中執行"
 
-#: app/main_window.py:933
+#: app/main_window.py:938
 msgid "打开分身窗口"
 msgstr "開啟分身視窗"
 
@@ -7121,15 +7121,15 @@ msgstr "長夜"
 msgid "等待列车补给弹窗关闭并返回主界面超时，请在游戏中检查领取状态"
 msgstr "未能在時限內從「列車補給」視窗返回主畫面。請在遊戲中確認是否已領取獎勵。"
 
-#: module/settings_registry.py:162
+#: module/settings_registry.py:163
 msgid "自动识别游戏按键"
 msgstr "自動偵測遊戲按鍵"
 
-#: module/settings_registry.py:163
+#: module/settings_registry.py:164
 msgid "交互"
 msgstr "互動"
 
-#: module/settings_registry.py:164
+#: module/settings_registry.py:165
 msgid "战斗内角色详情"
 msgstr "戰鬥內角色詳情"
 
@@ -7936,7 +7936,7 @@ msgstr "稍後會自動重試。"
 msgid "相机"
 msgstr "相機"
 
-#: app/main_window.py:492
+#: app/main_window.py:495
 msgid "运行"
 msgstr "執行"
 
@@ -8107,7 +8107,7 @@ msgstr "設定寫入已暫停，請在恢復後再儲存。"
 msgid "操作类型"
 msgstr "操作類型"
 
-#: app/main_window.py:491
+#: app/main_window.py:494
 msgid "任务"
 msgstr "任務"
 
@@ -8594,7 +8594,7 @@ msgstr "特殊物品領取"
 msgid "用于“回忆一”的队伍配置"
 msgstr "用於“回憶一”的隊伍配置"
 
-#: module/settings_registry.py:200
+#: module/settings_registry.py:201
 msgid "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 msgstr "界面语言 / 界面語言 / 日本語 / 인터페이스 언어 / UI Language"
 
@@ -8769,11 +8769,11 @@ msgstr "使用截圖、兌換碼和角色面板匯出等工具。"
 msgid "切换后即时生效"
 msgstr "切換後即時生效"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "创建、编辑和运行自定义流程。"
 msgstr "建立、編輯和執行自定義流程。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "创建第一个流程"
 msgstr "建立第一個流程"
 
@@ -8799,7 +8799,7 @@ msgstr "資料儲存在哪裡"
 msgid "查看、导入和导出跃迁记录。"
 msgstr "檢視、匯入和匯出躍遷記錄。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看各版本的改动。"
 msgstr "檢視各版本的改動。"
 
@@ -8809,15 +8809,15 @@ msgstr "檢視開拓力、完整執行清單與最近結果。"
 msgid "查看本地后台模式与云游戏的使用条件。"
 msgstr "檢視本地後臺模式與雲遊戲的使用條件。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看运行日志、控制任务或管理定时计划。"
 msgstr "檢視執行日誌、控制任務或管理定時計劃。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查阅使用教程和常见问题。"
 msgstr "查閱使用教程和常見問題。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "检查版本，访问项目主页和社区。"
 msgstr "檢查版本，訪問專案主頁和社群。"
 
@@ -8825,22 +8825,22 @@ msgstr "檢查版本，訪問專案主頁和社群。"
 msgid "管理已添加的推送渠道。"
 msgstr "管理已新增的推送渠道。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "管理更新源、下载代理和版本检测。"
 msgstr "管理更新源、下載代理和版本檢測。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "管理本地游戏账号。"
 msgstr "管理本地遊戲賬號。"
 
 msgid "设备运行状态"
 msgstr "裝置執行狀態"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "设置停止、暂停和自动对话的全局热键。"
 msgstr "設定停止、暫停和自動對話的全域性熱鍵。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "设置日志、启动权限和隐私选项。"
 msgstr "設定日誌、啟動許可權和隱私選項。"
 
@@ -8848,18 +8848,18 @@ msgstr "設定日誌、啟動許可權和隱私選項。"
 msgid "设置通知的标题和正文。"
 msgstr "設定通知的標題和正文。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "调整助手的程序与环境设置。"
 msgstr "調整助手的程式與環境設定。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "运行前准备"
 msgstr "執行前準備"
 
 msgid "远程一号位锄地 / 黄泉一号位锄地 / 仅获取特殊物品"
 msgstr "遠端一號位鋤地 / 黃泉一號位鋤地 / 僅獲取特殊物品"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "选择任务并调整完整运行的内容。"
 msgstr "選擇任務並調整完整執行的內容。"
 
@@ -9080,7 +9080,7 @@ msgstr "換個說法試試：{words}"
 msgid "搜索「{query}」"
 msgstr "搜尋「{query}」"
 
-#: app/main_window.py:1004
+#: app/main_window.py:1009
 msgid "搜索功能、设置、帮助"
 msgstr "搜尋功能、設定、幫助"
 
@@ -9092,7 +9092,7 @@ msgstr "搜尋設定"
 msgid "搜索设置、任务、帮助和工具"
 msgstr "搜尋設定、任務、幫助和工具"
 
-#: app/main_window.py:1005
+#: app/main_window.py:1010
 msgid "搜索（Ctrl+K）"
 msgstr "搜尋（Ctrl+K）"
 
@@ -9261,7 +9261,7 @@ msgstr "重置"
 msgid "随时停止、暂停任务或切换自动对话的全局快捷键，小助手在后台时也能用。"
 msgstr "隨時停止、暫停任務或切換自動對話的全域性快捷鍵，小助手在後臺時也能用。"
 
-#: app/main_window.py:1473
+#: app/main_window.py:1507
 msgid "请在「设置 → 运行方式 → 游戏路径」中选择正确的游戏文件"
 msgstr "請在「設定 → 執行方式 → 遊戲路徑」中選擇正確的遊戲檔案"
 
@@ -10808,7 +10808,7 @@ msgstr "警告和錯誤"
 msgid "计划未能启动，请查看运行日志"
 msgstr "計畫未能啟動，請檢視執行日誌"
 
-#: app/main_window.py:1420
+#: app/main_window.py:1454
 msgid "请为这个账号设置同一服务器的游戏路径"
 msgstr "請為這個帳號設定同一伺服器的遊戲路徑"
 
@@ -11183,7 +11183,7 @@ msgstr "僅支援清體力、每日實訓、領取獎勵和歷戰餘響"
 msgid "只有 Windows 通知"
 msgstr "僅 Windows 通知"
 
-#: app/main_window.py:650
+#: app/main_window.py:653
 msgid "可以在「设置 › 高级」重新打开向导"
 msgstr "可以在「設定 › 高階」重新開啟精靈"
 
@@ -11305,7 +11305,7 @@ msgstr "手動選擇"
 msgid "手机：在开发者选项打开 USB 调试，用数据线连接后允许调试"
 msgstr "手機：在開發人員選項中開啟 USB 偵錯，用傳輸線連接後允許偵錯"
 
-#: app/content/settings/advanced.py:25
+#: app/content/settings/advanced.py:26
 msgid "打开向导"
 msgstr "開啟精靈"
 
@@ -11344,7 +11344,7 @@ msgstr "支援全部任務。可在前景執行，也能設為背景執行，同
 msgid "新手"
 msgstr "新手"
 
-#: app/main_window.py:648
+#: app/main_window.py:651
 msgid "无法保存设置"
 msgstr "無法儲存設定"
 
@@ -11352,7 +11352,7 @@ msgstr "無法儲存設定"
 msgid "无法保存设置：{error}"
 msgstr "無法儲存設定：{error}"
 
-#: app/main_window.py:629
+#: app/main_window.py:632
 msgid "无法打开首次配置向导"
 msgstr "無法開啟首次設定精靈"
 
@@ -11604,7 +11604,7 @@ msgstr "通知我"
 msgid "重新查找"
 msgstr "重新尋找"
 
-#: app/content/settings/advanced.py:26
+#: app/content/settings/advanced.py:27
 msgid "重新设置游戏位置、每天要做的任务、运行时间和通知"
 msgstr "重新設定遊戲位置、每日任務、執行時間和通知"
 
@@ -11634,7 +11634,7 @@ msgstr "需要有雲端遊戲時數，尖峰時段可能需要排隊"
 msgid "首次设置"
 msgstr "首次設定"
 
-#: app/content/settings/advanced.py:25
+#: app/content/settings/advanced.py:26
 msgid "首次配置向导"
 msgstr "首次設定精靈"
 
@@ -12116,11 +12116,11 @@ msgstr "暫時無法取得遊戲資訊，請檢查網路後點選右上角重新
 msgid "暂无活动横幅"
 msgstr "暫無活動橫幅"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "启动游戏，查看官方活动、公告与资讯。"
 msgstr "啟動遊戲，查看官方活動、公告與資訊。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看完整运行清单、定时计划与最近结果。"
 msgstr "查看完整執行清單、定時計畫與最近結果。"
 
@@ -12516,7 +12516,7 @@ msgstr "暫停預先下載"
 msgid "预下载 {version}"
 msgstr "預先下載 {version}"
 
-#: app/main_window.py:1391
+#: app/main_window.py:1425
 msgid "正在更新或修复游戏文件，完成后再启动游戏"
 msgstr "正在更新或修復遊戲檔案，完成後再啟動遊戲"
 
@@ -12660,11 +12660,11 @@ msgstr "HNAUnlocker 未套用 · 點選套用"
 msgid "游戏正在运行，但 HNAUnlocker 没有附加到游戏"
 msgstr "遊戲正在執行，但 HNAUnlocker 沒有附加到遊戲"
 
-#: app/main_window.py:1439
+#: app/main_window.py:1473
 msgid "结束游戏？"
 msgstr "結束遊戲？"
 
-#: app/main_window.py:1439
+#: app/main_window.py:1473
 msgid "将关闭正在运行的游戏，未保存的进度可能会丢失。"
 msgstr "將關閉正在執行的遊戲，未儲存的進度可能會遺失。"
 
@@ -12708,7 +12708,7 @@ msgstr "正在更新 HNAUnlocker…"
 msgid "正在把 HNAUnlocker 更新到 Nanafey 附带的版本"
 msgstr "正在把 HNAUnlocker 更新到 Nanafey 附帶的版本"
 
-#: app/main_window.py:1381
+#: app/main_window.py:1415
 msgid "正在更新 HNAUnlocker，完成后再启动游戏"
 msgstr "正在更新 HNAUnlocker，完成後再啟動遊戲"
 
@@ -13035,7 +13035,7 @@ msgstr "掃碼登入另一個米遊社帳號"
 msgid "米游社关联"
 msgstr "米遊社關聯"
 
-#: app/main_window.py:830
+#: app/main_window.py:835
 msgid "正在使用「{name}」"
 msgstr "正在使用「{name}」"
 
@@ -13537,7 +13537,7 @@ msgstr "米遊社 / HoYoLAB"
 msgid "有米游社 / HoYoLAB 账号登录已失效，请在账号页点击「重新登录」"
 msgstr "有米遊社 / HoYoLAB 帳號登入已失效，請在帳號頁點選「重新登入」"
 
-#: app/main_window.py:778
+#: app/main_window.py:783
 msgid "「{name}」的登录已失效，请打开账号页重新登录"
 msgstr "「{name}」的登入已失效，請開啟帳號頁重新登入"
 
@@ -13742,7 +13742,7 @@ msgstr "星球"
 msgid "游戏的自动化任务会在《崩坏：因缘精灵》正式上线后加入。现在完整运行会按设置先签到、更新游戏，再启动游戏。"
 msgstr "遊戲的自動化任務會在《崩壞：因緣精靈》正式上線後加入。現在完整執行會依設定先簽到、更新遊戲，再啟動遊戲。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看本地后台模式与桌面分身的使用条件。"
 msgstr "檢視本機背景模式與桌面分身的使用條件。"
 
@@ -13782,15 +13782,15 @@ msgstr "算出角色升級還差多少材料"
 msgid "即将推出"
 msgstr "即將推出"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "使用截图库、游戏截图和桌面分身等工具。"
 msgstr "使用截圖庫、遊戲截圖和桌面分身等工具。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "实时便笺、数据中心和养成计算器（游戏正式上线后提供）。"
 msgstr "即時便箋、資料中心和養成計算器（遊戲正式上線後提供）。"
 
-#: module/search/setting_text.py:82
+#: module/search/setting_text.py:83
 msgid "查看抽卡记录（游戏正式上线后提供）。"
 msgstr "查看抽卡紀錄（遊戲正式上線後提供）。"
 
@@ -14106,7 +14106,7 @@ msgstr "正在安裝或解除安裝 HNAUnlocker…"
 msgid "完成后才能启动或附加 HNAUnlocker"
 msgstr "完成後才能啟動或附加 HNAUnlocker"
 
-#: app/main_window.py:1386
+#: app/main_window.py:1420
 msgid "正在安装或卸载 HNAUnlocker，完成后再启动游戏"
 msgstr "正在安裝或解除安裝 HNAUnlocker，完成後再啟動遊戲"
 
@@ -14177,3 +14177,103 @@ msgstr "星布谷地"
 #: app/content/settings/update.py:54
 msgid "预览版"
 msgstr "預覽版"
+
+#: app/card/desktop_shortcut_setting_card.py:43
+msgid "创建桌面快捷方式"
+msgstr "建立桌面捷徑"
+
+#: app/card/desktop_shortcut_setting_card.py:45
+msgid "打开快捷方式时："
+msgstr "開啟捷徑時："
+
+#: app/card/desktop_shortcut_setting_card.py:49
+msgid "运行任务"
+msgstr "執行任務"
+
+#: app/card/desktop_shortcut_setting_card.py:51
+msgid "要运行的任务："
+msgstr "要執行的任務："
+
+#: app/card/desktop_shortcut_setting_card.py:55
+msgid "任务完成后关闭小助手"
+msgstr "任務完成後關閉小助手"
+
+#: app/card/desktop_shortcut_setting_card.py:63
+msgid "快捷方式会放在桌面上。小助手需要管理员权限，每次打开快捷方式时 Windows 都会询问一次。"
+msgstr "捷徑會放在桌面上。小助手需要系統管理員權限，每次開啟捷徑時 Windows 都會詢問一次。"
+
+#: app/card/desktop_shortcut_setting_card.py:76
+msgid "创建"
+msgstr "建立"
+
+#: app/card/desktop_shortcut_setting_card.py:109
+msgid "任务结束后还会按「设置 → 任务结束后」执行：{action}"
+msgstr "任務結束後還會依「設定 → 任務結束後」執行：{action}"
+
+#: app/card/desktop_shortcut_setting_card.py:119
+msgid "替换已有的快捷方式？"
+msgstr "取代現有的捷徑？"
+
+#: app/card/desktop_shortcut_setting_card.py:120
+msgid "桌面上已经有「{name}」，替换后它会改为打开这里选择的内容。"
+msgstr "桌面上已經有「{name}」，取代後它會改為開啟這裡選擇的內容。"
+
+#: app/card/desktop_shortcut_setting_card.py:121
+msgid "替换"
+msgstr "取代"
+
+#: app/card/desktop_shortcut_setting_card.py:135
+msgid "没有创建快捷方式：{reason}"
+msgstr "沒有建立捷徑：{reason}"
+
+#: app/card/desktop_shortcut_setting_card.py:153
+msgid "已创建桌面快捷方式"
+msgstr "已建立桌面捷徑"
+
+#: app/card/desktop_shortcut_setting_card.py:154
+msgid "桌面上的「{name}」"
+msgstr "桌面上的「{name}」"
+
+#: app/content/settings/advanced.py:69
+msgid "桌面快捷方式"
+msgstr "桌面捷徑"
+
+#: app/content/settings/advanced.py:70
+msgid "在桌面创建打开小助手、启动游戏或运行任务的快捷方式"
+msgstr "在桌面建立開啟小助手、啟動遊戲或執行任務的捷徑"
+
+#: app/home_interface.py:455
+msgid "游戏需要更新，请先在主页更新游戏"
+msgstr "遊戲需要更新，請先在首頁更新遊戲"
+
+#: app/home_interface.py:456
+msgid "还没有安装游戏，请先在主页安装游戏"
+msgstr "還沒有安裝遊戲，請先在首頁安裝遊戲"
+
+#: app/home_interface.py:457
+msgid "正在下载游戏文件，完成后再启动游戏"
+msgstr "正在下載遊戲檔案，完成後再啟動遊戲"
+
+#: app/home_interface.py:461
+msgid "没有启动游戏"
+msgstr "沒有啟動遊戲"
+
+#: app/main_window.py:1392
+msgid "主界面暂停期间无法启动游戏，请在分身内的小助手中启动"
+msgstr "主介面暫停期間無法啟動遊戲，請在分身內的小助手中啟動"
+
+#: utils/shortcuts.py:66
+msgid "打开 Nanafey 小助手"
+msgstr "開啟 Nanafey 小助手"
+
+#: utils/shortcuts.py:68
+msgid "用 Nanafey 小助手启动游戏"
+msgstr "用 Nanafey 小助手啟動遊戲"
+
+#: utils/shortcuts.py:69
+msgid "用 Nanafey 小助手运行「{task}」"
+msgstr "用 Nanafey 小助手執行「{task}」"
+
+#: module/search/setting_text.py:3
+msgid "在桌面创建快捷方式：打开小助手、像主页按钮一样启动游戏，或直接运行某个任务（可选完成后关闭小助手）"
+msgstr "在桌面建立捷徑：開啟小助手、像首頁按鈕一樣啟動遊戲，或直接執行某個任務（可選完成後關閉小助手）"
