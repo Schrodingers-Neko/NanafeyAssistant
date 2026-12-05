@@ -1,7 +1,7 @@
 from utils import paths
 from module.ocr import ocr
 from module.workflow import build_crop_expression, generate_capture_path, to_workflow_relative_path
-from module.localization import tr, tn
+from module.localization import tr
 from PySide6.QtWidgets import QMainWindow, QLabel, QHBoxLayout, QWidget, QScrollArea, QApplication, QStyle, QFileDialog
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QPixmap, QPainter, QPen, QImage, QColor
@@ -68,8 +68,6 @@ class ScreenshotApp(QMainWindow):
             self.current_y = None
             self.is_drawing = False
             self.template_match_rect = None
-            self.door_rect = None
-            self.event_rects = []
             self.crop_rect = None
             self.need_maximize = False  # 是否需要最大化窗口
 
@@ -163,8 +161,6 @@ class ScreenshotApp(QMainWindow):
                 (tr("输入坐标"), self.draw_crop_rect),
                 (tr("模板匹配"), self.match_template),
                 (tr("OCR识别"), self.show_ocr_selection),
-                (tr("识别随意门"), self.detect_random_door),
-                (tr("识别事件"), self.detect_events),
                 (tr("保存完整截图"), self.save_full_screenshot),
                 (tr("保存选取截图"), self.save_selection_screenshot),
                 *self._build_workflow_capture_buttons()
@@ -319,23 +315,6 @@ class ScreenshotApp(QMainWindow):
             match_pen.setWidth(3)
             painter.setPen(match_pen)
             painter.drawRect(x, y, width, height)
-
-        # 绘制随意门检测区域（黄色）
-        if self.door_rect is not None:
-            x, y, width, height = self.door_rect
-            door_pen = QPen(QColor(0xff, 0xd7, 0x00))
-            door_pen.setWidth(3)
-            painter.setPen(door_pen)
-            painter.drawRect(x, y, width, height)
-
-        # 绘制事件检测区域（橙色）
-        if self.event_rects:
-            event_pen = QPen(QColor(0xff, 0x8c, 0x00))
-            event_pen.setWidth(3)
-            painter.setPen(event_pen)
-            for rect in self.event_rects:
-                x, y, width, height = rect
-                painter.drawRect(x, y, width, height)
 
         # 绘制输入的 Crop 区域（蓝色）
         if self.crop_rect is not None:
@@ -645,75 +624,6 @@ class ScreenshotApp(QMainWindow):
             + tr("匹配区域: X={x}, Y={y}, Width={width}, Height={height}").format(
                 x=top_left_x, y=top_left_y, width=template_w, height=template_h) + "\n"
             + tr("（已使用绿色矩形标记）")
-        )
-
-    def _run_yolo_on_screenshot(self, target, method="single", threshold=0.25):
-        """在截图工具内部的截图上运行YOLO，不重新截图。"""
-        from module.automation import auto
-        old_screenshot = auto.screenshot
-        old_scale = getattr(auto, 'screenshot_scale_factor', 1)
-        old_pos = getattr(auto, 'screenshot_pos', (0, 0))
-        auto.screenshot = self.screenshot
-        auto.screenshot_scale_factor = 1
-        auto.screenshot_pos = (0, 0)
-        try:
-            if method == "single":
-                return auto.find_yolo_element(target, threshold=threshold, relative=True)
-            else:
-                return auto.find_yolo_with_multiple_targets(target, threshold=threshold, relative=True)
-        finally:
-            auto.screenshot = old_screenshot
-            auto.screenshot_scale_factor = old_scale
-            auto.screenshot_pos = old_pos
-
-    def _yolo_box_to_logical(self, top_left, bottom_right):
-        """将YOLO返回的像素坐标转换为逻辑显示坐标。"""
-        logical_x = int(top_left[0] / self.dpi_scale)
-        logical_y = int(top_left[1] / self.dpi_scale)
-        logical_w = max(1, int((bottom_right[0] - top_left[0]) / self.dpi_scale))
-        logical_h = max(1, int((bottom_right[1] - top_left[1]) / self.dpi_scale))
-        return logical_x, logical_y, logical_w, logical_h
-
-    def detect_random_door(self):
-        top_left, bottom_right = self._run_yolo_on_screenshot(
-            target={"model_path": "./assets/model/divergent.onnx", "names": ["door", "event"], "target_class": "door"},
-            method="single",
-            threshold=0.01
-        )
-        if top_left is None:
-            _show_msg(self, tr("识别随意门"), tr("没有检测到随意门"))
-            return
-        logical_x, logical_y, logical_w, logical_h = self._yolo_box_to_logical(top_left, bottom_right)
-        self.door_rect = (logical_x, logical_y, logical_w, logical_h)
-        self.update_canvas()
-
-        _show_msg(
-            self,
-            tr("识别随意门"),
-            tr("检测区域: X={x}, Y={y}, Width={width}, Height={height}").format(
-                x=int(top_left[0]), y=int(top_left[1]),
-                width=int(bottom_right[0] - top_left[0]), height=int(bottom_right[1] - top_left[1]))
-            + "\n" + tr("（已使用黄色矩形标记）")
-        )
-
-    def detect_events(self):
-        results = self._run_yolo_on_screenshot(
-            target={"model_path": "./assets/model/divergent.onnx", "names": ["door", "event"], "target_class": "event"},
-            method="multiple",
-            threshold=0.2
-        )
-        if not results:
-            _show_msg(self, tr("识别事件"), tr("没有检测到事件"))
-            return
-        self.event_rects = []
-        for top_left, bottom_right in results:
-            self.event_rects.append(self._yolo_box_to_logical(top_left, bottom_right))
-        self.update_canvas()
-
-        _show_msg(
-            self,
-            tr("识别事件"),
-            tn("检测到 {count} 个事件", len(results)) + "\n" + tr("（已使用橙色矩形标记）")
         )
 
     def _start_file(self, path):

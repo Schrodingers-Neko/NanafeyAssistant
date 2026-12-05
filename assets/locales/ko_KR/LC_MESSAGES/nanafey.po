@@ -4268,14 +4268,6 @@ msgstr "템플릿 매칭"
 msgid "OCR识别"
 msgstr "OCR 인식"
 
-#: tasks/tool/screenshot.py:166
-msgid "识别随意门"
-msgstr "포털 인식"
-
-#: tasks/tool/screenshot.py:167
-msgid "识别事件"
-msgstr "이벤트 인식"
-
 #: tasks/tool/screenshot.py:168
 msgid "保存完整截图"
 msgstr "전체 스크린샷 저장"
@@ -5175,31 +5167,6 @@ msgstr "일치 영역: X={x}, Y={y}, Width={width}, Height={height}"
 #: tasks/tool/screenshot.py:647
 msgid "（已使用绿色矩形标记）"
 msgstr "(초록색 사각형으로 표시됨)"
-
-#: tasks/tool/screenshot.py:684
-msgid "没有检测到随意门"
-msgstr "임의문이 감지되지 않았습니다"
-
-#: tasks/tool/screenshot.py:693
-msgid "检测区域: X={x}, Y={y}, Width={width}, Height={height}"
-msgstr "검출 영역: X={x}, Y={y}, Width={width}, Height={height}"
-
-#: tasks/tool/screenshot.py:696
-msgid "（已使用黄色矩形标记）"
-msgstr "(노란색 사각형으로 표시됨)"
-
-#: tasks/tool/screenshot.py:706
-msgid "没有检测到事件"
-msgstr "이벤트가 감지되지 않았습니다"
-
-#: tasks/tool/screenshot.py:716
-msgid "检测到 {count} 个事件"
-msgid_plural "检测到 {count} 个事件|plural"
-msgstr[0] "이벤트 {count}개 감지"
-
-#: tasks/tool/screenshot.py:716
-msgid "（已使用橙色矩形标记）"
-msgstr "(주황색 사각형으로 표시됨)"
 
 #: app/card/pushsettingcard1.py:111
 msgid "查询天数"

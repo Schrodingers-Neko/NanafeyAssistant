@@ -7847,206 +7847,172 @@ msgstr ""
 msgid "截图失败(╥╯﹏╰╥)"
 msgstr ""
 
-#: tasks/tool/screenshot.py:161
+#: tasks/tool/screenshot.py:159
 msgid "显示坐标"
 msgstr ""
 
-#: tasks/tool/screenshot.py:162
+#: tasks/tool/screenshot.py:160
 msgid "复制坐标"
 msgstr ""
 
-#: tasks/tool/screenshot.py:163
+#: tasks/tool/screenshot.py:161
 msgid "输入坐标"
 msgstr ""
 
-#: tasks/tool/screenshot.py:164
+#: tasks/tool/screenshot.py:162
 msgid "模板匹配"
 msgstr ""
 
-#: tasks/tool/screenshot.py:165
+#: tasks/tool/screenshot.py:163
 msgid "OCR识别"
 msgstr ""
 
-#: tasks/tool/screenshot.py:166
-msgid "识别随意门"
-msgstr ""
-
-#: tasks/tool/screenshot.py:167
-msgid "识别事件"
-msgstr ""
-
-#: tasks/tool/screenshot.py:168
+#: tasks/tool/screenshot.py:164
 msgid "保存完整截图"
 msgstr ""
 
-#: tasks/tool/screenshot.py:169
+#: tasks/tool/screenshot.py:165
 msgid "保存选取截图"
 msgstr ""
 
-#: tasks/tool/screenshot.py:239
+#: tasks/tool/screenshot.py:235
 msgid "⭐保存为流程图像模板⭐"
 msgstr ""
 
-#: tasks/tool/screenshot.py:241
+#: tasks/tool/screenshot.py:237
 msgid "⭐保存为流程 OCR 区域⭐"
 msgstr ""
 
-#: tasks/tool/screenshot.py:385
+#: tasks/tool/screenshot.py:364
 msgid "结果"
 msgstr ""
 
-#: tasks/tool/screenshot.py:387
+#: tasks/tool/screenshot.py:366
 msgid "还没有选择区域呢"
 msgstr ""
 
-#: tasks/tool/screenshot.py:398
+#: tasks/tool/screenshot.py:377
 msgid "复制到剪贴板成功"
 msgstr ""
 
-#: tasks/tool/screenshot.py:411
+#: tasks/tool/screenshot.py:390
 msgid "请输入 crop 值"
 msgstr ""
 
-#: tasks/tool/screenshot.py:419
+#: tasks/tool/screenshot.py:398
 msgid "crop 值必须包含 4 个部分"
 msgstr ""
 
-#: tasks/tool/screenshot.py:427
+#: tasks/tool/screenshot.py:406
 msgid "比例格式不正确"
 msgstr ""
 
-#: tasks/tool/screenshot.py:431
+#: tasks/tool/screenshot.py:410
 msgid "比例分母必须大于 0"
 msgstr ""
 
-#: tasks/tool/screenshot.py:435
+#: tasks/tool/screenshot.py:414
 msgid "第 {index} 项分母应为 {expected}"
 msgstr ""
 
-#: tasks/tool/screenshot.py:442
+#: tasks/tool/screenshot.py:421
 msgid "像素坐标格式不正确"
 msgstr ""
 
-#: tasks/tool/screenshot.py:446
+#: tasks/tool/screenshot.py:425
 msgid "宽度和高度必须大于 0"
 msgstr ""
 
-#: tasks/tool/screenshot.py:448
+#: tasks/tool/screenshot.py:427
 msgid "X 和 Y 不能小于 0"
 msgstr ""
 
-#: tasks/tool/screenshot.py:450
+#: tasks/tool/screenshot.py:429
 msgid "crop 区域超出截图范围"
 msgstr ""
 
-#: tasks/tool/screenshot.py:459
+#: tasks/tool/screenshot.py:438
 msgid "输入 Crop 值"
 msgstr ""
 
-#: tasks/tool/screenshot.py:460
+#: tasks/tool/screenshot.py:439
 msgid "支持 (x / 宽, y / 高, width / 宽, height / 高) 或 x, y, width, height"
 msgstr ""
 
-#: tasks/tool/screenshot.py:483
+#: tasks/tool/screenshot.py:462
 msgid "已绘制区域: X={x}, Y={y}, Width={width}, Height={height}"
 msgstr ""
 
-#: tasks/tool/screenshot.py:485
+#: tasks/tool/screenshot.py:464
 msgid "（已使用蓝色矩形标记）"
 msgstr ""
 
-#: tasks/tool/screenshot.py:518
+#: tasks/tool/screenshot.py:497
 msgid "保存选区截图"
 msgstr ""
 
-#: tasks/tool/screenshot.py:529
+#: tasks/tool/screenshot.py:508
 msgid "保存流程素材"
 msgstr ""
 
-#: tasks/tool/screenshot.py:529
+#: tasks/tool/screenshot.py:508
 msgid "请先框选一个区域"
 msgstr ""
 
-#: tasks/tool/screenshot.py:544
+#: tasks/tool/screenshot.py:523
 msgid "流程图像模板"
 msgstr ""
 
-#: tasks/tool/screenshot.py:547
+#: tasks/tool/screenshot.py:526
 msgid "Crop 表达式"
 msgstr ""
 
-#: tasks/tool/screenshot.py:548
+#: tasks/tool/screenshot.py:527
 msgid "流程 OCR 区域"
 msgstr ""
 
-#: tasks/tool/screenshot.py:553
+#: tasks/tool/screenshot.py:532
 msgid "已保存到"
 msgstr ""
 
-#: tasks/tool/screenshot.py:553
+#: tasks/tool/screenshot.py:532
 msgid "已复制到剪贴板"
 msgstr ""
 
-#: tasks/tool/screenshot.py:592
+#: tasks/tool/screenshot.py:571
 msgid "OCR识别结果"
 msgstr ""
 
-#: tasks/tool/screenshot.py:594
+#: tasks/tool/screenshot.py:573
 msgid "识别耗时: {seconds} 秒"
 msgstr ""
 
-#: tasks/tool/screenshot.py:596
+#: tasks/tool/screenshot.py:575
 msgid "没有识别出任何内容"
 msgstr ""
 
-#: tasks/tool/screenshot.py:619
+#: tasks/tool/screenshot.py:598
 msgid "模板图片加载失败"
 msgstr ""
 
-#: tasks/tool/screenshot.py:627
+#: tasks/tool/screenshot.py:606
 msgid "模板尺寸大于截图尺寸，无法匹配"
 msgstr ""
 
-#: tasks/tool/screenshot.py:643
+#: tasks/tool/screenshot.py:622
 msgid "模板匹配结果"
 msgstr ""
 
-#: tasks/tool/screenshot.py:644
+#: tasks/tool/screenshot.py:623
 msgid "最高置信度: {value}"
 msgstr ""
 
-#: tasks/tool/screenshot.py:645
+#: tasks/tool/screenshot.py:624
 msgid "匹配区域: X={x}, Y={y}, Width={width}, Height={height}"
 msgstr ""
 
-#: tasks/tool/screenshot.py:647
+#: tasks/tool/screenshot.py:626
 msgid "（已使用绿色矩形标记）"
-msgstr ""
-
-#: tasks/tool/screenshot.py:684
-msgid "没有检测到随意门"
-msgstr ""
-
-#: tasks/tool/screenshot.py:693
-msgid "检测区域: X={x}, Y={y}, Width={width}, Height={height}"
-msgstr ""
-
-#: tasks/tool/screenshot.py:696
-msgid "（已使用黄色矩形标记）"
-msgstr ""
-
-#: tasks/tool/screenshot.py:706
-msgid "没有检测到事件"
-msgstr ""
-
-#: tasks/tool/screenshot.py:716
-msgid "检测到 {count} 个事件"
-msgid_plural "检测到 {count} 个事件|plural"
-msgstr[0] ""
-msgstr[1] ""
-
-#: tasks/tool/screenshot.py:716
-msgid "（已使用橙色矩形标记）"
 msgstr ""
 
 #: utils/data_backup.py:51
