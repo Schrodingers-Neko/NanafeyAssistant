@@ -358,6 +358,8 @@ hits attribution lines; all remaining tests pass.
 - Windows identifiers renamed so Nanafey and M7A can run on the same PC (scheduled tasks, mutexes,
   notification app ID, credential target, data folders, AI-agent skill name).
 - Character art, logo and icons replaced with neutral placeholders; real Nanafey art is still needed.
+  The app icon is final since 2026-12-04: a trefoil knot with three sparkles on a hair-blue to mint tile
+  (`assets/logo/README.md`); its source is `tools/logo/Nanafey.svg`, rebuilt with `python -m tools.logo`.
 - Docs: Android/Docker/Termux/daily-training-table manuals deleted; HSR sections cut from Tutorial,
   FAQ and Background; new changelog. Tutorial, FAQ and Agent rewritten for Nanafey (2026-12-02).
 - Leftovers cleaned up (2026-12-02): `NANAFEY_` environment variables, the `nanafey` gettext domain,
