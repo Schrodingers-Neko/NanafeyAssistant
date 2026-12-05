@@ -4271,14 +4271,6 @@ msgstr "Template Matching"
 msgid "OCR识别"
 msgstr "OCR Recognition"
 
-#: tasks/tool/screenshot.py:166
-msgid "识别随意门"
-msgstr "Detect Portal"
-
-#: tasks/tool/screenshot.py:167
-msgid "识别事件"
-msgstr "Detect Event"
-
 #: tasks/tool/screenshot.py:168
 msgid "保存完整截图"
 msgstr "Save Full Screenshot"
@@ -5182,32 +5174,6 @@ msgstr "Matched area: X={x}, Y={y}, Width={width}, Height={height}"
 #: tasks/tool/screenshot.py:647
 msgid "（已使用绿色矩形标记）"
 msgstr "(marked with a green rectangle)"
-
-#: tasks/tool/screenshot.py:684
-msgid "没有检测到随意门"
-msgstr "No random door detected"
-
-#: tasks/tool/screenshot.py:693
-msgid "检测区域: X={x}, Y={y}, Width={width}, Height={height}"
-msgstr "Detection area: X={x}, Y={y}, Width={width}, Height={height}"
-
-#: tasks/tool/screenshot.py:696
-msgid "（已使用黄色矩形标记）"
-msgstr "(marked with a yellow rectangle)"
-
-#: tasks/tool/screenshot.py:706
-msgid "没有检测到事件"
-msgstr "No events detected"
-
-#: tasks/tool/screenshot.py:716
-msgid "检测到 {count} 个事件"
-msgid_plural "检测到 {count} 个事件|plural"
-msgstr[0] "Detected {count} event"
-msgstr[1] "Detected {count} events"
-
-#: tasks/tool/screenshot.py:716
-msgid "（已使用橙色矩形标记）"
-msgstr "(marked with an orange rectangle)"
 
 #: app/card/pushsettingcard1.py:111
 msgid "查询天数"

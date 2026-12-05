@@ -4267,14 +4267,6 @@ msgstr "模板匹配"
 msgid "OCR识别"
 msgstr "OCR识别"
 
-#: tasks/tool/screenshot.py:166
-msgid "识别随意门"
-msgstr "识别随意门"
-
-#: tasks/tool/screenshot.py:167
-msgid "识别事件"
-msgstr "识别事件"
-
 #: tasks/tool/screenshot.py:168
 msgid "保存完整截图"
 msgstr "保存完整截图"
@@ -5174,31 +5166,6 @@ msgstr "匹配区域: X={x}, Y={y}, Width={width}, Height={height}"
 #: tasks/tool/screenshot.py:647
 msgid "（已使用绿色矩形标记）"
 msgstr "（已使用绿色矩形标记）"
-
-#: tasks/tool/screenshot.py:684
-msgid "没有检测到随意门"
-msgstr "没有检测到随意门"
-
-#: tasks/tool/screenshot.py:693
-msgid "检测区域: X={x}, Y={y}, Width={width}, Height={height}"
-msgstr "检测区域: X={x}, Y={y}, Width={width}, Height={height}"
-
-#: tasks/tool/screenshot.py:696
-msgid "（已使用黄色矩形标记）"
-msgstr "（已使用黄色矩形标记）"
-
-#: tasks/tool/screenshot.py:706
-msgid "没有检测到事件"
-msgstr "没有检测到事件"
-
-#: tasks/tool/screenshot.py:716
-msgid "检测到 {count} 个事件"
-msgid_plural "检测到 {count} 个事件|plural"
-msgstr[0] "检测到 {count} 个事件"
-
-#: tasks/tool/screenshot.py:716
-msgid "（已使用橙色矩形标记）"
-msgstr "（已使用橙色矩形标记）"
 
 #: app/card/pushsettingcard1.py:111
 msgid "查询天数"

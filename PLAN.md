@@ -963,7 +963,9 @@ the official release.
 **Star Rail pieces kept for this milestone** (2026-12-02). The M7A names are gone from what users see, but
 these Star Rail parts stay in the code because M7 rebuilds them for Nexus Anima rather than from scratch:
 - The screen-graph framework: `module/screen`, `assets/config/screens.json` and the HSR template images in
-  `assets/images/` (~5 MB). Account switching and the workflow editor still import them.
+  `assets/images/` (~0.7 MB: only what `screens.json`, `module/screen` and the key prompts load; the rest,
+  with M7A's YOLO models and unread data files, was removed 2026-12-04). Account switching and the workflow
+  editor still import them.
 - Settings hidden in `module/content_visibility.py` (`DORMANT_SECTIONS`, `DORMANT_SETTINGS`): auto battle and
   2x speed, the resolution / graphics changes (`utils/registry/star_rail_setting.py`,
   `utils/temporary_graphics.py`, which write Star Rail's registry), the in-game keys (`game_hotkeys`) and M7A's
